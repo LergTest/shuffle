@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="57">
+<meta name="shuffle-version" content="58">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -2239,7 +2239,8 @@ body.rk-open #app { visibility: hidden; }
   flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 12px calc(var(--sab) + 10px);
   background: var(--rk-s1); border-top: 1px solid var(--rk-line);
 }
-.rk-selbar b { flex: 1; min-width: 0; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rk-selbar b { flex: 1; min-width: 0; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rk-fchips[hidden] { display: none; }
 .rk-selbar .pill { height: 40px; padding: 0 13px; font-size: 13.5px; }
 
 /* Duell */
@@ -17681,7 +17682,14 @@ function renderFolder() {
   if (!f.vf) $('rkTagMode').hidden = true;             // getaggt wird im Tag-Bereich
   root.querySelector('#rkFolder .rk-filter').hidden = empty;
   $('rkLibF').hidden = !f.vf || empty;
-  if (f.vf) { renderLibF(); renderLibStatus(); }
+  $('rkFChips').hidden = !!FV.sug;
+  if (FV.sug) {                                        // Tag-Vorschläge prüfen
+    const t = TAGS.get(FV.sug.t);
+    $('rkFTitle').textContent = `Vorschläge: ${t ? t.n : ''}`;
+    $('rkFSub').textContent = `Tag ${fmt(SG.pos + 1)} von ${fmt(SG.queue.length)} · ${plural(FV.sug.ids.size, 'Vorschlag', 'Vorschläge')}`;
+    for (const id of ['rkTagMode', 'rkSelect', 'rkMode', 'rkLibF', 'rkStatus']) $(id).hidden = true;
+    root.querySelector('#rkFolder .rk-filter').hidden = true;
+  } else if (f.vf) { renderLibF(); renderLibStatus(); }
   else {
     if (fromGame(f)) FV.drawn = -1;                    // Medien aus dem Spiel: Liste mit Vorschau neu zeichnen
     $('rkStatus').hidden = false;
@@ -17806,8 +17814,17 @@ $('rkSelect').addEventListener('click', () => { if (FV.sel) back(); else startSe
 $('rkFMore').addEventListener('click', async () => {
   const f = FV.f, s = eng(f);
   if (f.vf) {
-    const a = await menu('Tags', [{ label: 'Tags verwalten', icon: 'i-tag', act: 'tags' }]);
+    const left = SG ? SG.queue.length - SG.pos : 0;
+    const a = await menu('Tags', [
+      { label: 'Tags verwalten', icon: 'i-tag', act: 'tags' },
+      ...(left > 0 ? [{ label: `Vorschläge weiter prüfen (${plural(left, 'Tag', 'Tags')})`, icon: 'i-star', act: 'sugGo' }] : []),
+      { label: 'Tag-Vorschläge laden …', icon: 'i-folder', act: 'sug' },
+      { label: 'Tags für den Tag-Helfer speichern', icon: 'i-check', act: 'exp' },
+    ]);
     if (a.act === 'tags') pushView('tags');
+    else if (a.act === 'sugGo') sugOpen();
+    else if (a.act === 'sug') { sugInp.value = ''; try { sugInp.click(); } catch (_) { /* nicht möglich */ } }
+    else if (a.act === 'exp') exportData();
     return;
   }
   const items = [{ label: 'Umbenennen', act: 'ren' }];
@@ -17868,7 +17885,7 @@ $('rkFChips').addEventListener('click', e => {
 });
 function renderFChips() {
   const f = FV.f, host = $('rkFChips');
-  if (!f.vf) { host.replaceChildren(); host.hidden = true; return; }   // im Ranking keine Tags
+  if (!f.vf || FV.sug) { host.replaceChildren(); host.hidden = true; return; }   // im Ranking und beim Prüfen von Vorschlägen keine Tag-Filter
   const cnt = tagCounts(f);
   const used = D.tags.filter(t => cnt.has(t.i) || FV.inc.has(t.i) || FV.exc.has(t.i))
     .sort((a, b) => (cnt.get(b.i) || 0) - (cnt.get(a.i) || 0) || az(a, b));
@@ -17897,6 +17914,7 @@ function normN(s) {
 }
 const filterOn = () => !!(norm(FV.q) || FV.none || FV.inc.size || FV.exc.size || (FV.f && FV.f.vf && (LIB.pre || LIB.kind)));
 function filtered() {
+  if (FV.sug) { const m = FV.sug.ids; return FV.f.it.filter(it => m.has(it.i)).sort((a, b) => m.get(b.i) - m.get(a.i) || a.i - b.i); }
   const f = FV.f, q = norm(FV.q), rk = ranksOf(f), s = eng(f);
   const pre = f.vf && LIB.pre ? LIB.presets.find(p => p.id === LIB.pre) : null;
   let arr = f.it.filter(it => {
@@ -17936,7 +17954,7 @@ function listCtx(f, list) {
     }
   }
   const inQ = s ? new Set([...s.q, ...(s.ins ? [s.ins.id] : [])]) : new Set();
-  return { f, rk, s, sort, fil, fpos, rc, inQ, grid: D.ui.mode === 'grid' };
+  return { f, rk, s, sort, fil, fpos, rc, inQ, grid: D.ui.mode === 'grid' || !!FV.sug };
 }
 function itemEl(c, it) {
   const { f, rk, s, fil, fpos, rc, inQ, grid } = c;
@@ -18002,6 +18020,11 @@ function renderItems(keep) {
   moreArm();
   const c = $('rkCount');
   c.replaceChildren();
+  if (FV.sug) {
+    c.append(mk('span', '', 'Antippen: an oder aus. Die wahrscheinlichsten stehen oben.'));
+    c.hidden = false;
+    return;
+  }
   if (f.it.length) {
     c.append(mk('span', '', fil ? `${fmt(list.length)} von ${fmt(f.it.length)}` : plural(f.it.length, 'Medium', 'Medien')));
     if (fil) { const b = btn('link', 'Filter zurücksetzen'); b.addEventListener('click', clearFilter); c.append(b); }
@@ -18082,6 +18105,101 @@ items.addEventListener('click', e => {
   openViewer(FV.f, ids, ids.indexOf(id));
 });
 /* Auswahl */
+/* ═══════════ Tag-Vorschläge vom Tag-Helfer ═══════════
+   Das Python-Programm „Tag-Helfer“ sieht sich die Medien am PC an und schreibt Vorschläge
+   (Dateischlüssel → [Tag-Name, Wahrscheinlichkeit, sicher]). Hier geht man sie Tag für Tag durch:
+   die sicheren sind schon angehakt, falsche abwählen, übernehmen. */
+let SG = null;          // { queue: [{ t, items: [[id, p, sicher]] }], pos, applied, missing }
+const sugInp = mk('input', 'vh');
+sugInp.type = 'file'; sugInp.accept = '.json,application/json'; sugInp.tabIndex = -1; sugInp.setAttribute('aria-hidden', 'true');
+document.body.append(sugInp);
+sugInp.addEventListener('change', async () => {
+  const file = sugInp.files && sugInp.files[0];
+  sugInp.value = '';
+  if (file) await loadSuggestions(file);
+});
+async function loadSuggestions(file) {
+  let d = null;
+  try { d = JSON.parse(await file.text()); } catch (_) { d = null; }
+  if (!d || d.app !== 'shuffle-tag-vorschlaege' || !d.s || typeof d.s !== 'object') {
+    toast('Das ist keine Vorschlagsdatei vom Tag-Helfer (shuffle-tag-vorschlaege.json).', 4200);
+    return false;
+  }
+  libSync();
+  const r = rt(VF), per = new Map();
+  let missing = 0;
+  for (const [k, list] of Object.entries(d.s)) {
+    const it = r.byKey.get(k);
+    if (!it) { missing++; continue; }
+    if (!Array.isArray(list)) continue;
+    for (const e of list) {
+      if (!Array.isArray(e)) continue;
+      const name = String(e[0] || '').replace(/\s+/g, ' ').trim(), p = Number(e[1]) || 0;
+      if (!name || !(p > 0)) continue;
+      if (!per.has(name)) per.set(name, []);
+      per.get(name).push([it.i, p, e[2] ? 1 : 0]);
+    }
+  }
+  const queue = [];
+  for (const [name, arr] of per) {
+    let t = findTag(name);
+    const todo = arr.filter(([id]) => { const it = itemOf(VF, id); return it && !(t && it.t.includes(t.i)); });
+    if (!todo.length) continue;
+    if (!t) t = createTag(name, D.ui.tnum || 0);            // neuer Tag aus dem Tag-Helfer
+    if (!t) continue;
+    todo.sort((a, b) => b[1] - a[1]);
+    queue.push({ t: t.i, items: todo });
+  }
+  queue.sort((a, b) => b.items.length - a.items.length);
+  if (!queue.length) {
+    toast(missing ? `Keine neuen Vorschläge für geladene Medien. ${plural(missing, 'Medium', 'Medien')} aus der Datei sind gerade nicht geladen.`
+      : 'Keine neuen Vorschläge: Was der Tag-Helfer vorschlägt, ist schon getaggt.', 5200);
+    return false;
+  }
+  SG = { queue, pos: 0, applied: 0, missing };
+  const n = queue.reduce((s, q) => s + q.items.length, 0);
+  toast(`${plural(n, 'Vorschlag', 'Vorschläge')} für ${plural(queue.length, 'Tag', 'Tags')}. Die sicheren sind schon angehakt.`
+    + (missing ? ` (${plural(missing, 'Medium', 'Medien')} sind gerade nicht geladen.)` : ''), 5200);
+  sugOpen();
+  return true;
+}
+function sugOpen() {
+  if (!SG) return;
+  while (SG.pos < SG.queue.length) {                       // schon vergebene (z. B. inzwischen von Hand) überspringen
+    const q = SG.queue[SG.pos];
+    q.items = q.items.filter(([id]) => { const it = itemOf(VF, id); return it && !it.t.includes(q.t); });
+    if (q.items.length && TAGS.has(q.t)) break;
+    SG.pos++;
+  }
+  const q = SG.queue[SG.pos];
+  if (!q) { sugFinish(); return; }
+  if (topView() !== 'folder' || FV.f !== VF) { if (FV.sel) FV.sel = null; openLib(); }
+  FV.sug = { t: q.t, ids: new Map(q.items.map(([id, p]) => [id, p])) };
+  if (!FV.sel) startSel();
+  FV.sel.clear();
+  for (const [id, , s] of q.items) if (s) FV.sel.add(id);
+  FV.shown = 0; FV.drawn = -1;
+  $('rkFScroll').scrollTop = 0;
+  renderFolder();
+}
+function sugApply() {
+  const q = SG && SG.queue[SG.pos];
+  if (!q || !FV.sug) return;
+  const t = TAGS.get(q.t);
+  let n = 0;
+  for (const id of FV.sel || []) { const it = itemOf(VF, id); if (it && setTag(VF, it, q.t, true)) n++; }
+  SG.applied += n;
+  SG.pos++;
+  if (n && t) toast(`„${t.n}“ an ${plural(n, 'Medium', 'Medien')} vergeben.`, 1800);
+  sugOpen();
+}
+function sugFinish() {
+  const n = SG ? SG.applied : 0;
+  SG = null;
+  if (FV.sug && FV.sel) back();
+  else { FV.sug = null; if (topView() === 'folder') renderFolder(); }
+  toast(n ? `Fertig: ${plural(n, 'Tag', 'Tags')} vergeben.` : 'Fertig: Alle Vorschläge durchgesehen.', 3200);
+}
 function startSel() {
   if (FV.sel) return;
   FV.sel = new Set();
@@ -18093,6 +18211,7 @@ function endSel() {
   FV.sel = null;
   items.classList.remove('rk-sel-on');
   for (const el of items.querySelectorAll('.sel')) el.classList.remove('sel');
+  if (FV.sug) { FV.sug = null; FV.shown = 0; FV.drawn = -1; if (topView() === 'folder') renderFolder(); }
   renderSelBar();
 }
 function setSel(id, on) {
@@ -18113,6 +18232,14 @@ function renderSelBar() {
   $('rkSelTags').disabled = !n;
   $('rkSelTags').hidden = !FV.f || !FV.f.vf;            // Tags nur im Tag-Bereich
   $('rkSelMore').disabled = !n;
+  $('rkSelTags').lastChild.textContent = 'Tags';
+  if (FV.sug) {
+    const t = TAGS.get(FV.sug.t);
+    $('rkSelN').textContent = `${fmt(n)} von ${fmt(FV.sug.ids.size)}`;
+    $('rkSelTags').disabled = false;
+    $('rkSelTags').lastChild.textContent = n ? 'Übernehmen' : 'Keins, weiter';
+    $('rkSelMore').disabled = false;
+  }
 }
 $('rkSelAll').addEventListener('click', () => {
   const all = FV.list.every(it => FV.sel.has(it.i));
@@ -18120,10 +18247,17 @@ $('rkSelAll').addEventListener('click', () => {
 });
 $('rkSelEnd').addEventListener('click', () => back());
 $('rkSelTags').addEventListener('click', () => {
+  if (FV.sug) { sugApply(); return; }
   if (!FV.sel || !FV.sel.size) return;
   openPicker(FV.f, [...FV.sel], { after: () => { renderFolder(); } });
 });
 $('rkSelMore').addEventListener('click', async () => {
+  if (FV.sug) {
+    const r = await menu('Vorschläge', [{ label: 'Diesen Tag überspringen', act: 'skip' }, { label: 'Vorschläge beenden', act: 'end' }]);
+    if (r.act === 'skip') { SG.pos++; sugOpen(); }
+    else if (r.act === 'end') back();
+    return;
+  }
   const f = FV.f, ids = [...FV.sel], n = ids.length;
   const r = await menu(`${fmt(n)} ausgewählt`, f.vf
     ? [{ label: 'Alle Tags entfernen', act: 'untag', confirm: `Wirklich? Bei ${n === 1 ? 'diesem Medium' : `diesen ${fmt(n)} Medien`}` }]
@@ -19447,7 +19581,7 @@ window.ShuffleRank = {
   hold(keep) { if (keep) flush(); held = true; clearTimeout(saveT); dirty = false; },
   rarityOf,
   isOpen: () => isOpen,
-  _t: { D: () => D, eng, folderById, itemOf, ranksOf, eEstimate, estimateN, duelNow, VER: () => VER, flush, thumbUrl, GS: () => GS, rarities, loadedCount, openFolder, rt, libSync, VF, reloadFromSync, openViewer,
+  _t: { D: () => D, eng, folderById, itemOf, ranksOf, eEstimate, estimateN, duelNow, VER: () => VER, flush, thumbUrl, GS: () => GS, rarities, loadedCount, openFolder, rt, libSync, VF, reloadFromSync, openViewer, SG: () => SG, FV, loadSuggestions,
        DU: () => DU, cards: () => CARDS.map(c => c.id), topView, openGuess, openDuel, startRanking },
 };
 })();
