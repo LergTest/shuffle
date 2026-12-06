@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="66">
+<meta name="shuffle-version" content="67">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -2146,6 +2146,8 @@ body.fd-open { overflow: hidden; }
 .fd-car .fd-img { flex: 0 0 100%; scroll-snap-align: center; }
 .fd-top { position: absolute; top: 0; left: 0; right: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(var(--sat) + 10px) 12px 18px; background: linear-gradient(rgba(0, 0, 0, .5), transparent); pointer-events: none; }
 .fd-top > * { pointer-events: auto; }
+.fd-right { display: flex; align-items: center; gap: 6px; }
+#fdAuto[aria-pressed="false"] { opacity: .75; }
 .fd-title { font-size: 16px; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
 .fd-ib, .sv-ib, .fd-side button .i, .sv-ctl .pill {                /* Glas „klar“ (wie im Spiel) */
   background: radial-gradient(120% 90% at var(--lx) var(--ly), rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 60%), rgba(12, 12, 16, .2);
@@ -2894,6 +2896,8 @@ body.rk-open #app { visibility: hidden; }
   <symbol id="i-photo" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9.2" cy="10" r="1.6" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4.5 17l4.6-4.3 3.2 2.8 2.6-2.2 4.6 3.9"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8.3 5.2c-.8-.5-1.8.1-1.8 1v11.6c0 .9 1 1.5 1.8 1l9.3-5.8c.7-.5.7-1.5 0-2z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><rect fill="currentColor" x="6.4" y="5" width="4" height="14" rx="1.3"/><rect fill="currentColor" x="13.6" y="5" width="4" height="14" rx="1.3"/></symbol>
+  <symbol id="i-parts" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12h3.2M9.4 12h3.2M15.3 12h4.4M16.6 8.3 20.3 12l-3.7 3.7"/></symbol>
+  <symbol id="i-repeat1" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.5 11.2V9.6A2.6 2.6 0 0 1 7.1 7H18M15.4 4.4 18 7l-2.6 2.6M19.5 12.8v1.6a2.6 2.6 0 0 1-2.6 2.6H6M8.6 19.6 6 17l2.6-2.6"/><path fill="currentColor" d="M11.1 10.3l1.9-.8v5.2h-1.6v-3.1l-.6.3z"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 6.1c-.7-.5-1.6 0-1.6.9v10c0 .9.9 1.4 1.6.9l7.4-5c.6-.4.6-1.4 0-1.8z"/><rect fill="currentColor" x="16.3" y="5.5" width="2.8" height="13" rx="1.2"/></symbol>
   <symbol id="i-vol" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.6v4.8c0 .4.3.7.7.7h2.8l4 3.4c.5.4 1.2 0 1.2-.6V6.1c0-.6-.7-1-1.2-.6l-4 3.4H4.7c-.4 0-.7.3-.7.7z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol>
   <symbol id="i-vol-low" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.6v4.8c0 .4.3.7.7.7h2.8l4 3.4c.5.4 1.2 0 1.2-.6V6.1c0-.6-.7-1-1.2-.6l-4 3.4H4.7c-.4 0-.7.3-.7.7z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16 9.2a4 4 0 0 1 0 5.6"/></symbol>
@@ -3670,9 +3674,12 @@ body.rk-open #app { visibility: hidden; }
   <div class="fd-top">
     <button type="button" class="fd-ib" id="fdClose" aria-label="Schließen" title="Schließen (Esc)"><svg class="i"><use href="#i-close"/></svg></button>
     <b class="fd-title">Für dich</b>
+    <div class="fd-right">
+    <button type="button" class="fd-ib" id="fdAuto" aria-pressed="true" aria-label="Teile laufen automatisch weiter" title="Teile automatisch weiter (A)" hidden><svg class="i"><use id="fdAutoUse" href="#i-parts"/></svg></button>
     <div class="fd-vol" id="fdVolBox">
       <input type="range" id="fdVol" min="0" max="100" step="1" value="100" aria-label="Lautstärke" title="Lautstärke (+ / −)">
       <button type="button" class="fd-ib" id="fdMute" aria-label="Ton aus" title="Ton an/aus (M), lange drücken: Lautstärke"><svg class="i"><use id="fdMuteUse" href="#i-vol"/></svg></button>
+    </div>
     </div>
   </div>
   <p class="fd-hint" id="fdHint" hidden></p>
@@ -15796,7 +15803,7 @@ const FD_KEY = 'shuffle-player/feed-v1';
 const fdEl = $('fd'), fdList = $('fdList'), fdHint = $('fdHint'), fdEmpty = $('fdEmpty');
 const FD = { open: false, pool: [], vids: [], imgs: [], used: new Set(), tagInfo: new Map(), rar: {}, w: {}, like: {}, ls: {}, seen: {},
              slides: new Map(), next: 0, active: -1, recent: [], mains: [], sinceSlide: 2, muted: false, hist: false, wake: null,
-             saveT: 0, io: null, tap: null, press: 0, pressed: false, single: 0, hints: 0, dur: {}, segC: new Map(), lastV: '', sv: 2, lastPart: new Map() };
+             saveT: 0, io: null, tap: null, press: 0, pressed: false, single: 0, hints: 0, dur: {}, segC: new Map(), lastV: '', sv: 2, lastPart: new Map(), auto: true, sayT: 0 };
 const FD_SEG_MIN = 91;                          // über 1,5 Minuten kommt ein Video in Teilen
 const FD_PART = [12, 90], FD_LONG = [120, 180], FD_LONG_P = 0.1;   // Teil meist 12 s bis 1,5 min, jeder zehnte länger (2 bis 3 min)
 const fdPk = (k, i) => `${k}#b${i}`;           // Schlüssel eines Teils („b“: Aufteilung seit v56; ohne: die alte bis v55)
@@ -15812,12 +15819,13 @@ function fdLoadLocal() {
       FD.hints = Math.max(0, Math.floor(Number(o.h) || 0));
       FD.dur = o.dur && typeof o.dur === 'object' ? o.dur : {};
       FD.sv = Math.floor(Number(o.sv) || 1);
+      FD.auto = o.au !== false;
     }
   } catch (_) { /* neu */ }
 }
 function fdSaveLocal() {
   if (wiping) return;
-  try { localStorage.setItem(FD_KEY, JSON.stringify({ s: FD.ls, seen: FD.seen, mute: FD.muted, h: FD.hints, dur: FD.dur, sv: FD.sv })); } catch (_) { /* voll */ }
+  try { localStorage.setItem(FD_KEY, JSON.stringify({ s: FD.ls, seen: FD.seen, mute: FD.muted, h: FD.hints, dur: FD.dur, sv: FD.sv, au: FD.auto })); } catch (_) { /* voll */ }
 }
 function fdProfile() {
   let fd = null;
@@ -16161,7 +16169,7 @@ function fdSegReady(s) {
   if (s.seg < 0 || s.seg >= sg.length) s.seg = fdChooseSeg(it.k, sg);
   const [a, b] = sg[s.seg], t = s.v.currentTime;
   if (t < a || t >= b - 0.3) { try { s.v.currentTime = a; } catch (_) {} }
-  if (FD.active === s.n) fdSegSeen(s);
+  if (FD.active === s.n) { fdSegSeen(s); fdAutoSync(); }
   fdInfo(s);
 }
 function fdSegSeen(s) {
@@ -16188,7 +16196,8 @@ function fdTime(s) {
   const v = s.v, t = v.currentTime;
   if (s.segs && !s.drag) {
     const [a, b] = s.segs[s.seg];
-    if (t >= b - 0.05 || t < a - 0.5) {                                // Teil zu Ende: von vorn (Schleife)
+    if (t >= b - 0.05 || t < a - 0.5) {                                // Teil zu Ende: weiter mit dem nächsten, sonst von vorn
+      if (FD.auto && t >= b - 0.05 && s.seg < s.segs.length - 1 && FD.active === s.n) { fdCont(s, true); return; }
       if (FD.active === s.n && s.t0 && performance.now() - s.t0 > (b - a) * 500) fdSegHot(s);
       try { v.currentTime = a; } catch (_) {}
       s.bar.style.width = '0%';
@@ -16241,10 +16250,11 @@ function fdNudge(s, dt) {
   try { s.v.currentTime = Math.max(r[0], Math.min(r[1] - 0.3, s.v.currentTime + dt)); } catch (_) { /* egal */ }
 }
 /** „Weiter mit Teil X“: an derselben Stelle weiterschauen. */
-function fdCont(s) {
+document.getElementById('fdAuto').addEventListener('click', e => { e.stopPropagation(); fdAutoToggle(); });
+function fdCont(s, auto) {
   if (!s || !s.segs || s.seg >= s.segs.length - 1 || FD.active !== s.n) return;
   if (s.playAt) { s.watch += performance.now() - s.playAt; s.playAt = 0; }
-  if (s.t0 && !s.less) fdEval(s, 0.8);                               // wer weiterschauen will, fand den Teil gut
+  if (s.t0 && !s.less) fdEval(s, auto ? null : 0.8);                 // wer selbst weiterschauen will, fand den Teil gut
   s.seg++;
   s.hot = false;
   s.t0 = performance.now();
@@ -16343,6 +16353,28 @@ function fdLearn(items, sig, parts) {
   }
   fdSaveSoon();
 }
+/** Schalter „Teile automatisch weiter“: nur bei Videos in Teilen zu sehen. */
+function fdAutoSync() {
+  const b = document.getElementById('fdAuto'), s = FD.slides.get(FD.active);
+  if (!b) return;
+  b.hidden = !(s && s.v && s.segs);
+  b.setAttribute('aria-pressed', String(FD.auto));
+  b.setAttribute('aria-label', FD.auto ? 'Teile laufen automatisch weiter' : 'Teil wiederholt sich');
+  b.title = FD.auto ? 'Teile laufen automatisch weiter (A)' : 'Teil wiederholt sich, bis du weiterwischst (A)';
+  document.getElementById('fdAutoUse').setAttribute('href', FD.auto ? '#i-parts' : '#i-repeat1');
+}
+function fdSay(text) {
+  fdHint.textContent = text;
+  fdHint.hidden = false;
+  clearTimeout(FD.sayT);
+  FD.sayT = setTimeout(() => { fdHint.hidden = true; }, 2200);
+}
+function fdAutoToggle() {
+  FD.auto = !FD.auto;
+  fdSaveLocal();
+  fdAutoSync();
+  fdSay(FD.auto ? 'Teile laufen automatisch weiter' : 'Teil wiederholt sich, bis du weiterwischst');
+}
 function fdActivate(n) {
   if (n === FD.active || !FD.open) return;
   const prev = FD.slides.get(FD.active);
@@ -16366,6 +16398,7 @@ function fdActivate(n) {
   if (n >= FD.next - 3) fdFill(5);
   fdTrim();
   fdSaveSoon();
+  fdAutoSync();
 }
 /** Weit oben Liegendes entfernen (der Feed ist endlos). */
 function fdTrim() {
@@ -16524,13 +16557,14 @@ fdList.addEventListener('pointerup', e => {
 window.addEventListener('keydown', e => {
   if (!FD.open || e.ctrlKey || e.metaKey || e.altKey) return;
   const s = FD.slides.get(FD.active), k = e.key;
-  if (e.repeat && /^[ lLnNmM]$/.test(k)) { e.preventDefault(); return; }
+  if (e.repeat && /^[ lLnNmMaA]$/.test(k)) { e.preventDefault(); return; }
   if (k === 'Escape') fdClose();
   else if (k === 'ArrowDown' || k === 'PageDown' || k === 'j' || k === 'J') fdGo(1);
   else if (k === 'ArrowUp' || k === 'PageUp' || k === 'k' || k === 'K') fdGo(-1);
   else if (k === ' ') { if (s && s.v) fdTogglePlay(s); else if (s && s.car && s.idx < s.e.items.length - 1) s.car.scrollTo({ left: (s.idx + 1) * s.car.clientWidth, behavior: 'smooth' }); }
   else if ((k === 'ArrowRight' || k === 'ArrowLeft') && s && s.v) fdNudge(s, k === 'ArrowRight' ? 5 : -5);
   else if ((k === 'n' || k === 'N') && s && s.segs) fdCont(s);
+  else if (k === 'a' || k === 'A') fdAutoToggle();
   else if (k === 'ArrowRight' && s && s.car) s.car.scrollTo({ left: Math.min(s.e.items.length - 1, s.idx + 1) * s.car.clientWidth, behavior: 'smooth' });
   else if (k === 'ArrowLeft' && s && s.car) s.car.scrollTo({ left: Math.max(0, s.idx - 1) * s.car.clientWidth, behavior: 'smooth' });
   else if (k === 'm' || k === 'M') fdSound(FD.muted || settings.volume === 0);
