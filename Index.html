@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="64">
+<meta name="shuffle-version" content="65">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -2069,6 +2069,37 @@ svg.i.coin { width: 16px; height: 16px; display: inline-block; vertical-align: -
 .mm-vol .vg-lbl { display: block; flex: none; width: 70px; font-size: 14px; font-weight: 600; color: var(--fg-2); }
 .mm-vol #clickRange, .mm-vol #volRange { flex: 1; width: auto; min-width: 0; margin: 0; }
 #controls .vol-grp { margin-left: 4px; padding-left: 6px; border-left: 1px solid var(--hair); }
+/* ═════════════ Stufe 2c: Tagesstart als Karte ═════════════ */
+.day-new { margin-top: 8px; padding: 12px; border-radius: 22px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .09); }
+.day-new.in { animation: dn-in .6s cubic-bezier(.3, 1.3, .5, 1) both; }
+@keyframes dn-in { from { opacity: 0; transform: translateY(-10px) scale(.97); } }
+.dn-main {
+  -webkit-appearance: none; appearance: none; border: 0; background: none; color: inherit; font: inherit;
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; text-align: left; cursor: pointer;
+}
+.dn-medals { flex: none; display: flex; }
+.dn-medals .ev-medal { width: 46px; height: 46px; font-size: 24px; }
+.dn-medals .ev-medal + .ev-medal { margin-left: -14px; }
+.dn-medals .ev-medal.big { font: 800 15px/1 var(--font-num); color: var(--gold); }
+.dn-medals.roll { animation: diceroll .5s ease-in both; }
+.dn-txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.dn-kick { font-size: 12px; font-weight: 650; color: var(--fg-3); }
+.dn-kick.good { color: var(--gold); }
+.dn-kick.bad { color: #ff8f9c; }
+.dn-kick.kata { color: #ff4d5e; }
+.dn-txt b { font-size: 16px; font-weight: 700; line-height: 1.25; }
+.dn-txt > span { font-size: 13px; line-height: 1.4; color: var(--fg-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.dn-go { flex: none; width: 18px; height: 18px; color: var(--fg-3); }
+.dn-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.dn-acts .pill { gap: 6px; }
+.dn-acts .link { margin-left: auto; font-size: 13px; }
+/* „Neu in Shuffle“: Punkt am Einstellungen-Tab */
+#introSet { position: relative; }
+#introSet.dot::after {
+  content: ""; position: absolute; top: 7px; left: calc(50% + 8px); width: 9px; height: 9px; border-radius: 50%;
+  background: #ff5c80; box-shadow: 0 0 0 2px rgba(10, 10, 14, .7);
+}
+.nw-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff5c80; }
 /* ═════════════ Ranking: eigener Bereich (1v1 in Runden, Tags) ═════════════
    Bewusst ohne Glas und Unschärfe: feste, dunkle Flächen, damit alles auch auf
    schwachen Handys sofort reagiert. Nur transform/opacity werden animiert. */
@@ -3149,6 +3180,18 @@ body.rk-open #app { visibility: hidden; }
           <span class="day-txt"><small><span id="hubDayLabel">Tagesziel heute</span><span class="day-streak" id="hubDayStreak" hidden><svg class="i"><use href="#i-flame"/></svg><b id="hubStreakN">0</b></span></small><b id="hubDayVal">0</b><span id="hubDayMore" hidden></span></span>
           <svg class="i day-go"><use href="#i-chev-r"/></svg>
         </button>
+        <div class="day-new" id="dayNew" hidden>
+          <button type="button" class="dn-main" id="dnOpen" aria-label="Tageskarte mit allen Einzelheiten öffnen">
+            <span class="dn-medals" id="dnMedals" aria-hidden="true"></span>
+            <span class="dn-txt"><small class="dn-kick" id="dnKicker">Neuer Tag</small><b id="dnTitle"></b><span id="dnText"></span></span>
+            <svg class="i dn-go"><use href="#i-chev-r"/></svg>
+          </button>
+          <div class="dn-acts">
+            <button type="button" class="pill sm" id="dnReroll" hidden></button>
+            <button type="button" class="pill sm" id="dnBet" hidden><span aria-hidden="true">🤞</span>Tageswette</button>
+            <button type="button" class="link" id="dnSet">Einstellungen anpassen</button>
+          </div>
+        </div>
         <button type="button" class="row-btn lib-row" id="hubLib" hidden aria-controls="libPanel"><span class="ico"><svg class="i"><use href="#i-photo"/></svg></span><span class="row-txt"><b id="hubLibN"></b><small>Hinzufügen, Presets, Liste leeren</small></span><svg class="i chev"><use href="#i-chev-r"/></svg></button>
         <span id="mediaHome" hidden></span>
         <section class="media-blk" id="mediaBlk" aria-label="Deine Medien">
@@ -3360,7 +3403,7 @@ body.rk-open #app { visibility: hidden; }
 
     <section class="grp" id="helpGrp">
       <h3>Hilfe</h3>
-      <div class="row-btns"><button type="button" class="pill sm" id="hubHelp"><svg class="i"><use href="#i-tap"/></svg>Gesten und Tasten</button></div>
+      <div class="row-btns"><button type="button" class="pill sm" id="hubHelp"><svg class="i"><use href="#i-tap"/></svg>Gesten und Tasten</button><button type="button" class="pill sm" id="newsOpen" hidden><span class="nw-dot" aria-hidden="true"></span>Neu in Shuffle</button></div>
       <p class="note" id="privacy">Alles bleibt auf deinem Gerät. Es wird nichts hochgeladen.</p>
     </section>
 
@@ -7118,6 +7161,10 @@ function suddenDeath(d) {
   vibrate([60, 60, 60]);
 }
 function recordDay(cur, how, secs) {
+  MOM.hold = true;
+  try { return recordDay0(cur, how, secs); } finally { MOM.hold = false; pumpMoments(); }
+}
+function recordDay0(cur, how, secs) {
   if (how === 'abandon' && secs < 0.5) return;
   const d = todayRec(true);
   goalTarget();                                    // legt das heutige Ziel fest, falls noch nicht geschehen
@@ -7172,8 +7219,8 @@ function recordDay(cur, how, secs) {
     if (evs.includes('glueck') && secs > 0 && Math.random() < (Number.isFinite(TEST.luck) ? TEST.luck : secs / LUCK_SECS)) {
       meta.tot.luck += 1;
       const g = giveJoker(1);
-      toast(g.add ? `🍄 Glückspilz! Ein Joker für dich, du hast jetzt ${meta.jokers}.` : `🍄 Glückspilz! Dein Joker-Vorrat ist voll, dafür +${g.coins} Münzen.`, 4000, null, true);
-      confetti(true);
+      const gm = g.add ? `🍄 Glückspilz! Ein Joker für dich, du hast jetzt ${meta.jokers}.` : `🍄 Glückspilz! Dein Joker-Vorrat ist voll, dafür +${g.coins} Münzen.`;
+      cheer(() => { toast(gm, 4000, null, true); confetti(true); });
     }
     if (cur.rainbow) rainbowWin(d);
   } else {
@@ -7250,10 +7297,13 @@ function recordText(r) {
   return `Neuer Rekord: ${fmtInt(r.top)} ist die höchste Zahl, die du je geschafft hast.`;
 }
 function cheerRecord(r) {
-  toast((hasEv('blind') ? 'Neuer Rekord! Was genau, verrät dir der Blindflug erst später.' : recordText(r)) + (r.coins ? ` +${r.coins} Münzen.` : ''), 5200);
-  confetti(true);
-  vibrate([20, 50, 20]);
-  peekChips(3000);
+  const txt = (hasEv('blind') ? 'Neuer Rekord! Was genau, verrät dir der Blindflug erst später.' : recordText(r)) + (r.coins ? ` +${r.coins} Münzen.` : '');
+  cheer(() => {
+    toast(txt, 5200);
+    confetti(true);
+    vibrate([20, 50, 20]);
+    peekChips(3000);
+  }, 3600);
 }
 
 function streakInfo() {
@@ -7295,7 +7345,7 @@ const fmtDay = k => { const t = new Date(keyUTC(k)); return `${WEEKDAYS[t.getUTC
 
 /** Tagesziel geschafft: Bilanz mit Konfetti (hält die Wiedergabe an, mit dem X geht es weiter). */
 function celebrate() {
-  openStats({ celebrate: true });
+  cheer(() => openStats({ celebrate: true }), 0, true);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -8223,9 +8273,8 @@ function zugabeDone(d) {
   const coins = addCoins(ZUGABE_COINS, { quiet: true, nosave: true });
   saveDays();
   saveMeta();
-  confetti(true);
-  vibrate([20, 50, 20, 50, 40]);
-  toast(add ? `Zugabe geschafft! +1 Joker und ${coins} Münzen, du hast jetzt ${meta.jokers} Joker.` : `Zugabe geschafft! +${coins} Münzen. Dein Joker-Vorrat ist schon voll.`, 4600, null, true);
+  const zt = add ? `Zugabe geschafft! +1 Joker und ${coins} Münzen, du hast jetzt ${meta.jokers} Joker.` : `Zugabe geschafft! +${coins} Münzen. Dein Joker-Vorrat ist schon voll.`;
+  cheer(() => { confetti(true); vibrate([20, 50, 20, 50, 40]); toast(zt, 4600, null, true); }, 3600);
   renderJokerUI(!!add);
   if (!flyCoins(coins)) bumpCoins();
   checkTasks();
@@ -8677,9 +8726,11 @@ function rainbowWin(d) {
     meta.goldLeft += GOLDH_SECS;
     msg = '✨ eine Goldstunde, 10 Minuten lang dreimal so oft Gold';
   } else msg = grantItem(p.kind);
-  toast(`🌈 Regenbogen geschafft! Deine Überraschung: ${msg}`, 5600, null, true);
-  confetti(true);
-  vibrate([20, 40, 20, 40, 20, 40, 60]);
+  cheer(() => {
+    toast(`🌈 Regenbogen geschafft! Deine Überraschung: ${msg}`, 5600, null, true);
+    confetti(true);
+    vibrate([20, 40, 20, 40, 20, 40, 60]);
+  }, 3600);
 }
 
 /* ── Tageswette: vor dem ersten Start Münzen auf ein Vorhaben setzen ── */
@@ -8752,13 +8803,13 @@ function checkBet(d) {
   if (!st) return;
   if (st === 'won') {
     betPay(b, false);
-    toast(`🤞 Wette gewonnen: ${betLbl(b)}! +${fmtInt(b.w)} Münzen.`, 5200, null, true);
-    confetti(true);
-    vibrate([20, 50, 20, 50, 40]);
+    const bt = `🤞 Wette gewonnen: ${betLbl(b)}! +${fmtInt(b.w)} Münzen.`;
+    cheer(() => { toast(bt, 5200, null, true); confetti(true); vibrate([20, 50, 20, 50, 40]); }, 3600);
   } else {
     b.st = 'lost';
     meta.tot.betLost += 1;
-    toast(`🤞 Wette verloren: ${betLbl(b)} hat diesmal nicht geklappt. Die ${fmtInt(b.s)} Münzen sind weg.`, 4800, null, true);
+    const bt = `🤞 Wette verloren: ${betLbl(b)} hat diesmal nicht geklappt. Die ${fmtInt(b.s)} Münzen sind weg.`;
+    cheer(() => toast(bt, 4800, null, true), 3000);
   }
   saveMeta();
   saveDays();
@@ -8878,10 +8929,9 @@ function chainAdd(secs) {
   const coins = addCoins(steps * chainCoins(), { nosave: true, fly: true });
   if (jks > 0) {
     const g = giveJoker(jks);
-    toast(g.add ? `⛓️ ${fmtMins(meta.chain)} am Stück! +1 Joker fürs Durchhalten und ${coins} Münzen.`
-      : `⛓️ ${fmtMins(meta.chain)} am Stück! Dein Joker-Vorrat ist voll, dafür +${coins + g.coins} Münzen.`, 4800, null, true);
-    confetti(true);
-    vibrate([20, 50, 20, 50, 40]);
+    const ct = g.add ? `⛓️ ${fmtMins(meta.chain)} am Stück! +1 Joker fürs Durchhalten und ${coins} Münzen.`
+      : `⛓️ ${fmtMins(meta.chain)} am Stück! Dein Joker-Vorrat ist voll, dafür +${coins + g.coins} Münzen.`;
+    cheer(() => { toast(ct, 4800, null, true); confetti(true); vibrate([20, 50, 20, 50, 40]); }, 3600);
   } else toast(`⛓️ ${fmtMins(meta.chain)} am Stück: +${coins} Münzen`, 2800);
 }
 function chainBreak() { meta.chain = 0; }
@@ -8959,9 +9009,8 @@ function checkTasks() {
   if (newly.length) {
     if (!flyCoins(coins + bonus)) bumpCoins();
     const one = newly.length === 1 ? newly[0] : null;
-    toast(`✅ ${one ? `Aufgabe geschafft: ${taskText(one)}` : `${newly.length} Aufgaben geschafft`} · +${coins} Münzen${bonus ? `. Alle drei erledigt: +${bonus} extra!` : ''}`, bonus ? 5200 : 4200, null, true);
-    if (bonus) confetti(true);
-    vibrate([14, 40, 14]);
+    const tt = `✅ ${one ? `Aufgabe geschafft: ${taskText(one)}` : `${newly.length} Aufgaben geschafft`} · +${coins} Münzen${bonus ? `. Alle drei erledigt: +${bonus} extra!` : ''}`;
+    cheer(() => { toast(tt, bonus ? 5200 : 4200, null, true); if (bonus) confetti(true); vibrate([14, 40, 14]); }, bonus ? 3600 : 2600);
   }
   if (openName === 'today') renderToday();
 }
@@ -10484,6 +10533,7 @@ function showNumber(plan) {
     vibrate([20, 40, 20, 40, 60]);
   }
   app.classList.add('has-num');
+  setTimeout(pumpMoments, 60);                    // neues Medium: wartende Feiern dürfen jetzt
   app.classList.toggle('is-gold', !!plan.gold);
   app.classList.toggle('is-lead', !!plan.lead);
   app.classList.toggle('is-rainbow', !!plan.rainbow);
@@ -11117,10 +11167,10 @@ function closeModal(silent) {
   if (el === presetDlg) setTimeout(psFinalize, 0);
   if (el === syncDlg) syncClosed();
   if (el === dayEl) { clearTimeout(dayCardTimer); setTimeout(maybeShowWeek, 250); }   // danach vielleicht der Wochenrückblick (vor den Abzeichen-Hinweisen)
-  if (el === newsEl) setTimeout(() => { if (!modalOpen) maybeShowDayCard(); if (!modalOpen) maybeShowWeek(); }, 250);   // nach den Neuigkeiten die Tageskarte
   if (el === betEl && betBack) { betBack = false; setTimeout(() => { if (!modalOpen) { renderDayCard(); openModal(dayEl); } }, 260); }   // zurück zur Tageskarte
   pokeUI();
   setTimeout(flushBadges, 350);                   // wartende Abzeichen-Hinweise
+  setTimeout(pumpMoments, 380);                   // und wartende Feiern
 }
 function openCoach(then) {
   coachThen = then || null;
@@ -11366,6 +11416,7 @@ function renderHubDay(gs, n, show) {
   $$('hubCoinsN').textContent = fmtInt(meta.coins);
   $$('hubCoins').hidden = !(meta.coins > 0 || meta.tot.coins > 0);
   day.hidden = !show;
+  renderDayNew(show);
   if (!show) return;
   const blind = blindGoal(gs), pct = gs.target > 0 ? Math.min(1, gs.value / gs.target) : 0;
   $$('hubRing').style.strokeDashoffset = String(263.9 * (1 - (gs.hit ? 1 : blind ? 0 : pct)));
@@ -11378,7 +11429,7 @@ function renderHubDay(gs, n, show) {
   if (d && d.zd) more.push('Zugabe geschafft');
   else if (zugabeOn(d)) more.push(`Zugabe ${fmtInt(zugabeVal(d))} von ${fmtInt(zugabeNeed(d))}`);
   if (sw) more.push(`🌗 Schicht 2 ab ${fmtHour(sw)} Uhr`);
-  for (const e of todayEvs()) more.push(`${EVENTS[e].icon} ${EVENTS[e].name}`);
+  if ($$('dayNew').hidden) for (const e of todayEvs()) more.push(`${EVENTS[e].icon} ${EVENTS[e].name}`);   // steht sonst im Teil „Neuer Tag“
   const tk = meta.today.day === dayKey() ? meta.today.tasks : [];
   if (tk.length) more.push(`Aufgaben ${tk.filter(t => t.done).length} von ${tk.length}`);
   const m = $$('hubDayMore');
@@ -11904,24 +11955,50 @@ function fixLook() {
 
 /* ── Tageskarte: beim ersten Öffnen am Tag (Tagesereignis, großer Tag, Schulden, Serienschutz) ── */
 let dayCardTimer = 0;
+let dayNewIn = false, dayNewKey = '';
 function maybeShowDayCard() {
   if (TEST.plain || rkOpen()) return;              // kommt, sobald das Ranking zu ist
   ensureDay();
-  if (maybeShowNews()) return;                     // nach einem Update erst die Neuigkeiten, dann die Tageskarte
+  maybeShowNews();                                 // Neuigkeiten: nur ein Punkt am Einstellungen-Tab
   const k = dayKey();
-  if (meta.today.shown === k || modalOpen) return;
-  const td0 = todayRec(false);
-  if (!TEST.nochk && !meta.today.chk && !(td0 && td0.gl) && !state.started) { openDayCheck(); return; }
-  meta.today.shown = k;
-  big.shown = k;
-  saveMeta();
-  saveBig();
-  renderDayCard();
-  openModal(dayEl);
-  if (isBigDay() || todayEvs().some(e => EVENTS[e].good > 0)) confetti(true);
-  vibrate([30, 60, 30]);
-  clearTimeout(dayCardTimer);
-  dayCardTimer = setTimeout(() => { if (modalOpen === dayEl) closeModal(); }, 12000);
+  if (meta.today.shown !== k) {                    // erstes Öffnen heute: der Teil „Neuer Tag“ gleitet einmal herein
+    meta.today.shown = k;
+    big.shown = k;
+    saveMeta();
+    saveBig();
+    dayNewIn = true;
+    dayNewKey = '';
+  }
+  renderGoalUI();
+}
+/** Start: Teil „Neuer Tag“ unter dem Tagesziel – bis zum ersten Start des Tages (danach steht das Ziel fest). */
+function renderDayNew(show) {
+  const box = document.getElementById('dayNew');
+  if (!box) return;
+  const t = meta.today, d = todayRec(false), k = dayKey();
+  const on = !!show && !TEST.plain && !state.started && t.day === k && !(d && d.gl);
+  box.hidden = !on;
+  if (!on) { dayNewKey = ''; return; }
+  const key = [k, t.evs.join(','), isBigDay(), betOpen(), canReroll(), meta.jokers, meta.coins].join('|');
+  if (key === dayNewKey) return;
+  dayNewKey = key;
+  renderDayCard();                                 // füllt die Tageskarte (Einzelheiten); daraus die Kurzfassung
+  const $$ = id => document.getElementById(id);
+  const mood = ['good', 'bad', 'kata'].find(c => dayKicker.classList.contains(c)) || '';
+  $$('dnKicker').className = `dn-kick ${mood}`;
+  $$('dnKicker').textContent = dayKicker.textContent;
+  $$('dnTitle').textContent = dayTitle.textContent;
+  $$('dnText').textContent = dayText.hidden ? '' : dayText.textContent;
+  $$('dnText').hidden = dayText.hidden || !dayText.textContent;
+  $$('dnMedals').replaceChildren(...(isBigDay() ? [mk('span', 'ev-medal good big', '1,5 h')]
+    : [...dayBadge.querySelectorAll('.ev-medal')].map(m => m.cloneNode(true))));
+  const rr = $$('dnReroll');
+  renderRerollBtn(rr);
+  if (!rr.hidden && canReroll()) rr.replaceChildren(useIcon('i-dice'), 'Neu würfeln · 1 Joker');
+  else rr.hidden = true;                           // geht gerade nicht: steht samt Grund in den Einzelheiten
+  $$('dnBet').hidden = !betOpen();
+  if (dayNewIn && !REDUCED) { box.classList.remove('in'); void box.offsetWidth; box.classList.add('in'); }
+  dayNewIn = false;
 }
 function renderDayCard() {
   const t = meta.today, bigDay = isBigDay(), gs = goalState(), target = gs.target;
@@ -12095,11 +12172,45 @@ function renderWeek(keys) {
   wkLines.hidden = !lines.length;
 }
 
+/* ── Momente: Feiern nacheinander, im Spiel nur zwischen zwei Medien ──
+   Belohnungen werden sofort gutgeschrieben, nur das Zeigen (Hinweis, Konfetti, Vibration) wartet hier. */
+const MOM = { q: [], until: 0, t: 0, hold: false };
+let laterBadges = [];
+/** Zwischen zwei Medien: gerade fertig, gerade erst begonnen, angehalten oder gar kein Spiel. */
+function atSeam() {
+  if (!state.started) return true;
+  const c = state.current;
+  if (!c || c.finished || state.switching || !state.playing) return true;
+  try { return elapsed() < 2.5; } catch (_) { return true; }
+}
+function momFree(urgent) {
+  if (MOM.hold || modalOpen || onBreak || go.on || bossIntroEl.classList.contains('on')) return false;
+  return urgent || (!badgeBusy && Date.now() >= MOM.until && atSeam());
+}
+/** Moment anmelden. ms: so lange kommt danach nichts anderes. urgent: vorne anstellen, wartet nur auf offene Fenster. */
+function cheer(fn, ms = 3200, urgent = false) {
+  const m = { fn, ms, urgent };
+  if (urgent) MOM.q.unshift(m); else MOM.q.push(m);
+  pumpMoments();
+}
+function pumpMoments() {
+  clearTimeout(MOM.t);
+  if (state.started && laterBadges.length) badgeQueue.push(...laterBadges.splice(0));
+  const m = MOM.q[0];
+  if (!m) { flushBadges(); return; }
+  if (!momFree(m.urgent)) { MOM.t = setTimeout(pumpMoments, 450); return; }
+  MOM.q.shift();
+  MOM.until = Date.now() + m.ms;
+  try { m.fn(); } catch (e) { console.warn('Moment', e); }
+  MOM.t = setTimeout(pumpMoments, Math.max(60, m.ms + 60));
+}
+
 /* ── Abzeichen: Hinweis beim Freischalten und Übersicht ── */
 let badgeQueue = [], badgeBusy = false, badgeTimer = 0;
 /** Nächsten Hinweis zeigen – nicht während eines Fensters oder einer Pause (dann danach). */
 function flushBadges() {
   if (badgeBusy || modalOpen || onBreak || bossIntroEl.classList.contains('on')) return;
+  if (state.started && (MOM.hold || MOM.q.length || Date.now() < MOM.until || !atSeam())) return;   // im Spiel: nur zwischen zwei Medien, nie zusammen mit einer anderen Feier
   if (bootBadges.length) { const ids = bootBadges; bootBadges = []; showBadgePop(ids, true); return; }
   if (!badgeQueue.length) return;
   showBadgePop(badgeQueue.length > 2 ? badgeQueue.splice(0) : badgeQueue.splice(0, 1), false);
@@ -12125,7 +12236,7 @@ function hideBadgePop() {
   clearTimeout(badgeTimer);
   if (!badgePop.classList.contains('show')) { badgeBusy = false; return; }
   badgePop.classList.remove('show');
-  setTimeout(() => { badgeBusy = false; flushBadges(); }, 450);
+  setTimeout(() => { badgeBusy = false; flushBadges(); pumpMoments(); }, 450);
 }
 function renderBadges() {
   if (openName !== 'badges') return;
@@ -12932,7 +13043,13 @@ const NEWS = [
   ['🏅', 'Mehr zu entdecken', 'Fünf neue Tagesereignisse und viele neue Abzeichen, auch geheime.'],
 ];
 function maybeShowNews() {
-  if (TEST.plain || meta.news >= 3 || modalOpen) return false;
+  const on = !TEST.plain && meta.news < 3;
+  const tab = document.getElementById('introSet'), b = document.getElementById('newsOpen');
+  if (tab) tab.classList.toggle('dot', on);
+  if (b) b.hidden = !on;
+  return false;
+}
+function openNews() {
   meta.news = 3;
   saveMeta();
   newsStart.textContent = newsCoins > 0
@@ -12947,7 +13064,7 @@ function maybeShowNews() {
   }));
   openModal(newsEl);
   confetti(true);
-  return true;
+  maybeShowNews();
 }
 
 /* ── Neu würfeln: Tageskarte und „Heute“ ── */
@@ -15192,6 +15309,14 @@ $('hubLib').addEventListener('click', () => togglePanel('lib'));
 $('btnLibClose').addEventListener('click', closePanel);
 $('hubCoins').addEventListener('click', () => togglePanel('shop'));
 $('hubBadges').addEventListener('click', () => togglePanel('badges'));
+$('newsOpen').addEventListener('click', openNews);
+$('dnOpen').addEventListener('click', () => { renderDayCard(); openModal(dayEl); });
+$('dnReroll').addEventListener('click', () => {
+  if (!REDUCED) { const m = $('dnMedals'); m.classList.remove('roll'); void m.offsetWidth; m.classList.add('roll'); }
+  doReroll(false);
+});
+$('dnBet').addEventListener('click', () => openBet(false));
+$('dnSet').addEventListener('click', () => openDayCheck());
 $('hubHelp').addEventListener('click', () => (COARSE ? openCoach(null) : openModal(helpEl)));   // Handy: Gesten, PC: Tasten
 /** Sammlung: Kacheln mit Bildern aus den eigenen Medien (Nummer 1, neuester Favorit, zuletzt gesammelte Karte …). */
 let collGen = 0;
@@ -16763,11 +16888,15 @@ renderBossHud();
 applyTheme();
 maybeShowDayCard();
 booted = true;
-if (!modalOpen) maybeShowWeek();    // Tageskarte heute schon gesehen: der Wochenrückblick kommt trotzdem
-if (awayNote && modalOpen !== dayEl) toast(awayNote, 6000);
+if (!modalOpen) maybeShowWeek();    // neue Woche: der Rückblick ist der eine Hinweis beim Öffnen
+const bootHint = !!modalOpen;       // höchstens ein Hinweis beim Öffnen, der Rest wartet
+if (awayNote && !bootHint) toast(awayNote, 6000);
 {
   const got = checkBadges({ quiet: true });   // was der bisherige Verlauf schon erfüllt
-  if (got.length) { if (firstRun) bootBadges = got; else badgeQueue.push(...got); flushBadges(); }
+  if (got.length) {
+    if (bootHint) laterBadges.push(...got);   // kommen beim nächsten Spiel zwischen zwei Medien
+    else { if (firstRun) bootBadges = got; else badgeQueue.push(...got); flushBadges(); }
+  }
 }
 updBoot();                          // neue Version auf GitHub?
 
