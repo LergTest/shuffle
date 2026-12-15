@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="67">
+<meta name="shuffle-version" content="71">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -943,6 +943,9 @@ html.less-glass .buy-sheet { -webkit-backdrop-filter: none !important; backdrop-
 .mode b { font-size: 15px; font-weight: 650; line-height: 1.2; }
 .mode small { font-size: 12px; line-height: 1.3; color: var(--fg-3); }
 .mode.fd-entry svg { color: #79c5ff; }
+.mode.rz-entry svg { color: #ffcf6b; }
+.mode.hl-entry svg { color: #b79bff; }
+#modeRow > .wide { grid-column: 1 / -1; }
 .mode.sv-entry svg { color: #ff5c7a; }
 .pg-title { margin: 2px 2px 14px; font-size: 22px; font-weight: 750; letter-spacing: -.02em; }
 .row-btn { display: grid; grid-template-columns: 40px minmax(0, 1fr) 18px; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 12px; border-radius: 22px; }
@@ -1678,8 +1681,14 @@ svg.i.coin { width: 16px; height: 16px; display: inline-block; vertical-align: -
 /* Shop: Kopf bleibt beim Scrollen stehen (Name, Münzen, Sprungmarken) */
 #shop { padding-top: 0; }
 #shop .sheet-head {
-  position: sticky; top: 0; z-index: 3; flex-wrap: wrap; gap: 8px; margin: 0 -18px 4px; padding: 12px 10px 10px 18px;
-  background: rgba(16, 16, 20, .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--hair);
+  position: relative; z-index: 3; flex: none; flex-wrap: wrap; gap: 8px; margin: 0 -18px; padding: 12px 10px 10px 18px;
+  background: transparent; border-bottom: 1px solid var(--hair);
+}
+#shop { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
+.shop-scroll {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  margin: 0 -18px; padding: 8px 18px 18px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12px); mask-image: linear-gradient(to bottom, transparent 0, #000 12px);
 }
 #shop .sheet-head h2 { flex: 1; }
 .shop-bal { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 9px; border-radius: 999px; background: rgba(255, 207, 107, .1); border: 1px solid rgba(255, 207, 107, .3); }
@@ -2125,6 +2134,19 @@ svg.i.coin { width: 16px; height: 16px; display: inline-block; vertical-align: -
 #deck { transition: transform var(--spring-soft-d) var(--spring-soft), opacity .35s ease; }
 #app.is-intro:is(.today-open, .favs-open, .badges-open, .lib-open, .modal-open) #deck { transform: scale(.94); opacity: .5; }
 .card.flip-h { overflow: clip; }
+/* ═════════════ Stufe 4: Licht und Linse (nur Chrome/Edge, html.fx-lens) ═════════════ */
+html.fx-lens .has-num #lens {
+  -webkit-backdrop-filter: url(#fxLens) blur(3px) saturate(170%) brightness(var(--dim-light));
+  backdrop-filter: url(#fxLens) blur(3px) saturate(170%) brightness(var(--dim-light));
+  box-shadow: var(--glass-edge), inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 -10px 18px -12px rgba(255, 255, 255, .35), 0 10px 30px -14px rgba(0, 0, 0, .55);
+}
+html.fx-lens .drop.lifted {
+  z-index: 2;
+  background: rgba(255, 255, 255, .05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .34), inset 0 1px 0 rgba(255, 255, 255, .45), 0 8px 22px -10px rgba(0, 0, 0, .6);
+  -webkit-backdrop-filter: url(#fxDrop) brightness(1.08);
+  backdrop-filter: url(#fxDrop) brightness(1.08);
+}
 /* ═════════════ Ranking: eigener Bereich (1v1 in Runden, Tags) ═════════════
    Bewusst ohne Glas und Unschärfe: feste, dunkle Flächen, damit alles auch auf
    schwachen Handys sofort reagiert. Nur transform/opacity werden animiert. */
@@ -2191,6 +2213,19 @@ body.fd-open { overflow: hidden; }
 .fd-tip { position: absolute; bottom: 16px; transform: translateX(-50%); padding: 3px 9px; border-radius: 8px; background: rgba(0, 0, 0, .72); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; display: none; }
 .fd-seek.drag .fd-tip { display: block; }
 .fd-part { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 9px; }
+.fd-locked .fd-media { filter: blur(22px) brightness(.62) saturate(1.2); transform: scale(1.18); }
+.fd-locked .fd-side, .fd-locked .fd-info, .fd-locked .fd-seek, .fd-locked .fd-dots { display: none; }
+.fd-empty { background: radial-gradient(120% 80% at 50% 30%, rgba(var(--tint), .35), #000 70%); }
+.fd-lockbox {
+  position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: 0 34px; text-align: center; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+}
+.fd-lockic { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .25); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.fd-lockic svg.i { width: 28px; height: 28px; }
+.fd-lockbox b { font-size: 20px; font-weight: 700; }
+.fd-lockbox p { max-width: 320px; margin: 0; font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, .82); }
+.fd-lockgo { margin-top: 6px; height: 44px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .16); color: #fff; font: 650 15px var(--font); cursor: pointer; }
+.fd-new { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: 999px; background: rgba(var(--tint), .85); color: #fff; font-size: 12px; font-weight: 700; text-shadow: none; }
 .fd-pn { font-size: 13px; padding: 3px 9px; border-radius: 999px; background: rgba(0, 0, 0, .45); text-shadow: none; font-variant-numeric: tabular-nums; }
 .fd-cont { pointer-events: auto; display: inline-flex; align-items: center; gap: 2px; min-height: 30px; padding: 3px 8px 3px 12px; border: 1px solid rgba(255, 255, 255, .6); border-radius: 999px; background: rgba(0, 0, 0, .45); color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-shadow: none; transition: background .2s, color .2s; }
 .fd-cont .i { width: 16px; height: 16px; }
@@ -2310,6 +2345,41 @@ body.rk-open #app { visibility: hidden; }
 }
 .gs-rank[hidden] { display: none; }
 .rk-card.win .gs-rank { background: var(--rk-win); color: #06200d; }
+/* Höher oder tiefer */
+#rkGArena .rk-vs { display: none; }
+#rkGArena .rk-card:first-child { z-index: 2; }
+.rk-card.rise { animation: hl-rise .5s var(--spring-snappy, cubic-bezier(.2, .9, .25, 1.15)); }
+@keyframes hl-rise { from { transform: translateY(calc(100% + 10px)); } to { transform: none; } }
+@media (orientation: landscape) and (min-aspect-ratio: 5/4) { @keyframes hl-rise { from { transform: translateX(calc(100% + 12px)); } to { transform: none; } } }
+.hl-btns { position: absolute; inset: auto 0 14px; z-index: 3; display: flex; justify-content: center; gap: 10px; padding: 0 12px; pointer-events: none; }
+.hl-btns[hidden] { display: none; }
+.hl-b {
+  pointer-events: auto; min-width: 128px; height: 52px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .28);
+  background: rgba(14, 14, 20, .52); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+  color: #fff; font: 750 16px/1 var(--font); cursor: pointer; box-shadow: 0 6px 22px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .22);
+  transition: transform .18s var(--ease), background .18s;
+}
+.hl-b span { font-size: 12px; opacity: .9; }
+.hl-b.up span { color: #5ee08a; }
+.hl-b.down span { color: #ff8a98; }
+.hl-b:hover { background: rgba(30, 30, 40, .62); }
+.hl-b:active { transform: scale(.94); }
+.gs-end.hl-menu { justify-content: flex-start; padding-top: 26px; }
+.hl-ico { font-size: 40px; line-height: 1; color: var(--rk-acc); }
+.hl-list { display: grid; gap: 8px; width: min(420px, 100%); margin-top: 12px; text-align: left; }
+.hl-opt { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--rk-line); background: var(--rk-s1); color: inherit; font: inherit; cursor: pointer; transition: transform .16s var(--ease), background .16s; }
+.hl-opt:hover { background: var(--rk-s2); }
+.hl-opt:active { transform: scale(.98); }
+.hl-ot { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.hl-ot b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hl-ot small { font-size: 12.5px; color: var(--fg-3); }
+.hl-rec { flex: none; font-size: 13px; font-weight: 700; color: var(--rk-acc); font-variant-numeric: tabular-nums; }
+.hl-fix { display: grid; gap: 6px; width: min(420px, 100%); margin-top: 10px; }
+.hl-fixrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hl-fixb { display: grid; gap: 6px; padding: 6px; border-radius: 12px; border: 1px solid var(--rk-line); background: var(--rk-s1); color: var(--fg-2); font: 600 12.5px/1.3 var(--font); cursor: pointer; }
+.hl-fixb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; background: var(--rk-s2); }
+.hl-fixb:disabled { cursor: default; opacity: .55; }
+.hl-fixb.on { opacity: 1; border-color: var(--rk-acc); color: var(--rk-acc); }
 .rk-card.bad .gs-rank { background: var(--rk-bad); color: #2a0509; }
 .gs-end { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 20px 20px calc(var(--sab) + 30px); text-align: center; }
 .gs-end[hidden] { display: none; }
@@ -2555,6 +2625,17 @@ body.rk-open #app { visibility: hidden; }
 .rk-vb:hover { background: rgba(255, 255, 255, .13); }
 .rk-vb svg { width: 18px; height: 18px; }
 .rk-vb.rk-snd.on { color: var(--rk-acc); }
+/* Lautstärke: Regler erscheint beim Drüberfahren über den Lautsprecher */
+.rk-volw { position: relative; flex: none; display: grid; }
+.rk-volpop {
+  position: absolute; right: -4px; bottom: calc(100% + 10px); width: 156px; padding: 10px 14px; border-radius: 12px;
+  background: rgba(10, 10, 14, .9); border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
+  opacity: 0; transform: translateY(6px) scale(.96); transform-origin: right bottom; pointer-events: none;
+  transition: opacity .15s ease, transform .26s var(--spring-snappy, cubic-bezier(.2, .9, .25, 1.15));
+}
+.rk-volpop::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; }
+.rk-volw:hover .rk-volpop, .rk-volpop:has(.grab) { opacity: 1; transform: none; pointer-events: auto; }
+.rk-vol { display: block; width: 100%; height: 20px; margin: 0; }
 .rk-vtrack { position: relative; flex: 1; min-width: 40px; height: 24px; cursor: pointer; touch-action: none; }
 .rk-vtrack::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: rgba(255, 255, 255, .25); }
 .rk-vfill { position: absolute; left: 0; top: 50%; width: 0; height: 4px; margin-top: -2px; border-radius: 2px; background: #fff; pointer-events: none; }
@@ -2570,6 +2651,11 @@ body.rk-open #app { visibility: hidden; }
 .rk-miss b { font-size: 15px; }
 .rk-miss span { max-width: 100%; font-size: 13px; color: var(--fg-2); overflow-wrap: anywhere; }
 .rk-miss .pill { height: 36px; margin-top: 4px; font-size: 13px; }
+.rk-miss .pill span { color: inherit; font-size: inherit; }
+.rk-status .rk-gone { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 120, 135, .08); border: 1px solid rgba(255, 120, 135, .28); }
+.rk-status .rk-gone p { flex: 1 0 100%; margin: 0; font-size: 13px; }
+.rk-status .rk-gone .link { margin-top: 0; font-size: 13px; }
+.rk-status .rk-gone .pill { width: auto; height: 34px; margin: 0 0 0 auto; padding: 0 14px; font-size: 13px; }
 .rk-strip { flex: none; display: flex; align-items: center; gap: 6px; padding: 7px 8px; overflow-x: auto; scrollbar-width: none; background: var(--rk-s1); }
 .rk-strip::-webkit-scrollbar { display: none; }
 .rk-vs {
@@ -2780,6 +2866,28 @@ body.rk-open #app { visibility: hidden; }
   padding: calc(var(--sat) + 10px) calc(var(--sar) + 12px) 22px calc(var(--sal) + 14px); background: linear-gradient(rgba(0, 0, 0, .65), transparent);
 }
 .sv-hearts { display: flex; gap: 3px; }
+.sv-hearts[hidden], #svJoker[hidden] { display: none; }
+#svMos { display: none; }
+#sv.is-rz #svMos { display: grid; }
+#sv.is-rz .sv-keys { display: none; }
+#sv.is-rz .sv-kick { color: #ffcf6b; }
+/* Tagesrätsel: Mosaik (10 Felder über dem Bild des Tages) */
+.rz-mos { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr); overflow: hidden; border-radius: 12px; background: #111 center / cover no-repeat; background-image: var(--rz-img, none); }
+.rz-mos.mini { width: 96px; height: 58px; flex: none; border-radius: 9px; box-shadow: 0 2px 10px rgba(0, 0, 0, .45); }
+.rz-mos.big { width: 100%; aspect-ratio: 16 / 10; margin: 4px 0 14px; }
+.rz-mos i { position: relative; background: rgba(28, 26, 34, .96); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .14); transition: opacity .5s var(--ease), transform .5s var(--spring-bouncy, ease); }
+.rz-mos.big i::after { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; font: 800 20px var(--font); color: rgba(255, 255, 255, .28); }
+.rz-mos i.on, .rz-mos.all i { opacity: 0; transform: scale(.6); }
+.rz-mos i.pop { animation: rz-pop .6s var(--ease); }
+@keyframes rz-pop { 0% { filter: brightness(2.2); } 100% { filter: none; } }
+.rz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.rz-opt { position: relative; aspect-ratio: 16 / 10; padding: 0; border-radius: 12px; overflow: hidden; border: 2px solid rgba(255, 255, 255, .14); background: #111; cursor: pointer; transition: border-color .2s, transform .2s; }
+.rz-opt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rz-opt:disabled { cursor: default; }
+.rz-opt.win { border-color: #5ee08a; box-shadow: 0 0 0 3px rgba(94, 224, 138, .35); }
+.rz-opt.bad { border-color: #ff6b7d; opacity: .75; }
+.rz-line { margin: 6px 0 8px; font-size: 22px; letter-spacing: 2px; line-height: 1.3; word-break: break-all; }
+.rz-hist { margin: 4px 0 10px; font-size: 13px; color: rgba(255, 255, 255, .7); }
 .sv-hearts svg { width: 25px; height: 25px; color: #ff5c7a; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .6)); transition: transform .2s var(--ease), color .2s; }
 .sv-hearts svg.off { color: rgba(255, 255, 255, .25); transform: scale(.82); }
 .sv-lvl { flex: 1; min-width: 0; display: grid; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
@@ -2876,6 +2984,16 @@ body.rk-open #app { visibility: hidden; }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="fxLens" x="0" y="0" width="66" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feImage id="fxLensMap" x="0" y="0" width="66" height="66" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" id="fxLensDisp" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="fxDrop" x="0" y="0" width="90" height="56" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feImage id="fxDropMap" x="0" y="0" width="90" height="56" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" id="fxDropDisp" scale="28" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
@@ -2898,6 +3016,9 @@ body.rk-open #app { visibility: hidden; }
   <symbol id="i-pause" viewBox="0 0 24 24"><rect fill="currentColor" x="6.4" y="5" width="4" height="14" rx="1.3"/><rect fill="currentColor" x="13.6" y="5" width="4" height="14" rx="1.3"/></symbol>
   <symbol id="i-parts" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12h3.2M9.4 12h3.2M15.3 12h4.4M16.6 8.3 20.3 12l-3.7 3.7"/></symbol>
   <symbol id="i-repeat1" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.5 11.2V9.6A2.6 2.6 0 0 1 7.1 7H18M15.4 4.4 18 7l-2.6 2.6M19.5 12.8v1.6a2.6 2.6 0 0 1-2.6 2.6H6M8.6 19.6 6 17l2.6-2.6"/><path fill="currentColor" d="M11.1 10.3l1.9-.8v5.2h-1.6v-3.1l-.6.3z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8.3 10.5V8a3.7 3.7 0 0 1 7.4 0v2.5"/><circle cx="12" cy="15.4" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 8.5h3.2a2 2 0 1 1 3.6 0H15v3.3a2 2 0 1 1 0 3.6V19h-3.6a2 2 0 1 0-3.6 0H5v-3.6a2 2 0 1 0 0-3.6z"/></symbol>
+  <symbol id="i-updown" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M8 19V5M4.5 8.5 8 5l3.5 3.5M16 5v14M12.5 15.5 16 19l3.5-3.5"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 6.1c-.7-.5-1.6 0-1.6.9v10c0 .9.9 1.4 1.6.9l7.4-5c.6-.4.6-1.4 0-1.8z"/><rect fill="currentColor" x="16.3" y="5.5" width="2.8" height="13" rx="1.2"/></symbol>
   <symbol id="i-vol" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.6v4.8c0 .4.3.7.7.7h2.8l4 3.4c.5.4 1.2 0 1.2-.6V6.1c0-.6-.7-1-1.2-.6l-4 3.4H4.7c-.4 0-.7.3-.7.7z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol>
   <symbol id="i-vol-low" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.6v4.8c0 .4.3.7.7.7h2.8l4 3.4c.5.4 1.2 0 1.2-.6V6.1c0-.6-.7-1-1.2-.6l-4 3.4H4.7c-.4 0-.7.3-.7.7z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16 9.2a4 4 0 0 1 0 5.6"/></symbol>
@@ -3086,6 +3207,7 @@ body.rk-open #app { visibility: hidden; }
         <button type="button" data-sec="help" aria-pressed="true">Hilfen</button><button type="button" data-sec="ups" aria-pressed="false">Upgrades</button><button type="button" data-sec="look" aria-pressed="false">Aussehen</button><button type="button" data-sec="wheel" aria-pressed="false">Glücksrad</button>
       </nav>
     </div>
+    <div class="shop-scroll" id="shopScroll">
     <p class="shop-ev" id="shopEv" hidden></p>
     <div class="shop-sec" data-sec="help">
     <p class="shop-sub">Für schwere Tage: verbraucht sich beim Benutzen.</p>
@@ -3123,6 +3245,7 @@ body.rk-open #app { visibility: hidden; }
       <div class="thp-text"><b id="thPrevName"></b><small id="thPrevLeft"></small>
         <div class="thp-acts"><button type="button" class="pill sm buy" id="thPrevBuy"></button><button type="button" class="pill sm" id="thPrevStop">Beenden</button></div></div>
     </div>
+      </div>
   </aside>
   <aside id="badges" class="panel glass dense" aria-labelledby="badgesTitle">
     <div class="sheet-head">
@@ -3249,6 +3372,8 @@ body.rk-open #app { visibility: hidden; }
         </section>
         <div class="mode-row" id="modeRow">
           <button type="button" class="mode fd-entry" id="btnFeed" hidden title="Videos zum Hochwischen, der Feed lernt aus deinen Tags"><svg class="i"><use href="#i-swipe-u"/></svg><b>Für dich</b><small>Videos zum Wischen</small></button>
+          <button type="button" class="mode rz-entry" id="btnRiddle" hidden title="Jeden Tag ein Rätsel aus 10 gefundenen Medien"><svg class="i"><use href="#i-puzzle"/></svg><b>Tagesrätsel</b><small id="rzSub">10 Medien, ein Bild</small></button>
+          <button type="button" class="mode hl-entry" id="btnHL" hidden title="Steht das Neue in deinem Ranking höher oder tiefer?"><svg class="i"><use href="#i-updown"/></svg><b>Höher oder tiefer</b><small id="hlSub">Kennst du dein Ranking?</small></button>
           <button type="button" class="mode sv-entry" id="btnSurvive" hidden title="Eigenes Spiel nebenher: 3 Leben, jede Stufe dauert länger"><svg class="i"><use href="#i-pulse"/></svg><b>Überleben</b><small>3 Leben, eigener Rekord</small></button>
         </div>
         <div class="go">
@@ -3381,6 +3506,8 @@ body.rk-open #app { visibility: hidden; }
       <label class="switch" id="ambientRow"><span>Ränder mit Bildfarben füllen</span><input type="checkbox" id="chkAmbient" class="vh"><i aria-hidden="true"></i></label>
       <label class="switch" id="lessGlassRow"><span>Glas reduzieren</span><input type="checkbox" id="chkLessGlass" class="vh"><i aria-hidden="true"></i></label>
       <p class="note">Macht Leisten und Fenster fast deckend: besser lesbar und sparsamer. Ist am Handy „Transparenz reduzieren“ an, passiert das von selbst.</p>
+      <label class="switch" id="fxRow" hidden><span>Lichtbrechung</span><input type="checkbox" id="chkFx" class="vh"><i aria-hidden="true"></i></label>
+      <p class="note" id="fxNote" hidden>Die Zahl im Spiel bricht das Bild wie eine Glaslinse, der gezogene Tab-Tropfen wird zur Lupe. Ruckelt es beim ersten Spiel, geht sie von selbst aus.</p>
       <div class="row-btns mt fs-alt" id="fsAlt"><button type="button" class="pill sm" id="setFs"><svg class="i"><use href="#i-expand"/></svg>Vollbild</button></div>
     </section>
 
@@ -3653,6 +3780,7 @@ body.rk-open #app { visibility: hidden; }
   <div class="sv-top">
     <div class="sv-hearts" id="svHearts" role="img"></div>
     <div class="sv-lvl"><b id="svLvl"></b><small id="svStep"></small></div>
+    <div class="rz-mos mini" id="svMos" aria-hidden="true"></div>
     <button type="button" class="sv-ib" id="svSnd" aria-label="Ton aus" title="Ton (M)"><svg class="i"><use href="#i-vol"/></svg></button>
     <button type="button" class="sv-ib" id="svQuit" aria-label="Lauf beenden" title="Lauf beenden (Esc)"><svg class="i"><use href="#i-close"/></svg></button>
   </div>
@@ -3873,17 +4001,18 @@ body.rk-open #app { visibility: hidden; }
   <section class="rk-view" id="rkGuess" aria-labelledby="rkGTitle">
     <header class="rk-head">
       <button type="button" class="ib sm" data-back aria-label="Zurück zum Ordner" title="Zurück (Esc)"><svg class="i"><use href="#i-close"/></svg></button>
-      <div class="rk-ht"><h2 class="rk-title" id="rkGTitle">Rang-Raten</h2><small id="rkGSub"></small></div>
+      <div class="rk-ht"><h2 class="rk-title" id="rkGTitle">Höher oder tiefer</h2><small id="rkGSub"></small></div>
     </header>
     <div class="rk-bar"><i id="rkGBar"></i></div>
-    <p class="rk-dhint" id="rkGHint">Welches steht in deinem Ranking weiter oben? Tippe darauf.</p>
+    <p class="rk-dhint" id="rkGHint">Steht das untere in deinem Ranking höher oder tiefer als das obere?</p>
     <div class="rk-arena" id="rkGArena">
       <div class="rk-card gs-card" id="rkG0"><div class="rk-media"><img alt="" draggable="false" hidden><video muted loop playsinline hidden></video><span class="gs-rank" hidden></span></div></div>
       <span class="rk-vs" aria-hidden="true">VS</span>
-      <div class="rk-card gs-card" id="rkG1"><div class="rk-media"><img alt="" draggable="false" hidden><video muted loop playsinline hidden></video><span class="gs-rank" hidden></span></div></div>
+      <div class="rk-card gs-card" id="rkG1"><div class="rk-media"><img alt="" draggable="false" hidden><video muted loop playsinline hidden></video><span class="gs-rank" hidden></span></div>
+        <div class="hl-btns" id="hlBtns"><button type="button" class="hl-b up" data-hl="up"><span aria-hidden="true">▲</span> Höher</button><button type="button" class="hl-b down" data-hl="down"><span aria-hidden="true">▼</span> Tiefer</button></div></div>
     </div>
     <div class="gs-end" id="rkGEnd" hidden></div>
-    <p class="rk-keys only-mouse" id="rkGKeys">← oder ↑ erstes · → oder ↓ zweites</p>
+    <p class="rk-keys only-mouse" id="rkGKeys">↑ höher · ↓ tiefer</p>
   </section>
 
   <div class="rk-dlg" id="rkDlg" hidden><div class="rk-dlg-in" role="dialog" aria-modal="true"></div></div>
@@ -3929,7 +4058,7 @@ const STORES = [DAYS, META, LISTS, BIG];                 // Runde (PROG) und Pre
 const SET_FIELDS = ['min', 'max', 'mode', 'difficulty', 'peak', 'weight', 'theme', 'sound'];   // Ton, Vibration usw. bleiben je Gerät
 const RANK = 'shuffle-rank/v1', RDEV = 'shuffle-rank/dev';   // Rankings (eigener Speicher) und die Kennung dieses Geräts dafür
 const RK0 = '{"t":[],"f":[]}';                                // keine Rankings
-const XKEY = 'shuffle-player/x-v1';                          // Album, Überleben, Rang-Raten
+const XKEY = 'shuffle-player/x-v1';                          // Album, Überleben, Rang-Raten, Tagesrätsel, Höher oder tiefer
 const PLKEY = 'shuffle-player/pl-v1';                        // Preset-Listen der PCs (fürs Handy)
 const FILE2 = 'shuffle-presets.txt';                         // eigene Datei im Gist: nur bei Änderungen hochladen
 const LS = (() => { try { return window.localStorage; } catch (_) { return null; } })();
@@ -4232,12 +4361,24 @@ function xObj(raw) {
     const e = is[k], s = Array.isArray(e) ? Math.round(Number(e[0])) : NaN;
     if (k.includes('|') && k.length <= 300 && (s === -1 || s === 0 || s === 1)) fi[k] = [s, xInt(e[1])];
   }
+  // Tagesrätsel: je Tag [offene Felder, erraten, perfekt, Verlauf aus o/s/p/m]; die letzten 120 Tage
+  const rz0 = o.rz && typeof o.rz === 'object' ? o.rz : {}, rzs = rz0.h && typeof rz0.h === 'object' ? rz0.h : {}, rh = {};
+  for (const k of Object.keys(rzs).filter(xDay).sort().slice(-120)) {
+    const e = rzs[k];
+    if (!Array.isArray(e)) continue;
+    rh[k] = [Math.min(10, Math.max(0, xInt(e[0]))), e[1] ? 1 : 0, e[2] ? 1 : 0, typeof e[3] === 'string' ? e[3].replace(/[^ospm]/g, '').slice(0, 10) : ''];
+  }
+  // Höher oder tiefer: Rekord gesamt, Rekord je Ordner (uid), Spiele heute
+  const hl0 = o.hl && typeof o.hl === 'object' ? o.hl : {}, hbs = hl0.bf && typeof hl0.bf === 'object' ? hl0.bf : {}, hbf = {};
+  for (const k of Object.keys(hbs).sort()) if (/^[\w-]{1,80}$/.test(k) && xInt(hbs[k]) > 0) hbf[k] = xInt(hbs[k]);
   return {
     v: 1, al,
     alr: [...new Set(rkArr(o.alr).filter(x => typeof x === 'string' && x))].sort(),
     sv: { best: xInt(sv.best), bestN: xInt(sv.bestN), bestS: xInt(sv.bestS), day: xDay(sv.day), runs: xInt(sv.runs) },
     rg: { best: xInt(rg.best), day: xDay(rg.day), plays: xInt(rg.plays) },
     fd: { w: fw, it: fi },
+    rz: { h: rh },
+    hl: { best: xInt(hl0.best), bf: hbf, day: xDay(hl0.day), plays: xInt(hl0.plays) },
   };
 }
 const X0 = rkJ(xObj(null));
@@ -4246,6 +4387,9 @@ function readX() {
   if (!xMemo || raw !== xMemo[0]) xMemo = [raw, raw ? rkJ(xObj(P(raw))) : X0];
   return xMemo[1];
 }
+const rzW = e => e[1] * 1000 + e[0] * 20 + e[3].replace(/m/g, '').length;
+function rzM(p, q) { const out = { ...p }; for (const [k, e] of Object.entries(q)) if (!out[k] || rzW(e) > rzW(out[k])) out[k] = e; return out; }
+function hlM(p, q) { const out = { ...p }; for (const [k, n] of Object.entries(q)) out[k] = Math.max(out[k] || 0, n); return out; }
 function xMerge(at, bt) {
   const a = xObj(P(at)), b = xObj(P(bt));
   const al = { ...a.al };
@@ -4264,6 +4408,8 @@ function xMerge(at, bt) {
     sv: { best: R.best, bestN: R.bestN, bestS: R.bestS, day: later(a.sv, b.sv), runs: today(a.sv, b.sv, 'runs') },
     rg: { best: Math.max(a.rg.best, b.rg.best), day: later(a.rg, b.rg), plays: today(a.rg, b.rg, 'plays') },
     fd: { w: newer(a.fd.w, b.fd.w), it: newer(a.fd.it, b.fd.it) },      // Feed: je Eintrag der neuere
+    rz: { h: rzM(a.rz.h, b.rz.h) },                                    // Tagesrätsel: je Tag der weitere Stand
+    hl: { best: Math.max(a.hl.best, b.hl.best), bf: hlM(a.hl.bf, b.hl.bf), day: later(a.hl, b.hl), plays: today(a.hl, b.hl, 'plays') },
   }));
 }
 function writeX(ct) {
@@ -5175,7 +5321,7 @@ const STORE_KEY = 'shuffle-player/v1';
 let wiping = false;          // „Alles zurücksetzen“ läuft: ab jetzt nichts mehr speichern
 const DEFAULTS = {
   min: 10, max: 30, mode: 'manual', difficulty: 0, peak: 0.5, weight: 0.5, fit: 'contain', ambient: true, beat: true, muted: false, volume: 1,
-  click: true, clickVol: 1, buzz: false, theme: 'std', sound: 'std', lessGlass: false,
+  click: true, clickVol: 1, buzz: false, theme: 'std', sound: 'std', lessGlass: false, fx: true, fxKeep: false,
 };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -5209,6 +5355,8 @@ function loadSettings() {
   s.clickVol = unit(s.clickVol, DEFAULTS.clickVol);
   s.buzz = s.buzz === true;
   s.lessGlass = s.lessGlass === true;
+  s.fx = s.fx !== false;
+  s.fxKeep = s.fxKeep === true;
   s.theme = typeof s.theme === 'string' && /^[a-z]{2,12}$/.test(s.theme) ? s.theme : 'std';
   s.sound = typeof s.sound === 'string' && /^[a-z]{2,12}$/.test(s.sound) ? s.sound : 'std';
   for (const k of ['goalType', 'goalSum', 'goalMedia', 'goalMinutes']) delete s[k];   // Tagesziel ist nicht mehr einstellbar
@@ -5282,6 +5430,7 @@ const slideImgs = [...breakShow.querySelectorAll('img')];
 const goEl = $('goCount'), goNum = $('goNum');
 // Münzen, Shop, Bosse, Aufgaben, Truhe, Neuigkeiten
 const chipsEl = $('chips');
+const chkFx = $('chkFx'), fxRow = $('fxRow'), fxNote = $('fxNote');
 const timeFill = $('timeFill'), btnMore = $('btnMore'), moreMenu = $('moreMenu'), chipGoalOf = $('chipGoalOf'), mmFavN = $('mmFavN');
 const chipCoins = $('chipCoins'), chipCoinsN = $('chipCoinsN'), chipChain = $('chipChain'), chipChainT = $('chipChainT'), chainArc = $('chainArc');
 const chipGold = $('chipGold'), chipGoldT = $('chipGoldT');
@@ -9383,6 +9532,7 @@ function bossDrop(today) {
    irgendein Tag, Wochen, Monate, Serien) und Ereignissen des gerade
    abgeschlossenen Mediums (hitNow, hour, minute, exact, triple, firstSkip, schnaps).
    prog(c) gibt bei zählbaren Abzeichen [Stand, Ziel] für den Fortschrittsbalken. */
+const hlBest = () => { try { return ShuffleSync.xGet().hl.best || 0; } catch (_) { return 0; } };
 const BADGES = [
   { id: 'serie3', g: 'Serie', icon: '🔥', name: 'Dran­bleiber', desc: '3 Tage in Folge geschafft', test: c => c.longest() >= 3, prog: c => [c.longest(), 3] },
   { id: 'serie7', g: 'Serie', icon: '📅', name: 'Eine Woche', desc: '7 Tage in Folge geschafft', test: c => c.longest() >= 7, prog: c => [c.longest(), 7] },
@@ -9442,6 +9592,9 @@ const BADGES = [
     test: () => EVENT_IDS.every(e => meta.seen.includes(e)), prog: () => [EVENT_IDS.filter(e => meta.seen.includes(e)).length, EVENT_IDS.length] },
   { id: 'runde', g: 'Sonstiges', icon: '🔄', name: 'Volle Runde', desc: 'Eine ganze Runde mit mindestens 20 Dateien geschafft, ohne eine zu überspringen', test: () => meta.tot.rounds >= 1 },
   { id: 'rekord', g: 'Sonstiges', icon: '📊', name: 'Rekord­jäger', desc: '10 neue Rekorde aufgestellt', test: () => meta.tot.rec >= 10, prog: () => [meta.tot.rec, 10] },
+  { id: 'hl10', g: 'Höher oder tiefer', icon: '↕️', name: 'Kenner', desc: '10 in Folge bei „Höher oder tiefer“', test: () => hlBest() >= 10, prog: () => [hlBest(), 10] },
+  { id: 'hl25', g: 'Höher oder tiefer', icon: '🧠', name: 'Ranking-Profi', desc: '25 in Folge bei „Höher oder tiefer“', test: () => hlBest() >= 25, prog: () => [hlBest(), 25] },
+  { id: 'hl50', g: 'Höher oder tiefer', icon: '🔮', name: 'Gedanken­leser', desc: '50 in Folge bei „Höher oder tiefer“', test: () => hlBest() >= 50, prog: () => [hlBest(), 50] },
   { id: 'muenz1k', g: 'Münzen und Shop', icon: '🐷', name: 'Spar­schwein', desc: '1.000 Münzen gesammelt', test: () => meta.tot.coins >= 1000, prog: () => [meta.tot.coins, 1000] },
   { id: 'muenz5k', g: 'Münzen und Shop', icon: '👛', name: 'Gold­sack', desc: '5.000 Münzen gesammelt', test: () => meta.tot.coins >= 5000, prog: () => [meta.tot.coins, 5000] },
   { id: 'muenz25k', g: 'Münzen und Shop', icon: '🦆', name: 'Dagobert', desc: '25.000 Münzen gesammelt', test: () => meta.tot.coins >= 25000, prog: () => [meta.tot.coins, 25000] },
@@ -10957,9 +11110,16 @@ function updateModeRow() {
   if (!sb || !fb || !row) return;
   sb.hidden = library.filter(usable).length < 2;
   fb.hidden = mediaIndex().size < 1;
-  const n = (sb.hidden ? 0 : 1) + (fb.hidden ? 0 : 1);
-  row.hidden = n === 0;
-  row.classList.toggle('one', n === 1);
+  const rb = document.getElementById('btnRiddle'), hb = document.getElementById('btnHL');
+  rb.hidden = library.filter(usable).length < 2;
+  if (!rb.hidden) try { rzTile(); } catch (_) {}
+  let hs = 0;
+  try { hs = window.ShuffleRank && window.ShuffleRank.hlSources ? window.ShuffleRank.hlSources().length : 0; } catch (_) { hs = 0; }
+  hb.hidden = !hs;
+  const vis = [...row.children].filter(b => !b.hidden);
+  vis.forEach((b, i) => b.classList.toggle('wide', vis.length % 2 === 1 && i === vis.length - 1));
+  row.hidden = vis.length === 0;
+  row.classList.remove('one');
 }
 function updateLibraryUI() {
   const { ni, nv, text } = countText();
@@ -11013,6 +11173,8 @@ function applyVisual() {
   let sysLess = false;
   try { sysLess = matchMedia('(prefers-reduced-transparency: reduce)').matches; } catch (_) {}
   document.documentElement.classList.toggle('less-glass', settings.lessGlass || sysLess);
+  const fxTest = Object.keys(TEST).length > 0 && !TEST.fx;   // Testläufe ohne GPU: Linse nur, wenn ausdrücklich gewollt
+  document.documentElement.classList.toggle('fx-lens', fxOk() && settings.fx && !settings.lessGlass && !sysLess && !fxTest);
   ambientUntil = performance.now() + 1800;
 }
 
@@ -13651,6 +13813,9 @@ function renderSheet() {
   for (const b of segFit.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.v === settings.fit));
   chkAmbient.checked = settings.ambient;
   chkLessGlass.checked = settings.lessGlass;
+  chkFx.checked = settings.fx;
+  fxRow.hidden = fxNote.hidden = !fxOk();
+  chkFx.disabled = document.documentElement.classList.contains('less-glass');
   chkBeat.checked = settings.beat;
   const off = settings.fit === 'cover';
   chkAmbient.disabled = off;
@@ -14465,7 +14630,7 @@ chipJoker.addEventListener('click', () => {
     : `Du hast ${meta.jokers} Joker. ${COARSE ? 'Nach oben wischen' : 'Taste J oder Bild nach oben ziehen'}: überspringen ohne Strafe.`, 4200);
 });
 chipCoins.addEventListener('click', () => togglePanel('shop'));
-introShop.addEventListener('click', () => { if (openName !== 'shop') openPanel('shop'); else shopEl.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' }); });
+introShop.addEventListener('click', () => { if (openName !== 'shop') openPanel('shop'); else $('shopScroll').scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' }); });
 $('btnRank').addEventListener('click', () => {
   if (state.started || !window.ShuffleRank) return;
   closePanel(); closeSheet();
@@ -14473,6 +14638,8 @@ $('btnRank').addEventListener('click', () => {
 });
 window.addEventListener('rk:closed', () => {    // zurück aus dem Ranking: was beim Spiel liegen geblieben ist
   if (staleDay()) { freshDay(); return; }
+  updateModeRow();
+  checkBadges({});                                 // z. B. neue Serie bei „Höher oder tiefer“
   maybeShowDayCard();
   if (!modalOpen) maybeShowWeek();
 });
@@ -14493,7 +14660,7 @@ btnShopClose.addEventListener('click', closePanel);
 function shopSec(s) {
   for (const b of $('shopNav').querySelectorAll('[data-sec]')) b.setAttribute('aria-pressed', String(b.dataset.sec === s));
   for (const el of shopEl.querySelectorAll('.shop-sec')) el.hidden = el.dataset.sec !== s;
-  shopEl.scrollTop = 0;
+  $('shopScroll').scrollTop = 0;
 }
 $('shopNav').addEventListener('click', e => {
   const b = e.target.closest('[data-sec]');
@@ -14638,6 +14805,14 @@ chkLessGlass.addEventListener('change', () => {
   settings.lessGlass = chkLessGlass.checked;
   saveSettings();
   applyVisual();
+  chkFx.disabled = document.documentElement.classList.contains('less-glass');
+});
+chkFx.addEventListener('change', () => {
+  settings.fx = chkFx.checked;
+  if (settings.fx) settings.fxKeep = true;          // selbst eingeschaltet: der Leistungsschutz fragt nicht mehr
+  saveSettings();
+  applyVisual();
+  fxMaps();
 });
 try { matchMedia('(prefers-reduced-transparency: reduce)').addEventListener('change', () => applyVisual()); } catch (_) {}
 chkBeat.addEventListener('change', () => {
@@ -15386,6 +15561,7 @@ const SPRING = {};
 const PRESS_SEL = '.pill, .ib, .chip, .tabbar button, .hub-chip, .mm-item, .seg button, #shopNav button, .coll-tile, .row-btn, .day, .mode, .dn-main';
 let press = null, pressSrc = null, pressAt = 0;
 function endPress() {
+  glowFree(true);
   if (!press) return;
   const { el, anim } = press;
   press = null;
@@ -15405,10 +15581,7 @@ document.addEventListener('pointerdown', e => {
   if (!el || el.disabled) return;
   endPress();
   const r = el.getBoundingClientRect();
-  if (el.classList.contains('glass')) {
-    el.style.setProperty('--lx', `${Math.round(((e.clientX - r.left) / Math.max(1, r.width)) * 100)}%`);
-    el.style.setProperty('--ly', `${Math.round(((e.clientY - r.top) / Math.max(1, r.height)) * 100)}%`);
-  }
+  if (el.classList.contains('glass')) glowAt(el, e.clientX, e.clientY, e.pointerId);
   const big = r.width * r.height > 14000;           // Zeilen und Karten wachsen nicht, sie werden nur heller
   el.classList.add('pressing');
   if (big) el.classList.add('big-press');
@@ -15604,6 +15777,179 @@ function rollNum(el, to) {
   el._roll = requestAnimationFrame(step);
 }
 
+/* ═══════════════════════════════════════════════════════════════════════
+   Licht und Linse: Lichtbrechung (Chrome/Edge), Glanz folgt Maus, Finger und Neigung, Leistungsschutz
+   ═══════════════════════════════════════════════════════════════════════ */
+var fxOkCache = null;                     // var: applyVisual kann schon vor diesem Teil laufen
+/** Lichtbrechung im backdrop-filter kann nur Chromium (Chrome, Edge, Android-Browser auf Chromium-Basis). */
+function fxOk() {
+  if (fxOkCache != null) return fxOkCache;
+  const ua = navigator.userAgent || '';
+  let ok = /(Chrome|Chromium|Edg)\//.test(ua) && !/\b(CriOS|FxiOS|EdgiOS)\b/.test(ua) && !/Firefox\//.test(ua);
+  try { ok = ok && CSS.supports('backdrop-filter', 'url(#a)'); } catch (_) { ok = false; }
+  fxOkCache = ok;
+  return ok;
+}
+/** Verschiebungs-Karte: Kreis oder Pille in w × h. rim: nur der Rand bricht (Linse), mag: alles vergrößert (Lupe). */
+function fxMap(w, h, kind) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d'), img = g.createImageData(w, h), d = img.data;
+  const R = Math.min(w, h) / 2;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const cx = clamp(x + 0.5, R, w - R), dx = (x + 0.5 - cx) / R, dy = (y + 0.5 - h / 2) / R, r = Math.hypot(dx, dy);
+      let vx = 0, vy = 0;
+      if (r < 1) {
+        const f = kind === 'mag' ? 0.55 + 0.45 * r * r : r * r * r;
+        vx = dx * f; vy = dy * f;
+      }
+      const i = (y * w + x) * 4;
+      d[i] = Math.round(127.5 - 127.5 * vx);
+      d[i + 1] = Math.round(127.5 - 127.5 * vy);
+      d[i + 2] = 128;
+      d[i + 3] = 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
+  return c.toDataURL('image/png');
+}
+const fxSized = { lens: '', drop: '' };
+function fxSet(id, w, h, kind, disp) {
+  const key = `${w}x${h}`;
+  if (fxSized[id] === key) return;
+  fxSized[id] = key;
+  const f = document.getElementById(id === 'lens' ? 'fxLens' : 'fxDrop'), m = document.getElementById(id === 'lens' ? 'fxLensMap' : 'fxDropMap');
+  const url = fxMap(w, h, kind);
+  for (const el of [f, m]) { el.setAttribute('width', w); el.setAttribute('height', h); }
+  m.setAttribute('href', url);
+  m.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', url);
+  document.getElementById(id === 'lens' ? 'fxLensDisp' : 'fxDropDisp').setAttribute('scale', String(disp));
+}
+/** Karten an die aktuellen Größen anpassen (Zahl; Tropfen beim Anheben). */
+function fxMaps() {
+  if (!document.documentElement.classList.contains('fx-lens')) return;
+  const s = lens.offsetWidth;
+  if (s > 8) fxSet('lens', s, s, 'rim', Math.round(s * 0.22));
+}
+if (fxOk()) {
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => fxMaps()).observe(lens);
+  if (tabDrop) new MutationObserver(() => {
+    if (!tabDrop.el.classList.contains('lifted') || !document.documentElement.classList.contains('fx-lens')) return;
+    const w = Math.round(tabDrop.r.to - tabDrop.l.to), hh = Math.round(tabDrop.b.to - tabDrop.t.to);
+    if (w > 8 && hh > 8) fxSet('drop', w, hh, 'mag', Math.round(hh * 0.5));
+  }).observe(tabDrop.el, { attributes: true, attributeFilter: ['class'] });
+  requestAnimationFrame(fxMaps);
+}
+
+/* Leistungsschutz: beim ersten Spiel mit Lichtbrechung 4 s lang die Bildrate messen */
+/** Zu langsam? Mittlerer Abstand der Bilder über 25 ms (unter 40 Bildern pro Sekunde). */
+function fxSlow(ds) {
+  if (ds.length < 20) return false;
+  const s = ds.slice().sort((a, b) => a - b);
+  return s[Math.floor(s.length / 2)] > 25;
+}
+let fxProbe = false;
+function fxGuard() {
+  if (fxProbe || settings.fxKeep || Object.keys(TEST).length || !document.documentElement.classList.contains('fx-lens')) return;
+  fxProbe = true;
+  const ds = [];
+  let last = 0, t0 = 0;
+  const step = now => {
+    if (document.hidden || !app.classList.contains('has-num')) { fxProbe = false; return; }   // später noch einmal
+    if (!t0) t0 = now;
+    if (last && now - t0 > 500) ds.push(now - last);
+    last = now;
+    if (now - t0 < 4500) { requestAnimationFrame(step); return; }
+    if (fxSlow(ds)) {
+      settings.fx = false;
+      saveSettings();
+      applyVisual();
+      toast('Lichtbrechung ist aus, damit alles flüssig läuft. In den Einstellungen kannst du sie wieder einschalten.', 6000);
+    } else { settings.fxKeep = true; saveSettings(); }
+  };
+  requestAnimationFrame(step);
+}
+new MutationObserver(() => { if (app.classList.contains('has-num')) { fxMaps(); fxGuard(); } }).observe(app, { attributes: true, attributeFilter: ['class'] });
+
+/* ── Glanz folgt Maus und Finger: sanft nachgezogen; danach gleitet er zurück nach oben links ── */
+const GLOW = new Map();                     // Element → { x, y, tx, ty, free, id }
+let glowRaf = 0, glowHover = null;
+function glowRun() {
+  if (glowRaf) return;
+  const step = () => {
+    glowRaf = 0;
+    let moving = false;
+    for (const [el, g] of GLOW) {
+      const done = Math.abs(g.tx - g.x) < 0.8 && Math.abs(g.ty - g.y) < 0.8;
+      if (done && g.free) { el.style.removeProperty('--lx'); el.style.removeProperty('--ly'); GLOW.delete(el); continue; }
+      if (done) continue;                           // angekommen: kein Bild mehr nötig, bis sich etwas bewegt
+      g.x += (g.tx - g.x) * 0.22; g.y += (g.ty - g.y) * 0.22;
+      el.style.setProperty('--lx', `${g.x.toFixed(1)}%`);
+      el.style.setProperty('--ly', `${g.y.toFixed(1)}%`);
+      moving = true;
+    }
+    if (moving) glowRaf = requestAnimationFrame(step);
+  };
+  glowRaf = requestAnimationFrame(step);
+}
+function glowAt(el, cx, cy, id, soft) {
+  if (!el || document.documentElement.classList.contains('less-glass')) return;
+  const r = el.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const tx = clamp(((cx - r.left) / r.width) * 100, -10, 110), ty = clamp(((cy - r.top) / r.height) * 100, -10, 110);
+  let g = GLOW.get(el);
+  if (!g) { g = { x: 22, y: 0, tx, ty, free: false, id }; GLOW.set(el, g); if (!soft || REDUCED) { g.x = tx; g.y = ty; } }
+  g.tx = tx; g.ty = ty; g.free = false; g.id = id;
+  if (REDUCED) { g.x = tx; g.y = ty; }
+  glowRun();
+}
+/** Loslassen: Glanz gleitet zurück (nur die vom Finger; die Maus behält ihren, solange sie drüber ist). */
+let glowT = 0;
+function glowFree(touchOnly) {
+  for (const [el, g] of GLOW) {
+    if (touchOnly && el === glowHover) continue;
+    g.free = true; g.tx = 22; g.ty = 0;
+  }
+  glowRun();
+  clearTimeout(glowT);
+  glowT = setTimeout(glowSweep, 1200);              // falls kein Bild mehr kommt (Tab im Hintergrund): trotzdem aufräumen
+}
+function glowSweep() {
+  for (const [el, g] of GLOW) if (g.free) { el.style.removeProperty('--lx'); el.style.removeProperty('--ly'); GLOW.delete(el); }
+}
+document.addEventListener('pointermove', e => {
+  if (e.pointerType === 'mouse') {
+    const el = e.target && e.target.closest ? e.target.closest('.glass') : null;
+    if (el !== glowHover) {
+      const old = glowHover && GLOW.get(glowHover);
+      if (old) { old.free = true; old.tx = 22; old.ty = 0; glowRun(); clearTimeout(glowT); glowT = setTimeout(glowSweep, 1200); }
+      glowHover = el;
+    }
+    if (el) glowAt(el, e.clientX, e.clientY, e.pointerId, true);
+  } else if (press && press.el.classList.contains('glass')) glowAt(press.el, e.clientX, e.clientY, e.pointerId, true);
+}, { passive: true });
+document.documentElement.addEventListener('pointerleave', () => { glowHover = null; glowFree(false); });
+
+/* ── Handy: Glanzlicht wandert mit der Neigung (alle Glasflächen zugleich) ── */
+if (COARSE && !REDUCED && 'DeviceOrientationEvent' in window) {
+  const root = document.documentElement.style, tilt = { x: 22, y: 0, tx: 22, ty: 0, raf: 0 };
+  const run = () => {
+    tilt.raf = 0;
+    tilt.x += (tilt.tx - tilt.x) * 0.12; tilt.y += (tilt.ty - tilt.y) * 0.12;
+    root.setProperty('--lx', `${tilt.x.toFixed(1)}%`);
+    root.setProperty('--ly', `${tilt.y.toFixed(1)}%`);
+    if (Math.abs(tilt.tx - tilt.x) > 0.3 || Math.abs(tilt.ty - tilt.y) > 0.3) tilt.raf = requestAnimationFrame(run);
+  };
+  window.addEventListener('deviceorientation', e => {
+    if (document.hidden || e.gamma == null || document.documentElement.classList.contains('less-glass')) return;
+    const tx = clamp(22 + e.gamma * 1.1, 0, 100), ty = clamp(((e.beta || 45) - 45) * 0.7, -20, 40);
+    if (Math.abs(tx - tilt.tx) < 1 && Math.abs(ty - tilt.ty) < 1) return;
+    tilt.tx = tx; tilt.ty = ty;
+    if (!tilt.raf) tilt.raf = requestAnimationFrame(run);
+  }, { passive: true });
+}
+
 /* ── Startseite: Start und Sammlung als Seiten, Shop und Einstellungen als Seiten-Fenster (Leiste unten) ── */
 const HUB = { pg: 'start', intro: true };
 function hubShow(pg) {
@@ -15759,6 +16105,11 @@ if (TEST.expose) window.__shuf = {
 };
 window.ShuffleGame = {
   addCoins: n => addCoins(n, { quiet: true }),
+  spendCoins: n => spendCoins(n),
+  coins: () => meta.coins,
+  /** Lautstärke (0 … 1, Reglerstellung wie im Spiel); setVolume(v, commit). */
+  volume: () => settings.volume,
+  setVolume: (v, commit) => setVolume(v, commit),
   dayKey: () => dayKey(),
   fileOf(k) { const f = mediaIndex().get(k); return f ? { file: f, video: kindOf(f) === 'video', name: f.name } : null; },
   /** Presets für den Filter im Tag-Bereich: [{ id, n, has(Schlüssel) }] (nur mit bekannter Dateiliste). */
@@ -15860,10 +16211,20 @@ function fdBuildPool() {
   FD.rar = rar || {};
   FD.used = new Set();
   for (const a of Object.values(ft)) for (const u of a) FD.used.add(u);
-  FD.pool = [...mediaIndex()].map(([k, f]) => ({ k, f, v: kindOf(f) === 'video', tags: ft[k] || [] }));
+  let al = {};
+  try { al = ShuffleSync.xGet().al || {}; } catch (_) { al = {}; }
+  const all = [...mediaIndex()].map(([k, f]) => ({ k, f, v: kindOf(f) === 'video', tags: ft[k] || [] }));
+  const today = dayKey();
+  FD.pool = all.filter(x => al[x.k]);                                // nur, was du schon gefunden hast
+  FD.locked = all.filter(x => !al[x.k]);
+  FD.fresh = new Set(FD.pool.filter(x => al[x.k][1] === today).map(x => x.k));
   FD.vids = FD.pool.filter(x => x.v);
   FD.imgs = FD.pool.filter(x => !x.v);
+  FD.sinceLock = 0;
+  FD.emptyShown = false;
 }
+/** Wie oft eine gesperrte Karte kommt: bei wenig Gefundenem öfter. */
+const fdLockEvery = () => (FD.pool.length < 8 ? 3 : FD.pool.length < 30 ? 6 : 10);
 const fdW = u => (u in FD.w ? FD.w[u] : FD.used.has(u) ? 0.4 : 0);
 /** Zufall aus dem Dateischlüssel: jedes Mal (und auf jedem Gerät) derselbe. */
 function fdRnd(k) {
@@ -16016,8 +16377,27 @@ function fdAvoid() {
   const m = FD.mains, a = m[m.length - 1];
   return m.length >= 2 && a && a === m[m.length - 2] ? a : '';
 }
-/** Nächster Eintrag: ein Video oder ein Bild-Slide (Bilder mit demselben Haupt-Tag). */
+/** Nächster Eintrag: zuerst heute Gefundenes, ab und zu eine gesperrte Karte, sonst Video oder Bild-Slide. */
 function fdNextEntry() {
+  if (!FD.pool.length) {                                              // noch nichts gefunden
+    if (FD.locked.length && !FD.emptyShown) { FD.emptyShown = true; return { kind: 'x', items: [] }; }
+    return null;
+  }
+  const fresh = FD.pool.filter(x => FD.fresh.has(x.k) && !FD.recent.includes(x.k) && !fdNo(x));
+  if (fresh.length) {
+    const it = fresh[Math.floor(Math.random() * fresh.length)];
+    FD.fresh.delete(it.k);
+    FD.sinceLock++;
+    if (it.v) { const e = { kind: 'v', items: [it], seg: -1, neu: true }, sg = fdSegsKnown(it); if (sg) e.seg = fdChooseSeg(it.k, sg); return e; }
+    return { kind: 's', items: [it], neu: true };
+  }
+  if (FD.locked.length && FD.sinceLock >= fdLockEvery() && Math.random() < 0.6) {
+    FD.sinceLock = 0;
+    const imgs = FD.locked.filter(x => !x.v), pool = imgs.length ? imgs : FD.locked;
+    const it = pool[Math.floor(Math.random() * pool.length)];
+    return { kind: it.v ? 'v' : 's', items: [it], seg: -1, lock: true };
+  }
+  FD.sinceLock++;
   const slide = FD.imgs.length && (!FD.vids.length || (FD.sinceSlide >= 4 && Math.random() < 0.18));
   if (!slide) {
     const it = fdPick(FD.vids, fdAvoid());
@@ -16086,6 +16466,7 @@ function fdInfo(s) {
   }
   const name = mk('b', '', fdName(it.f.name));
   if (s.e.items.length > 1) name.append(mk('small', '', `${s.idx + 1} von ${s.e.items.length}`));
+  if (s.e.neu) head.unshift(mk('span', 'fd-new', 'Heute gefunden'));
   info.replaceChildren(...head, name, tags);
   const lk = s.el.querySelector('.fd-like');
   lk.classList.toggle('on', FD.like[it.k] === 1);
@@ -16093,9 +16474,32 @@ function fdInfo(s) {
   const dots = s.el.querySelectorAll('.fd-dots i');
   dots.forEach((d, i) => d.classList.toggle('on', i === s.idx));
 }
+/** Gesperrte Karte oder leerer Feed: Hinweis über dem (verschwommenen) Bild. */
+function fdLockBox(e) {
+  const box = mk('div', 'fd-lockbox');
+  const ic = mk('span', 'fd-lockic'); ic.append(fdIcon('i-lock'));
+  const empty = e.kind === 'x';
+  box.append(ic, mk('b', '', empty ? 'Dein Feed füllt sich beim Spielen' : 'Noch nicht gefunden'),
+    mk('p', '', empty ? 'Hier kommt nur, was du schon gefunden hast: Medien, die im Spiel oder im Überleben einmal ganz durchgelaufen sind.'
+      : `Lass es im Spiel einmal ganz durchlaufen, dann kommt es hier dazu. Noch ${fmtInt(FD.locked.length)} zu finden.`));
+  const go = mk('button', 'fd-lockgo', 'Zum Spiel'); go.type = 'button';
+  go.addEventListener('click', ev => { ev.stopPropagation(); fdClose(); });
+  box.append(go);
+  return box;
+}
 function fdMake(e) {
+  if (e.kind === 'x') {                                                 // leer: nur der Hinweis
+    const n = FD.next++, el = mk('section', 'fd-slide fd-locked fd-empty');
+    el.dataset.n = n;
+    el.append(fdLockBox(e));
+    fdList.append(el);
+    const s = { n, el, e, idx: 0, urls: [], loaded: true, v: null, imgs: [], t0: 0, watch: 0, playAt: 0, carT: 0, less: false, segs: null, seg: -1, segSeen: -1, hot: false, drag: false, tagsOpen: false, amb: null };
+    FD.slides.set(n, s);
+    if (FD.io) FD.io.observe(el);
+    return s;
+  }
   const n = FD.next++;
-  const el = mk('section', `fd-slide ${e.kind === 'v' ? 'is-vid' : 'is-img'}`);
+  const el = mk('section', `fd-slide ${e.kind === 'v' ? 'is-vid' : 'is-img'}${e.lock ? ' fd-locked' : ''}`);
   el.dataset.n = n;
   const media = mk('div', 'fd-media');
   const s = { n, el, e, idx: 0, urls: [], loaded: false, v: null, imgs: [], t0: 0, watch: 0, playAt: 0, carT: 0, less: false,
@@ -16145,6 +16549,7 @@ function fdMake(e) {
   less.addEventListener('click', ev => { ev.stopPropagation(); fdLess(s); });
   side.append(like, less);
   el.append(side, mk('div', 'fd-info'));
+  if (e.lock) { el.append(fdLockBox(e)); if (s.v) s.v.muted = true; }
   fdList.append(el);
   FD.slides.set(n, s);
   fdInfo(s);
@@ -16328,6 +16733,7 @@ function fdLeave(s) {
   s.t0 = 0;
 }
 function fdEval(s, floor) {
+  if (s.e.lock || s.e.kind === 'x') return;                         // gesperrte Karten zählen nicht fürs Profil
   const sec = (s.v ? s.watch : performance.now() - s.t0) / 1000;
   let sig;
   if (s.v) {
@@ -16433,6 +16839,7 @@ function fdDropQueued(k) {
 }
 function fdCurItem(s) { return s.e.items[s.idx]; }
 function fdLike(s, force) {
+  if (s.e.lock || s.e.kind === 'x') return;
   const it = fdCurItem(s), was = FD.like[it.k] === 1, on = force != null ? force : !was;
   if (on === was) return;
   if (on) FD.like[it.k] = 1; else delete FD.like[it.k];
@@ -16441,6 +16848,7 @@ function fdLike(s, force) {
   fdInfo(s);
 }
 function fdLess(s) {
+  if (s.e.lock || s.e.kind === 'x') return;
   const it = fdCurItem(s);
   if (s.segs) {
     const pk = fdPk(it.k, s.seg);
@@ -16592,7 +17000,7 @@ function fdOpen() {
   if (state.started || FD.open) return;
   if (ShuffleSync.on() && ShuffleSync.isBlocked()) { ShuffleSync.reopen(); return; }
   fdBuildPool();
-  if (!FD.pool.length) { toast('Für „Für dich“ lade erst Videos oder Bilder.', 3200); return; }
+  if (!FD.pool.length && !FD.locked.length) { toast('Für „Für dich“ lade erst Videos oder Bilder.', 3200); return; }
   closePanel(); closeSheet();
   fdLoadLocal();
   fdProfile();
@@ -16659,7 +17067,7 @@ const svEl = $('sv'), svImg = $('svImg'), svVid = $('svVid'), svStage = $('svSta
       svStepEl = $('svStep'), svRing = $('svRing'), svNum = $('svNum'), svNumBox = $('svNumBox'), svBeat = $('svBeat'),
       svBeatFill = $('svBeatFill'), svBeatThumb = $('svBeatThumb'), svPanel = $('svPanel'), svMsg = $('svMsg'),
       svJokerBtn = $('svJoker'), svPauseBtn = $('svPause'), svSkipBtn = $('svSkip'), svSnd = $('svSnd'), svQuit = $('svQuit');
-const SV = { open: false, run: false, lives: 0, level: 1, step: 0, done: 0, joker: true, item: null, D: 0, t0: 0, acc: 0, ready: false,
+const SV = { mode: 'sv', rz: null, open: false, run: false, lives: 0, level: 1, step: 0, done: 0, joker: true, item: null, D: 0, t0: 0, acc: 0, ready: false,
              paused: false, bag: [], last: null, bad: new Set(), secs: 0, raf: 0, tok: 0, muted: false, lock: null,
              n: 0, sum: 0, ck: 1, bpos: 0, bflip: false };
 const SV_RING = 2 * Math.PI * 46;
@@ -16670,14 +17078,306 @@ const svBtn = (label, cls, fn) => { const b = mk('button', `pill${cls ? ` ${cls}
 const svToday = x => (x.sv.day === dayKey() ? x.sv.runs : 0);
 const mmss = s => { const t = Math.max(0, Math.round(s)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
 
+/* ═══════════ Tagesrätsel ═══════════
+   10 gefundene Medien (Album-Karten) in fester Reihenfolge mit festen Zahlen, jedes etwas länger als das davor. Jedes ganz
+   geschaffte deckt ein Feld des Mosaiks auf; dahinter steckt ein weiteres gefundenes Medium (Bild des Tages), das man am
+   Ende aus vier errät. Einmal am Tag (über alle Geräte), zählt fürs Tagesziel (ohne Strafen). Münzen je Feld, fürs Erraten
+   und für perfekt. Danach: Übungsrätsel für 10 Münzen, ganz ohne Belohnung und ohne Wertung. Läuft in der Hülle von
+   „Überleben“ (SV.mode = 'rz'). */
+const RZ_N = 10, RZ_TILE = 3, RZ_RIGHT = 15, RZ_PERFECT = 10, RZ_PRACTICE = 10, RZ_KEEP = 120;
+const RZ_SYM = { o: '✅', s: '⏭️', p: '⏸️', m: '▫️' };
+const svMos = $('svMos');
+function rzRnd(seed) {
+  let x = fh32(seed) || 1;
+  const r = () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return (x >>> 0) / 4294967296; };
+  for (let i = 0; i < 4; i++) r();
+  return r;
+}
+const rzAl = () => { try { return ShuffleSync.xGet().al || {}; } catch (_) { return {}; } };
+/** Gefundene und geladene Medien, fest sortiert (auf jedem Gerät dieselbe Reihenfolge). */
+function rzFound() {
+  const al = rzAl();
+  return library.filter(it => usable(it) && al[it.key]).sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+}
+const rzHist = () => { try { return ShuffleSync.xGet().rz.h || {}; } catch (_) { return {}; } };
+const rzToday = () => rzHist()[dayKey()] || null;
+const rzLine = code => [...String(code || '')].map(c => RZ_SYM[c] || RZ_SYM.m).join('');
+/** Gelöst in Folge: bis heute (oder gestern, wenn heute noch offen). */
+function rzStreak() {
+  const h = rzHist(), d = logicalDate();
+  d.setHours(12, 0, 0, 0);
+  if (!h[calKey(d)]) d.setDate(d.getDate() - 1);
+  let n = 0;
+  for (let i = 0; i < RZ_KEEP; i++) { const e = h[calKey(d)]; if (!e || !e[1]) break; n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function rzSolved() { return Object.values(rzHist()).filter(e => e[1]).length; }
+function rzBestStreak() {
+  const ks = Object.keys(rzHist()).sort(), h = rzHist();
+  let best = 0, run = 0, prev = null;
+  for (const k of ks) {
+    const ok = h[k][1], t = new Date(`${k}T12:00:00`).getTime();
+    run = ok ? (prev && t - prev < 1.6 * 864e5 && run ? run + 1 : 1) : 0;
+    if (ok) prev = t; else prev = null;
+    best = Math.max(best, run);
+  }
+  return best;
+}
+function rzTile() {
+  const sub = $('rzSub'), t = rzToday(), need = RZ_N + 1 - rzFound().length;
+  sub.textContent = t ? (t[1] ? 'Heute gelöst ✓ · Üben' : 'Heute gespielt · Üben') : need > 0 ? `Noch ${need} ${need === 1 ? 'Karte' : 'Karten'} bis dahin` : '10 Medien, ein Bild erraten';
+}
+const rzByKey = k => library.find(it => it.key === k && usable(it)) || null;
+/** Neues Rätsel: täglich aus dem Datum (gleich auf allen Geräten mit denselben Medien), zum Üben zufällig. */
+function rzBuild(daily) {
+  const found = rzFound();
+  if (found.length < RZ_N + 1) return null;
+  const rnd = rzRnd(daily ? `rz|${dayKey()}` : `rz|${Date.now()}|${Math.random()}`);
+  const bag = found.slice();
+  for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
+  const ai = bag.findIndex(it => it.kind === 'image');               // Bild des Tages: am liebsten ein Bild
+  const answer = bag.splice(ai >= 0 ? ai : 0, 1)[0];
+  const items = bag.slice(0, RZ_N), rest = bag.slice(RZ_N);
+  const pool = rest.length >= 3 ? rest : bag.filter(it => !rest.includes(it)).concat(rest);
+  const same = pool.filter(it => it.kind === answer.kind && it !== answer);
+  const dec = (same.length >= 3 ? same : pool.filter(it => it !== answer)).slice(0, 3);
+  const opts = [answer, ...dec];
+  for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+  const lo = Math.max(1, Number(settings.min) || 10), hi = Math.max(lo, Number(settings.max) || lo);
+  const d = items.map((_, i) => Math.round(Math.min(hi, Math.max(lo, lo + (hi - lo) * (0.08 + (0.84 * i) / (RZ_N - 1)) * (0.88 + 0.24 * rnd())))));
+  const n = d.map(D => { const r = rangeFor(D, currentLevel(), false); return Math.max(1, Math.round(r.lo + (r.hi - r.lo) * (0.3 + 0.4 * rnd()))); });
+  return { daily, items: items.map(it => it.key), answer: answer.key, opts: opts.map(it => it.key), d, n,
+           st: Array(RZ_N).fill(''), pos: 0, pz: false, sum: 0, secs: 0, cnt: 0, guess: null, credit: null, url: '', done: false };
+}
+const rzCode = rz => rz.st.map(s => (s === 'ok' ? 'o' : s === 'skip' ? 's' : s === 'pause' ? 'p' : 'm')).join('');
+function rzSave(rz, ok, perfect) {
+  if (!rz.daily) return;
+  const x = ShuffleSync.xGet();
+  x.rz.h[dayKey()] = [rz.cnt, ok ? 1 : 0, perfect ? 1 : 0, rzCode(rz)];
+  ShuffleSync.xSet(x);
+}
+/** Bild des Tages ins Mosaik (Video: Standbild). */
+function rzLoadAnswer(rz) {
+  const it = rzByKey(rz.answer);
+  if (!it) return;
+  const put = u => { rz.url = u; for (const m of document.querySelectorAll('.rz-mos')) m.style.setProperty('--rz-img', `url("${u}")`); };
+  if (it.kind === 'image') put(it.url);
+  else thumbFor(it).then(c => { if (SV.rz === rz && c) put(c.toDataURL('image/jpeg', 0.82)); }).catch(() => {});
+}
+function rzMosaic(el, rz) {
+  const cells = [];
+  for (let i = 0; i < RZ_N; i++) { const c = mk('i'); if (rz.st[i] === 'ok') c.classList.add('on'); cells.push(c); }
+  el.replaceChildren(...cells);
+  if (rz.url) el.style.setProperty('--rz-img', `url("${rz.url}")`); else el.style.removeProperty('--rz-img');
+}
+function rzOpen() {
+  if (state.started || SV.open) return;
+  const need = RZ_N + 1 - rzFound().length;
+  if (need > 0) { toast(`Fürs Tagesrätsel fehlen dir noch ${need} gefundene ${need === 1 ? 'Medium' : 'Medien'}. Gefunden ist, was im Spiel oder im Überleben einmal ganz durchläuft.`, 5600); return; }
+  if (ShuffleSync.on() && ShuffleSync.isBlocked()) { ShuffleSync.reopen(); return; }
+  closePanel(); closeSheet();
+  SV.open = true;
+  SV.mode = 'rz';
+  SV.rz = null;
+  SV.muted = settings.muted;
+  svEl.hidden = false;
+  svEl.classList.add('is-rz');
+  document.body.classList.add('sv-open');
+  rzIntro();
+  if (ShuffleSync.on()) ShuffleSync.check();          // vielleicht schon am anderen Gerät gespielt
+}
+function rzIntro() {
+  svStopMedia();
+  svEl.classList.remove('is-run');
+  const t = rzToday(), st = rzStreak(), card = mk('div', 'sv-card');
+  card.append(mk('p', 'sv-kick', t ? 'Heute schon gespielt' : 'Einmal am Tag · zählt fürs Tagesziel'), mk('h2', '', 'Tagesrätsel'));
+  let go;
+  const row = mk('div', 'sv-btns');
+  if (!t) {
+    const ul = mk('ul', 'sv-rules');
+    for (const s of [`${RZ_N} Medien aus deinen gefundenen, in fester Reihenfolge. Jedes läuft etwas länger als das davor.`,
+                     'Schaffst du eins ganz, deckt es ein Feld des Mosaiks auf. Überspringen oder Pause lässt das Feld zu.',
+                     'Am Ende rätst du aus vier, welches Bild hinter dem Mosaik steckt.',
+                     `Münzen: ${RZ_TILE} je Feld, ${RZ_RIGHT} fürs Erraten, ${RZ_PERFECT} extra für perfekt. Die geschafften Zahlen zählen fürs Tagesziel.`]) ul.append(mk('li', '', s));
+    card.append(ul);
+    if (st) card.append(mk('p', 'sv-p', `🔥 ${st} ${st === 1 ? 'Tag' : 'Tage'} in Folge gelöst`));
+    go = svBtn('Los geht’s', 'primary', () => rzStart(true));
+  } else {
+    card.append(mk('p', 'rz-line', rzLine(t[3])),
+                mk('p', 'sv-p', `${t[1] ? 'Gelöst' : 'Nicht erraten'} · ${t[0]} von ${RZ_N} Feldern offen${t[2] ? ' · perfekt ✨' : ''}`));
+    if (st) card.append(mk('p', 'sv-p', `🔥 ${st} ${st === 1 ? 'Tag' : 'Tage'} in Folge gelöst · Rekord ${Math.max(st, rzBestStreak())}`));
+    card.append(mk('p', 'sv-p', `Üben: ein neues Rätsel für ${RZ_PRACTICE} Münzen. Es bringt nichts und zählt nirgends, nur zum Üben.`));
+    go = svBtn(`Üben · ${RZ_PRACTICE} Münzen`, 'primary', () => rzStart(false));
+    if (meta.coins < RZ_PRACTICE) { go.disabled = true; card.append(mk('p', 'sv-p', `Dir fehlen noch ${fmtInt(RZ_PRACTICE - meta.coins)} Münzen.`)); }
+  }
+  row.append(go, svBtn('Zurück', '', svClose));
+  card.append(row);
+  svPanelShow(card, go);
+}
+function rzStart(daily) {
+  if (daily && rzToday()) { rzIntro(); return; }
+  if (!daily && !spendCoins(RZ_PRACTICE)) { toast(`Üben kostet ${RZ_PRACTICE} Münzen.`, 2600); return; }
+  const rz = rzBuild(daily);
+  if (!rz) { toast('Gerade sind zu wenige gefundene Medien geladen.', 3000); svClose(); return; }
+  SV.rz = rz;
+  if (daily) rzSave(rz, false, false);             // Versuch gilt ab jetzt (auch wenn du abbrichst)
+  Object.assign(SV, { run: true, lives: 0, level: 1, step: 0, done: 0, joker: false, paused: false, secs: 0, bag: [], last: null, item: null, sum: 0, n: 0 });
+  if (settings.click) audioReady();
+  svPanel.hidden = true;
+  svEl.classList.add('is-run');
+  svWake(true);
+  rzMosaic(svMos, rz);
+  rzLoadAnswer(rz);
+  svNext();
+}
+/** Ein Medium vorbei: ok (Feld auf), skip oder pause (Feld bleibt zu). */
+function rzStep(how) {
+  const rz = SV.rz, it = SV.item;
+  rz.st[rz.pos] = how;
+  if (how === 'ok') {
+    rz.sum += SV.n; rz.cnt++; rz.secs += SV.D;
+    if (rz.daily) { const g = albumGot(it); if (g && g.msg) svFlash(g.msg); }
+    const c = svMos.children[rz.pos];
+    if (c) { c.classList.add('on', 'pop'); }
+    vibrate(14);
+  } else svFlash(how === 'pause' ? 'Pausiert: dieses Feld bleibt zu' : 'Übersprungen: dieses Feld bleibt zu', 1500);
+  rz.pos++;
+  rz.pz = false;
+  if (rz.daily) rzSave(rz, false, false);          // Stand merken (auch fürs andere Gerät)
+  svNext();
+}
+function rzAskEnd() {
+  svHold(true);
+  const card = mk('div', 'sv-card');
+  card.append(mk('h2', '', 'Rätsel beenden?'), mk('p', 'sv-p', 'Die restlichen Felder bleiben zu. Raten kannst du trotzdem.'));
+  const go = svBtn('Weiterspielen', 'primary', svResume);
+  const row = mk('div', 'sv-btns');
+  row.append(go, svBtn('Zum Raten', '', rzGuess));
+  card.append(row);
+  svPanelShow(card, go);
+}
+/** Alle Medien durch (oder beendet): raten. */
+function rzGuess() {
+  const rz = SV.rz;
+  if (!rz) return;
+  SV.run = false;
+  SV.tok++;
+  SV.paused = false;
+  svStopMedia();
+  svWake(false);
+  clearTimeout(svMsgT); svMsg.classList.remove('on');
+  svEl.classList.remove('is-run');
+  for (let i = 0; i < RZ_N; i++) if (!rz.st[i]) rz.st[i] = 'miss';
+  if (rz.daily) rzSave(rz, false, false);
+  const card = mk('div', 'sv-card rz-card');
+  card.append(mk('p', 'sv-kick', `${rz.daily ? 'Tagesrätsel' : 'Übung'} · ${rz.cnt} von ${RZ_N} Feldern offen`), mk('h2', '', 'Was steckt dahinter?'));
+  const mos = mk('div', 'rz-mos big');
+  rzMosaic(mos, rz);
+  const grid = mk('div', 'rz-opts');
+  for (const k of rz.opts) {
+    const it = rzByKey(k), b = mk('button', 'rz-opt');
+    b.type = 'button'; b.dataset.k = k;
+    b.setAttribute('aria-label', it ? `Tipp: ${shortName(it.name)}` : 'Tipp');
+    const im = mk('img'); im.alt = ''; im.draggable = false;
+    if (it && it.kind === 'image') im.src = it.url;
+    else if (it) thumbFor(it).then(c => { if (c) im.src = c.toDataURL('image/jpeg', 0.8); }).catch(() => {});
+    b.append(im);
+    b.addEventListener('click', () => rzPick(k, card));
+    grid.append(b);
+  }
+  card.append(mos, grid);
+  svPanelShow(card, grid.firstElementChild);
+}
+function rzPick(k, card) {
+  const rz = SV.rz;
+  if (!rz || rz.done) return;
+  rz.done = true;
+  rz.guess = k;
+  const ok = k === rz.answer, perfect = ok && rz.cnt === RZ_N;
+  for (const b of card.querySelectorAll('.rz-opt')) {
+    b.disabled = true;
+    b.classList.toggle('win', b.dataset.k === rz.answer);
+    b.classList.toggle('bad', b.dataset.k === k && !ok);
+  }
+  card.querySelector('.rz-mos').classList.add('all');
+  vibrate(ok ? [18, 40, 18] : [30, 50, 30]);
+  let coins = 0;
+  if (rz.daily) {
+    rzSave(rz, ok, perfect);
+    const want = RZ_TILE * rz.cnt + (ok ? RZ_RIGHT : 0) + (perfect ? RZ_PERFECT : 0);
+    coins = want > 0 ? addCoins(want, { quiet: true }) : 0;
+    if (ok) { const a = rzByKey(rz.answer); if (a) albumGot(a); }
+    rz.credit = { sum: rz.sum, secs: rz.secs, n: rz.cnt };          // fürs Tagesziel, sobald das Rätsel zu ist
+    checkBadges({ hold: true });
+  }
+  const st = rz.daily ? rzStreak() : 0, ans = rzByKey(rz.answer);
+  card.querySelector('h2').textContent = ok ? (perfect ? 'Perfekt! ✨' : 'Richtig!') : 'Leider nicht';
+  const out = [mk('p', 'rz-line', rzLine(rzCode(rz))),
+               mk('p', 'sv-p', `${ok ? 'Erraten' : 'Es war'}: ${ans ? shortName(ans.name) : ''}`)];
+  if (rz.daily) {
+    out.push(mk('p', `sv-p${coins ? ' gold' : ''}`, coins ? `+${fmtInt(coins)} Münzen${rz.sum ? ` · ${fmtInt(rz.sum)} fürs Tagesziel` : ''}` : rz.sum ? `${fmtInt(rz.sum)} fürs Tagesziel` : 'Diesmal keine Münzen.'));
+    if (st) out.push(mk('p', 'sv-p', `🔥 ${st} ${st === 1 ? 'Tag' : 'Tage'} in Folge gelöst`));
+  } else out.push(mk('p', 'sv-p', 'Übung: zählt nicht und bringt nichts.'));
+  const row = mk('div', 'sv-btns'), fin = svBtn('Fertig', 'primary', svClose);
+  if (rz.daily) {
+    const cp = svBtn('Ergebnis kopieren', '', () => {
+      const [y, m, d] = dayKey().split('-');
+      const txt = `Shuffle-Tagesrätsel ${d}.${m}.${y}\n${rzLine(rzCode(rz))}\n🧩 ${ok ? 'erraten' : 'nicht erraten'} · ${rz.cnt}/${RZ_N}${st > 1 ? ` · 🔥 ${st}` : ''}`;
+      const done = () => toast('Ergebnis kopiert.', 2000);
+      try { navigator.clipboard.writeText(txt).then(done, () => toast(txt, 6000)); } catch (_) { toast(txt, 6000); }
+    });
+    row.append(fin, cp);
+  } else row.append(fin, svBtn(`Nochmal üben · ${RZ_PRACTICE}`, '', () => rzStart(false)));
+  card.append(...out, row);
+  setTimeout(() => { try { fin.focus({ preventScroll: true }); } catch (_) {} }, 60);
+}
+/** Geschaffte Zahlen aus dem Rätsel aufs Tagesziel (ohne Strafen, Bosse und Pausen). */
+function creditExtra(sum, secs, n) {
+  if (!(sum > 0)) return;
+  const d = todayRec(true);
+  goalTarget();
+  const before = d.hit, evs = dayEvs(d);
+  d.sum += sum; d.media += n; d.secs += secs;
+  meta.tot.sum += sum; meta.tot.media += n;
+  meta.coinFrac += sum / COIN_PER;
+  const whole = Math.floor(meta.coinFrac);
+  if (whole > 0) {
+    meta.coinFrac -= whole;
+    if (potOn(d)) d.bp += whole * (evs.includes('zahltag') ? 2 : 1);
+    else addCoins(whole, { quiet: true, nosave: true });
+  }
+  syncHit(d);
+  const hitNow = d.hit && !before;
+  if (hitNow) { if (!d.ht) d.ht = d.secs; d.hsk = skipsOf(d); d.hps = d.ps; onGoalHit(d); }
+  saveDays();
+  saveMeta();
+  checkTasks();
+  const cel = hitNow && !d.cel;
+  checkBadges({ hitNow, hold: cel });
+  if (cel) { d.cel = true; saveDays(); celebrate(); }
+  renderGoalUI();
+}
+$('btnRiddle').addEventListener('click', rzOpen);
+$('btnHL').addEventListener('click', () => {
+  if (state.started || !window.ShuffleRank) return;
+  closePanel(); closeSheet();
+  window.ShuffleRank.open('hl');
+});
+ShuffleSync.xOn(() => {                            // anderes Gerät hat heute schon gerätselt: Start und Rätsel-Start anpassen
+  try { rzTile(); } catch (_) {}
+  if (SV.open && SV.mode === 'rz' && !SV.run && !SV.rz) rzIntro();
+});
+
 function svOpen() {
   if (state.started || SV.open) return;
   if (library.filter(usable).length < 2) { toast('Für Überleben brauchst du mindestens zwei Bilder oder Videos.'); return; }
   if (ShuffleSync.on() && ShuffleSync.isBlocked()) { ShuffleSync.reopen(); return; }
   closePanel(); closeSheet();
   SV.open = true;
+  SV.mode = 'sv';
   SV.muted = settings.muted;
   svEl.hidden = false;
+  svEl.classList.remove('is-rz');
   document.body.classList.add('sv-open');
   svIntro();
   if (ShuffleSync.on()) ShuffleSync.check();          // Rekord und Zähler vom anderen Gerät holen
@@ -16691,9 +17391,23 @@ function svClose() {
   SV.open = false;
   svEl.hidden = true;
   svPanel.hidden = true;
-  svEl.classList.remove('is-run');
+  svEl.classList.remove('is-run', 'is-rz');
   document.body.classList.remove('sv-open');
   renderCoins();
+  if (SV.mode === 'rz') {                            // Tagesrätsel zu: geschaffte Zahlen aufs Tagesziel, Abzeichen zeigen
+    const rz = SV.rz;
+    if (rz && rz.daily && !rz.done && rz.st.some(Boolean)) {        // ohne Raten zugemacht: zählt als nicht erraten
+      for (let i = 0; i < RZ_N; i++) if (!rz.st[i]) rz.st[i] = 'miss';
+      rz.done = true;
+      rzSave(rz, false, false);
+      rz.credit = { sum: rz.sum, secs: rz.secs, n: rz.cnt };
+      if (rz.cnt) addCoins(RZ_TILE * rz.cnt, { quiet: true });   // Münzen je Feld gibt es trotzdem
+    }
+    if (rz && rz.credit) { const c = rz.credit; rz.credit = null; creditExtra(c.sum, c.secs, c.n); }
+    SV.mode = 'sv';
+    updateModeRow();
+    setTimeout(flushBadges, 400);
+  }
   if (ShuffleSync.on() && ShuffleSync.isBlocked()) ShuffleSync.reopen();   // kam inzwischen ein neuer Stand?
 }
 function svPanelShow(card, focus) {
@@ -16754,11 +17468,16 @@ function svStopMedia() {
 }
 function svNext() {
   const tok = ++SV.tok;
-  const it = svPick();
+  const rz = SV.mode === 'rz' ? SV.rz : null;
+  if (rz) {                                          // Rätsel: feste Reihenfolge; Fehlendes zählt als zu
+    while (rz.pos < RZ_N && !rzByKey(rz.items[rz.pos])) { rz.st[rz.pos] = 'miss'; rz.pos++; }
+    if (rz.pos >= RZ_N) { rzGuess(); return; }
+  }
+  const it = rz ? rzByKey(rz.items[rz.pos]) : svPick();
   if (!it) { svOver('empty'); return; }
-  Object.assign(SV, { item: it, D: svDur(SV.level), acc: 0, t0: 0, ready: false });
-  const r = rangeFor(SV.D, currentLevel(), false);   // Zahl wie im Spiel: aus Dauer und Schwierigkeit
-  SV.n = weightedInt(r.lo, r.hi, settings.peak, kOf(settings.weight));
+  Object.assign(SV, { item: it, D: rz ? rz.d[rz.pos] : svDur(SV.level), acc: 0, t0: 0, ready: false });
+  if (rz) SV.n = rz.n[rz.pos];
+  else { const r = rangeFor(SV.D, currentLevel(), false); SV.n = weightedInt(r.lo, r.hi, settings.peak, kOf(settings.weight)); }   // Zahl wie im Spiel: aus Dauer und Schwierigkeit
   SV.ck = 1;
   SV.bflip = SV.bpos > 0.5;                         // steht der Slider oben, geht es nach unten weiter
   cancelClicks();
@@ -16767,7 +17486,7 @@ function svNext() {
   svNum.classList.remove('pop'); void svNum.offsetWidth; svNum.classList.add('pop');
   svHud();
   const ready = () => { if (tok !== SV.tok || SV.ready) return; SV.ready = true; SV.t0 = performance.now(); };
-  const fail = () => { if (tok !== SV.tok) return; SV.bad.add(it.id); svNext(); };     // lädt nicht: ohne Strafe weiter
+  const fail = () => { if (tok !== SV.tok) return; if (rz) { rz.st[rz.pos] = 'miss'; rz.pos++; } else SV.bad.add(it.id); svNext(); };     // lädt nicht: ohne Strafe weiter
   if (it.kind === 'image') {
     try { svVid.pause(); } catch (_) {}
     svVid.onplaying = svVid.onerror = svVid.onloadedmetadata = null;
@@ -16839,6 +17558,20 @@ function svClicks() {
   if (clk.pending.length > 24) clk.pending = clk.pending.filter(q => q.end > ctxNow);
 }
 function svHud() {
+  const rz = SV.mode === 'rz' ? SV.rz : null;
+  svHearts.hidden = !!rz;
+  svJokerBtn.hidden = !!rz;
+  if (rz) {
+    svLvl.textContent = rz.daily ? 'Tagesrätsel' : 'Übungsrätsel';
+    svStepEl.textContent = `Medium ${Math.min(RZ_N, rz.pos + 1)} von ${RZ_N} · ${rz.cnt} ${rz.cnt === 1 ? 'Feld' : 'Felder'} offen`;
+    svSnd.replaceChildren(useIcon(SV.muted ? 'i-mute' : 'i-vol'));
+    svSnd.setAttribute('aria-label', SV.muted ? 'Ton an' : 'Ton aus');
+    svPauseBtn.title = 'Pause (Leertaste): dieses Feld bleibt zu';
+    svSkipBtn.title = 'Überspringen (→): dieses Feld bleibt zu';
+    return;
+  }
+  svPauseBtn.title = 'Pause (Leertaste), kostet ein Leben';
+  svSkipBtn.title = 'Überspringen (→), kostet ein Leben';
   const hearts = [];
   for (let i = 0; i < SV_LIVES; i++) { const h = useIcon(i < SV.lives ? 'i-heart-fill' : 'i-heart'); if (i >= SV.lives) h.classList.add('off'); hearts.push(h); }
   svHearts.replaceChildren(...hearts);
@@ -16856,6 +17589,7 @@ function svFlash(msg, ms = 1900) {
   svMsgT = setTimeout(() => svMsg.classList.remove('on'), ms);
 }
 function svDone() {
+  if (SV.mode === 'rz') { rzStep(SV.rz.pz ? 'pause' : 'ok'); return; }
   const it = SV.item;
   SV.secs += SV.D;
   SV.done++;
@@ -16886,10 +17620,11 @@ function svLose(why) {
 const svBusy = () => !SV.run || SV.paused || !svPanel.hidden;
 function svSkip() {
   if (svBusy()) return;
+  if (SV.mode === 'rz') { rzStep('skip'); return; }
   if (!svLose('skip')) { svFlash(`−1 Leben · noch ${SV.lives}`); svNext(); }
 }
 function svExclude() {
-  if (svBusy() || !SV.item) return;
+  if (svBusy() || !SV.item || SV.mode === 'rz') return;
   const it = SV.item;
   excluded.add(it.key);
   favs.delete(it.key);
@@ -16899,7 +17634,7 @@ function svExclude() {
   if (!svLose('skip')) { svFlash(`„${shortName(it.name)}“ wird nicht mehr gezeigt\n−1 Leben · noch ${SV.lives}`); svNext(); }
 }
 function svUseJoker() {
-  if (svBusy() || !SV.joker) return;
+  if (svBusy() || !SV.joker || SV.mode === 'rz') return;
   SV.joker = false;
   svFlash('🃏 Joker: übersprungen, kein Leben weg');
   svNext();
@@ -16919,11 +17654,11 @@ function svHold(on) {
   }
 }
 function svPausePanel(text) {
-  const card = mk('div', 'sv-card');
-  card.append(mk('p', 'sv-kick', `Stufe ${SV.level} · ${SV.lives} ${SV.lives === 1 ? 'Leben' : 'Leben'} übrig`), mk('h2', '', 'Pause'), mk('p', 'sv-p', text));
+  const card = mk('div', 'sv-card'), rz = SV.mode === 'rz' ? SV.rz : null;
+  card.append(mk('p', 'sv-kick', rz ? `Medium ${Math.min(RZ_N, rz.pos + 1)} von ${RZ_N}` : `Stufe ${SV.level} · ${SV.lives} ${SV.lives === 1 ? 'Leben' : 'Leben'} übrig`), mk('h2', '', 'Pause'), mk('p', 'sv-p', text));
   const go = svBtn('Weiter', 'primary', svResume);
   const row = mk('div', 'sv-btns');
-  row.append(go, svBtn('Lauf beenden', '', () => svOver('quit')));
+  row.append(go, rz ? svBtn('Zum Raten', '', rzGuess) : svBtn('Lauf beenden', '', () => svOver('quit')));
   card.append(row);
   svPanelShow(card, go);
 }
@@ -16931,6 +17666,7 @@ function svTogglePause() {
   if (!SV.run) return;
   if (SV.paused) { svResume(); return; }
   if (!svPanel.hidden) return;
+  if (SV.mode === 'rz') { SV.rz.pz = true; svHold(true); svPausePanel('Dieses Feld bleibt jetzt zu, auch wenn du das Medium danach zu Ende schaust.'); return; }
   if (svLose('pause')) return;
   svHold(true);
   svPausePanel(`Die Pause hat ein Leben gekostet, noch ${SV.lives}.`);
@@ -16943,6 +17679,7 @@ function svResume() {
 function svAskQuit() {
   if (!SV.run) { svClose(); return; }
   if (!svPanel.hidden) { svResume(); return; }
+  if (SV.mode === 'rz') { rzAskEnd(); return; }
   svHold(true);
   const card = mk('div', 'sv-card');
   card.append(mk('h2', '', 'Lauf beenden?'), mk('p', 'sv-p', `Du bist auf Stufe ${SV.level}. Der Lauf zählt dann so, wie er gerade steht.`));
@@ -17039,7 +17776,7 @@ document.addEventListener('visibilitychange', () => {
     if (!SV.paused && svPanel.hidden) {
       svHold(true);
       SV.acc = 0;                                  // nicht weiter gezählt: das Medium fängt von vorn an
-      svPausePanel('Unterbrochen. Das Medium fängt von vorn an, ein Leben kostet das nicht.');
+      svPausePanel(SV.mode === 'rz' ? 'Unterbrochen. Das Medium fängt von vorn an, das Feld kannst du noch aufdecken.' : 'Unterbrochen. Das Medium fängt von vorn an, ein Leben kostet das nicht.');
     }
     svWake(false);
   } else svWake(true);
@@ -18398,7 +19135,9 @@ function open(v) {
   stack.length = 0;
   root.hidden = false;
   document.body.classList.add('rk-open');
+  volAll();                                          // Lautstärke kann sich im Spiel geändert haben
   if (v === 'lib') { openLib(); return; }
+  if (v === 'hl') { openGuess(null); return; }
   pushView(v === 'album' ? 'album' : 'home');
 }
 function finishClose() {
@@ -18624,7 +19363,7 @@ const FV = { f: null, q: '', inc: new Set(), exc: new Set(), none: false, sel: n
              shown: 0, ctx: null, sdrawn: -1, dirty: new Set() };
 function openFolder(f) {
   if (!f) return;
-  if (FV.f !== f) { FV.q = ''; FV.inc.clear(); FV.exc.clear(); FV.none = false; FV.sel = null; $('rkQ').value = ''; $('rkQClear').hidden = true; FV.scroll = 0; FV.shown = 0; $('rkFScroll').scrollTop = 0; }
+  if (FV.f !== f) { FV.q = ''; FV.inc.clear(); FV.exc.clear(); FV.none = false; FV.miss = false; FV.sel = null; $('rkQ').value = ''; $('rkQClear').hidden = true; FV.scroll = 0; FV.shown = 0; $('rkFScroll').scrollTop = 0; }
   FV.f = f; FV.drawn = -1;
   if (!f.vf) D.last = f.i;
   pushView('folder');
@@ -18768,15 +19507,36 @@ function renderStatus() {
       parts.push(mk('p', '', `${plural(s.order.length, 'Medium hat', 'Medien haben')} einen festen Platz${first ? `. Platz 1: ${first.n}` : ''}.`));
       if (rk && D.ui.sort !== 'best' && D.ui.sort !== 'worst') { const b = btn('pill', 'Beste zuerst zeigen', 'i-trophy'); b.dataset.act = 'best'; parts.push(b); }
     }
-    if (guessReady(f)) { const b = btn('pill', 'Rang-Raten: Welches steht höher?', 'i-star'); b.dataset.act = 'guess'; parts.push(b); }
+    if (guessReady(f)) { const b = btn('pill', 'Höher oder tiefer spielen', 'i-star'); b.dataset.act = 'guess'; parts.push(b); }
     loadLine();
+  }
+  if (ld > 0 && ld < n) {                         // manche da, manche nicht: vielleicht gelöscht
+    const g = mk('div', 'rk-gone'), miss = n - ld;
+    g.append(mk('p', '', `${plural(miss, 'Medium ist', 'Medien sind')} gerade nicht geladen. Gelöscht? Dann kannst du ${miss === 1 ? 'es' : 'sie'} hier aus dem Ordner entfernen.`));
+    const a = btn('link', FV.miss ? 'Wieder alle zeigen' : 'Ansehen'); a.dataset.act = 'miss';
+    const r = btn('pill danger', miss === 1 ? 'Entfernen' : 'Alle entfernen'); r.dataset.act = 'gone';
+    g.append(a, r);
+    parts.push(g);
   }
   box.replaceChildren(...parts);
 }
+/** Medien dieses Ordners, die gerade nicht geladen sind. */
+const missingIds = f => f.it.filter(it => !isLoaded(f, it.i)).map(it => it.i);
 $('rkStatus').addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const f = FV.f, act = b.dataset.act;
+  if (act === 'miss') { FV.miss = !FV.miss; FV.drawn = -1; FV.shown = 0; $('rkFScroll').scrollTop = 0; renderFolder(); return; }
+  if (act === 'gone') {
+    const ids = missingIds(f);
+    if (!ids.length) return;
+    if (!b.dataset.armed) { b.dataset.armed = '1'; b.lastChild.textContent = ids.length === 1 ? 'Wirklich? Sein Platz ist weg' : `Wirklich? ${fmt(ids.length)} Medien mit Platz`; return; }
+    forgetItems(f, ids);
+    FV.miss = false; FV.drawn = -1; FV.shown = 0;
+    toast(`${plural(ids.length, 'Medium', 'Medien')} entfernt.`);
+    renderFolder();
+    return;
+  }
   if (act === 'load') loadMenu(f);
   else if (act === 'resume') resume(f, true);
   else if (act === 'start') { startRanking(f); openDuel(f); }
@@ -18897,7 +19657,7 @@ function normN(s) {
   if (v === undefined) { v = norm(s); if (normC.size > 80000) normC.clear(); normC.set(s, v); }
   return v;
 }
-const filterOn = () => !!(norm(FV.q) || FV.none || FV.inc.size || FV.exc.size || (FV.f && FV.f.vf && (LIB.pre || LIB.kind)));
+const filterOn = () => !!(norm(FV.q) || FV.none || FV.miss || FV.inc.size || FV.exc.size || (FV.f && FV.f.vf && (LIB.pre || LIB.kind)));
 function filtered() {
   if (FV.sug) { const m = FV.sug.ids; return FV.f.it.filter(it => m.has(it.i)).sort((a, b) => m.get(b.i) - m.get(a.i) || a.i - b.i); }
   const f = FV.f, q = norm(FV.q), rk = ranksOf(f), s = eng(f);
@@ -18910,6 +19670,7 @@ function filtered() {
     }
     if (q && !normN(it.n).includes(q)) return false;
     if (FV.none && it.t.length) return false;
+    if (FV.miss && !f.vf && isLoaded(f, it.i)) return false;
     for (const t of FV.inc) if (!it.t.includes(t)) return false;
     for (const t of FV.exc) if (it.t.includes(t)) return false;
     return true;
@@ -19431,6 +20192,7 @@ function setMedia(c, f, it, duel) {
     const th = mk('img'); th.alt = ''; th.draggable = false;
     const kids = [th, mk('b', '', title), mk('span', '', it ? it.n : '')];
     if (later && it && f.r) { const b = btn('pill', 'Später einsortieren'); b.dataset.later = it.i; kids.push(b); }
+    if (later && it && !f.vf) { const g = btn('pill danger', 'Gelöscht? Entfernen'); g.dataset.gone = it.i; kids.push(g); }
     c.miss.replaceChildren(...kids);
     if (it) thumbUrl(f, it).then(u => { if (u && c.id === it.i) th.src = u; else th.remove(); });
   };
@@ -19440,6 +20202,7 @@ function setMedia(c, f, it, duel) {
     c.img.hidden = true; c.img.removeAttribute('src');
     c.vid.hidden = false;
     c.vid.muted = !!duel;
+    volOn(c.vid);
     if (c.vid.getAttribute('src') !== url) c.vid.src = url;
     const p = c.vid.play();
     if (p && p.catch) p.catch(() => {});
@@ -19532,17 +20295,27 @@ function buildCard(el, side) {
   const track = mk('div', 'rk-vtrack'), fill = mk('div', 'rk-vfill'), knob = mk('div', 'rk-vknob'), time = mk('span', 'rk-vtime', '0:00');
   const snd = btn('rk-vb rk-snd', null, 'i-mute', 'Ton an');
   track.append(fill, knob);
-  for (const x of [bBack, bFwd, snd]) x.tabIndex = -1;           // kein Fokus: die Leertaste bleibt „gleich gut“
-  bar.append(bBack, track, time, bFwd, snd);
+  const volw = mk('div', 'rk-volw'), pop = mk('div', 'rk-volpop'), vol = mk('input', 'rk-vol');
+  vol.type = 'range'; vol.min = '0'; vol.max = '100'; vol.step = '1';
+  vol.setAttribute('aria-label', 'Lautstärke');
+  vol.title = 'Lautstärke (Mausrad geht auch)';
+  pop.append(vol);
+  volw.append(pop, snd);
+  for (const x of [bBack, bFwd, snd, vol]) x.tabIndex = -1;           // kein Fokus: die Leertaste bleibt „gleich gut“
+  bar.append(bBack, track, time, bFwd, volw);
   media.append(img, vid, miss, vtag, zoom, badge, bar);
   const strip = mk('div', 'rk-strip');
   el.replaceChildren(media, strip);
-  const c = { el, media, img, vid, miss, vtag, zoom, strip, id: null, side, bar, fill, knob, time, snd, sndOn: null };
+  const c = { el, media, img, vid, miss, vtag, zoom, strip, id: null, side, bar, fill, knob, time, snd, sndOn: null, vol };
   bar.addEventListener('click', e => e.stopPropagation());       // in der Leiste wählt ein Klick nie den Sieger
-  bar.addEventListener('mousedown', e => e.preventDefault());
+  bar.addEventListener('mousedown', e => { if (!e.target.closest('.rk-vol')) e.preventDefault(); });   // Regler braucht die Maus
   bBack.addEventListener('click', () => cardSeek(c, vid.currentTime - 15));
   bFwd.addEventListener('click', () => cardSeek(c, vid.currentTime + 15));
   snd.addEventListener('click', () => cardSound(c));
+  vol.addEventListener('input', () => volInput(c, Number(vol.value) / 100, false));
+  vol.addEventListener('change', () => { volInput(c, Number(vol.value) / 100, true); vol.blur(); });   // Pfeile/Leertaste wieder fürs Duell
+  vol.addEventListener('pointerup', () => setTimeout(() => vol.blur(), 0));
+  volw.addEventListener('wheel', e => { e.preventDefault(); e.stopPropagation(); volInput(c, gVol() + (e.deltaY < 0 ? 0.05 : -0.05), true); }, { passive: false });
   const at = e => { const r = track.getBoundingClientRect(); return r.width ? Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) : 0; };
   let scrub = false;
   track.addEventListener('pointerdown', e => {
@@ -19564,6 +20337,15 @@ function buildCard(el, side) {
       if (c.id != null) openViewer(DU.f, [c.id], 0, { card: c, t: c.vid.hidden ? 0 : c.vid.currentTime });   // gleiche Stelle wie die Karte
       return;
     }
+    const gone = e.target.closest('[data-gone]');
+    if (gone) {                                     // zweimal tippen: erst fragen, dann raus aus dem Ordner (samt Platz)
+      e.stopPropagation();
+      if (!gone.dataset.armed) { gone.dataset.armed = '1'; gone.lastChild.textContent = 'Wirklich? Sein Platz ist dann weg'; return; }
+      forgetItems(DU.f, [+gone.dataset.gone]);
+      toast('Entfernt. Weiter mit dem nächsten Duell.');
+      renderDuel();
+      return;
+    }
     const later = e.target.closest('[data-later]');
     if (later) { e.stopPropagation(); defer(DU.f, +later.dataset.later); toast('Kommt später dran, wenn es geladen ist.'); renderDuel(); return; }
     choose(side);
@@ -19582,14 +20364,37 @@ function barSync(c) {
   c.knob.style.left = `${pc.toFixed(2)}%`;
   c.time.textContent = ok ? `${mmss(v.currentTime)} / ${mmss(d)}` : mmss(v.currentTime);
   if (c.strip && c.strip.classList.contains('rk-progstrip')) progSync(c.strip, v);
-  const on = !v.hidden && !v.muted;
-  if (c.sndOn !== on) {
-    c.sndOn = on;
+  const gv = gVol(), on = !v.hidden && !v.muted && gv > 0, key = on ? (gv < 0.5 ? 'i-vol-low' : 'i-vol') : 'i-mute';
+  if (c.sndOn !== key) {
+    c.sndOn = key;
     c.snd.classList.toggle('on', on);
-    c.snd.replaceChildren(ico(on ? 'i-vol' : 'i-mute'));
+    c.snd.replaceChildren(ico(key));
     c.snd.setAttribute('aria-label', on ? 'Ton aus' : 'Ton an');
     c.snd.title = on ? 'Ton aus' : 'Ton an';
   }
+  if (c.vol) {
+    const pct = String(Math.round(gv * 100));
+    if (c.vol.value !== pct) c.vol.value = pct;
+    c.vol.style.setProperty('--p', `${pct}%`);
+  }
+}
+/* Lautstärke: dieselbe wie im Spiel und im Feed (Reglerstellung, gehört quadratisch wie dort). Bisher liefen Videos im
+   Ranking immer mit voller Lautstärke. */
+const gVol = () => { const g = GAME(); const v = g && g.volume ? Number(g.volume()) : 1; return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 1; };
+const vidVol = () => Math.min(1, gVol() * gVol());
+function volOn(v) { const x = vidVol(); if (Math.abs(v.volume - x) > 0.001) { try { v.volume = x; } catch (_) { /* egal */ } } }
+/** Neue Lautstärke auf alle Videos im Ranking. */
+function volAll() {
+  for (const c of CARDS) { volOn(c.vid); barSync(c); }
+  for (const v of root.querySelectorAll('video')) volOn(v);
+}
+/** Regler in der Duell-Karte: lauter stellen schaltet den Ton dieses Videos ein. */
+function volInput(c, v, commit) {
+  const g = GAME();
+  if (!g || !g.setVolume) return;
+  g.setVolume(Math.min(1, Math.max(0, v)), commit);
+  if (gVol() > 0 && c.vid.muted && !c.vid.hidden) cardSound(c);
+  volAll();
 }
 /** Spulen in der Duell-Karte; mit „Beide mitspulen“ springt das andere Video an dieselbe Stelle (kürzeres von vorn). */
 function cardSeek(c, t) {
@@ -19607,6 +20412,8 @@ function cardSound(c) {
   if (v.hidden) return;
   v.muted = !v.muted;
   if (!v.muted) {
+    if (gVol() === 0) { const g = GAME(); if (g && g.setVolume) g.setVolume(0.5, true); }   // ganz leise gestellt: Ton an heißt hörbar
+    volAll();
     const o = CARDS[1 - c.side];
     if (o && !o.vid.muted) { o.vid.muted = true; barSync(o); }
     if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
@@ -19764,6 +20571,12 @@ function renderDone(f) {
 const VW = { f: null, ids: [], idx: 0, seek: null, card: null };   // seek: Startstelle; card: Duell-Karte, die die Stelle zurückbekommt
 const VC = { img: $('rkVImg'), vid: $('rkVVid'), miss: $('rkVMiss'), vtag: null, id: null };
 for (const ev of ['timeupdate', 'loadedmetadata', 'seeked']) VC.vid.addEventListener(ev, () => { const el = $('rkVStrip'); if (el.classList.contains('rk-progstrip')) progSync(el, VC.vid); });
+VC.vid.addEventListener('volumechange', () => {      // am eingebauten Regler verstellt: merken (wie im Spiel)
+  const g = GAME(), v = VC.vid.volume;
+  if (!g || !g.setVolume || VC.vid.hidden || Math.abs(v - vidVol()) < 0.005) return;
+  g.setVolume(Math.sqrt(v), true);
+  volAll();
+});
 progSeek($('rkVStrip'), () => VC.vid, t => { try { VC.vid.currentTime = Math.min(t, Math.max(0, VC.vid.duration - 0.1)); } catch (_) { /* egal */ } });
 function openViewer(f, ids, idx, opt = {}) {
   if (!f || !ids.length) return;
@@ -20227,10 +21040,10 @@ window.addEventListener('keydown', e => {
   if ((e.key === 'f' || e.key === 'F') && FS_OK) { e.preventDefault(); toggleFs(); return; }
   let ok = true;
   if (v === 'guess') {
-    if (GS.done || !GS.pair) return;
+    if (GS.done || !GS.b || GS.res) return;
     switch (e.key) {
-      case 'ArrowLeft': case 'ArrowUp': case '1': guessChoose(0); break;
-      case 'ArrowRight': case 'ArrowDown': case '2': guessChoose(1); break;
+      case 'ArrowUp': case 'w': case 'W': case '1': guessChoose('up'); break;
+      case 'ArrowDown': case 's': case 'S': case '2': guessChoose('down'); break;
       default: ok = false;
     }
   } else if (v === 'duel' && DU.d) {
@@ -20525,11 +21338,13 @@ $('rkAGrid').addEventListener('click', e => {
 });
 if (SYNC && SYNC.xOn) SYNC.xOn(() => { if (isOpen && topView() === 'album') renderAlbum(); });
 
-/* ═══════════ Rang-Raten ═══════════
-   Zwei geladene Medien aus einem fertigen Ranking: Welches steht weiter oben? 10 Runden, anfangs weit
-   auseinander, am Ende knapp. Münzen (1 je Treffer, 5 extra für 10 von 10) nur für die ersten 3 Spiele am Tag. */
-const GS_ROUNDS = 10, GS_FREE = 3, GS_MIN = 4, GS_PERFECT = 5;
-const GS = { f: null, round: 0, right: 0, streak: 0, top: 0, pair: null, res: null, done: false, busy: false, used: new Set(), end: null, tok: 0 };
+/* ═══════════ Höher oder tiefer ═══════════
+   Oben ein Medium mit seinem Platz, unten ein neues: steht es in deinem Ranking höher oder tiefer? Richtig: das untere rückt
+   nach oben, ein neues kommt. Die Abstände werden mit der Serie kleiner; gleicher Platz zählt immer als richtig. Einmal je
+   Lauf gibt es eine zweite Chance für ein paar Münzen. „Ein Ordner“ (echte Plätze) oder „Gemischt“ (alle Rankings, als
+   „Top X %“). Münzen ab der 5. richtigen in Folge, nur in den ersten 3 Läufen am Tag. Rekorde gesamt und je Ordner. */
+const HL_FREE = 3, HL_MIN = 4, HL_FROM = 5, HL_CHANCE = 5, HL_MIX = 'mix';
+const GS = { src: null, a: null, b: null, streak: 0, res: null, done: false, busy: false, chance: true, used: new Set(), pool: [], end: null, wrong: null, tok: 0 };
 const GC = [0, 1].map(i => {
   const el = $(`rkG${i}`), media = el.querySelector('.rk-media');
   return { el, media, img: media.querySelector('img'), vid: media.querySelector('video'), lab: media.querySelector('.gs-rank') };
@@ -20537,50 +21352,111 @@ const GC = [0, 1].map(i => {
 function guessPool(f) { const s = f ? eng(f) : null; return s && s.order ? s.order.filter(id => isLoaded(f, id)) : []; }
 function guessReady(f) {
   const pool = guessPool(f);
-  if (pool.length < GS_MIN) return false;
+  if (pool.length < HL_MIN) return false;
   const rk = ranksOf(f);
   return new Set(pool.map(id => rk.get(id))).size >= 2;
 }
-function guessReset() { Object.assign(GS, { round: 0, right: 0, streak: 0, top: 0, pair: null, res: null, done: false, busy: false, end: null }); GS.used = new Set(); GS.tok++; }
-function openGuess(f) { GS.f = f; guessReset(); pushView('guess'); }
-function renderGuess() {
-  if (!GS.f || !D.fs.includes(GS.f)) { back(); return; }
-  if (GS.done) { showGuessEnd(); return; }
-  if (!GS.pair) guessNext(); else drawGuess();
+/** Ordner, mit denen es geht (Medien, die das Spiel schon geladen hat, werden übernommen). */
+function hlSources() { return D.fs.filter(f => !f.vf && f.r && (fromGame(f), guessReady(f))); }
+const hlFid = f => f.uid || `f${f.i}`;
+const hlK = e => `${e.f.i}:${e.id}`;
+const hlName = () => (GS.src && GS.src.mix ? 'Gemischt' : GS.src ? GS.src.f.n : '');
+/** Wert zum Vergleichen: Platz im Ordner, gemischt „Top X %“ (kleiner = höher). */
+function hlVal(e) {
+  const rk = ranksOf(e.f), r = rk ? rk.get(e.id) : null;
+  if (r == null) return null;
+  return GS.src.mix ? Math.max(1, Math.round((r / eng(e.f).order.length) * 100)) : r;
 }
-function guessPick() {
-  const f = GS.f, pool = guessPool(f), s = eng(f), rk = ranksOf(f), n = s && s.order ? s.order.length : 1;
-  const target = Math.max(0.03, 0.5 - (0.47 * GS.round) / (GS_ROUNDS - 1));   // Abstand der Plätze: anfangs groß, am Ende klein
+const hlLabel = e => (GS.src.mix ? `Top ${hlVal(e)} % · ${e.f.n}` : `Platz ${fmt(hlVal(e))}`);
+function hlSetup(src) {
+  Object.assign(GS, { src, a: null, b: null, streak: 0, res: null, done: false, busy: false, chance: true, pool: [], end: null, wrong: null });
+  GS.used = new Set();
+  GS.tok++;
+}
+function openGuess(f) {
+  let src = f ? { f, mix: false } : null;
+  if (!src) { const s = hlSources(); if (s.length === 1) src = { f: s[0], mix: false }; }
+  hlSetup(src);
+  pushView('guess');
+}
+function hlBegin(src) {
+  hlSetup(src);
+  const fs = src.mix ? hlSources() : [src.f];
+  for (const f of fs) for (const id of guessPool(f)) GS.pool.push({ f, id });
+  if (GS.pool.length < HL_MIN) { toast('Dafür sind gerade zu wenige Medien mit Platz geladen.', 3200); GS.src = null; hlMenu(); return; }
+  GS.a = GS.pool[Math.floor(Math.random() * GS.pool.length)];
+  GS.used.add(hlK(GS.a));
+  hlNext(false);
+}
+function renderGuess() {
+  if (GS.src && !GS.src.mix && !D.fs.includes(GS.src.f)) GS.src = null;
+  if (!GS.src) { hlMenu(); return; }
+  if (GS.done) { showGuessEnd(); return; }
+  if (!GS.a) { hlBegin(GS.src); return; }
+  if (!GS.b) hlNext(false); else drawGuess(false);
+}
+/** Auswahl: gemischt oder ein Ordner, mit Rekord. */
+function hlMenu() {
+  for (const c of GC) stopVid(c.vid);
+  $('rkGArena').hidden = true; $('rkGHint').hidden = true; $('rkGKeys').hidden = true;
+  const srcs = hlSources(), x = SYNC ? albumX() : null, hx = x && x.hl ? x.hl : { best: 0, bf: {} };
+  $('rkGSub').textContent = hx.best ? `Rekord: ${fmt(hx.best)} in Folge` : 'Kennst du dein Ranking?';
+  $('rkGBar').style.setProperty('--p', '0');
+  const list = mk('div', 'hl-list');
+  const opt = (title, sub, rec, fn) => {
+    const b = mk('button', 'hl-opt'), t = mk('span', 'hl-ot');
+    b.type = 'button';
+    t.append(mk('b', '', title), mk('small', '', sub));
+    b.append(t, mk('span', 'hl-rec', rec ? `🏆 ${fmt(rec)}` : ''));
+    b.addEventListener('click', fn);
+    return b;
+  };
+  if (srcs.length >= 2) list.append(opt('Gemischt', `Alle ${srcs.length} Rankings, als „Top X %“`, hx.bf[HL_MIX], () => hlBegin({ mix: true })));
+  for (const f of srcs) list.append(opt(f.n, `${plural(guessPool(f).length, 'Medium', 'Medien')} mit Platz`, hx.bf[hlFid(f)], () => hlBegin({ f, mix: false })));
+  const kids = [mk('div', 'hl-ico', '↕'),
+                mk('p', 'gs-line', 'Oben siehst du ein Medium mit seinem Platz. Steht das untere in deinem Ranking höher oder tiefer? Jede richtige Antwort verlängert die Serie, eine falsche beendet sie.')];
+  if (srcs.length) kids.push(list);
+  else kids.push(mk('p', 'gs-line', 'Dafür brauchst du ein Ranking mit mindestens 4 geladenen Medien auf verschiedenen Plätzen.'));
+  const box = $('rkGEnd');
+  box.replaceChildren(...kids);
+  box.classList.add('hl-menu');
+  box.hidden = false;
+}
+/** Nächstes unteres Medium: Abstand zum oberen wird mit der Serie kleiner. */
+function hlPick(a) {
+  const pool = GS.pool, va = hlVal(a), scale = GS.src.mix ? 100 : Math.max(2, eng(a.f).order.length);
+  const target = Math.max(0.03, 0.42 * Math.pow(0.88, GS.streak));
   let best = null, bd = Infinity;
-  for (let t = 0; t < 120; t++) {
-    const a = pool[Math.floor(Math.random() * pool.length)], b = pool[Math.floor(Math.random() * pool.length)];
-    if (a === b) continue;
-    const ra = rk.get(a), rb = rk.get(b);
-    if (ra == null || rb == null || ra === rb) continue;
-    const d = Math.abs(Math.abs(ra - rb) / n - target) + (GS.used.has(a) ? 0.25 : 0) + (GS.used.has(b) ? 0.25 : 0);
-    if (d < bd) { bd = d; best = [a, b]; }
+  for (let t = 0; t < 160; t++) {
+    const b = pool[Math.floor(Math.random() * pool.length)];
+    if (b.f === a.f && b.id === a.id) continue;
+    const vb = hlVal(b);
+    if (vb == null) continue;
+    const d = Math.abs(Math.abs(va - vb) / scale - target) + (vb === va ? 0.3 : 0) + (GS.used.has(hlK(b)) ? 0.35 : 0);
+    if (d < bd) { bd = d; best = b; }
   }
   return best;
 }
-function guessNext() {
-  const p = guessPick();
-  if (!p) { toast('Dafür sind gerade zu wenige verschiedene Plätze geladen.', 3200); back(); return; }
-  GS.pair = p; GS.res = null; GS.busy = false;
-  for (const id of p) GS.used.add(id);
-  drawGuess();
+function hlNext(rise) {
+  const b = hlPick(GS.a);
+  if (!b) { toast('Dafür sind gerade zu wenige verschiedene Plätze geladen.', 3200); finishGuess(); return; }
+  GS.b = b; GS.res = null; GS.busy = false;
+  GS.used.add(hlK(b));
+  drawGuess(rise);
 }
-function guessSub() {
-  $('rkGSub').textContent = `Runde ${Math.min(GS.round + (GS.res ? 0 : 1), GS_ROUNDS)} von ${GS_ROUNDS} · ${GS.right} richtig${GS.streak > 1 ? ` · 🔥 ${GS.streak} in Folge` : ''}`;
-  $('rkGBar').style.setProperty('--p', (GS.round / GS_ROUNDS).toFixed(3));
+function hlSub() {
+  const x = SYNC ? albumX() : null, best = x && x.hl ? x.hl.best : 0;
+  $('rkGSub').textContent = `${hlName()} · ${GS.streak ? `🔥 ${fmt(GS.streak)} in Folge` : 'noch keine richtig'}${best ? ` · Rekord ${fmt(best)}` : ''}`;
+  $('rkGBar').style.setProperty('--p', best ? Math.min(1, GS.streak / best).toFixed(3) : GS.streak ? '1' : '0');
 }
-function drawGuess() {
-  const f = GS.f;
+function drawGuess(rise) {
   $('rkGArena').hidden = false; $('rkGEnd').hidden = true; $('rkGHint').hidden = false; $('rkGKeys').hidden = false;
-  guessSub();
-  GS.pair.forEach((id, i) => {
-    const c = GC[i], it = itemOf(f, id), url = urlOf(f, id);
-    c.el.classList.remove('win', 'bad', 'in'); void c.el.offsetWidth; c.el.classList.add('in');
-    c.lab.hidden = true;
+  hlSub();
+  [GS.a, GS.b].forEach((e, i) => {
+    const c = GC[i], it = itemOf(e.f, e.id), url = urlOf(e.f, e.id);
+    c.el.classList.remove('win', 'bad', 'in', 'rise'); void c.el.offsetWidth; c.el.classList.add(i === 0 && rise ? 'rise' : 'in');
+    c.lab.textContent = i === 0 ? hlLabel(e) : '';
+    c.lab.hidden = i !== 0;
     if (!it || !url) return;
     if (it.v) {
       c.img.hidden = true; c.img.removeAttribute('src');
@@ -20593,77 +21469,115 @@ function drawGuess() {
       c.img.hidden = false; c.img.src = url;
     }
   });
+  $('hlBtns').hidden = !!GS.res;
   if (GS.res) revealGuess();
 }
 function revealGuess() {
-  const rk = ranksOf(GS.f), { i, win } = GS.res;
-  GS.pair.forEach((id, j) => {
-    const c = GC[j];
-    c.lab.textContent = `Platz ${fmt(rk.get(id))}`;
-    c.lab.hidden = false;
-    c.el.classList.toggle('win', j === win);
-    c.el.classList.toggle('bad', j === i && i !== win);
-  });
-  guessSub();
+  const c = GC[1], { ok } = GS.res;
+  c.lab.textContent = hlLabel(GS.b);
+  c.lab.hidden = false;
+  c.el.classList.toggle('win', ok);
+  c.el.classList.toggle('bad', !ok);
+  $('hlBtns').hidden = true;
+  hlSub();
 }
-function guessChoose(i) {
-  if (GS.busy || GS.done || !GS.pair || GS.res) return;
+/** 'up' = steht höher (besserer Platz), 'down' = tiefer. */
+function guessChoose(dir) {
+  if (GS.busy || GS.done || !GS.b || GS.res) return;
   GS.busy = true;
-  const rk = ranksOf(GS.f), [a, b] = GS.pair;
-  const win = rk.get(a) < rk.get(b) ? 0 : 1, ok = i === win;
-  GS.res = { i, win, ok };
-  if (ok) { GS.right++; GS.streak++; GS.top = Math.max(GS.top, GS.streak); vibe(14); }
-  else { GS.streak = 0; vibe([30, 40, 30]); }
-  GS.round++;
+  const va = hlVal(GS.a), vb = hlVal(GS.b);
+  const ok = vb === va || (dir === 'up' ? vb < va : vb > va);
+  GS.res = { dir, ok };
+  if (ok) { GS.streak++; vibe(14); } else vibe([30, 40, 30]);
   revealGuess();
   const tok = GS.tok;
   setTimeout(() => {
     if (tok !== GS.tok || topView() !== 'guess') return;
-    if (GS.round >= GS_ROUNDS) finishGuess(); else guessNext();
-  }, ok ? 950 : 1600);
+    if (ok) { GS.a = GS.b; GS.b = null; GS.res = null; hlNext(true); } else hlMiss();
+  }, ok ? 900 : 1500);
+}
+/** Daneben: einmal je Lauf eine zweite Chance für Münzen (ab 2 in Folge). */
+async function hlMiss() {
+  const g = GAME(), coins = g && g.coins ? g.coins() : 0, tok = GS.tok;
+  GS.wrong = { a: GS.a, b: GS.b };
+  if (GS.chance && GS.streak >= 2 && g && g.spendCoins && coins >= HL_CHANCE) {
+    const r = await dialog({
+      title: 'Zweite Chance?',
+      text: `Deine Serie steht bei ${fmt(GS.streak)}. Für ${HL_CHANCE} Münzen geht sie weiter, das gibt es einmal pro Lauf. Du hast ${fmt(coins)} Münzen.`,
+      buttons: [{ label: `Weiter für ${HL_CHANCE} Münzen`, kind: 'primary', act: 'go' }, { label: 'Beenden', act: null }],
+    });
+    if (tok !== GS.tok || topView() !== 'guess') return;
+    if (r && r.act === 'go' && g.spendCoins(HL_CHANCE)) { GS.chance = false; GS.b = null; GS.res = null; hlNext(false); return; }
+  }
+  finishGuess();
 }
 function finishGuess() {
-  GS.done = true;
-  const g = GAME(), today = g ? g.dayKey() : '';
-  let idx = 1, rec = false, best = GS.right;
+  GS.done = true; GS.busy = false;
+  const g = GAME(), today = g ? g.dayKey() : '', key = GS.src.mix ? HL_MIX : hlFid(GS.src.f);
+  let idx = 1, rec = false, recF = false, best = GS.streak, bestF = GS.streak;
   if (SYNC) {
     const x = albumX();
-    idx = (x.rg.day === today ? x.rg.plays : 0) + 1;
-    rec = GS.right > x.rg.best;
-    x.rg.day = today; x.rg.plays = idx;
-    if (rec) x.rg.best = GS.right;
-    best = x.rg.best;
+    idx = (x.hl.day === today ? x.hl.plays : 0) + 1;
+    rec = GS.streak > x.hl.best;
+    recF = GS.streak > (x.hl.bf[key] || 0);
+    x.hl.day = today; x.hl.plays = idx;
+    if (rec) x.hl.best = GS.streak;
+    if (recF) x.hl.bf[key] = GS.streak;
+    best = x.hl.best; bestF = x.hl.bf[key] || 0;
     SYNC.xSet(x);
   }
-  const want = GS.right + (GS.right === GS_ROUNDS ? GS_PERFECT : 0);
-  const coins = idx <= GS_FREE && want > 0 && g ? g.addCoins(want) : 0;
-  GS.end = { idx, rec, best, coins };
+  const want = Math.max(0, GS.streak - (HL_FROM - 1));
+  const coins = idx <= HL_FREE && want > 0 && g ? g.addCoins(want) : 0;
+  GS.end = { idx, rec, recF, best, bestF, coins };
   showGuessEnd();
 }
 function showGuessEnd() {
   for (const c of GC) stopVid(c.vid);
   $('rkGArena').hidden = true; $('rkGHint').hidden = true; $('rkGKeys').hidden = true;
-  $('rkGSub').textContent = `${GS.right} von ${GS_ROUNDS} richtig`;
-  $('rkGBar').style.setProperty('--p', '1');
-  const e = GS.end || { idx: 1, rec: false, best: GS.right, coins: 0 };
+  $('rkGSub').textContent = hlName();
+  const e = GS.end || { idx: 1, rec: false, recF: false, best: GS.streak, bestF: GS.streak, coins: 0 }, n = GS.streak;
   const box = $('rkGEnd');
-  const again = btn('pill primary', 'Nochmal', 'i-play'), out = btn('pill', 'Zurück zum Ordner');
-  again.addEventListener('click', () => { guessReset(); guessNext(); });
+  box.classList.remove('hl-menu');
+  const again = btn('pill primary', 'Nochmal', 'i-play'), pick = btn('pill', 'Anderes Ranking'), out = btn('pill', 'Fertig');
+  again.addEventListener('click', () => { hlBegin(GS.src); });
+  pick.addEventListener('click', () => { hlSetup(null); hlMenu(); });
   out.addEventListener('click', () => back());
   const row = mk('div', 'gs-btns');
-  row.append(again, out);
-  box.replaceChildren(
-    mk('div', 'gs-score', `${GS.right} / ${GS_ROUNDS}`),
-    mk('p', 'gs-line', GS.right === GS_ROUNDS ? 'Perfekt! Du kennst dein Ranking.' : GS.right >= 7 ? 'Stark!' : GS.right >= 4 ? 'Nicht schlecht.' : 'Da ist noch Luft nach oben.'),
-    mk('p', `gs-line${e.rec ? ' gold' : ''}`, e.rec ? '🏆 Neuer Rekord!' : `Rekord: ${e.best} von ${GS_ROUNDS}`),
-    ...(GS.top > 2 ? [mk('p', 'gs-line', `Längste Serie: ${GS.top} in Folge`)] : []),
-    mk('p', 'gs-line', e.coins ? `+${fmt(e.coins)} Münzen` : e.idx > GS_FREE ? `Heute keine Münzen mehr (${GS_FREE} Spiele gespielt).` : 'Diesmal keine Münzen.'),
-    row,
-  );
+  row.append(again, ...(hlSources().length > 1 ? [pick] : []), out);
+  const kids = [
+    mk('div', 'gs-score', fmt(n)),
+    mk('p', 'gs-line', n === 1 ? 'richtig in Folge' : 'richtig in Folge'),
+    mk('p', 'gs-line', n >= 25 ? 'Unglaublich! Du kennst dein Ranking auswendig.' : n >= 10 ? 'Stark!' : n >= 5 ? 'Nicht schlecht.' : 'Da geht noch mehr.'),
+    mk('p', `gs-line${e.rec || e.recF ? ' gold' : ''}`, e.rec ? '🏆 Neuer Rekord!' : e.recF && !GS.src.mix ? `🏆 Neuer Rekord für ${GS.src.f.n}` : e.recF ? '🏆 Neuer Rekord für Gemischt' : `Rekord: ${fmt(e.bestF)}${e.best > e.bestF ? ` hier, ${fmt(e.best)} insgesamt` : ''}`),
+    mk('p', 'gs-line', e.coins ? `+${fmt(e.coins)} Münzen` : e.idx > HL_FREE ? `Heute keine Münzen mehr (${HL_FREE} Läufe gespielt).` : `Münzen gibt es ab der ${HL_FROM}. richtigen in Folge.`),
+  ];
+  if (GS.wrong) {
+    const w = GS.wrong, wrap = mk('div', 'hl-fix'), r = mk('div', 'hl-fixrow');
+    wrap.append(mk('p', 'gs-line', 'Stimmt nicht mehr? Lass eins davon neu einsortieren:'));
+    for (const [x, lab] of [[w.a, 'Oberes'], [w.b, 'Unteres']]) {
+      const it = itemOf(x.f, x.id);
+      if (!it || !x.f.r) continue;
+      const b = mk('button', 'hl-fixb'), im = mk('img');
+      b.type = 'button'; im.alt = ''; im.draggable = false;
+      thumbKey(it.k).then(u => { if (u) im.src = u; }).catch(() => {});
+      b.append(im, mk('span', '', `${lab} · ${hlLabel(x)}`));
+      b.addEventListener('click', () => {
+        defer(x.f, x.id);
+        for (const o of r.querySelectorAll('button')) o.disabled = true;
+        b.classList.add('on');
+        b.lastElementChild.textContent = 'Wird neu einsortiert';
+        toast(`Im Ordner ${x.f.n} warten dafür ein paar Duelle.`, 3200);
+      });
+      r.append(b);
+    }
+    if (r.children.length) { wrap.append(r); kids.push(wrap); }
+  }
+  kids.push(row);
+  box.replaceChildren(...kids);
   box.hidden = false;
   setTimeout(() => { if (topView() === 'guess') try { again.focus({ preventScroll: true }); } catch (_) {} }, 60);
 }
-GC.forEach((c, i) => c.media.addEventListener('click', () => guessChoose(i)));
+$('hlBtns').addEventListener('click', e => { const b = e.target.closest('[data-hl]'); if (b) guessChoose(b.dataset.hl); });
 
 /* ═══════════ Abgleich mit anderen Geräten ═══════════
    Neue Rankings aus der Cloud kommen nur, solange das Ranking zu ist (sonst nach dem Neuladen). Schon geladene Medien
@@ -20694,6 +21608,8 @@ if (SYNC && SYNC.rankBind) SYNC.rankBind({ flush, reload: reloadFromSync, idle: 
 
 window.ShuffleRank = {
   open,
+  /** Für den Start: Ordner, mit denen „Höher oder tiefer“ geht. */
+  hlSources: () => hlSources().map(f => f.i),
   /** Für den Feed: Tags (uid, Name, Farbe), Tags je Datei als uids, Seltenheit je Datei. */
   fileTags() {
     const byId = new Map(D.tags.map(t => [t.i, t.uid])), ft = {}, rar = {};
@@ -20705,7 +21621,7 @@ window.ShuffleRank = {
   hold(keep) { if (keep) flush(); held = true; clearTimeout(saveT); dirty = false; },
   rarityOf,
   isOpen: () => isOpen,
-  _t: { D: () => D, eng, folderById, itemOf, ranksOf, eEstimate, estimateN, duelNow, VER: () => VER, flush, thumbUrl, GS: () => GS, rarities, loadedCount, openFolder, rt, libSync, VF, reloadFromSync, openViewer, SG: () => SG, FV, loadSuggestions,
+  _t: { D: () => D, eng, folderById, itemOf, ranksOf, eEstimate, estimateN, duelNow, VER: () => VER, flush, thumbUrl, GS: () => GS, hlBegin, hlSources, hlVal, rarities, loadedCount, openFolder, rt, libSync, VF, reloadFromSync, openViewer, SG: () => SG, FV, loadSuggestions,
        DU: () => DU, cards: () => CARDS.map(c => c.id), topView, openGuess, openDuel, startRanking, sugBack, NO: () => NO, DS },
 };
 })();
