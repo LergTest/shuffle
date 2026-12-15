@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="77">
+<meta name="shuffle-version" content="78">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -740,7 +740,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px rgba
   background-size: 320% 320%, 100% 100%;
   background-position: calc(50% + var(--gx, 0) * 40%) calc(50% + var(--gy, 0) * 32%), 0 0;
 }
-.fr-in canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fr-in canvas, .fr-in img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .frame.mid .fr-in { filter: brightness(.86) saturate(.92); }
 .frame.far .fr-in { filter: blur(1.8px) brightness(.7) saturate(.85); }
 html.less-glass .frame.far .fr-in { filter: brightness(.7) saturate(.85); }
@@ -2226,6 +2226,25 @@ body.fd-open { overflow: hidden; }
 .fd-side .fd-like.on .i { color: #ff4d6d; }
 .fd-info { position: absolute; left: 14px; right: 84px; bottom: calc(var(--sab) + 34px); z-index: 2; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); pointer-events: none; }
 .fd-info b { display: block; font-size: 15px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fd-card { pointer-events: auto; display: inline-block; margin: 0 6px 5px 0; padding: 3px 10px; border-radius: 999px; border: 0; background: rgba(0, 0, 0, .5);
+  color: #fff; font: 700 12px/1.35 var(--font); cursor: pointer; text-shadow: none; }
+.fd-card.r1 { color: #dde2e7; } .fd-card.r2 { color: #8fc8ff; } .fd-card.r3 { color: #cdb8ff; } .fd-card.r4 { color: #ffd98a; }
+/* Fund-Moment: Karte dreht sich um */
+.cflip { --c: rgba(255, 255, 255, .35); position: fixed; left: 50%; top: calc(var(--sat) + 76px); z-index: 85; display: grid; justify-items: center; gap: 6px; pointer-events: none; transform: translate(-50%, 0); perspective: 900px; }
+.cflip.r1 { --c: #b8c0c8; } .cflip.r2 { --c: #4dabf7; } .cflip.r3 { --c: #b197fc; } .cflip.r4 { --c: #ffcf6b; }
+.cf-k { padding: 3px 10px; border-radius: 999px; background: rgba(10, 10, 14, .78); color: #fff; font: 750 12px/1.3 var(--font); }
+.cf-in { position: relative; width: 88px; height: 124px; transform-style: preserve-3d; }
+.cf-face { position: absolute; inset: 0; border-radius: 11px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.cf-back { display: grid; place-items: center; color: rgba(255, 255, 255, .55); background: repeating-linear-gradient(45deg, #262631 0 6px, #1c1c25 6px 12px);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .18), 0 12px 30px rgba(0, 0, 0, .55); }
+.cf-back svg { width: 30px; height: 30px; }
+.cf-front { transform: rotateY(180deg); display: grid; grid-template-rows: 1fr auto; overflow: hidden; background: #15151b;
+  box-shadow: inset 0 0 0 2px var(--c), 0 0 24px color-mix(in srgb, var(--c) 50%, transparent), 0 12px 30px rgba(0, 0, 0, .55); }
+.cf-img { margin: 4px 4px 0; border-radius: 7px; background: #24242c center / cover no-repeat; }
+.cf-r { padding: 4px 0 6px; text-align: center; font: 800 10.5px/1.2 var(--font); letter-spacing: .05em; text-transform: uppercase; color: var(--c); }
+.cflip.r0 .cf-r { color: rgba(255, 255, 255, .65); }
+.cf-n { max-width: 170px; padding: 2px 9px; border-radius: 999px; background: rgba(10, 10, 14, .72); color: #fff; font: 600 11.5px/1.3 var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cflip.flat .cf-in { transform: rotateY(180deg); }
 .fd-info b small { margin-left: 6px; font-size: 13px; font-weight: 500; opacity: .75; font-variant-numeric: tabular-nums; }
 .fd-tags { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 8px; overflow: hidden; }
 .fd-tags.more { pointer-events: auto; cursor: pointer; }
@@ -2346,29 +2365,129 @@ body.rk-open #app { visibility: hidden; }
 .al-tab[aria-selected="true"] small { color: rgba(11, 11, 15, .6); }
 .al-page { margin: 8px 2px 10px; font-size: 13px; color: var(--fg-3); }
 .al-page:empty { display: none; }
-.al-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); gap: 10px; }
-.al-card {
-  position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0; border-radius: 16px; overflow: hidden; border: 0;
-  background: var(--rk-s1); color: var(--fg); text-align: left; cursor: pointer; box-shadow: inset 0 0 0 2px var(--c);
+.al-r { font-size: 11px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; color: var(--c); }
+.al-tab.gold { border-color: rgba(255, 207, 107, .7); color: #ffcf6b; }
+.al-tab.gold[aria-selected="true"] { background: #ffcf6b; color: #2c2006; }
+/* Sammelalbum als Buch: Doppelseite (PC) oder Seite (Handy), Seiten mit 3×3 Hüllen */
+.al-book { position: relative; margin: 12px 0 4px; padding: 0 26px; --hx: 50%; --hy: 50%; touch-action: pan-y; }
+.al-book[hidden] { display: none; }
+.al-spread { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.al-spread.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.al-spread.two::before {                              /* Buchrücken */
+  content: ""; position: absolute; left: 50%; top: 4px; bottom: 4px; width: 30px; transform: translateX(-50%); z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, .5) 42%, rgba(255, 255, 255, .07) 50%, rgba(0, 0, 0, .5) 58%, transparent);
 }
-.al-card.r0 { --c: rgba(255, 255, 255, .16); }
+.al-sheet { position: relative; min-width: 0; padding: 12px 12px 14px 20px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .03) 55%), rgba(16, 16, 22, .78);
+  border: 1px solid rgba(255, 255, 255, .09); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 22px 50px -26px rgba(0, 0, 0, .85); }
+.al-spread:not(.two) .al-sheet { border-radius: 18px; }
+.al-spread.two .al-sheet:first-child { border-radius: 18px 6px 6px 18px; padding: 12px 20px 14px 12px; }
+.al-spread.two .al-sheet:last-child { border-radius: 6px 18px 18px 6px; }
+.al-sheet::before {                                   /* Löcher für die Ringe */
+  content: ""; position: absolute; left: 6px; top: 22%; bottom: 22%; width: 8px; pointer-events: none;
+  background: radial-gradient(circle at 4px 50%, rgba(0, 0, 0, .65) 3px, rgba(255, 255, 255, .12) 3.6px, transparent 4.2px) 0 0 / 8px 33.33% repeat-y;
+}
+.al-spread.two .al-sheet:first-child::before { left: auto; right: 6px; }
+.al-sheet.gold { border-color: rgba(255, 207, 107, .6); box-shadow: 0 0 0 1px rgba(255, 207, 107, .3), 0 0 46px -8px rgba(255, 207, 107, .4), 0 22px 50px -26px rgba(0, 0, 0, .85);
+  background: linear-gradient(160deg, rgba(255, 207, 107, .14), rgba(255, 255, 255, .03) 55%), rgba(18, 16, 12, .8); }
+.al-sheet.blank { display: grid; place-items: center; min-height: 200px; opacity: .55; }
+.al-end { margin: 0; font-size: 13px; color: var(--fg-3); }
+.al-sh-head { display: flex; align-items: baseline; gap: 8px; min-width: 0; margin: 0 2px 10px; }
+.al-sh-head b { font-size: 14px; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.al-sh-head small { flex: none; font-size: 12px; color: var(--fg-3); }
+.al-ribbon { flex: none; margin-left: auto; padding: 3px 10px; border-radius: 999px; background: linear-gradient(90deg, #ffcf6b, #ffe9b3); color: #33250a; font: 800 11.5px/1.3 var(--font); }
+.al-pockets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.al-pocket { position: relative; aspect-ratio: 5 / 7; min-width: 0; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, .035);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07), inset 0 10px 18px rgba(0, 0, 0, .28); }
+.al-pocket::after {                                   /* Folie der Hülle */
+  content: ""; position: absolute; inset: 0; z-index: 3; border-radius: 12px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .13), transparent 34%, transparent 72%, rgba(255, 255, 255, .05));
+}
+.al-pocket.none { background: rgba(255, 255, 255, .015); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04); }
+.al-nav { position: absolute; top: 50%; z-index: 2; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; border: 1px solid var(--rk-line);
+  background: rgba(20, 20, 27, .8); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.al-nav svg { width: 18px; height: 18px; }
+.al-nav.prev { left: -8px; }
+.al-nav.next { right: -8px; }
+.al-nav.next svg { transform: scaleX(-1); }
+.al-nav:disabled { opacity: .25; cursor: default; }
+@media (max-width: 859px) {
+  .al-book { padding: 0 0 52px; }
+  .al-nav { top: auto; bottom: 0; margin: 0; }
+  .al-nav.prev { left: calc(50% - 64px); }
+  .al-nav.next { right: calc(50% - 64px); }
+  .al-sheet { padding: 10px 10px 12px 18px; }
+  .al-pockets { gap: 7px; }
+}
+.al-page { text-align: center; }
+/* Karte in der Hülle */
+.al-card {
+  --c: rgba(255, 255, 255, .22);
+  position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0; padding: 0; border: 0; border-radius: 9px; overflow: hidden;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--c) 26%, #1a1a21), #111117 62%); color: var(--fg); text-align: left; cursor: pointer;
+  box-shadow: inset 0 0 0 2px var(--c), 0 4px 10px rgba(0, 0, 0, .35); transition: transform .18s var(--ease), box-shadow .18s;
+}
+@media (hover: hover) { .al-card:not(.off):hover { transform: translateY(-2px) scale(1.03); } }
 .al-card.r1 { --c: var(--r1); }
 .al-card.r2 { --c: var(--r2); }
 .al-card.r3 { --c: var(--r3); }
-.al-card.r4 { --c: var(--r4); box-shadow: inset 0 0 0 2px var(--r4), 0 0 18px rgba(255, 207, 107, .35); }
-.al-th { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 4; margin: 3px 3px 0; border-radius: 12px 12px 8px 8px; overflow: hidden; background: var(--rk-s3); color: var(--fg-3); }
-.al-th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .18s ease; }
+.al-card.r4 { --c: var(--r4); box-shadow: inset 0 0 0 2px var(--r4), 0 0 16px rgba(255, 207, 107, .4), 0 4px 10px rgba(0, 0, 0, .35); }
+.al-card.lv4 { box-shadow: inset 0 0 0 2px var(--c), inset 0 0 0 4px rgba(255, 255, 255, .2), 0 4px 10px rgba(0, 0, 0, .35); }
+.al-card.lv5 { box-shadow: inset 0 0 0 2px var(--c), inset 0 0 0 4px rgba(255, 207, 107, .6), 0 0 14px rgba(255, 207, 107, .3), 0 4px 10px rgba(0, 0, 0, .35); }
+.al-th { position: relative; flex: 1; min-height: 0; margin: 5px 5px 0; border-radius: 6px; overflow: hidden; display: grid; place-items: center; background: var(--rk-s3); color: var(--fg-3); }
+.al-th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .18s ease, filter .3s ease; }
 .al-th img.ok { opacity: 1; }
-.al-th svg { width: 22px; height: 22px; }
-.al-q { position: absolute; right: 7px; top: 5px; z-index: 1; font: 800 16px/1 var(--font); color: #fff; text-shadow: 0 1px 4px #000; }
-.al-cap { display: grid; gap: 1px; padding: 6px 8px 8px; min-width: 0; }
-.al-r { font-size: 11px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; color: var(--c); }
-.al-card.r0 .al-r { color: var(--fg-3); }
-.al-n { font-size: 12px; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.al-x { position: absolute; left: 7px; top: 7px; z-index: 1; padding: 2px 7px; border-radius: 999px; background: rgba(0, 0, 0, .68); font: 650 12px/1.3 var(--font); font-variant-numeric: tabular-nums; }
-.al-card.off { box-shadow: inset 0 0 0 1px var(--rk-line); opacity: .5; }
-.al-card.off .al-th { background: repeating-linear-gradient(45deg, var(--rk-s2) 0 8px, var(--rk-s1) 8px 16px); }
-.al-card.off .al-r { color: var(--fg-3); }
+.al-th svg { width: 20px; height: 20px; }
+.al-q { position: absolute; right: 6px; bottom: 4px; z-index: 2; font: 800 15px/1 var(--font); color: #fff; text-shadow: 0 1px 4px #000; }
+.al-no { position: absolute; left: 9px; top: 8px; z-index: 4; font: 800 10.5px/1 var(--font); color: #fff; text-shadow: 0 1px 3px #000, 0 0 2px #000; font-variant-numeric: tabular-nums; }
+.al-gem { position: absolute; right: 10px; top: 10px; z-index: 4; width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg);
+  background: var(--c); box-shadow: 0 0 7px var(--c), inset 0 0 0 1px rgba(255, 255, 255, .55); }
+.al-card.r0 .al-gem { background: rgba(255, 255, 255, .35); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); }
+.al-cap { display: grid; gap: 0; min-width: 0; padding: 4px 7px 6px; }
+.al-n { font-size: 11px; line-height: 1.3; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.al-st { font-size: 10px; line-height: 1.2; letter-spacing: 1px; color: #ffcf6b; }
+.al-x { position: absolute; right: 6px; bottom: 28px; z-index: 4; padding: 1px 6px; border-radius: 999px; background: rgba(0, 0, 0, .72); font: 700 10.5px/1.35 var(--font); font-variant-numeric: tabular-nums; }
+.al-card.off { background: transparent; box-shadow: none; outline: 1.5px dashed rgba(255, 255, 255, .14); outline-offset: -1.5px; cursor: pointer; }
+.al-card.off .al-th { background: transparent; opacity: .45; }
+.al-card.off .al-n { color: var(--fg-3); }
+.al-card.off .al-no { color: var(--fg-3); text-shadow: none; }
+/* Holo ab selten: Regenbogen-Glanz, der Maus bzw. Neigung folgt */
+.al-card.holo .al-th::after, .al-big-card.holo .al-big-media::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: color-dodge; opacity: .34;
+  background: linear-gradient(115deg, transparent 18%, rgba(255, 0, 128, .55) 30%, rgba(255, 210, 0, .5) 38%, rgba(0, 255, 170, .5) 46%, rgba(0, 140, 255, .5) 54%, rgba(190, 0, 255, .45) 62%, transparent 76%);
+  background-size: 280% 280%; background-position: var(--hx, 50%) var(--hy, 50%);
+}
+.al-card.r4.holo .al-th::after, .al-big-card.r4.holo .al-big-media::after { opacity: .48; }
+.al-big-card.holo .al-big-media::after { opacity: .16; }
+/* Staub: lange nicht gesehen */
+.al-card.dust1 .al-th img { filter: grayscale(.45) sepia(.18) brightness(.82); }
+.al-card.dust2 .al-th img { filter: grayscale(.85) sepia(.28) brightness(.66); }
+.al-card.dust1 .al-th::before, .al-card.dust2 .al-th::before, .al-big-card.dust1 .al-big-media::before, .al-big-card.dust2 .al-big-media::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(rgba(225, 214, 190, .6) .7px, transparent 1.1px), radial-gradient(rgba(225, 214, 190, .45) .6px, transparent 1px);
+  background-size: 7px 7px, 11px 11px; background-position: 0 0, 3px 5px;
+}
+.al-card.dust2 .al-th::before, .al-big-card.dust2 .al-big-media::before { opacity: .95; }
+.al-big-card.dust2 .al-big-media img, .al-big-card.dust2 .al-big-media video { filter: grayscale(.5) sepia(.2); }
+/* Große Karte: Kopf, Knöpfe, Rückseite */
+.al-big-top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.al-big-stars { color: #ffcf6b; font-size: 14px; letter-spacing: 2px; }
+.al-big-no { margin-left: auto; font-size: 12px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.al-big-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.al-big-acts .pill { height: 36px; padding: 0 13px; font-size: 13px; }
+.al-big-acts .pill svg { width: 16px; height: 16px; }
+.al-big-acts .pill[hidden] { display: none; }
+.al-big-media[hidden], .al-big-cap[hidden], .al-big-back[hidden] { display: none; }
+.al-big-back { display: grid; gap: 10px; padding: 18px; }
+.al-bk-head { display: flex; align-items: center; gap: 10px; }
+.al-bk-head b { font-size: 19px; font-weight: 800; }
+.al-bk-bar { height: 8px; border-radius: 99px; overflow: hidden; background: rgba(255, 255, 255, .1); }
+.al-bk-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--c), #ffcf6b); }
+.al-bk-list { display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; margin: 2px 0; font-size: 14px; }
+.al-bk-list dt { color: var(--fg-3); }
+.al-bk-list dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.al-bk-fine { margin: 0; font-size: 11.5px; color: var(--fg-3); }
+.al-big-back .pill { width: 100%; height: 44px; }
 /* Große Karte im Album */
 .al-big { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; padding: calc(var(--sat, 0px) + 14px) 14px calc(var(--sab, 0px) + 14px);
   background: rgba(0, 0, 0, .62); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); animation: rk-fade .16s ease; }
@@ -4100,10 +4219,14 @@ body.rk-open #app { visibility: hidden; }
     <div class="rk-scroll" id="rkAScroll">
       <div class="al-sum" id="rkASum"></div>
       <div class="al-acts" id="rkAActs"></div>
-      <div class="al-tabs" id="rkATabs" role="tablist" aria-label="Albumseiten"></div>
+      <div class="al-tabs" id="rkATabs" role="tablist" aria-label="Kapitel"></div>
+      <div class="al-book" id="rkABook">
+        <button type="button" class="al-nav prev" id="rkAPrev" aria-label="Zurückblättern" title="Zurückblättern (←)"><svg class="i"><use href="#i-back"/></svg></button>
+        <div class="al-spread" id="rkASpread"></div>
+        <button type="button" class="al-nav next" id="rkANext" aria-label="Weiterblättern" title="Weiterblättern (→)"><svg class="i"><use href="#i-back"/></svg></button>
+      </div>
       <p class="al-page" id="rkAPage"></p>
-      <div class="al-grid" id="rkAGrid"></div>
-      <p class="rk-fine">Karten bekommst du, wenn ein Medium im Spiel oder im Überleben ganz durchläuft. Wie selten eine Karte ist, hängt von deinen fertigen Rankings ab (ab 10 Medien): Top 5 % legendär, Top 20 % episch, Top 50 % selten, sonst normal. Steht ein Medium in mehreren Rankings, zählt die beste Platzierung. Ohne fertiges Ranking bleibt die Karte ein Fragezeichen, bis du sie rankst. Abgewertet wird nie.</p>
+      <p class="rk-fine">Karten bekommst du, wenn ein Medium im Spiel, im Überleben oder im Tagesrätsel ganz durchläuft. Jedes Kapitel ist ein Ranking-Ordner. Wie selten eine Karte ist, hängt von deinen fertigen Rankings ab (ab 10 Medien): Top 5 % legendär, Top 20 % episch, Top 50 % selten, sonst normal. Punkte bekommt eine Karte überall, wo ihr Medium vorkommt: ganz geschafft 10, ❤ im Feed 6, Duell gewonnen 3, richtig bei Höher oder tiefer 3, eingeschmolzene Doppelte 40. Ab 60, 160, 320 und 600 Punkten steigt sie eine Stufe. Wer 14 Tage nicht vorkommt, setzt Staub an; holst du sie zurück, gibt es 20 Punkte. Ein Kapitel ist gemeistert, wenn es fertig gerankt ist und alle Karten darin mindestens Stufe 3 haben.</p>
     </div>
   </section>
 
@@ -4137,11 +4260,17 @@ body.rk-open #app { visibility: hidden; }
           <button type="button" class="ib sm al-big-fs" id="rkAlBigFs" aria-label="Vollbild" title="Vollbild"><svg class="i"><use href="#i-expand"/></svg></button>
         </div>
         <div class="al-big-cap">
-          <span class="al-r" id="rkAlBigR"></span>
+          <span class="al-big-top"><span class="al-r" id="rkAlBigR"></span><span class="al-big-stars" id="rkAlBigStars"></span><span class="al-big-no" id="rkAlBigNo"></span></span>
           <b class="al-big-n" id="rkAlBigN"></b>
           <p class="al-big-info" id="rkAlBigInfo"></p>
+          <div class="al-big-acts">
+            <button type="button" class="pill sm" id="rkAlBigFlip"><svg class="i"><use href="#i-shuffle"/></svg>Umdrehen</button>
+            <button type="button" class="pill sm" id="rkAlBigRk"><svg class="i"><use href="#i-trophy"/></svg>Im Ranking</button>
+            <button type="button" class="pill sm" id="rkAlBigFd"><svg class="i"><use href="#i-play"/></svg>Im Feed</button>
+          </div>
           <label class="al-big-num"><span>Deine Zahl</span><input id="rkAlBigNum" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="13" placeholder="–" aria-describedby="rkAlBigNumH"><small id="rkAlBigNumH">Nur für dich, zählt nirgends</small></label>
         </div>
+        <div class="al-big-back" id="rkAlBigBack" hidden></div>
       </div>
     </div>
   </div>
@@ -4497,6 +4626,15 @@ function xObj(raw) {
     if (!Array.isArray(e)) continue;
     rh[k] = [Math.min(10, Math.max(0, xInt(e[0]))), e[1] ? 1 : 0, e[2] ? 1 : 0, typeof e[3] === 'string' ? e[3].replace(/[^ospm]/g, '').slice(0, 10) : ''];
   }
+  // Sammelkarten: [Punkte, im Spiel, im Überleben, im Tagesrätsel, ❤ im Feed, Duelle gewonnen, Höher oder tiefer, zuletzt gesehen, eingeschmolzen]
+  const ck0 = o.ck && typeof o.ck === 'object' ? o.ck : {}, ck = {};
+  for (const k of Object.keys(ck0).sort()) {
+    const e = ck0[k];
+    if (!k.includes('|') || k.length > 300 || !Array.isArray(e)) continue;
+    ck[k] = [xInt(e[0]), xInt(e[1]), xInt(e[2]), xInt(e[3]), xInt(e[4]), xInt(e[5]), xInt(e[6]), xDay(e[7]), xInt(e[8])];
+  }
+  const alm0 = o.alm && typeof o.alm === 'object' ? o.alm : {}, alm = {};      // gemeisterte Kapitel: {id: Tag}
+  for (const k of Object.keys(alm0).sort()) if (/^[\w:-]{1,90}$/.test(k) && xDay(alm0[k])) alm[k] = xDay(alm0[k]);
   // Sammelalbum: eigene Zahl je Karte [ganze Zahl oder null = gelöscht, Zeitpunkt]
   const az0 = o.alz && typeof o.alz === 'object' ? o.alz : {}, alz = {};
   for (const k of Object.keys(az0).sort()) {
@@ -4514,6 +4652,7 @@ function xObj(raw) {
     fd: { w: fw, it: fi },
     rz: { h: rh },
     alz,
+    ck, cks: xDay(o.cks), alm,
     hl: { best: xInt(hl0.best), bf: hbf, day: xDay(hl0.day), plays: xInt(hl0.plays) },
   };
 }
@@ -4524,6 +4663,25 @@ function readX() {
   return xMemo[1];
 }
 const rzW = e => e[1] * 1000 + e[0] * 20 + e[3].replace(/m/g, '').length;
+/** Karten-Lebenslauf: Zähler wachsen nur, also je Feld das Höhere; „zuletzt gesehen“ das Spätere. */
+function ckM(p, q) { const out = { ...p }; for (const [k, e] of Object.entries(q)) { const m = out[k]; out[k] = m ? e.map((v, i) => (i === 7 ? (m[7] > v ? m[7] : v) : Math.max(m[i], v))) : e; } return out; }
+function almM(p, q) { const out = { ...p }; for (const [k, d] of Object.entries(q)) if (!out[k] || d < out[k]) out[k] = d; return out; }
+/* ── Sammelkarten (für Spiel und Ranking): Stufe aus Punkten, Staub aus „zuletzt gesehen“ ── */
+const CK_LV = [0, 60, 160, 320, 600];          // Punkte ab Stufe 1 … 5
+const CARD = {
+  LV: CK_LV,
+  lv: xp => { let l = 1; for (let i = 1; i < CK_LV.length; i++) if (xp >= CK_LV[i]) l = i + 1; return l; },
+  next: xp => { const t = CK_LV.find(v => v > xp); return t == null ? null : t; },
+  /** Punkte; ohne Eintrag aus „ganz gesehen“ geschätzt (10 je Mal). */
+  xp: (x, k) => { const e = x.ck && x.ck[k], c = x.al && x.al[k]; return e ? e[0] : c ? c[2] * 10 : 0; },
+  days(x, k, today) {                            // seit dem letzten Vorkommen (oder Fund; frühestens seit Start der Zählung)
+    const e = x.ck && x.ck[k], c = x.al && x.al[k];
+    const last = [e && e[7], c && c[1], x.cks].filter(Boolean).sort().pop() || today;
+    return Math.max(0, Math.round((Date.parse(`${today}T12:00:00`) - Date.parse(`${last}T12:00:00`)) / 864e5));
+  },
+  /** 0 frisch, 1 staubig (ab 14 Tagen nicht gesehen), 2 sehr staubig (ab 30). */
+  dust(x, k, today) { const d = CARD.days(x, k, today); return d >= 30 ? 2 : d >= 14 ? 1 : 0; },
+};
 function rzM(p, q) { const out = { ...p }; for (const [k, e] of Object.entries(q)) if (!out[k] || rzW(e) > rzW(out[k])) out[k] = e; return out; }
 function hlM(p, q) { const out = { ...p }; for (const [k, n] of Object.entries(q)) out[k] = Math.max(out[k] || 0, n); return out; }
 function xMerge(at, bt) {
@@ -4546,6 +4704,7 @@ function xMerge(at, bt) {
     fd: { w: newer(a.fd.w, b.fd.w), it: newer(a.fd.it, b.fd.it) },      // Feed: je Eintrag der neuere
     rz: { h: rzM(a.rz.h, b.rz.h) },                                    // Tagesrätsel: je Tag der weitere Stand
     alz: newer(a.alz, b.alz),                                          // eigene Zahlen im Album: je Karte die neuere
+    ck: ckM(a.ck, b.ck), cks: a.cks && b.cks ? (a.cks < b.cks ? a.cks : b.cks) : a.cks || b.cks, alm: almM(a.alm, b.alm),
     hl: { best: Math.max(a.hl.best, b.hl.best), bf: hlM(a.hl.bf, b.hl.bf), day: later(a.hl, b.hl), plays: today(a.hl, b.hl, 'plays') },
   }));
 }
@@ -5130,6 +5289,7 @@ return {
   dropPending() { del(K.pend); del(K.note); },
   /** Album, Überleben, Rang-Raten: lesen (immer frisch) und speichern (wird dann hochgeladen). */
   xGet: () => JSON.parse(readX()),
+  card: CARD,
   xSet(o) { put(XKEY, rkJ(xObj(o))); },
   xOn(f) { xHooks.push(f); },
   /** Preset-Listen: alle (immer frisch), Änderung von außen melden, eigenen Eintrag setzen. */
@@ -5773,7 +5933,7 @@ function finishCurrent(how) {
   const key = cur.item.key;
   const back = list => list.splice(Math.floor(Math.random() * (list.length + 1)), 0, cur.item.id);
   recordDay(cur, how, secs);
-  if (how === 'done') { const g = albumGot(cur.item); if (g && g.msg) toast(g.msg, 2800); }
+  if (how === 'done') { const g = albumGot(cur.item, 'g'); if (g && (g.neu || g.msg)) cardFlip(cur.item, g); }
   if (cur.run === 'fav') {
     if (how === 'done') { favRun.done.add(key); favRun.skipped.delete(key); }
     else if (how !== 'done' && how !== 'excluded' && how !== 'abandon' && !favRun.done.has(key)) favRun.skipped.add(key);
@@ -14389,9 +14549,9 @@ function deckScene(sc) {
   const keys = shuffled((sc.keys || []).slice()).slice(0, 40);
   if (!keys.length) return;
   const order = shuffled(frames.slice());
-  let filled = 0, shown = false;
-  const show = () => { if (gen === sceneGen && !shown) { shown = true; arrangeDeck(0); } };
-  const t = setTimeout(show, 1400);                    // spätestens dann zeigen, was schon da ist
+  let filled = 0, shown = false, late = false;
+  const show = force => { if (gen !== sceneGen || shown || (!force && filled < Math.min(FRAME_MIN, keys.length))) return; shown = true; arrangeDeck(0); };
+  const t = setTimeout(() => { late = true; show(false); }, 1400);   // nach kurzer Zeit zeigen, sobald genug Bilder da sind
   (async () => {
     for (const k of keys) {
       if (filled >= FRAME_N || gen !== sceneGen) break;
@@ -14406,9 +14566,10 @@ function deckScene(sc) {
       setShape(f, im.naturalWidth / Math.max(1, im.naturalHeight));
       f._in.replaceChildren(im);
       f._item = { name: k.slice(0, Math.max(0, k.lastIndexOf('|'))) || k, key: k };
+      if (late) show(false);
     }
     clearTimeout(t);
-    show();
+    show(true);
   })();
 }
 
@@ -15892,8 +16053,9 @@ function syncGate(opts) {
    Rekord: höchste Stufe, bei gleicher Stufe die größere Summe der geschafften Zahlen. */
 const RAR_NAME = ['?', 'normal', 'selten', 'episch', 'legendär'];
 /** Karte gutschreiben. Ergebnis: { msg } für einen Hinweis bei seltenen neuen oder aufgewerteten Karten. */
-function albumGot(item) {
+function albumGot(item, src) {
   if (!item || !item.key) return null;
+  cardBump(item.key, src || 'g', 10);
   let r = 0;
   try { r = window.ShuffleRank && window.ShuffleRank.rarityOf ? window.ShuffleRank.rarityOf(item.key) : 0; } catch (_) { r = 0; }
   const x = ShuffleSync.xGet(), c = x.al[item.key];
@@ -15907,6 +16069,100 @@ function albumGot(item) {
   }
   ShuffleSync.xSet(x);
   return { msg, r, neu: !c };
+}
+/* ── Sammelkarten: Punkte und Lebenslauf aus allen Spielarten. Gesammelt und alle paar Sekunden gespeichert.
+   Felder: g Spiel, s Überleben, r Tagesrätsel, f ❤ im Feed, d Duell gewonnen, h Höher oder tiefer. Jedes Vorkommen setzt
+   „zuletzt gesehen“; war die Karte staubig (14 Tage nicht gesehen), gibt es einen Bonus. ── */
+const CK_F = { g: 1, s: 2, r: 3, f: 4, d: 5, h: 6 };
+const CK_DUST_BONUS = 20, CK_FUSE = 40;
+const ckPend = new Map(), ckLiked = new Set();
+let ckT = 0;
+function cardBump(k, field, xp) {
+  if (!k) return;
+  let p = ckPend.get(k);
+  if (!p) { p = { xp: 0, n: {} }; ckPend.set(k, p); }
+  p.xp += xp || 0;
+  if (field && CK_F[field]) p.n[field] = (p.n[field] || 0) + 1;
+  clearTimeout(ckT);
+  ckT = setTimeout(cardFlush, 1200);
+}
+const keyShort = k => shortName(k.slice(0, Math.max(0, k.lastIndexOf('|'))) || k);
+function cardFlush() {
+  clearTimeout(ckT);
+  if (!ckPend.size) return;
+  const x = ShuffleSync.xGet(), C = ShuffleSync.card, today = dayKey(), notes = [];
+  if (!x.cks) x.cks = today;
+  for (const [k, p] of ckPend) {
+    const c = x.al[k], dusty = !!c && C.dust(x, k, today) > 0;
+    let e = x.ck[k];
+    if (!e) e = x.ck[k] = [C.xp(x, k), 0, 0, 0, 0, 0, 0, '', 0];
+    const lv0 = C.lv(e[0]);
+    e[0] += p.xp + (dusty ? CK_DUST_BONUS : 0);
+    for (const [f, n] of Object.entries(p.n)) e[CK_F[f]] += n;
+    e[7] = today;
+    if (!c) continue;
+    if (dusty) notes.push(`✨ Entstaubt: ${keyShort(k)} (+${CK_DUST_BONUS} Punkte)`);
+    const lv1 = C.lv(e[0]);
+    if (lv1 > lv0) notes.push(`⭐ ${keyShort(k)} ist jetzt Stufe ${lv1}`);
+  }
+  ckPend.clear();
+  ShuffleSync.xSet(x);
+  if (notes.length) cardNote(notes);
+}
+function cardNote(lines) {
+  const msg = lines.length > 2 ? `${lines[0]}\n… und ${lines.length - 1} weitere` : lines.join('\n');
+  if (rkOpen() && window.ShuffleRank && window.ShuffleRank.note) window.ShuffleRank.note(msg);
+  else if (SV.open) svFlash(msg, 2400);
+  else toast(msg, 3400);
+}
+/** Doppelte einschmelzen: je Doppelte 40 Punkte (die Doppelte ist danach weg, wie beim Eintauschen). */
+function cardFuse(k, n) {
+  cardFlush();
+  const x = ShuffleSync.xGet(), c = x.al[k], C = ShuffleSync.card;
+  if (!c) return null;
+  n = Math.min(Math.max(0, n | 0), Math.max(0, c[2] - 1 - c[3]));
+  if (!n) return null;
+  if (!x.cks) x.cks = dayKey();
+  const e = x.ck[k] || (x.ck[k] = [C.xp(x, k), 0, 0, 0, 0, 0, 0, '', 0]), lv0 = C.lv(e[0]);
+  c[3] += n;
+  e[0] += CK_FUSE * n;
+  e[8] += n;
+  ShuffleSync.xSet(x);
+  return { n, lv0, lv1: C.lv(e[0]), xp: e[0] };
+}
+window.addEventListener('pagehide', cardFlush);
+document.addEventListener('visibilitychange', () => { if (document.hidden) cardFlush(); });
+/* ── Fund-Moment: eine Karte dreht sich kurz um (in der Farbe ihrer Seltenheit) ── */
+const CF = { q: [], busy: false };
+const rarLabel = r => (r ? RAR_NAME[r][0].toUpperCase() + RAR_NAME[r].slice(1) : '?');
+function cardFlip(item, g) {
+  if (!item || !g) return;
+  if (CF.q.length > 3) CF.q.shift();
+  CF.q.push({ item, g });
+  if (!CF.busy) cardFlipNext();
+}
+async function cardFlipNext() {
+  const o = CF.q.shift();
+  if (!o) { CF.busy = false; return; }
+  CF.busy = true;
+  let url = '';
+  try { const c = await thumbFor(o.item); url = c.toDataURL('image/jpeg', 0.8); } catch (_) { url = ''; }
+  const el = mk('div', `cflip r${o.g.r || 0}`), inner = mk('div', 'cf-in'), back = mk('div', 'cf-face cf-back'), front = mk('div', 'cf-face cf-front'), im = mk('span', 'cf-img');
+  el.setAttribute('aria-hidden', 'true');
+  back.append(useIcon('i-shuffle'));
+  if (url) im.style.backgroundImage = `url("${url}")`;
+  front.append(im, mk('b', 'cf-r', rarLabel(o.g.r)));
+  inner.append(back, front);
+  el.append(mk('small', 'cf-k', o.g.neu ? 'Neue Karte' : 'Karte aufgewertet'), inner, mk('span', 'cf-n', shortName(o.item.name)));
+  document.body.append(el);
+  const done = () => { el.remove(); setTimeout(cardFlipNext, 150); };
+  if (REDUCED || !el.animate) { el.classList.add('flat'); setTimeout(done, 1900); return; }
+  el.animate([{ opacity: 0, transform: 'translate(-50%, -16px) scale(.8)' }, { opacity: 1, transform: 'translate(-50%, 0) scale(1)' }], { duration: 320, easing: 'cubic-bezier(.2, .9, .25, 1.2)', fill: 'forwards' });
+  inner.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(180deg)' }], { duration: 640, delay: 300, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
+  setTimeout(() => {
+    const a = el.animate([{ opacity: 1, transform: 'translate(-50%, 0) scale(1)' }, { opacity: 0, transform: 'translate(-50%, -10px) scale(.92)' }], { duration: 300, easing: 'ease-in', fill: 'forwards' });
+    a.onfinish = done;
+  }, 2200);
 }
 /* Für den Ranking-Teil (Album, Rang-Raten): Münzen, Spieltag, geladene Dateien. */
 if (ShuffleSync.plOn) ShuffleSync.plOn(() => {    // neue Listen vom PC: Auswahl gleich anpassen
@@ -16492,6 +16748,11 @@ window.ShuffleGame = {
   addCoins: n => addCoins(n, { quiet: true }),
   spendCoins: n => spendCoins(n),
   coins: () => meta.coins,
+  /** Sammelkarten: Punkte (Feld g/s/r/f/d/h), Doppelte einschmelzen, Feed ab einem Medium. */
+  cardBump: (k, field, xp) => cardBump(k, field, xp),
+  cardFuse: (k, n) => cardFuse(k, n),
+  cardFlush: () => cardFlush(),
+  feedFrom: k => fdOpen(k),
   /** Bilder im Hintergrund im Ranking: deckScene({ host, keys, thumb, band, touch }) oder deckScene(null). */
   deckScene: sc => deckScene(sc),
   /** Lautstärke (0 … 1, Reglerstellung wie im Spiel); setVolume(v, commit). */
@@ -16854,6 +17115,18 @@ function fdInfo(s) {
   const name = mk('b', '', fdName(it.f.name));
   if (s.e.items.length > 1) name.append(mk('small', '', `${s.idx + 1} von ${s.e.items.length}`));
   if (s.e.neu) head.unshift(mk('span', 'fd-new', 'Heute gefunden'));
+  {                                                // Sammelkarte: Seltenheit und Stufe, Tipp öffnet die Karte im Album
+    let x = null;
+    try { x = ShuffleSync.xGet(); } catch (_) { x = null; }
+    const c = x && x.al[it.k];
+    if (c && window.ShuffleRank && window.ShuffleRank.openCard) {
+      const lv = ShuffleSync.card.lv(ShuffleSync.card.xp(x, it.k)), b = mk('button', `fd-card r${c[0]}`, `🃏 ${c[0] ? rarLabel(c[0]) : 'Karte'} · ${'★'.repeat(lv)}`);
+      b.type = 'button';
+      b.title = 'Karte im Sammelalbum ansehen';
+      b.addEventListener('click', ev => { ev.stopPropagation(); fdClose(); setTimeout(() => window.ShuffleRank.openCard(it.k), 60); });
+      head.push(b);
+    }
+  }
   info.replaceChildren(...head, name, tags);
   const lk = s.el.querySelector('.fd-like');
   lk.classList.toggle('on', FD.like[it.k] === 1);
@@ -17177,6 +17450,7 @@ function fdActivate(n) {
   const s = FD.slides.get(n);
   if (!s) return;
   s.t0 = performance.now(); s.watch = 0; s.playAt = 0;
+  if (!s.e.lock && s.e.kind !== 'x') { const it0 = fdCurItem(s); if (it0) cardBump(it0.k); }   // Karte „gesehen“ (Staub weg)
   const now = Date.now();
   for (const it of s.e.items) { const z = FD.seen[it.k]; FD.seen[it.k] = [(z ? z[0] : 0) + 1, now]; }
   if (s.v) {
@@ -17230,6 +17504,7 @@ function fdLike(s, force) {
   const it = fdCurItem(s), was = FD.like[it.k] === 1, on = force != null ? force : !was;
   if (on === was) return;
   if (on) FD.like[it.k] = 1; else delete FD.like[it.k];
+  if (on && !ckLiked.has(`${dayKey()}|${it.k}`)) { ckLiked.add(`${dayKey()}|${it.k}`); cardBump(it.k, 'f', 6); }   // ❤ gibt der Karte Punkte (einmal am Tag)
   fdChanged.it.set(it.k, on ? 1 : 0);
   fdLearn([it], on ? 1.5 : -1.5, s.segs ? [fdPk(it.k, s.seg)] : null);
   fdInfo(s);
@@ -17383,7 +17658,8 @@ async function fdWake(on) {
     else if (!on && FD.wake) { const w = FD.wake; FD.wake = null; await w.release(); }
   } catch (_) { /* egal */ }
 }
-function fdOpen() {
+function fdOpen(first) {
+  first = typeof first === 'string' ? first : null;
   if (state.started || FD.open) return;
   if (ShuffleSync.on() && ShuffleSync.isBlocked()) { ShuffleSync.reopen(); return; }
   fdBuildPool();
@@ -17402,6 +17678,11 @@ function fdOpen() {
   document.body.classList.add('fd-open');
   fdMuteSync();
   fdEmpty.hidden = true;
+  if (first) {                                     // aus dem Album: mit diesem Medium anfangen
+    const it = FD.pool.find(y => y.k === first);
+    if (it) { const e = { kind: it.v ? 'v' : 's', items: [it], seg: -1 }, sg = it.v ? fdSegsKnown(it) : null; if (sg) e.seg = fdChooseSeg(it.k, sg); fdMake(e); }
+    else toast('Das Medium ist gerade nicht im Feed (auf diesem Gerät nicht geladen).', 3600);
+  }
   fdFill(4);
   if (FD.hints < 3) {
     FD.hints++;
@@ -17655,7 +17936,7 @@ function rzStep(how) {
   rz.st[rz.pos] = how;
   if (how === 'ok') {
     rz.sum += SV.n; rz.cnt++; rz.secs += SV.D;
-    if (rz.daily) { const g = albumGot(it); if (g && g.msg) svFlash(g.msg); }
+    if (rz.daily) { const g = albumGot(it, 'r'); if (g && (g.neu || g.msg)) cardFlip(it, g); }
     const c = svMos.children[rz.pos];
     if (c) { c.classList.add('on', 'pop'); }
     vibrate(14);
@@ -17725,7 +18006,7 @@ function rzPick(k, card) {
     rzSave(rz, ok, perfect);
     const want = RZ_TILE * rz.cnt + (ok ? RZ_RIGHT : 0) + (perfect ? RZ_PERFECT : 0);
     coins = want > 0 ? addCoins(want, { quiet: true }) : 0;
-    if (ok) { const a = rzByKey(rz.answer); if (a) albumGot(a); }
+    if (ok) { const a = rzByKey(rz.answer); if (a) albumGot(a, 'r'); }
     rz.credit = { sum: rz.sum, secs: rz.secs, n: rz.cnt };          // fürs Tagesziel, sobald das Rätsel zu ist
     checkBadges({ hold: true });
   }
@@ -18047,7 +18328,8 @@ function svDone() {
   SV.done++;
   SV.sum += SV.n;
   SV.step++;
-  const g = albumGot(it);
+  const g = albumGot(it, 's');
+  if (g && (g.neu || g.msg)) cardFlip(it, g);
   const lines = [];
   if (SV.step >= SV_STEP) {
     SV.log.push(SV.lvLost);
@@ -18063,7 +18345,6 @@ function svDone() {
     svEl.classList.remove('lvup'); void svEl.offsetWidth; svEl.classList.add('lvup');
     vibrate([18, 40, 18]);
   }
-  if (g && g.msg) lines.push(g.msg);
   if (lines.length) svFlash(lines.join('\n'), 2200);
   svNext();
 }
@@ -21031,6 +21312,7 @@ function choose(side) {
   DU.busy = true;
   const c = CARDS[side];
   c.el.classList.add('win');
+  { const g = GAME(), w = itemOf(f, c.id), l = itemOf(f, CARDS[1 - side].id); if (g && g.cardBump) { if (w) g.cardBump(w.k, 'd', 3); if (l) g.cardBump(l.k); } }   // Sammelkarte: Duell gewonnen
   logOp(f, winA ? 'a' : 'b');
   D.ui.hint++;
   setTimeout(() => { c.el.classList.remove('win'); DU.busy = false; if (topView() === 'duel') renderDuel(); }, 120);
@@ -21572,6 +21854,7 @@ window.addEventListener('keydown', e => {
   if (typing || e.ctrlKey || e.metaKey || e.altKey || layer) return;
   if (e.repeat && (v === 'duel' || v === 'guess' || v === 'pro')) { e.preventDefault(); return; }   // gehaltene Taste: nur eine Entscheidung
   if ((e.key === 'f' || e.key === 'F') && FS_OK) { e.preventDefault(); toggleFs(); return; }
+  if (v === 'album' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); alFlip(e.key === 'ArrowLeft' ? -1 : 1); return; }
   let ok = true;
   if (v === 'guess') {
     if (GS.done || !GS.b || GS.res) return;
@@ -21696,11 +21979,15 @@ function thumbKey(k) {
   return p;
 }
 
-/* ═══════════ Sammelalbum ═══════════
-   Seiten: jeder Ranking-Ordner (alle seine Medien, fehlende abgedunkelt), dazu „Ohne Ranking“ für Karten, die in
-   keinem Ordner stehen. „Alle“ zeigt jede Karte einmal. Volle Seiten ab 10 Medien geben einmal Münzen. */
-const AL = { page: 'all', io: null };
-const albumX = () => (SYNC ? SYNC.xGet() : { al: {}, alr: [], sv: {}, rg: {} });
+/* ═══════════ Sammelalbum: ein Buch mit Kapiteln (je Ranking-Ordner) und Seiten mit 3×3 Hüllen ═══════════
+   Am PC eine Doppelseite, am Handy eine Seite; blättern mit Pfeilen, Wischen oder ← →. Karten mit Nummer, Seltenheit
+   (Rahmen, Edelstein, Holo ab selten), Stufe (Sterne) und Staub. Gemeisterte Kapitel werden golden. */
+const ALM_COINS = 100;
+const AL = { page: 0, io: null, goto: null, chaps: [], sheets: [], swipe: null };
+const albumX = () => (SYNC ? SYNC.xGet() : { al: {}, alr: [], sv: {}, rg: {}, ck: {}, alm: {} });
+const CARD = () => (SYNC && SYNC.card ? SYNC.card : { lv: () => 1, xp: () => 0, dust: () => 0, days: () => 0, next: () => null, LV: [0] });
+const alToday = () => { const g = GAME(); return g ? g.dayKey() : new Date().toISOString().slice(0, 10); };
+const alWide = () => window.innerWidth >= 860;
 function albumPages(x) {
   const inFolder = new Set(), pages = [];
   for (const f of [...D.fs].sort((a, b) => (b.u || b.c) - (a.u || a.c))) {
@@ -21711,24 +21998,55 @@ function albumPages(x) {
   }
   return { pages, loose: Object.keys(x.al).filter(k => !inFolder.has(k)) };
 }
-function alCard(k, c, name, vid) {
-  const b = mk('button', `al-card r${c ? c[0] : 0}${c ? '' : ' off'}`);
+/** Kapitel: jeder Ranking-Ordner (Nummern in seiner Reihenfolge), dazu „Ohne Ranking“. */
+function alChapters(x) {
+  const { pages, loose } = albumPages(x), chaps = pages.map(p => ({ id: p.id, f: p.f, name: p.f.n, got: p.got,
+    items: p.f.it.map((it, i) => ({ k: it.k, n: it.n, v: !!it.v, no: i + 1 })) }));
+  if (loose.length) {
+    const ks = loose.sort((a, b) => keyName(a).localeCompare(keyName(b), 'de', { numeric: true }));
+    chaps.push({ id: 'none', f: null, name: 'Ohne Ranking', got: ks.length, items: ks.map((k, i) => ({ k, n: keyName(k), v: VID_EXT.test(keyName(k)), no: i + 1 })) });
+  }
+  return chaps;
+}
+function alSheets(chaps) {
+  const out = [];
+  for (const ch of chaps) {
+    const of = Math.max(1, Math.ceil(ch.items.length / 9));
+    for (let i = 0; i < of; i++) out.push({ ch, i, of, slots: ch.items.slice(i * 9, i * 9 + 9) });
+  }
+  return out;
+}
+/** Gemeistert: fertig gerankt (nichts wartet) und jede Karte gesammelt und mindestens Stufe 3. */
+function alMastered(ch, x) {
+  if (!ch.f || !ch.items.length) return false;
+  const s = eng(ch.f);
+  if (!s || !s.order || s.q.length || s.ins) return false;
+  const C = CARD();
+  return ch.items.every(o => x.al[o.k] && C.lv(C.xp(x, o.k)) >= 3);
+}
+function alCard(o, x, today) {
+  const c = x.al[o.k], C = CARD();
+  const lv = c ? C.lv(C.xp(x, o.k)) : 0, dust = c ? C.dust(x, o.k, today) : 0, r = c ? c[0] : 0;
+  const b = mk('button', `al-card r${r}${c ? '' : ' off'}${c && r >= 2 ? ' holo' : ''}${dust ? ` dust${dust}` : ''}${c ? ` lv${lv}` : ''}`);
   b.type = 'button';
-  b.dataset.k = k;
+  b.dataset.k = o.k;
+  b.setAttribute('aria-label', c ? `${o.n}, ${RAR[r]}, Stufe ${lv}${dust ? ', staubig' : ''}` : `${o.n}, fehlt noch`);
   const th = mk('span', 'al-th');
-  th.append(ico(vid ? 'i-video' : 'i-photo'));
-  const u = c ? THU.get(k) : null;
+  th.append(ico(o.v ? 'i-video' : 'i-photo'));
+  const u = c ? THU.get(o.k) : null;
   if (u) { const img = mk('img', 'ok'); img.alt = ''; img.draggable = false; img.src = u; th.append(img); }
   else if (c) th.dataset.lazy = '1';
-  if (c && !c[0]) th.append(mk('b', 'al-q', '?'));
-  b.append(th);
+  if (c && !r) th.append(mk('b', 'al-q', '?'));
+  b.append(mk('span', 'al-no', `#${o.no}`), th);
+  if (c) b.append(mk('span', 'al-gem'));
   const cap = mk('span', 'al-cap');
-  cap.append(mk('span', 'al-r', c ? RAR[c[0]] : 'Fehlt noch'), mk('span', 'al-n', name));
+  cap.append(mk('span', 'al-n', c ? o.n : 'Fehlt noch'));
+  if (c) cap.append(mk('span', 'al-st', '★'.repeat(lv) + '☆'.repeat(5 - lv)));
   b.append(cap);
   if (c && c[2] > 1) b.append(mk('span', 'al-x', `×${c[2]}`));
   return b;
 }
-function alLazy(grid) {
+function alLazy(root0) {
   if (AL.io) AL.io.disconnect();
   const load = th => {
     th.removeAttribute('data-lazy');
@@ -21740,10 +22058,7 @@ function alLazy(grid) {
       requestAnimationFrame(() => img.classList.add('ok'));
     });
   };
-  const list = grid.querySelectorAll('[data-lazy]');
-  if (typeof IntersectionObserver !== 'function') { list.forEach(load); return; }
-  AL.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { AL.io.unobserve(e.target); load(e.target); } }, { root: $('rkAScroll'), rootMargin: '300px' });
-  list.forEach(th => AL.io.observe(th));
+  root0.querySelectorAll('[data-lazy]').forEach(load);
 }
 /** Karten aufdecken oder aufwerten, wenn Rankings inzwischen fertig sind. */
 function albumReveal(x) {
@@ -21751,17 +22066,44 @@ function albumReveal(x) {
   for (const [k, c] of Object.entries(x.al)) { const r = rarityOf(k); if (r > c[0]) { if (c[0]) up++; else rev++; c[0] = r; } }
   return { rev, up };
 }
-function renderAlbum() {
-  const x = albumX();
+function alSheetEl(sh, x, today, gold) {
+  const el = mk('div', `al-sheet${gold ? ' gold' : ''}${sh ? '' : ' blank'}`);
+  if (!sh) { el.append(mk('p', 'al-end', 'Ende des Albums')); return el; }
+  const head = mk('div', 'al-sh-head');
+  head.append(mk('b', '', sh.ch.name), mk('small', '', sh.of > 1 ? `Seite ${sh.i + 1} von ${sh.of}` : `${fmt(sh.ch.items.length)} ${sh.ch.items.length === 1 ? 'Karte' : 'Karten'}`));
+  if (gold && sh.i === 0) head.append(mk('span', 'al-ribbon', '✦ Gemeistert'));
+  const grid = mk('div', 'al-pockets');
+  for (let j = 0; j < 9; j++) {
+    const o = sh.slots[j], pk = mk('div', `al-pocket${o ? '' : ' none'}`);
+    if (o) pk.append(alCard(o, x, today));
+    grid.append(pk);
+  }
+  el.append(head, grid);
+  return el;
+}
+function renderAlbum(dir) {
+  const x = albumX(), today = alToday(), C = CARD();
   const { rev, up } = albumReveal(x);
   if ((rev || up) && SYNC) {
     SYNC.xSet(x);
     toast([rev ? `${plural(rev, 'Karte', 'Karten')} aufgedeckt` : '', up ? `${plural(up, 'Karte', 'Karten')} aufgewertet` : ''].filter(Boolean).join(', ') + '.', 3200);
   }
   const keys = Object.keys(x.al), n = keys.length;
-  $('rkASub').textContent = n ? plural(n, 'Karte', 'Karten') : 'Noch leer';
+  // Kapitel meistern: einmal 100 Münzen
+  const chaps = alChapters(x), mastered = new Set();
+  let newly = [];
+  for (const ch of chaps) if (alMastered(ch, x)) { mastered.add(ch.id); if (!(x.alm || {})[ch.id]) newly.push(ch); }
+  if (newly.length && SYNC) {
+    if (!x.alm) x.alm = {};
+    for (const ch of newly) x.alm[ch.id] = today;
+    SYNC.xSet(x);
+    const g = GAME(), got = g ? g.addCoins(ALM_COINS * newly.length) : 0;
+    toast(`🏆 ${newly.length === 1 ? `Kapitel „${newly[0].name}“` : `${newly.length} Kapitel`} gemeistert: +${fmt(got || ALM_COINS * newly.length)} Münzen`, 4200);
+  }
+  $('rkASub').textContent = n ? `${plural(n, 'Karte', 'Karten')}${mastered.size ? ` · ${plural(mastered.size, 'Kapitel', 'Kapitel')} gemeistert` : ''}` : 'Noch leer';
   const cnt = [0, 0, 0, 0, 0];
-  for (const k of keys) cnt[x.al[k][0]]++;
+  let dusty = 0;
+  for (const k of keys) { cnt[x.al[k][0]]++; if (C.dust(x, k, today)) dusty++; }
   const chips = [];
   for (const r of [4, 3, 2, 1, 0]) {
     if (!cnt[r] && r !== 4) continue;
@@ -21770,62 +22112,98 @@ function renderAlbum() {
     c.append(dot, mk('b', '', fmt(cnt[r])), ` ${RAR[r]}`);
     chips.push(c);
   }
+  if (dusty) { const c = mk('span', 'al-chip'); c.append(mk('b', '', fmt(dusty)), ' staubig'); chips.push(c); }
   $('rkASum').replaceChildren(...(n ? chips : []));
-  const { pages, loose } = albumPages(x);
-  const valid = new Set(['all', 'none', ...pages.map(p => p.id)]);
-  if (!valid.has(AL.page) || (AL.page === 'none' && !loose.length)) AL.page = 'all';
-  // Doppelte eintauschen, volle Seite abholen
+  // Doppelte eintauschen oder einschmelzen, volles Kapitel abholen
   const acts = [];
   let dup = 0, val = 0;
   for (const k of keys) { const c = x.al[k], d = Math.max(0, c[2] - 1 - c[3]); dup += d; val += d * RAR_VAL[c[0]]; }
-  if (val > 0) { const b = btn('pill', `${plural(dup, 'doppelte Karte', 'doppelte Karten')} eintauschen: +${fmt(val)} Münzen`, 'i-star'); b.dataset.act = 'trade'; acts.push(b); }
-  const pg = pages.find(p => p.id === AL.page);
-  if (pg && pg.total >= RAR_MIN && pg.got === pg.total && !x.alr.includes(pg.id)) {
-    const b = btn('pill primary', `Seite voll! ${PAGE_COINS} Münzen abholen`, 'i-trophy'); b.dataset.act = 'claim'; b.dataset.p = pg.id; acts.push(b);
+  if (dup > 0) {
+    const b = btn('pill', `${plural(dup, 'Doppelte', 'Doppelte')} eintauschen: +${fmt(val)} Münzen`, 'i-star'); b.dataset.act = 'trade'; acts.push(b);
+    const f2 = btn('pill', `… oder einschmelzen: +${fmt(dup * 40)} Punkte für die Karten`, 'i-star'); f2.dataset.act = 'fuse'; acts.push(f2);
+  }
+  // Blätter
+  AL.chaps = chaps;
+  AL.sheets = alSheets(chaps);
+  const per = alWide() ? 2 : 1, total = AL.sheets.length;
+  if (AL.goto) { const i = AL.sheets.findIndex(s => s.slots.some(o => o.k === AL.goto)); if (i >= 0) AL.page = i; AL.goto = null; }
+  AL.page = Math.min(Math.max(0, AL.page), Math.max(0, total - 1));
+  if (per === 2) AL.page -= AL.page % 2;
+  const cur = AL.sheets[AL.page];
+  const curCh = cur ? cur.ch : null;
+  const full = curCh && curCh.f ? albumPages(x).pages.find(p => p.id === curCh.id) : null;
+  if (full && full.total >= RAR_MIN && full.got === full.total && !x.alr.includes(full.id)) {
+    const b = btn('pill primary', `Kapitel voll! ${PAGE_COINS} Münzen abholen`, 'i-trophy'); b.dataset.act = 'claim'; b.dataset.p = full.id; acts.push(b);
   }
   $('rkAActs').replaceChildren(...acts);
-  // Seiten
-  const tab = (id, label, small) => {
-    const b = mk('button', 'al-tab'); b.type = 'button'; b.dataset.p = id; b.setAttribute('role', 'tab');
-    b.setAttribute('aria-selected', String(AL.page === id));
-    b.append(label); if (small) b.append(mk('small', '', small));
+  // Register (Kapitel)
+  const tabs = chaps.map(ch => {
+    const b = mk('button', `al-tab${mastered.has(ch.id) ? ' gold' : ''}`); b.type = 'button'; b.dataset.ch = ch.id; b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', String(!!curCh && curCh.id === ch.id));
+    b.append(ch.name, mk('small', '', ch.f ? `${fmt(ch.got)}/${fmt(ch.items.length)}` : fmt(ch.items.length)));
     return b;
-  };
-  const tabs = [tab('all', 'Alle', fmt(n))];
-  for (const p of pages) tabs.push(tab(p.id, p.f.n, `${fmt(p.got)}/${fmt(p.total)}`));
-  if (loose.length) tabs.push(tab('none', 'Ohne Ranking', fmt(loose.length)));
+  });
   $('rkATabs').replaceChildren(...tabs);
-  $('rkATabs').hidden = n === 0 && !pages.length;
-  // Karten
-  const cards = [];
-  let line = '';
-  const byRar = (a, b) => (x.al[b][0] - x.al[a][0]) || keyName(a).localeCompare(keyName(b), 'de', { numeric: true });
-  if (AL.page === 'all') {
-    for (const k of keys.sort(byRar)) cards.push(alCard(k, x.al[k], keyName(k), VID_EXT.test(keyName(k))));
-    if (!n) cards.push(mk('p', 'al-empty', 'Noch keine Karten. Lass im Spiel oder im Überleben ein Medium ganz durchlaufen, dann landet es hier.'));
-  } else if (AL.page === 'none') {
-    for (const k of loose.sort(byRar)) cards.push(alCard(k, x.al[k], keyName(k), VID_EXT.test(keyName(k))));
-    line = 'Karten, die in keinem Ranking-Ordner stehen. Ihre Seltenheit zeigt sich, sobald du sie rankst.';
-  } else if (pg) {
-    const s = eng(pg.f), rk = s && s.order ? ranksOf(pg.f) : null;
-    const list = [...pg.f.it].sort((a, b) => (rk ? (rk.get(a.i) || 1e9) - (rk.get(b.i) || 1e9) : 0) || az(a, b));
-    for (const it of list) cards.push(alCard(it.k, x.al[it.k] || null, it.n, !!it.v));
-    line = `${fmt(pg.got)} von ${fmt(pg.total)} gesammelt${pg.total >= RAR_MIN ? (x.alr.includes(pg.id) ? ' · Belohnung abgeholt' : ` · volle Seite: ${PAGE_COINS} Münzen`) : ''}`
-      + (s && s.order && s.order.length >= RAR_MIN ? '' : ` · Seltenheit gibt es, wenn das Ranking fertig ist${pg.total < RAR_MIN ? ' und mindestens 10 Medien hat' : ''}`);
+  $('rkATabs').hidden = !chaps.length;
+  // Doppelseite (PC) oder Seite (Handy)
+  const spread = $('rkASpread');
+  const els = [];
+  if (!total) els.push(mk('p', 'al-empty', 'Noch keine Karten. Lass im Spiel, im Überleben oder im Tagesrätsel ein Medium ganz durchlaufen, dann landet es hier.'));
+  else for (let p = AL.page; p < AL.page + per; p++) els.push(alSheetEl(AL.sheets[p] || null, x, today, !!AL.sheets[p] && mastered.has(AL.sheets[p].ch.id)));
+  spread.replaceChildren(...els);
+  spread.classList.toggle('two', per === 2);
+  $('rkAPrev').disabled = AL.page <= 0;
+  $('rkANext').disabled = AL.page + per >= total;
+  $('rkABook').hidden = !total && !n;
+  const last = Math.min(total, AL.page + per);
+  $('rkAPage').textContent = total ? `${per === 2 && last > AL.page + 1 ? `Seite ${AL.page + 1}–${last}` : `Seite ${AL.page + 1}`} von ${total}` : '';
+  alLazy(spread);
+  if (dir && !mq('(prefers-reduced-motion: reduce)') && spread.animate) {      // umblättern
+    spread.animate([{ transform: `perspective(1400px) rotateY(${dir > 0 ? 14 : -14}deg) translateX(${dir > 0 ? 34 : -34}px)`, opacity: 0.35, transformOrigin: dir > 0 ? 'left center' : 'right center' },
+                    { transform: 'none', opacity: 1, transformOrigin: dir > 0 ? 'left center' : 'right center' }], { duration: 360, easing: 'cubic-bezier(.2, .8, .25, 1)' });
   }
-  $('rkAPage').textContent = line;
-  const grid = $('rkAGrid');
-  grid.replaceChildren(...cards);
-  alLazy(grid);
+}
+function alFlip(d) {
+  const per = alWide() ? 2 : 1, np = AL.page + d * per;
+  if (np < 0 || np >= AL.sheets.length) return;
+  AL.page = np;
+  renderAlbum(d);
 }
 $('rkAlbumBtn').addEventListener('click', () => pushView('album'));
+$('rkAPrev').addEventListener('click', () => alFlip(-1));
+$('rkANext').addEventListener('click', () => alFlip(1));
 $('rkATabs').addEventListener('click', e => {
-  const b = e.target.closest('[data-p]');
-  if (!b || b.dataset.p === AL.page) return;
-  AL.page = b.dataset.p;
-  $('rkAScroll').scrollTop = 0;
-  renderAlbum();
+  const b = e.target.closest('[data-ch]');
+  if (!b) return;
+  const i = AL.sheets.findIndex(s => s.ch.id === b.dataset.ch);
+  if (i < 0) return;
+  const d = Math.sign(i - AL.page);
+  AL.page = i;
+  renderAlbum(d);
 });
+// Wischen zum Blättern; Holo-Glanz folgt Maus bzw. Neigung
+{
+  const book = $('rkABook');
+  book.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') AL.swipe = { x: e.clientX, y: e.clientY, id: e.pointerId, t: e.timeStamp }; });
+  book.addEventListener('pointerup', e => {
+    const s = AL.swipe; AL.swipe = null;
+    if (!s || s.id !== e.pointerId) return;
+    const dx = e.clientX - s.x, dy = e.clientY - s.y;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4 && e.timeStamp - s.t < 700) { AL.swiped = e.timeStamp; alFlip(dx < 0 ? 1 : -1); }
+  });
+  book.addEventListener('pointercancel', () => { AL.swipe = null; });
+  book.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = book.getBoundingClientRect();
+    book.style.setProperty('--hx', `${(((e.clientX - r.left) / Math.max(1, r.width)) * 100).toFixed(1)}%`);
+    book.style.setProperty('--hy', `${(((e.clientY - r.top) / Math.max(1, r.height)) * 100).toFixed(1)}%`);
+  }, { passive: true });
+  if (COARSE && 'DeviceOrientationEvent' in window) window.addEventListener('deviceorientation', ev => {
+    if (!isOpen || topView() !== 'album' || ev.gamma == null) return;
+    book.style.setProperty('--hx', `${Math.min(100, Math.max(0, 50 + ev.gamma * 2.2)).toFixed(1)}%`);
+    book.style.setProperty('--hy', `${Math.min(100, Math.max(0, 50 + ((ev.beta == null ? 45 : ev.beta) - 45) * 2)).toFixed(1)}%`);
+  }, { passive: true });
+}
 $('rkAActs').addEventListener('click', async e => {
   const b = e.target.closest('[data-act]');
   if (!b || !SYNC) return;
@@ -21846,13 +22224,27 @@ $('rkAActs').addEventListener('click', async e => {
     const got = g && val ? g.addCoins(val) : 0;
     toast(got ? `+${fmt(got)} Münzen` : 'Eingetauscht.', 2600);
     renderAlbum();
+  } else if (b.dataset.act === 'fuse') {
+    const x = albumX(), list = Object.entries(x.al).map(([k, c]) => [k, Math.max(0, c[2] - 1 - c[3])]).filter(([, d]) => d > 0);
+    const dup = list.reduce((s, [, d]) => s + d, 0);
+    if (!dup || !g || !g.cardFuse) return;
+    const a = await dialog({
+      title: 'Doppelte einschmelzen?',
+      text: `${plural(dup, 'Doppelte', 'Doppelte')} werden eingeschmolzen: jede gibt ihrer Karte 40 Punkte, damit sie schneller eine Stufe aufsteigt. Münzen gibt es dafür keine.`,
+      buttons: [{ label: `+${fmt(dup * 40)} Punkte`, kind: 'primary', act: 'ok' }, { label: 'Abbrechen', act: null }],
+    });
+    if (a.act !== 'ok') return;
+    let ups = 0;
+    for (const [k, d] of list) { const r = g.cardFuse(k, d); if (r && r.lv1 > r.lv0) ups++; }
+    toast(`Eingeschmolzen: +${fmt(dup * 40)} Punkte${ups ? ` · ${plural(ups, 'Karte', 'Karten')} eine Stufe höher ⭐` : ''}`, 3200);
+    renderAlbum();
   } else if (b.dataset.act === 'claim') {
     const x = albumX(), id = b.dataset.p;
     if (x.alr.includes(id)) return;
     x.alr.push(id);
     SYNC.xSet(x);
     const got = g ? g.addCoins(PAGE_COINS) : 0;
-    toast(`🏆 Seite voll: +${fmt(got || PAGE_COINS)} Münzen`, 3000);
+    toast(`🏆 Kapitel voll: +${fmt(got || PAGE_COINS)} Münzen`, 3000);
     renderAlbum();
   }
 });
@@ -21873,10 +22265,18 @@ function openAlBig(k, from) {
   const c = albumX().al[k];
   if (!c) return;
   AB.k = k;
-  $('rkAlBigCard').className = `al-big-card r${c[0]}`;
+  const x0 = albumX(), C = CARD(), lv = C.lv(C.xp(x0, k)), today = alToday(), dust = C.dust(x0, k, today);
+  $('rkAlBigCard').className = `al-big-card r${c[0]}${c[0] >= 2 ? ' holo' : ''}${dust ? ` dust${dust}` : ''}`;
+  $('rkAlBigBack').hidden = true;
+  for (const el of [abMedia, $('rkAlBigCard').querySelector('.al-big-cap')]) el.hidden = false;
   $('rkAlBigR').textContent = RAR[c[0]];
+  $('rkAlBigStars').textContent = '★'.repeat(lv) + '☆'.repeat(5 - lv);
+  const ch = (AL.chaps.length ? AL.chaps : alChapters(x0)).find(cc => cc.items.some(o => o.k === k)), o0 = ch ? ch.items.find(o => o.k === k) : null;
+  $('rkAlBigNo').textContent = o0 ? `#${o0.no} / ${ch.items.length} · ${ch.name}` : '';
+  $('rkAlBigRk').hidden = !D.fs.some(f => !f.vf && f.it.some(it => it.k === k));
+  $('rkAlBigFd').hidden = !(GAME() && GAME().feedFrom && GAME().fileOf && GAME().fileOf(k));
   $('rkAlBigN').textContent = keyName(k);
-  $('rkAlBigInfo').textContent = alInfo(k, c);
+  $('rkAlBigInfo').textContent = alInfo(k, c) + (dust ? ` ${dust === 2 ? 'Sehr staubig' : 'Staubig'}: seit ${C.days(x0, k, today)} Tagen nicht vorgekommen.` : '');
   AB.saved = alNum(k);
   abNum.value = AB.saved == null ? '' : String(AB.saved);
   const src = fileForKey(k), miss = abMedia.querySelector('.al-big-miss');
@@ -21944,6 +22344,76 @@ abNum.addEventListener('input', () => {
   AB.t = setTimeout(saveAlNum, 700);
 });
 abNum.addEventListener('change', () => { clearTimeout(AB.t); saveAlNum(); });
+/** Rückseite: Lebenslauf der Karte, Stufe, Punkte, Doppelte einschmelzen. */
+function alBack(k) {
+  const g = GAME();
+  if (g && g.cardFlush) g.cardFlush();
+  const x = albumX(), c = x.al[k], C = CARD(), e = (x.ck || {})[k], xp = C.xp(x, k), lv = C.lv(xp), nx = C.next(xp), today = alToday();
+  const box = $('rkAlBigBack');
+  const head = mk('div', 'al-bk-head');
+  head.append(mk('b', '', 'Lebenslauf'), mk('span', 'al-big-stars', '★'.repeat(lv) + '☆'.repeat(5 - lv)));
+  const bar = mk('div', 'al-bk-bar'), fill = mk('i');
+  const lo = C.LV[lv - 1] || 0;
+  fill.style.width = nx == null ? '100%' : `${Math.round(((xp - lo) / Math.max(1, nx - lo)) * 100)}%`;
+  bar.append(fill);
+  const lines = [
+    ['Stufe', `${lv} von 5`], ['Punkte', nx == null ? `${fmt(xp)} (höchste Stufe)` : `${fmt(xp)} von ${fmt(nx)} bis Stufe ${lv + 1}`],
+    ['Ganz gesehen', `${fmt(c[2])}×`], ['im Spiel', e ? `${fmt(e[1])}×` : '–'], ['im Überleben', e ? `${fmt(e[2])}×` : '–'], ['im Tagesrätsel', e ? `${fmt(e[3])}×` : '–'],
+    ['❤ im Feed', e ? `${fmt(e[4])}×` : '–'], ['Duelle gewonnen', e ? `${fmt(e[5])}` : '–'], ['Höher oder tiefer', e ? `${fmt(e[6])}× richtig` : '–'],
+    ['Eingeschmolzen', e ? `${fmt(e[8])}` : '0'], ['Zuletzt gesehen', (() => { const d = C.days(x, k, today); return d === 0 ? 'heute' : d === 1 ? 'gestern' : `vor ${d} Tagen`; })()],
+  ];
+  const z = alNum(k);
+  if (z != null) lines.push(['Deine Zahl', String(z)]);
+  const dl = mk('dl', 'al-bk-list');
+  for (const [a, b] of lines) dl.append(mk('dt', '', a), mk('dd', '', b));
+  const kids = [head, bar, dl, mk('p', 'al-bk-fine', 'Die einzelnen Spielarten zählen seit Version 78; „Ganz gesehen“ seit dem Anfang.')];
+  const d = Math.max(0, c[2] - 1 - c[3]);
+  if (d && g && g.cardFuse) {
+    const fb = btn('pill primary', `${plural(d, 'Doppelte', 'Doppelte')} einschmelzen: +${fmt(d * 40)} Punkte`, 'i-star');
+    fb.addEventListener('click', () => {
+      const r = g.cardFuse(k, d);
+      if (r) toast(`+${fmt(r.n * 40)} Punkte${r.lv1 > r.lv0 ? ` · jetzt Stufe ${r.lv1} ⭐` : ''}`, 2800);
+      alBack(k);
+      if (topView() === 'album') renderAlbum();
+      const lvN = CARD().lv(CARD().xp(albumX(), k));
+      $('rkAlBigStars').textContent = '★'.repeat(lvN) + '☆'.repeat(5 - lvN);
+    });
+    kids.push(fb);
+  }
+  const front = btn('pill', 'Vorderseite', 'i-shuffle');
+  front.addEventListener('click', () => alTurn(false));
+  kids.push(front);
+  box.replaceChildren(...kids);
+}
+/** Karte umdrehen (halbe Drehung, Seite tauschen, zurückdrehen). */
+function alTurn(toBack) {
+  const card = $('rkAlBigCard'), cap = card.querySelector('.al-big-cap');
+  const swap = () => {
+    if (toBack) { alBack(AB.k); abVid.pause(); }
+    $('rkAlBigBack').hidden = !toBack;
+    abMedia.hidden = cap.hidden = !!toBack;
+    card.classList.toggle('turned', !!toBack);
+  };
+  if (mq('(prefers-reduced-motion: reduce)') || !card.animate) { swap(); return; }
+  const a = card.animate([{ transform: 'perspective(1200px) rotateY(0deg)' }, { transform: 'perspective(1200px) rotateY(90deg)' }], { duration: 170, easing: 'ease-in' });
+  a.onfinish = () => { swap(); card.animate([{ transform: 'perspective(1200px) rotateY(-90deg)' }, { transform: 'perspective(1200px) rotateY(0deg)' }], { duration: 220, easing: 'cubic-bezier(.2, .9, .3, 1.15)' }); };
+}
+$('rkAlBigFlip').addEventListener('click', () => alTurn(true));
+$('rkAlBigRk').addEventListener('click', async () => {
+  const k = AB.k, ro = rarities().get(k);
+  const f = (ro && D.fs.find(ff => ff.n === ro.f && ff.it.some(it => it.k === k))) || D.fs.find(ff => !ff.vf && ff.it.some(it => it.k === k));
+  if (!f) return;
+  const it = f.it.find(y => y.k === k);
+  await back();
+  openFolder(f);
+  openViewer(f, [it.i], 0);
+});
+$('rkAlBigFd').addEventListener('click', async () => {
+  const k = AB.k, g = GAME();
+  if (!g || !g.feedFrom) return;
+  await back(stack.length);
+  setTimeout(() => g.feedFrom(k), 80);
+});
 abVid.addEventListener('volumechange', () => {        // am Video-Regler verstellt: merken wie im Spiel
   const g = GAME(), v = abVid.volume;
   if (!g || !g.setVolume || abVid.hidden || Math.abs(v - vidVol()) < 0.005) return;
@@ -21953,6 +22423,12 @@ abVid.addEventListener('volumechange', () => {        // am Video-Regler verstel
 abNum.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); abNum.blur(); } });
 $('rkAlBigX').addEventListener('click', () => back());
 abBox.addEventListener('click', e => { if (e.target === abBox) back(); });
+abBox.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  const r = $('rkAlBigCard').getBoundingClientRect();
+  abBox.style.setProperty('--hx', `${(((e.clientX - r.left) / Math.max(1, r.width)) * 100).toFixed(1)}%`);
+  abBox.style.setProperty('--hy', `${(((e.clientY - r.top) / Math.max(1, r.height)) * 100).toFixed(1)}%`);
+}, { passive: true });
 $('rkAlBigFs').addEventListener('click', () => {
   const fe = document.fullscreenElement || document.webkitFullscreenElement;
   try {
@@ -21970,9 +22446,10 @@ const abFsSync = () => {
 };
 document.addEventListener('fullscreenchange', abFsSync);
 document.addEventListener('webkitfullscreenchange', abFsSync);
-$('rkAGrid').addEventListener('click', e => {
+$('rkABook').addEventListener('click', e => {
   const b = e.target.closest('.al-card');
   if (!b) return;
+  if (AL.swiped && performance.now() - AL.swiped < 400) return;
   if (albumX().al[b.dataset.k]) { openAlBig(b.dataset.k, b); return; }
   const k = b.dataset.k, c = albumX().al[k], ro = rarities().get(k), lines = [];
   if (c) {
@@ -22141,6 +22618,7 @@ function guessChoose(dir) {
   const ok = vb === va || (dir === 'up' ? vb < va : vb > va);
   GS.res = { dir, ok };
   if (ok) { GS.streak++; vibe(14); } else vibe([30, 40, 30]);
+  { const g = GAME(), b = itemOf(GS.b.f, GS.b.id), a = itemOf(GS.a.f, GS.a.id); if (g && g.cardBump) { if (b) g.cardBump(b.k, ok ? 'h' : null, ok ? 3 : 0); if (a) g.cardBump(a.k); } }
   revealGuess();
   const tok = GS.tok;
   setTimeout(() => {
@@ -22258,8 +22736,16 @@ function reloadFromSync() {
 }
 if (SYNC && SYNC.rankBind) SYNC.rankBind({ flush, reload: reloadFromSync, idle: () => !isOpen });
 
+/** Karte im Album öffnen (aus dem Feed). */
+function openCard(k) {
+  AL.goto = k;
+  if (!isOpen) open('album'); else if (topView() !== 'album') pushView('album'); else renderAlbum();
+  setTimeout(() => { const el = $('rkASpread').querySelector(`.al-card[data-k="${CSS.escape(k)}"]`); openAlBig(k, el); }, 120);
+}
 window.ShuffleRank = {
   open,
+  openCard,
+  note: msg => { if (isOpen) toast(msg, 3200); },
   /** Für den Start: Ordner, mit denen „Höher oder tiefer“ geht. */
   hlSources: () => hlSources().map(f => f.i),
   /** Für den Feed: Tags (uid, Name, Farbe), Tags je Datei als uids, Seltenheit je Datei. */
@@ -22273,7 +22759,7 @@ window.ShuffleRank = {
   hold(keep) { if (keep) flush(); held = true; clearTimeout(saveT); dirty = false; },
   rarityOf,
   isOpen: () => isOpen,
-  _t: { D: () => D, eng, folderById, itemOf, ranksOf, eEstimate, estimateN, duelNow, VER: () => VER, flush, thumbUrl, GS: () => GS, hlBegin, hlSources, hlVal, openAlBig, AB, rarities, loadedCount, openFolder, rt, libSync, VF, reloadFromSync, openViewer, SG: () => SG, FV, loadSuggestions,
+  _t: { D: () => D, eng, folderById, itemOf, ranksOf, eEstimate, estimateN, duelNow, VER: () => VER, flush, thumbUrl, GS: () => GS, hlBegin, hlSources, hlVal, openAlBig, AB, AL, alFlip, renderAlbum, openCard, rarities, loadedCount, openFolder, rt, libSync, VF, reloadFromSync, openViewer, SG: () => SG, FV, loadSuggestions,
        DU: () => DU, cards: () => CARDS.map(c => c.id), topView, openGuess, openDuel, startRanking, sugBack, NO: () => NO, DS },
 };
 })();
