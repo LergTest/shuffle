@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="78">
+<meta name="shuffle-version" content="79">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -848,7 +848,7 @@ html.less-glass .frame.far .fr-in { filter: brightness(.7) saturate(.85); }
 }
 /* Ist ein Fenster offen (Heute, Shop, Favoriten, Abzeichen, Einstellungen), tritt die Startseite zurück */
 #app.is-intro.today-open #intro .card, #app.is-intro.shop-open #intro .card, #app.is-intro.favs-open #intro .card,
-#app.is-intro.badges-open #intro .card, #app.is-intro.settings-open #intro .card, #app.is-intro.lib-open #intro .card { opacity: 0; pointer-events: none; }
+#app.is-intro.badges-open #intro .card, #app.is-intro.settings-open #intro .card, #app.is-intro.lib-open #intro .card, #app.is-intro.prof-open #intro .card { opacity: 0; pointer-events: none; }
 @media (min-width: 601px) {
   #app.is-intro .panel, #app.is-intro #settings { left: 0; right: 0; margin: 0 auto; width: min(480px, calc(100vw - 2 * var(--gap))); }
   #app.is-intro #settings { top: calc(var(--sat) + var(--gap) + 46px); bottom: auto; transform-origin: 50% 0; }
@@ -930,6 +930,99 @@ html.less-glass .buy-sheet { -webkit-backdrop-filter: none !important; backdrop-
   font: 650 14px/1 var(--font-num); font-variant-numeric: tabular-nums; cursor: pointer; text-shadow: none;
 }
 .hub-chip svg { width: 16px; height: 16px; color: var(--gold); }
+/* Spieler-Stufe: Zahl im Ring */
+.hub-chip.lv { position: relative; gap: 0; padding: 0 10px 0 6px; }
+.lv-ring { --p: 0; width: 22px; height: 22px; margin-right: 6px; border-radius: 50%;
+  background: conic-gradient(rgb(var(--tint)) calc(var(--p) * 360deg), rgba(255, 255, 255, .14) 0); -webkit-mask: radial-gradient(circle, transparent 6.5px, #000 7px); mask: radial-gradient(circle, transparent 6.5px, #000 7px); }
+.hub-chip.lv b { font-variant-numeric: tabular-nums; }
+.hub-chip.lv b::before { content: "Stufe "; font-weight: 500; color: var(--fg-2); }
+/* Tagesplan auf dem Start */
+.plan-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin-top: 8px; padding: 8px 10px; border: 0; border-radius: 18px;
+  background: rgba(255, 255, 255, .055); color: var(--fg); cursor: pointer; font: inherit; }
+@media (hover: hover) { .plan-row:hover { background: rgba(255, 255, 255, .09); } }
+.plan-dots { display: flex; gap: 6px; }
+.plan-dot { position: relative; width: 34px; height: 34px; display: grid; place-items: center; }
+.plan-dot svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.plan-dot circle { fill: none; stroke-width: 3; }
+.plan-dot .t { stroke: rgba(255, 255, 255, .12); }
+.plan-dot .b { stroke: rgb(var(--tint)); stroke-linecap: round; transition: stroke-dasharray .6s var(--ease); }
+.plan-dot.ok .b { stroke: #5ee08a; }
+.plan-dot i { font-style: normal; font-size: 14px; line-height: 1; }
+.plan-dot:not(.ok) i { opacity: .75; }
+.plan-x { display: flex; align-items: center; gap: 6px; }
+.plan-chest, .plan-tag { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 12px; background: rgba(255, 255, 255, .07); font-size: 15px; }
+.plan-chest.done { color: #5ee08a; font-weight: 800; }
+.plan-chest.ready { background: rgba(255, 207, 107, .22); box-shadow: 0 0 0 1px rgba(255, 207, 107, .6), 0 0 18px rgba(255, 207, 107, .35); animation: chest-pulse 1.6s ease-in-out infinite; }
+@keyframes chest-pulse { 50% { transform: scale(1.08); } }
+.plan-tag.ok { color: #5ee08a; font-size: 12px; }
+.plan-tag.new { background: rgba(var(--tint), .25); }
+@media (prefers-reduced-motion: reduce) { .plan-chest.ready { animation: none; } }
+/* Profil */
+.pf-sec { margin: 0 0 16px; }
+.pf-sec h3 { margin: 0 0 8px; font-size: 13px; font-weight: 750; color: var(--fg-2); letter-spacing: .01em; }
+.pf-lv { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.pf-lv b { font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
+.pf-lv span { color: var(--fg-3); font-size: 13px; font-variant-numeric: tabular-nums; }
+.pf-bar { height: 8px; border-radius: 99px; overflow: hidden; background: rgba(255, 255, 255, .1); }
+.pf-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, rgb(var(--tint)), #ffcf6b); transition: width .6s var(--ease); }
+.pf-note { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--fg-3); }
+.pf-plan { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+.pf-plan li { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, .05); font-size: 14px; }
+.pf-plan li i { font-style: normal; text-align: center; }
+.pf-plan li b { font-size: 12.5px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.pf-plan li.ok b { color: #5ee08a; }
+.pf-chest { width: 100%; }
+.pf-row { display: flex; align-items: center; gap: 12px; font-size: 13.5px; line-height: 1.45; color: var(--fg-2); margin-bottom: 8px; }
+.pf-th { flex: none; width: 46px; height: 62px; border-radius: 8px; display: grid; place-items: center; background: rgba(255, 255, 255, .08) center / cover no-repeat; }
+.pf-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; }
+.pf-track { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: 8px; }
+.pf-track span { display: grid; place-items: center; height: 28px; border-radius: 8px; background: rgba(255, 255, 255, .06); font-size: 11.5px; font-weight: 700; color: var(--fg-3); }
+.pf-track span.ok { background: rgba(var(--tint), .3); color: var(--fg); }
+.pf-track span.last { background: rgba(255, 207, 107, .14); }
+.pf-track span.last.ok { background: rgba(255, 207, 107, .45); }
+.pf-deck { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.pf-slot { --c: rgba(255, 255, 255, .2); position: relative; display: grid; justify-items: center; align-content: start; gap: 2px; aspect-ratio: 5 / 7.4; padding: 4px; border-radius: 10px;
+  background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1.5px var(--c); min-width: 0; }
+.pf-slot.r1 { --c: #b8c0c8; } .pf-slot.r2 { --c: #4dabf7; } .pf-slot.r3 { --c: #b197fc; } .pf-slot.r4 { --c: #ffcf6b; }
+.pf-slot.empty { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .14); background: transparent; place-content: center; }
+.pf-slot.locked { opacity: .45; place-content: center; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.pf-slot-th { width: 100%; aspect-ratio: 1; border-radius: 6px; background: rgba(255, 255, 255, .08) center / cover no-repeat; display: grid; place-items: center; }
+.pf-slot small { max-width: 100%; font-size: 10px; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-slot b { font-size: 9px; color: #ffcf6b; letter-spacing: 1px; }
+.pf-rm { position: absolute; right: -4px; top: -4px; width: 20px; height: 20px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .75); color: #fff; font-size: 10px; cursor: pointer; }
+.pf-add { width: 36px; height: 36px; border-radius: 50%; border: 1px dashed rgba(255, 255, 255, .3); background: transparent; color: var(--fg-2); font-size: 20px; cursor: pointer; }
+.pf-perks { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 12.5px; line-height: 1.4; color: var(--fg-3); }
+.pf-perks li { display: grid; grid-template-columns: 16px 1fr; gap: 6px; }
+.pf-perks li i { font-style: normal; }
+.pf-perks li.on { color: var(--fg); }
+.pf-perks li.on i { color: #5ee08a; }
+.pf-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pf-btns .pill { height: 42px; font-size: 13.5px; }
+.hi-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hi-list li { display: grid; grid-template-columns: 24px 1fr; align-items: center; gap: 8px; font-size: 14px; }
+.hi-list li i { font-style: normal; text-align: center; }
+/* Abschluss: neue Karten, fliegende Münzen */
+.end-cards { display: grid; gap: 8px; margin: 10px 0 2px; padding: 10px 12px 12px; border-radius: 16px; background: rgba(255, 255, 255, .06); }
+.end-cards .sv-p { margin: 0; color: #fff; font-weight: 650; }
+.end-row { display: flex; gap: 6px; align-items: center; }
+.end-th { width: 40px; height: 54px; border-radius: 7px; background: rgba(255, 255, 255, .08) center / cover no-repeat; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); display: grid; place-items: center; }
+.end-more { font-size: 13px; color: rgba(255, 255, 255, .7); }
+.end-cards .pill { height: 40px; }
+.coin-fly { position: fixed; z-index: 90; font-size: 20px; pointer-events: none; }
+/* Rückblick: Folien wie Geschichten */
+.rc { --rh: 285; position: fixed; inset: 0; z-index: 96; display: grid; place-items: center; padding: 60px 24px; text-align: center; cursor: pointer;
+  background: radial-gradient(90% 70% at 30% 20%, hsla(var(--rh), 80%, 55%, .55), transparent 70%), radial-gradient(90% 70% at 80% 90%, hsla(calc(var(--rh) + 60), 80%, 50%, .45), transparent 70%), #0b0b10;
+  color: #fff; transition: background .6s ease; -webkit-user-select: none; user-select: none; }
+.rc[hidden] { display: none; }
+.rc-bars { position: absolute; left: 16px; right: 16px; top: calc(var(--sat, 0px) + 14px); display: flex; gap: 4px; }
+.rc-bars i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .25); }
+.rc-bars i.done, .rc-bars i.on { background: #fff; }
+.rc-x { position: absolute; right: 12px; top: calc(var(--sat, 0px) + 26px); color: #fff; }
+.rc-slide { display: grid; justify-items: center; gap: 12px; max-width: 520px; }
+.rc-e { font-size: 54px; line-height: 1; }
+.rc-big { font-size: clamp(40px, 11vw, 76px); font-weight: 850; letter-spacing: -.02em; line-height: 1.05; }
+.rc-small { font-size: 17px; line-height: 1.45; color: rgba(255, 255, 255, .85); }
+.rc-card { width: 120px; height: 168px; border-radius: 14px; background: rgba(255, 255, 255, .1) center / cover no-repeat; box-shadow: 0 0 0 2px #ffcf6b, 0 20px 50px rgba(0, 0, 0, .5); display: grid; place-items: center; font-size: 40px; }
 .hub-chip.fs-touch { padding-left: 9px; padding-right: 9px; }
 .hub-chip.fs-touch svg { color: var(--fg-2); }
 /* Vollbild-Knöpfe nur am Handy (am PC gibt es die Taste F) */
@@ -1074,8 +1167,8 @@ html.less-glass .buy-sheet { -webkit-backdrop-filter: none !important; backdrop-
 }
 #app:not(.is-intro) .panel { max-height: calc(100% - var(--sat) - var(--sab) - 2 * var(--gap) - 46px - 74px); }
 .is-intro .panel { top: calc(var(--sat) + var(--gap)); max-height: calc(100% - var(--sat) - var(--sab) - 2 * var(--gap)); }
-#app.today-open #today, #app.favs-open #favs, #app.badges-open #badges { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
-#favs, #badges { width: min(560px, calc(100vw - 2 * var(--gap))); }
+#app.today-open #today, #app.favs-open #favs, #app.badges-open #badges, #app.prof-open #prof { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+#favs, #badges, #prof { width: min(560px, calc(100vw - 2 * var(--gap))); }
 .sheet-head h2 small { margin-left: 4px; font-size: 14px; font-weight: 500; color: var(--fg-3); }
 
 .goal-hero { display: flex; align-items: center; gap: 16px; margin-top: 4px; }
@@ -2165,7 +2258,7 @@ svg.i.coin { width: 16px; height: 16px; display: inline-block; vertical-align: -
 .tabbar.has-drop { touch-action: none; }
 /* Bilderstapel tritt zurück, solange ein Fenster offen ist */
 #deck { transition: transform var(--spring-soft-d) var(--spring-soft), opacity .35s ease; }
-#app.is-intro:is(.today-open, .favs-open, .badges-open, .lib-open, .modal-open) #deck { transform: scale(.94); opacity: .5; }
+#app.is-intro:is(.today-open, .favs-open, .badges-open, .lib-open, .modal-open, .prof-open) #deck { transform: scale(.94); opacity: .5; }
 .card.flip-h { overflow: clip; }
 /* ═════════════ Stufe 4: Licht und Linse (nur Chrome/Edge, html.fx-lens) ═════════════ */
 html.fx-lens .has-num #lens {
@@ -2477,6 +2570,20 @@ body.rk-open #app { visibility: hidden; }
 .al-big-acts .pill { height: 36px; padding: 0 13px; font-size: 13px; }
 .al-big-acts .pill svg { width: 16px; height: 16px; }
 .al-big-acts .pill[hidden] { display: none; }
+.al-big-acts .pill.on { background: rgba(var(--tint), .28); box-shadow: inset 0 0 0 1px rgba(var(--tint), .7); }
+/* Deck, Saisonrahmen, Wochenthema, Jagd im Album */
+.al-dk, .al-hu { position: absolute; z-index: 4; font-size: 12px; line-height: 1; filter: drop-shadow(0 1px 2px #000); }
+.al-dk { left: 8px; bottom: 30px; }
+.al-hu { right: 8px; bottom: 30px; }
+.al-card.deck { box-shadow: inset 0 0 0 2px var(--c), 0 0 0 2px rgba(var(--tint), .85), 0 0 16px rgba(var(--tint), .45); }
+.al-card.sfr0 { box-shadow: inset 0 0 0 2px var(--c), 0 0 0 2px #9fe6ff, 0 0 16px rgba(159, 230, 255, .55); }
+.al-card.sfr1 { box-shadow: inset 0 0 0 2px var(--c), 0 0 0 2px #ff8a4c, 0 0 16px rgba(255, 138, 76, .55); }
+.al-card.sfr2 { box-shadow: inset 0 0 0 2px var(--c), 0 0 0 2px #7dffb2, 0 0 0 4px rgba(198, 120, 255, .55), 0 0 18px rgba(125, 255, 178, .45); }
+.al-card.sfr3 { box-shadow: inset 0 0 0 2px var(--c), 0 0 0 2px #2b2f6b, 0 0 0 3.5px #c9c3ff, 0 0 16px rgba(201, 195, 255, .45); }
+.al-card.thm .al-cap { box-shadow: inset 0 2px 0 var(--thm); }
+.al-card.hunt { animation: al-hunt 1.4s ease-in-out infinite; }
+@keyframes al-hunt { 50% { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .al-card.hunt { animation: none; } }
 .al-big-media[hidden], .al-big-cap[hidden], .al-big-back[hidden] { display: none; }
 .al-big-back { display: grid; gap: 10px; padding: 18px; }
 .al-bk-head { display: flex; align-items: center; gap: 10px; }
@@ -3468,6 +3575,13 @@ body.rk-open #app { visibility: hidden; }
     </div>
       </div>
   </aside>
+  <aside id="prof" class="panel glass dense" aria-labelledby="profTitle">
+    <div class="sheet-head">
+      <h2 id="profTitle">Profil</h2>
+      <button type="button" class="ib sm" id="btnProfClose" aria-label="Profil schließen"><svg class="i"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="profBody"></div>
+  </aside>
   <aside id="badges" class="panel glass dense" aria-labelledby="badgesTitle">
     <div class="sheet-head">
       <h2 id="badgesTitle">Abzeichen <small id="badgesCount"></small></h2>
@@ -3545,6 +3659,7 @@ body.rk-open #app { visibility: hidden; }
           </div>
           <div class="hub-stats">
             <button type="button" class="hub-chip fs-touch" data-fsm aria-label="Vollbild" hidden><svg class="i"><use href="#i-expand"/></svg></button>
+            <button type="button" class="hub-chip lv" id="hubLv" aria-controls="prof" title="Profil: Spieler-Stufe, Tagesplan, Deck, Saison" hidden><span class="lv-ring" id="hubLvRing" aria-hidden="true"></span><b id="hubLvN">1</b></button>
             <button type="button" class="hub-chip" id="hubCoins" title="Münzen · zum Shop"><svg class="i coin"><use href="#i-coin"/></svg><b id="hubCoinsN">0</b></button>
           </div>
         </header>
@@ -3554,6 +3669,7 @@ body.rk-open #app { visibility: hidden; }
           <span class="day-txt"><small><span id="hubDayLabel">Tagesziel heute</span><span class="day-streak" id="hubDayStreak" hidden><svg class="i"><use href="#i-flame"/></svg><b id="hubStreakN">0</b></span></small><b id="hubDayVal">0</b><span id="hubDayMore" hidden></span></span>
           <svg class="i day-go"><use href="#i-chev-r"/></svg>
         </button>
+        <button type="button" class="plan-row" id="hubPlan" hidden aria-controls="prof" aria-label="Tagesplan und Profil öffnen"><span class="plan-dots" id="hubPlanDots"></span><span class="plan-x" id="hubPlanX"></span></button>
         <div class="day-new" id="dayNew" hidden>
           <button type="button" class="dn-main" id="dnOpen" aria-label="Tageskarte mit allen Einzelheiten öffnen">
             <span class="dn-medals" id="dnMedals" aria-hidden="true"></span>
@@ -3923,6 +4039,7 @@ body.rk-open #app { visibility: hidden; }
     <ul class="news-list" id="newsList"></ul>
     <button type="button" class="pill primary" id="newsOk">Los geht's</button>
   </div>
+  <div class="rc" id="recap" hidden role="dialog" aria-modal="true" aria-label="Rückblick"><div class="rc-bars" id="rcBars"></div><button type="button" class="ib sm rc-x" id="rcX" aria-label="Rückblick schließen"><svg class="i"><use href="#i-close"/></svg></button><div class="rc-slide" id="rcSlide"></div></div>
   <div id="stats" class="modal glass dense stats" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
     <div class="stats-bar"><button type="button" class="ib sm stats-x" id="btnStatsClose" aria-label="Schließen und weiterspielen" title="Schließen und weiterspielen (Esc)"><svg class="i"><use href="#i-close"/></svg></button></div>
     <div class="stats-hero">
@@ -3948,6 +4065,10 @@ body.rk-open #app { visibility: hidden; }
       <div class="sk-head"><svg class="i"><use href="#i-flame"/></svg><b id="stStreak"></b></div>
       <ol class="sk-dots" id="stDots" aria-hidden="true"></ol>
       <p class="stats-line dim" id="stStreakSub"></p>
+    </section>
+    <section class="stats-sec" id="stHiBox" style="--i: 1" hidden>
+      <h3>Highlights heute</h3>
+      <ul class="hi-list" id="stHi"></ul>
     </section>
     <section class="stats-sec" id="stRewardBox" style="--i: 2">
       <h3>Belohnungen</h3>
@@ -4267,6 +4388,8 @@ body.rk-open #app { visibility: hidden; }
             <button type="button" class="pill sm" id="rkAlBigFlip"><svg class="i"><use href="#i-shuffle"/></svg>Umdrehen</button>
             <button type="button" class="pill sm" id="rkAlBigRk"><svg class="i"><use href="#i-trophy"/></svg>Im Ranking</button>
             <button type="button" class="pill sm" id="rkAlBigFd"><svg class="i"><use href="#i-play"/></svg>Im Feed</button>
+            <button type="button" class="pill sm" id="rkAlBigDk">🃏 Ins Deck</button>
+            <button type="button" class="pill sm" id="rkAlBigFav">♡ Lieblingskarte</button>
           </div>
           <label class="al-big-num"><span>Deine Zahl</span><input id="rkAlBigNum" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="13" placeholder="–" aria-describedby="rkAlBigNumH"><small id="rkAlBigNumH">Nur für dich, zählt nirgends</small></label>
         </div>
@@ -4634,6 +4757,12 @@ function xObj(raw) {
     ck[k] = [xInt(e[0]), xInt(e[1]), xInt(e[2]), xInt(e[3]), xInt(e[4]), xInt(e[5]), xInt(e[6]), xDay(e[7]), xInt(e[8])];
   }
   const alm0 = o.alm && typeof o.alm === 'object' ? o.alm : {}, alm = {};      // gemeisterte Kapitel: {id: Tag}
+  // Spieler-Stufe, Deck, Tagesplan, Wochenthema, Saison, Jagd, Highlights, gesehene Rückblicke
+  const ob = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+  const pl0 = ob(o.pl), dk0 = ob(o.dk), dp0 = ob(o.dp), wk0 = ob(o.wk), ss0 = ob(o.ss), hu0 = ob(o.hu), hi0 = ob(o.hi), rc0 = ob(o.rc);
+  const keyOk = k => typeof k === 'string' && k.includes('|') && k.length <= 300;
+  const wkId = v => (typeof v === 'string' && /^\d{4}-W\d{2}$/.test(v) ? v : '');
+  const moId = v => (typeof v === 'string' && /^\d{4}-\d{2}$/.test(v) ? v : '');
   for (const k of Object.keys(alm0).sort()) if (/^[\w:-]{1,90}$/.test(k) && xDay(alm0[k])) alm[k] = xDay(alm0[k]);
   // Sammelalbum: eigene Zahl je Karte [ganze Zahl oder null = gelöscht, Zeitpunkt]
   const az0 = o.alz && typeof o.alz === 'object' ? o.alz : {}, alz = {};
@@ -4653,6 +4782,14 @@ function xObj(raw) {
     rz: { h: rh },
     alz,
     ck, cks: xDay(o.cks), alm,
+    pl: { xp: xInt(pl0.xp), rw: xInt(pl0.rw) },
+    dk: { s: [...new Set(rkArr(dk0.s).filter(keyOk))].slice(0, 5), fav: keyOk(dk0.fav) ? dk0.fav : '', t: xInt(dk0.t) },
+    dp: { d: xDay(dp0.d), du: xInt(dp0.du), fd: xInt(dp0.fd), ch: dp0.ch ? 1 : 0 },
+    wk: { id: wkId(wk0.id), p: xInt(wk0.p), ok: wk0.ok ? 1 : 0 },
+    ss: { id: xInt(ss0.id), p: xInt(ss0.p), got: Math.min(10, xInt(ss0.got)), fr: [...new Set(rkArr(ss0.fr).map(xInt))].sort((a, b) => a - b) },
+    hu: { d: xDay(hu0.d), k: keyOk(hu0.k) ? hu0.k : '', ok: hu0.ok ? 1 : 0, no: hu0.no ? 1 : 0 },
+    hi: { d: xDay(hi0.d), l: rkArr(hi0.l).filter(e => Array.isArray(e) && typeof e[0] === 'string' && typeof e[1] === 'string').map(e => [e[0].slice(0, 8), e[1].slice(0, 90)]).slice(-12) },
+    rc: { w: wkId(rc0.w), m: moId(rc0.m) },
     hl: { best: xInt(hl0.best), bf: hbf, day: xDay(hl0.day), plays: xInt(hl0.plays) },
   };
 }
@@ -4705,6 +4842,15 @@ function xMerge(at, bt) {
     rz: { h: rzM(a.rz.h, b.rz.h) },                                    // Tagesrätsel: je Tag der weitere Stand
     alz: newer(a.alz, b.alz),                                          // eigene Zahlen im Album: je Karte die neuere
     ck: ckM(a.ck, b.ck), cks: a.cks && b.cks ? (a.cks < b.cks ? a.cks : b.cks) : a.cks || b.cks, alm: almM(a.alm, b.alm),
+    pl: { xp: Math.max(a.pl.xp, b.pl.xp), rw: Math.max(a.pl.rw, b.pl.rw) },
+    dk: a.dk.t >= b.dk.t ? a.dk : b.dk,                                // Deck: die neuere Auswahl
+    dp: a.dp.d === b.dp.d ? { d: a.dp.d, du: Math.max(a.dp.du, b.dp.du), fd: Math.max(a.dp.fd, b.dp.fd), ch: a.dp.ch || b.dp.ch } : a.dp.d > b.dp.d ? a.dp : b.dp,
+    wk: a.wk.id === b.wk.id ? { id: a.wk.id, p: Math.max(a.wk.p, b.wk.p), ok: a.wk.ok || b.wk.ok } : a.wk.id > b.wk.id ? a.wk : b.wk,
+    ss: a.ss.id === b.ss.id ? { id: a.ss.id, p: Math.max(a.ss.p, b.ss.p), got: Math.max(a.ss.got, b.ss.got), fr: [...a.ss.fr, ...b.ss.fr] }
+      : { ...(a.ss.id > b.ss.id ? a.ss : b.ss), fr: [...a.ss.fr, ...b.ss.fr] },
+    hu: a.hu.d === b.hu.d ? { d: a.hu.d, k: a.hu.k || b.hu.k, ok: a.hu.ok || b.hu.ok, no: a.hu.no && b.hu.no ? 1 : 0 } : a.hu.d > b.hu.d ? a.hu : b.hu,
+    hi: a.hi.d === b.hi.d ? { d: a.hi.d, l: [...a.hi.l, ...b.hi.l.filter(e => !a.hi.l.some(f => f[1] === e[1]))] } : a.hi.d > b.hi.d ? a.hi : b.hi,
+    rc: { w: a.rc.w > b.rc.w ? a.rc.w : b.rc.w, m: a.rc.m > b.rc.m ? a.rc.m : b.rc.m },
     hl: { best: Math.max(a.hl.best, b.hl.best), bf: hlM(a.hl.bf, b.hl.bf), day: later(a.hl, b.hl), plays: today(a.hl, b.hl, 'plays') },
   }));
 }
@@ -5975,6 +6121,8 @@ function pickNext() {
       return it;
     }
   }
+  { const hk = huntNow();                                  // Jagd: die gesuchte Karte kommt öfter dran
+    if (hk && Math.random() < (Number.isFinite(TEST.huntP) ? TEST.huntP : 0.08)) { const it = library.find(i => i.key === hk && usable(i) && i.id !== lastId); if (it) { bag = bag.filter(id => id !== it.id); lastId = it.id; return it; } } }
   bag = bag.filter(id => { const it = byId.get(id); return it && usable(it); });
   if (!bag.length && bgLoad) {                            // lädt noch: Runde nicht beenden
     bag = shuffled(library.filter(i => usable(i) && !progress.done.has(i.key) && !progress.skipped.has(i.key) && i.id !== lastId).map(i => i.id));
@@ -8715,6 +8863,8 @@ function settleShields(k) {
 /** Tagesziel geschafft: Joker (am großen Tag zwei) und alle 7 Tage in Folge ein Serienschutz. */
 function onGoalHit(d) {
   d.hc = Date.now();
+  mgXp(PL_XP.goal);
+  hiLog('🎯', 'Tagesziel geschafft');
   meta.tot.hits += 1;
   const aon = dayEvs(d).includes('aon'), kata = dayEvs(d).filter(isKata).length;
   const want = (d.big ? 2 : 1) * (aon ? 3 : 1), add = Math.max(0, Math.min(want, JOKER_MAX - meta.jokers));
@@ -9788,6 +9938,8 @@ function bossWin() {
   if (meta.today.boss && meta.today.boss.id === def.id) meta.today.boss.st = 'won';
   meta.tot.boss += 1;
   meta.bossKills[def.id] = (meta.bossKills[def.id] || 0) + 1;
+  mgXp(PL_XP.boss);
+  hiLog('⚔️', `Boss besiegt: ${def.name}`);
   d.bo = 'won';
   d.bi = def.id;
   const lines = [];
@@ -10455,6 +10607,12 @@ async function present(plan, my) {
     plan.alch = false;
     meta.today.favShown = true;
     saveMeta();
+  }
+  if (!warm && !plan.fotd && deckHas(plan.item.key)) {          // Deck-Karte: zählt doppelt (golden)
+    plan.gold = !hasEv('pech') && !hasEv('blutmond');
+    plan.lead = hasEv('blutmond');
+    plan.alch = false;
+    plan.deck = true;
   }
   const bh = warm ? null : bossDef();
   if (bh && bh.egg && meta.boss && (meta.boss.hits + 1) % bh.egg === 0 && !plan.fotd) {   // Goldhenne: jedes zweite Medium ein goldenes Ei
@@ -11627,11 +11785,12 @@ const PANELS = {
   today: { el: todayEl, cls: 'today-open', btn: chipGoal, render: () => renderToday() },
   favs: { el: favsEl, cls: 'favs-open', btn: chipFav, render: () => renderFavs() },
   badges: { el: badgesEl, cls: 'badges-open', btn: $('hubBadges'), render: () => renderBadges() },
+  prof: { el: $('prof'), cls: 'prof-open', btn: $('hubLv'), render: () => renderProf() },
   shop: { el: shopEl, cls: 'shop-open', btn: chipCoins, render: () => renderShop() },
   lib: { el: $('libPanel'), cls: 'lib-open', btn: $('hubLib'), render: () => { const b = $('mediaBlk'); b.classList.remove('tucked'); $('libSlot').append(b); },
          close: () => { const b = $('mediaBlk'); $('mediaHome').after(b); b.classList.toggle('tucked', library.length > 0); } },
 };
-const PANEL_OPENERS = '#lens, #btnMore, #chipGoal, #chipFav, #introFavs, #chipCoins, #introShop, #tabbar, #hubDay, #hubCoins, #hubBadges, #hubLib, #buyVeil';
+const PANEL_OPENERS = '#lens, #btnMore, #chipGoal, #chipFav, #introFavs, #chipCoins, #introShop, #tabbar, #hubDay, #hubCoins, #hubBadges, #hubLib, #buyVeil, #hubLv, #hubPlan';
 let openName = null;
 function openPanel(name) {
   if (name === 'progress' && !state.started) return;
@@ -11951,6 +12110,8 @@ function renderHubDay(gs, n, show) {
   rollNum($$('hubCoinsN'), meta.coins);
   $$('hubCoins').hidden = !(meta.coins > 0 || meta.tot.coins > 0);
   day.hidden = !show;
+  HUB_SHOW = !!show;
+  mgRender();
   renderDayNew(show);
   if (!show) return;
   const blind = blindGoal(gs), pct = gs.target > 0 ? Math.min(1, gs.value / gs.target) : 0;
@@ -12258,6 +12419,16 @@ const dayLabel = (x, k) => (x === k ? 'Heute' : WEEKDAYS[new Date(keyUTC(x)).get
 function renderStats() {
   const k = dayKey(), d = days[k];
   if (!d) return false;
+  {                                                // Highlights des Tages, neue Karten
+    cardFlush();
+    let x = null;
+    try { x = ShuffleSync.xGet(); } catch (_) { x = null; }
+    const hl = x && x.hi.d === k ? x.hi.l : [], nc = x ? Object.values(x.al).filter(c => c[1] === k).length : 0;
+    const items = hl.map(([i, t]) => { const li = mk('li'); li.append(mk('i', '', i), mk('span', '', t)); return li; });
+    if (nc) { const li = mk('li'); li.append(mk('i', '', '🃏'), mk('span', '', `${nc === 1 ? 'Eine neue Karte' : `${nc} neue Karten`} im Album`)); items.push(li); }
+    $('stHi').replaceChildren(...items);
+    $('stHiBox').hidden = !items.length;
+  }
   statsDate.textContent = new Date(keyUTC(k)).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
     + dayEvs(d).map(e => ` · ${EVENTS[e].icon} ${EVENTS[e].name}`).join('');
   // Kacheln: Summe, Zeit bis zum Ziel, Medien
@@ -14704,7 +14875,12 @@ function pickPreviewItems(n) {
   const ok = library.filter(usable);
   const imgs = ok.filter(i => i.kind === 'image');
   const pool = imgs.length >= n ? imgs : imgs.concat(ok.filter(i => i.kind === 'video'));
-  return shuffled(pool.filter(i => !shown.has(i.id))).concat(shuffled(pool.filter(i => shown.has(i.id)))).slice(0, n);
+  let x = null;
+  try { x = ShuffleSync.xGet(); } catch (_) { x = null; }
+  const C = ShuffleSync.card, deck = new Set(x ? x.dk.s : []);
+  const w = i => (deck.has(i.key) ? 4 : 0) + (x && x.al[i.key] ? Math.min(3, C.lv(C.xp(x, i.key)) - 1) : 0) + Math.random() * 2.5;   // Deck und hohe Stufen bevorzugt
+  const order = arr => arr.map(i => [i, w(i)]).sort((a, b) => b[1] - a[1]).map(e => e[0]);
+  return order(pool.filter(i => !shown.has(i.id))).concat(shuffled(pool.filter(i => shown.has(i.id)))).slice(0, n);
 }
 
 function showThumb(f, item, c) {
@@ -14725,6 +14901,8 @@ function introTint() {
   if (state.started || !pctx) return;
   const t = themeTint();
   if (t) { setTint(t.join(',')); return; }
+  const ft = favTint();
+  if (ft) { setTint(ft); return; }
   let best = null, bc = null;
   for (const f of frames) {
     const c = f.querySelector('canvas');
@@ -16056,6 +16234,7 @@ const RAR_NAME = ['?', 'normal', 'selten', 'episch', 'legendär'];
 function albumGot(item, src) {
   if (!item || !item.key) return null;
   cardBump(item.key, src || 'g', 10);
+  if (!src || src === 'g') mgXp(PL_XP.med);
   let r = 0;
   try { r = window.ShuffleRank && window.ShuffleRank.rarityOf ? window.ShuffleRank.rarityOf(item.key) : 0; } catch (_) { r = 0; }
   const x = ShuffleSync.xGet(), c = x.al[item.key];
@@ -16068,6 +16247,8 @@ function albumGot(item, src) {
     if (r > c[0]) { msg = c[0] ? `🃏 Karte aufgewertet: jetzt ${RAR_NAME[r]}` : `🃏 Karte aufgedeckt: ${RAR_NAME[r]}`; c[0] = r; }
   }
   ShuffleSync.xSet(x);
+  if (!c) MG.run.push(item.key);                    // für den Abschluss: neue Karten in diesem Lauf
+  if (r === 4 && (!c || msg)) hiLog('💎', `Legendäre Karte: ${shortName(item.name)}`);
   return { msg, r, neu: !c };
 }
 /* ── Sammelkarten: Punkte und Lebenslauf aus allen Spielarten. Gesammelt und alle paar Sekunden gespeichert.
@@ -16089,31 +16270,265 @@ function cardBump(k, field, xp) {
 const keyShort = k => shortName(k.slice(0, Math.max(0, k.lastIndexOf('|'))) || k);
 function cardFlush() {
   clearTimeout(ckT);
-  if (!ckPend.size) return;
-  const x = ShuffleSync.xGet(), C = ShuffleSync.card, today = dayKey(), notes = [];
+  if (!ckPend.size && !MG.xp && !MG.du && !MG.fd && !MG.hi.length && !MG.ev.length) return;
+  const x = ShuffleSync.xGet(), C = ShuffleSync.card, today = dayKey(), notes = [], rw = mgRw();
+  mgDay(x);
   if (!x.cks) x.cks = today;
+  const perks = deckPerks(x), thm = themeNow();
   for (const [k, p] of ckPend) {
     const c = x.al[k], dusty = !!c && C.dust(x, k, today) > 0;
     let e = x.ck[k];
     if (!e) e = x.ck[k] = [C.xp(x, k), 0, 0, 0, 0, 0, 0, '', 0];
     const lv0 = C.lv(e[0]);
-    e[0] += p.xp + (dusty ? CK_DUST_BONUS : 0);
+    let mul = 1;
+    if (x.dk.s.includes(k)) mul *= perks.cardMul;                    // Deck-Karten sammeln schneller
+    if (thm && thm.keys.has(k)) mul *= 2;                             // Wochenthema: doppelte Punkte
+    e[0] += Math.round(p.xp * mul) + (dusty ? CK_DUST_BONUS : 0);
     for (const [f, n] of Object.entries(p.n)) e[CK_F[f]] += n;
     e[7] = today;
+    if (thm && thm.keys.has(k)) { const n = (p.n.g || 0) + (p.n.s || 0) + (p.n.r || 0); if (n) weekAdd(x, rw, n, thm); }
+    if (x.hu.d === today && x.hu.k === k && !x.hu.ok && c) huntWin(x, rw, k, e);
     if (!c) continue;
     if (dusty) notes.push(`✨ Entstaubt: ${keyShort(k)} (+${CK_DUST_BONUS} Punkte)`);
     const lv1 = C.lv(e[0]);
-    if (lv1 > lv0) notes.push(`⭐ ${keyShort(k)} ist jetzt Stufe ${lv1}`);
+    if (lv1 > lv0) { notes.push(`⭐ ${keyShort(k)} ist jetzt Stufe ${lv1}`); plAdd(x, rw, PL_XP.cardlv * (lv1 - lv0)); }
+    if (lv1 === 5 && lv0 < 5) hiAdd(x, '🌟', `${keyShort(k)} hat Stufe 5 erreicht`);
   }
   ckPend.clear();
+  if (MG.du) { x.dp.du += MG.du; MG.du = 0; }
+  if (MG.fd) { x.dp.fd += MG.fd; MG.fd = 0; }
+  for (const [i, t] of MG.hi.splice(0)) hiAdd(x, i, t);
+  for (const ev of MG.ev.splice(0)) mgEvent(x, rw, ev);
+  if (MG.xp) { plAdd(x, rw, MG.xp); MG.xp = 0; }
   ShuffleSync.xSet(x);
-  if (notes.length) cardNote(notes);
+  rw.notes.unshift(...notes);
+  mgPay(rw);
 }
 function cardNote(lines) {
   const msg = lines.length > 2 ? `${lines[0]}\n… und ${lines.length - 1} weitere` : lines.join('\n');
   if (rkOpen() && window.ShuffleRank && window.ShuffleRank.note) window.ShuffleRank.note(msg);
   else if (SV.open) svFlash(msg, 2400);
   else toast(msg, 3400);
+}
+/* ═══════════ Alles verbinden: Spieler-Stufe, Deck, Tagesplan, Wochenthema, Saison, Jagd, Highlights, Rückblick ═══════════
+   Alles liegt im abgeglichenen Speicher x und wird gesammelt geschrieben (cardFlush). */
+const PL_XP = { goal: 100, med: 2, svl: 5, rz: 30, rzp: 20, hl: 1, duel: 1, like: 1, mast: 50, chest: 50, week: 150, hunt: 30, cardlv: 10, boss: 30 };
+const plNeed = l => 50 * l * (l - 1);              // Erfahrung ab Stufe l: 2 → 100, 3 → 300, 5 → 1.000, 10 → 4.500
+const plLv = xp => { let l = 1; while (xp >= plNeed(l + 1)) l++; return l; };
+const deckSlots = lv => 3 + (lv >= 5 ? 1 : 0) + (lv >= 10 ? 1 : 0);
+const SEASON0 = Date.parse('2026-01-05T12:00:00Z'), SEASON_DAYS = 28, SS_TIER = 40, SS_TIERS = 10;
+const SS_FRAMES = ['Frost', 'Glut', 'Aurora', 'Nacht'];
+const dayNo = day => Math.floor((Date.parse(`${day}T12:00:00Z`) - SEASON0) / 864e5);
+const ssIdx = day => Math.floor(dayNo(day) / SEASON_DAYS);
+const ssLeft = day => SEASON_DAYS - (((dayNo(day) % SEASON_DAYS) + SEASON_DAYS) % SEASON_DAYS);
+function isoWeek(day) {
+  const d = new Date(`${day}T12:00:00Z`), wd = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - wd + 3);
+  const y = d.getUTCFullYear(), w1 = new Date(Date.UTC(y, 0, 4));
+  const w = 1 + Math.round(((d - w1) / 864e5 - 3 + ((w1.getUTCDay() + 6) % 7)) / 7);
+  return `${y}-W${String(w).padStart(2, '0')}`;
+}
+const MG = { xp: 0, du: 0, fd: 0, hi: [], ev: [], run: [] };       // gesammelt bis zum nächsten Schreiben
+const mgRw = () => ({ coins: 0, joker: 0, notes: [] });
+const mgSoon = () => { clearTimeout(ckT); ckT = setTimeout(cardFlush, 1200); };
+/** Erfahrung für die Spieler-Stufe (gesammelt). */
+function mgXp(n) { if (n > 0) { MG.xp += n; mgSoon(); } }
+function planTick(f) { if (f === 'du') MG.du++; else if (f === 'fd') MG.fd++; mgSoon(); }
+function hiLog(icon, text) { MG.hi.push([icon, text]); mgSoon(); }
+function mgEv(ev) { MG.ev.push(ev); mgSoon(); }
+function rnd01(seed) { let s = fh32(seed) || 1; s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; }
+/** Neuer Tag / neue Woche / neue Saison: Zähler zurücksetzen, Jagd auslosen. */
+function mgDay(x) {
+  const today = dayKey();
+  if (x.dp.d !== today) x.dp = { d: today, du: 0, fd: 0, ch: 0 };
+  if (x.hi.d !== today) x.hi = { d: today, l: [] };
+  const wk = isoWeek(today);
+  if (x.wk.id !== wk) x.wk = { id: wk, p: 0, ok: 0 };
+  const si = ssIdx(today);
+  if (x.ss.id !== si) x.ss = { id: si, p: 0, got: 0, fr: x.ss.fr };
+  if (x.hu.d !== today) {                                    // Jagd: an manchen Tagen eine gefundene, geladene Karte
+    const cand = library.filter(i => usable(i) && x.al[i.key]).map(i => i.key).sort();
+    if (cand.length >= 5) {
+      const on = rnd01(`hunt|${today}`) < (Number.isFinite(TEST.hunt) ? TEST.hunt : 0.45);
+      x.hu = on ? { d: today, k: cand[Math.floor(rnd01(`huntk|${today}`) * cand.length)], ok: 0, no: 0 } : { d: today, k: '', ok: 0, no: 1 };
+    }
+  }
+}
+function hiAdd(x, icon, text) {
+  if (x.hi.l.some(e => e[1] === text)) return;
+  x.hi.l.push([icon, text]);
+  if (x.hi.l.length > 12) x.hi.l.shift();
+}
+function plAdd(x, rw, n) {
+  if (!(n > 0)) return;
+  const perks = deckPerks(x), lv0 = plLv(x.pl.xp);
+  x.pl.xp += Math.round(n * perks.xpMul);
+  const lv1 = plLv(x.pl.xp);
+  for (let l = Math.max(lv0, x.pl.rw) + 1; l <= lv1; l++) {             // Belohnung je neue Stufe, einmal
+    rw.coins += 20 + 10 * l;
+    ssAdd(x, rw, 20);
+    hiAdd(x, '⭐', `Spieler-Stufe ${l}`);
+    rw.notes.push(`⭐ Spieler-Stufe ${l}! +${20 + 10 * l} Münzen${deckSlots(l) > deckSlots(l - 1) ? ` · ${deckSlots(l)}. Deck-Platz frei` : ''}`);
+  }
+  x.pl.rw = Math.max(x.pl.rw, lv1);
+}
+function ssAdd(x, rw, n) {
+  const si = ssIdx(dayKey());
+  if (x.ss.id !== si) x.ss = { id: si, p: 0, got: 0, fr: x.ss.fr };
+  x.ss.p += n;
+  const tier = Math.min(SS_TIERS, Math.floor(x.ss.p / SS_TIER));
+  while (x.ss.got < tier) {
+    x.ss.got++;
+    const t = x.ss.got;
+    if (t === SS_TIERS) {
+      rw.coins += 150;
+      if (!x.ss.fr.includes(si)) x.ss.fr.push(si);
+      hiAdd(x, '🏅', `Saison geschafft: Rahmen „${SS_FRAMES[si % SS_FRAMES.length]}“`);
+      rw.notes.push(`🏅 Saison geschafft! Kartenrahmen „${SS_FRAMES[si % SS_FRAMES.length]}“ und 150 Münzen`);
+    } else {
+      rw.coins += 25 + 5 * t;
+      if (t === 5) rw.joker++;
+      rw.notes.push(`🎖️ Saison-Stufe ${t}: +${25 + 5 * t} Münzen${t === 5 ? ' und ein Joker' : ''}`);
+    }
+  }
+}
+function weekAdd(x, rw, n, thm) {
+  x.wk.p += n;
+  if (!x.wk.ok && x.wk.p >= WEEK_GOAL) {
+    x.wk.ok = 1;
+    rw.coins += 150;
+    plAdd(x, rw, PL_XP.week);
+    ssAdd(x, rw, 60);
+    hiAdd(x, '📅', `Wochenaufgabe „${thm.n}“ geschafft`);
+    rw.notes.push(`📅 Wochenaufgabe geschafft: +150 Münzen`);
+  }
+}
+function huntWin(x, rw, k, e) {
+  x.hu.ok = 1;
+  const C = ShuffleSync.card, nx = C.next(e[0]);
+  if (nx != null) e[0] = nx;                                    // eine Stufe höher
+  plAdd(x, rw, PL_XP.hunt);
+  ssAdd(x, rw, 30);
+  hiAdd(x, '🎯', `Jagd erfolgreich: ${keyShort(k)}`);
+  rw.notes.push(`🎯 Gejagte Karte gefunden: ${keyShort(k)} steigt eine Stufe!`);
+}
+/** Ereignisse aus anderen Teilen: Kapitel gemeistert, Boss besiegt, Rekorde … */
+function mgEvent(x, rw, ev) {
+  if (ev.t === 'mast') { plAdd(x, rw, PL_XP.mast); ssAdd(x, rw, 40); hiAdd(x, '📖', `Kapitel „${ev.n}“ gemeistert`); }
+  else if (ev.t === 'hi') hiAdd(x, ev.i, ev.n);
+}
+function mgPay(rw) {
+  if (rw.coins) addCoins(rw.coins, { quiet: true });
+  if (rw.joker) giveJoker(rw.joker);
+  if (rw.notes.length) cardNote(rw.notes);
+  mgRender();
+}
+/** Einmal lesen, ändern, speichern, Belohnungen auszahlen. */
+function mgEdit(fn) {
+  cardFlush();
+  const x = ShuffleSync.xGet(), rw = mgRw();
+  mgDay(x);
+  const r = fn(x, rw);
+  ShuffleSync.xSet(x);
+  mgPay(rw);
+  return r;
+}
+/* ── Deck: 3 Plätze (4 ab Spieler-Stufe 5, 5 ab 10). Jede Deck-Karte zählt im Spiel doppelt (golden) und sammelt 50 %
+   mehr Punkte. Legendär: im Überleben +1 Leben. Episch: bei Höher oder tiefer die zweite Chance gratis. Selten: 10 %
+   mehr Erfahrung. Kombos ab 3 Karten: gleiches Kapitel (Karten-Punkte doppelt), gleicher Tag (ein Joker mehr im
+   Überleben), gleiche Seltenheit (25 % mehr Erfahrung). ── */
+function deckPerks(x) {
+  const s = (x.dk.s || []).filter(k => x.al[k]), rs = s.map(k => x.al[k][0]);
+  let info = null;
+  try { info = window.ShuffleRank && window.ShuffleRank.deckInfo ? window.ShuffleRank.deckInfo(s) : null; } catch (_) { info = null; }
+  const p = { n: s.length, leg: rs.includes(4), epi: rs.includes(3), sel: rs.includes(2), chap: !!(info && info.chap), tag: !!(info && info.tag),
+              rar: s.length >= 3 && [1, 2, 3, 4].some(r => rs.filter(v => v === r).length >= 3), chapN: info && info.chapN, tagN: info && info.tagN };
+  p.cardMul = p.chap ? 2 : 1.5;
+  p.xpMul = 1 + (p.sel ? 0.1 : 0) + (p.rar ? 0.25 : 0);
+  return p;
+}
+let DECK_MEMO = { t: -1, s: new Set() };
+function deckHas(k) {
+  let x;
+  try { x = ShuffleSync.xGet(); } catch (_) { return false; }
+  return (x.dk.s || []).includes(k);
+}
+function deckToggle(k) {
+  return mgEdit(x => {
+    const s = x.dk.s || [];
+    if (s.includes(k)) { x.dk.s = s.filter(y => y !== k); x.dk.t = Date.now(); return 'out'; }
+    if (s.length >= deckSlots(plLv(x.pl.xp))) return 'full';
+    x.dk.s = [...s, k]; x.dk.t = Date.now();
+    return 'in';
+  });
+}
+function deckFav(k) { return mgEdit(x => { x.dk.fav = x.dk.fav === k ? '' : k; x.dk.t = Date.now(); FAV_TINT = null; return x.dk.fav; }); }
+/* ── Tagesplan: 5 Dinge am Tag, alle geschafft = Truhe ── */
+const WEEK_GOAL = 20;
+function planItems(x) {
+  const today = dayKey(), d = todayRec(false), dp = x.dp.d === today ? x.dp : { du: 0, fd: 0, ch: 0 };
+  const sv = x.sv.day === today ? x.sv.runs : 0;
+  return [
+    { id: 'goal', i: '🎯', n: 'Tagesziel schaffen', p: d && d.hit ? 1 : d && d.gv ? Math.min(0.99, d.sum / Math.max(1, goalAll(d))) : 0 },
+    { id: 'rz', i: '🧩', n: 'Tagesrätsel spielen', p: x.rz.h[today] ? 1 : 0 },
+    { id: 'sv', i: '🛡️', n: 'Ein Lauf im Überleben', p: sv > 0 ? 1 : 0 },
+    { id: 'du', i: '⚔️', n: '10 Duelle im Ranking', p: Math.min(1, dp.du / 10), v: `${Math.min(10, dp.du)}/10` },
+    { id: 'fd', i: '📱', n: '5 Medien in „Für dich“', p: Math.min(1, dp.fd / 5), v: `${Math.min(5, dp.fd)}/5` },
+  ];
+}
+function planChest() {
+  return mgEdit((x, rw) => {
+    if (x.dp.ch || planItems(x).some(it => it.p < 1)) return false;
+    x.dp.ch = 1;
+    rw.coins += 50;
+    plAdd(x, rw, PL_XP.chest);
+    ssAdd(x, rw, 30);
+    hiAdd(x, '🎁', 'Tagesplan geschafft');
+    rw.notes.push('🎁 Tagesplan geschafft: +50 Münzen');
+    return true;
+  });
+}
+/* ── Wochenthema: ein Ranking-Ordner oder Tag pro Woche (für alle gleich ausgelost) ── */
+let THM = { sig: '', t: null };
+function themeNow() {
+  const id = isoWeek(dayKey());
+  let src = [];
+  try { src = window.ShuffleRank && window.ShuffleRank.themeSources ? window.ShuffleRank.themeSources() : []; } catch (_) { src = []; }
+  const sig = `${id}|${src.map(s => `${s.id}:${s.keys.length}`).join(',')}`;
+  if (THM.sig === sig) return THM.t;
+  const cand = src.filter(s => s.keys.length >= 5).sort((a, b) => (a.id < b.id ? -1 : 1));
+  const c = cand.length ? cand[Math.floor(rnd01(`week|${id}`) * cand.length)] : null;
+  THM = { sig, t: c ? { id: c.id, n: c.n, kind: c.kind, color: c.color, keys: new Set(c.keys), week: id } : null };
+  return THM.t;
+}
+function huntNow() {
+  let x;
+  try { x = ShuffleSync.xGet(); } catch (_) { return null; }
+  return x.hu.d === dayKey() && x.hu.k && !x.hu.ok ? x.hu.k : null;
+}
+/* ── Lieblingskarte färbt den Start ── */
+let FAV_TINT = null;
+function favTint() {
+  let x;
+  try { x = ShuffleSync.xGet(); } catch (_) { return null; }
+  const k = x.dk.fav;
+  if (!k) return null;
+  if (FAV_TINT && FAV_TINT.k === k) return FAV_TINT.rgb;
+  const it = library.find(i => i.key === k && usable(i));
+  if (!it) return null;
+  FAV_TINT = { k, rgb: null };
+  thumbFor(it).then(c => {
+    try {
+      pctx.drawImage(c, 0, 0, probe.width, probe.height);
+      const d = pctx.getImageData(0, 0, probe.width, probe.height).data;
+      let r = 0, g = 0, b = 0, n = 0;
+      for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+      const [hh, s] = rgbToHsl(r / n, g / n, b / n);
+      FAV_TINT.rgb = (s < 0.08 ? [242, 242, 245] : hslToRgb(hh, Math.min(0.85, s * 1.4 + 0.15), 0.78)).join(',');
+      if (!state.started) introTint();
+    } catch (_) { /* egal */ }
+  }).catch(() => {});
+  return null;
 }
 /** Doppelte einschmelzen: je Doppelte 40 Punkte (die Doppelte ist danach weg, wie beim Eintauschen). */
 function cardFuse(k, n) {
@@ -16164,6 +16579,245 @@ async function cardFlipNext() {
     a.onfinish = done;
   }, 2200);
 }
+/* ── Oberfläche: Stufen-Chip und Tagesplan auf dem Start, Profil, Abschluss der Spielarten, Rückblick ── */
+var HUB_SHOW = false, MG_READY = false;            // var: wird schon beim Start (vor dieser Stelle) gesetzt
+const PLAN_R = 2 * Math.PI * 15;
+function mgRender() {
+  if (!MG_READY) return;
+  let x;
+  try { x = ShuffleSync.xGet(); } catch (_) { return; }
+  mgDay(x);
+  const lv = plLv(x.pl.xp), lo = plNeed(lv), hi = plNeed(lv + 1), lvEl = $('hubLv');
+  if (lvEl) {
+    lvEl.hidden = !HUB_SHOW;
+    $('hubLvN').textContent = String(lv);
+    $('hubLvRing').style.setProperty('--p', ((x.pl.xp - lo) / Math.max(1, hi - lo)).toFixed(3));
+    lvEl.title = `Spieler-Stufe ${lv} · ${fmtInt(x.pl.xp - lo)} von ${fmtInt(hi - lo)} Erfahrung`;
+  }
+  const row = $('hubPlan');
+  if (row) {
+    row.hidden = !HUB_SHOW;
+    const items = planItems(x), all = items.every(it => it.p >= 1);
+    $('hubPlanDots').replaceChildren(...items.map(it => {
+      const s = mk('span', `plan-dot${it.p >= 1 ? ' ok' : ''}`);
+      s.innerHTML = `<svg viewBox="0 0 36 36" aria-hidden="true"><circle class="t" cx="18" cy="18" r="15"/><circle class="b" cx="18" cy="18" r="15" style="stroke-dasharray:${(it.p * PLAN_R).toFixed(1)} ${PLAN_R.toFixed(1)}"/></svg>`;
+      s.append(mk('i', '', it.i));
+      s.title = `${it.n}${it.v ? ` (${it.v})` : ''}${it.p >= 1 ? ' ✓' : ''}`;
+      return s;
+    }));
+    const ex = [];
+    const chest = mk('span', `plan-chest${x.dp.ch ? ' done' : all ? ' ready' : ''}`, x.dp.ch ? '✓' : '🎁');
+    chest.title = x.dp.ch ? 'Truhe von heute geöffnet' : all ? 'Alles geschafft: Truhe öffnen!' : 'Schaffe alle 5 für die Truhe';
+    ex.push(chest);
+    if (x.hu.d === dayKey() && x.hu.k) { const hu = mk('span', `plan-tag${x.hu.ok ? ' ok' : ''}`, x.hu.ok ? '🎯✓' : '🎯'); hu.title = x.hu.ok ? 'Jagd erfolgreich' : 'Heute wird eine Karte gejagt'; ex.push(hu); }
+    if (recapNew(x)) { const rc = mk('span', 'plan-tag new', '📊'); rc.title = 'Neuer Rückblick'; ex.push(rc); }
+    $('hubPlanX').replaceChildren(...ex);
+    row.classList.toggle('ready', all && !x.dp.ch);
+  }
+  if (openName === 'prof') renderProf();
+}
+function profSec(title, ...kids) { const s = mk('section', 'pf-sec'); s.append(mk('h3', '', title), ...kids); return s; }
+function profBar(p, cls) { const b = mk('div', `pf-bar${cls ? ` ${cls}` : ''}`), i = mk('i'); i.style.width = `${Math.round(Math.min(1, Math.max(0, p)) * 100)}%`; b.append(i); return b; }
+function cardThumb(k, cls) {
+  const s = mk('span', cls || 'pf-th'), it = library.find(i => i.key === k && usable(i));
+  if (it) thumbFor(it).then(c => { try { s.style.backgroundImage = `url("${c.toDataURL('image/jpeg', 0.75)}")`; } catch (_) {} }).catch(() => {});
+  else s.textContent = '🃏';
+  return s;
+}
+function renderProf() {
+  const box = $('profBody');
+  if (!box) return;
+  const x = ShuffleSync.xGet();
+  mgDay(x);
+  const today = dayKey(), C = ShuffleSync.card, lv = plLv(x.pl.xp), lo = plNeed(lv), hi = plNeed(lv + 1);
+  const secs = [];
+  // Spieler-Stufe
+  const st = mk('div', 'pf-lv');
+  st.append(mk('b', '', `Stufe ${lv}`), mk('span', '', `${fmtInt(x.pl.xp - lo)} / ${fmtInt(hi - lo)} Erfahrung`));
+  const nextUnlock = lv < 5 ? 'Ab Stufe 5: 4. Deck-Platz' : lv < 10 ? 'Ab Stufe 10: 5. Deck-Platz' : 'Alle Deck-Plätze frei';
+  secs.push(profSec('Spieler-Stufe', st, profBar((x.pl.xp - lo) / Math.max(1, hi - lo)),
+    mk('p', 'pf-note', `Nächste Stufe: +${fmtInt(20 + 10 * (lv + 1))} Münzen. ${nextUnlock}. Erfahrung gibt es überall: Tagesziel, Medien, Überleben, Rätsel, Duelle, Höher oder tiefer, Feed.`)));
+  // Tagesplan
+  const items = planItems(x), all = items.every(it => it.p >= 1), ul = mk('ul', 'pf-plan');
+  for (const it of items) { const li = mk('li', it.p >= 1 ? 'ok' : ''); li.append(mk('i', '', it.i), mk('span', '', it.n), mk('b', '', it.p >= 1 ? '✓' : it.v || `${Math.round(it.p * 100)} %`)); ul.append(li); }
+  const cb = mk('button', 'pill primary pf-chest', x.dp.ch ? 'Truhe geöffnet ✓' : all ? '🎁 Truhe öffnen' : '🎁 Truhe: alle 5 schaffen');
+  cb.type = 'button'; cb.disabled = !!x.dp.ch || !all;
+  cb.addEventListener('click', () => { if (planChest()) { confetti(); vibrate([30, 60, 30]); } });
+  secs.push(profSec('Heute', ul, cb));
+  // Jagd
+  if (x.hu.d === today && x.hu.k) {
+    const r = mk('div', 'pf-row');
+    r.append(cardThumb(x.hu.k), mk('span', '', x.hu.ok ? `Gefunden: ${keyShort(x.hu.k)} ist eine Stufe gestiegen.` : `Heute gejagt: ${keyShort(x.hu.k)}. Sie kommt irgendwo vor, im Spiel, im Überleben oder im Feed. Findest du sie, steigt sie eine Stufe.`));
+    secs.push(profSec(x.hu.ok ? '🎯 Jagd erfolgreich' : '🎯 Jagd', r));
+  }
+  // Wochenthema
+  const thm = themeNow();
+  if (thm) {
+    const d = mk('div', 'pf-row');
+    const dot = mk('i', 'pf-dot'); dot.style.background = thm.color;
+    d.append(dot, mk('span', '', `${thm.kind} „${thm.n}“: Seine Karten sammeln diese Woche doppelte Punkte. Wochenaufgabe: ${WEEK_GOAL} davon ganz schaffen (Spiel, Überleben, Rätsel).`));
+    secs.push(profSec('Wochenthema', d, profBar(x.wk.p / WEEK_GOAL), mk('p', 'pf-note', x.wk.ok ? 'Geschafft ✓ (+150 Münzen, +150 Erfahrung)' : `${Math.min(WEEK_GOAL, x.wk.p)} von ${WEEK_GOAL} · Belohnung: 150 Münzen, 150 Erfahrung`)));
+  } else secs.push(profSec('Wochenthema', mk('p', 'pf-note', 'Sobald du einen Ranking-Ordner oder einen Tag mit mindestens 5 Medien hast, gibt es jede Woche ein Thema.')));
+  // Saison
+  const track = mk('div', 'pf-track');
+  for (let t = 1; t <= SS_TIERS; t++) { const s = mk('span', `${t <= x.ss.got ? 'ok' : ''}${t === SS_TIERS ? ' last' : ''}`, t === SS_TIERS ? '🏅' : t === 5 ? '🃏' : String(t)); s.title = t === SS_TIERS ? `Rahmen „${SS_FRAMES[x.ss.id % 4]}“ + 150 Münzen` : `+${25 + 5 * t} Münzen${t === 5 ? ' und ein Joker' : ''}`; track.append(s); }
+  const frs = x.ss.fr.map(i => SS_FRAMES[((i % 4) + 4) % 4]);
+  secs.push(profSec(`Saison ${x.ss.id + 1} · noch ${ssLeft(today)} ${ssLeft(today) === 1 ? 'Tag' : 'Tage'}`, track, profBar((x.ss.p % SS_TIER) / SS_TIER),
+    mk('p', 'pf-note', `${fmtInt(x.ss.p)} Saisonpunkte (je Stufe ${SS_TIER}). Punkte gibt es für die Truhe (30), die Wochenaufgabe (60), Spieler-Stufen (20), gemeisterte Kapitel (40) und die Jagd (30).${frs.length ? ` Deine Rahmen: ${frs.join(', ')}.` : ''}`)));
+  // Deck
+  const perks = deckPerks(x), slots = deckSlots(lv), dk = mk('div', 'pf-deck');
+  for (let i = 0; i < slots; i++) {
+    const k = x.dk.s[i], s = mk('div', `pf-slot${k ? ` r${(x.al[k] || [0])[0]}` : ' empty'}`);
+    if (k) {
+      s.append(cardThumb(k, 'pf-slot-th'), mk('small', '', keyShort(k)), mk('b', '', '★'.repeat(C.lv(C.xp(x, k)))));
+      const rm = mk('button', 'pf-rm', '✕'); rm.type = 'button'; rm.title = 'Aus dem Deck nehmen';
+      rm.addEventListener('click', () => { deckToggle(k); });
+      s.append(rm);
+    } else {
+      const add = mk('button', 'pf-add', '+'); add.type = 'button'; add.title = 'Karte im Album wählen';
+      add.addEventListener('click', () => { closePanel(); if (window.ShuffleRank) window.ShuffleRank.open('album'); toast('Tippe eine Karte an und wähle „Ins Deck“.', 3600); });
+      s.append(add);
+    }
+    dk.append(s);
+  }
+  for (let i = slots; i < 5; i++) { const s = mk('div', 'pf-slot locked'); s.append(mk('small', '', `ab Stufe ${i === 3 ? 5 : 10}`)); dk.append(s); }
+  const pl = mk('ul', 'pf-perks');
+  const perk = (on, t) => { const li = mk('li', on ? 'on' : ''); li.append(mk('i', '', on ? '✓' : '○'), mk('span', '', t)); pl.append(li); };
+  perk(perks.n > 0, 'Jede Deck-Karte zählt im Spiel doppelt (golden) und sammelt 50 % mehr Punkte');
+  perk(perks.leg, 'Legendäre Karte: im Überleben +1 Leben');
+  perk(perks.epi, 'Epische Karte: bei Höher oder tiefer die zweite Chance gratis');
+  perk(perks.sel, 'Seltene Karte: 10 % mehr Erfahrung');
+  perk(perks.chap, `Kombo Kapitel (3 aus einem Ordner${perks.chapN ? `: „${perks.chapN}“` : ''}): Deck-Karten sammeln doppelte Punkte`);
+  perk(perks.tag, `Kombo Tag (3 mit einem gemeinsamen Tag${perks.tagN ? `: „${perks.tagN}“` : ''}): im Überleben ein Joker mehr`);
+  perk(perks.rar, 'Kombo Seltenheit (3 gleich selten): 25 % mehr Erfahrung');
+  secs.push(profSec(`Deck · ${x.dk.s.length}/${slots}`, dk, pl));
+  // Lieblingskarte
+  if (x.dk.fav) { const r = mk('div', 'pf-row'); r.append(cardThumb(x.dk.fav), mk('span', '', `${keyShort(x.dk.fav)} bestimmt die Farbe auf dem Start. Ändern kannst du sie in der großen Karte im Album.`)); secs.push(profSec('♥ Lieblingskarte', r)); }
+  // Highlights
+  if (x.hi.l.length) { const l = mk('ul', 'hi-list'); for (const [i, t] of x.hi.l) { const li = mk('li'); li.append(mk('i', '', i), mk('span', '', t)); l.append(li); } secs.push(profSec('Highlights heute', l)); }
+  // Rückblick
+  const rr = mk('div', 'pf-btns');
+  for (const kind of ['w', 'm']) {
+    const id = recapId(kind), b = mk('button', 'pill', `${kind === 'w' ? 'Wochenrückblick' : 'Monatsrückblick'}${(kind === 'w' ? x.rc.w : x.rc.m) !== id && recapDue(kind) ? ' · neu' : ''}`);
+    b.type = 'button';
+    b.addEventListener('click', () => openRecap(kind));
+    rr.append(b);
+  }
+  secs.push(profSec('Rückblick', rr));
+  box.replaceChildren(...secs);
+}
+$('btnProfClose').addEventListener('click', closePanel);
+$('hubLv').addEventListener('click', () => togglePanel('prof'));
+$('hubPlan').addEventListener('click', () => togglePanel('prof'));
+/** Gemeinsamer Abschluss (Überleben, Tagesrätsel): neue Karten mit Sprung ins Album, Erfahrung, fliegende Münzen. */
+function endExtras(card, o) {
+  const ks = [...new Set(MG.run)];
+  if (ks.length) {
+    const w = mk('div', 'end-cards'), row = mk('div', 'end-row');
+    for (const k of ks.slice(0, 6)) row.append(cardThumb(k, 'end-th'));
+    if (ks.length > 6) row.append(mk('span', 'end-more', `+${ks.length - 6}`));
+    const go = svBtn('Ins Album', '', () => { svClose(); setTimeout(() => { if (window.ShuffleRank) window.ShuffleRank.open('album'); }, 120); });
+    w.append(mk('p', 'sv-p', `🃏 ${ks.length === 1 ? 'Eine neue Karte' : `${ks.length} neue Karten`}`), row, go);
+    card.append(w);
+  }
+  if (o.xp > 0) card.append(mk('p', 'sv-p', `+${fmtInt(o.xp)} Erfahrung für deine Spieler-Stufe`));
+  if (o.coins > 0 && !REDUCED) setTimeout(() => coinBurst(card, Math.min(10, 3 + Math.round(o.coins / 10))), 250);
+}
+function coinBurst(from, n) {
+  const r = from.getBoundingClientRect(), tx = window.innerWidth - 40, ty = 40;
+  for (let i = 0; i < n; i++) {
+    const c = mk('span', 'coin-fly', '🪙');
+    const x0 = r.left + r.width * (0.3 + Math.random() * 0.4), y0 = r.top + r.height * 0.55;
+    c.style.left = `${x0}px`; c.style.top = `${y0}px`;
+    document.body.append(c);
+    const a = c.animate([{ transform: 'translate(0, 0) scale(.6)', opacity: 0 }, { transform: `translate(${(Math.random() - 0.5) * 60}px, -40px) scale(1)`, opacity: 1, offset: 0.25 },
+                         { transform: `translate(${tx - x0}px, ${ty - y0}px) scale(.5)`, opacity: 0.2 }], { duration: 900 + i * 60, delay: i * 50, easing: 'cubic-bezier(.4, 0, .2, 1)' });
+    a.onfinish = a.oncancel = () => c.remove();
+  }
+}
+/* ── Rückblick: Woche (sonntags; sonst die letzte) und Monat (am letzten Tag; sonst der letzte) ── */
+const addDays = (day, n) => { const d = new Date(`${day}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+function recapRange(kind) {
+  const today = dayKey(), d = new Date(`${today}T12:00:00Z`);
+  if (kind === 'w') {
+    const wd = (d.getUTCDay() + 6) % 7, mon = addDays(today, -wd);
+    const from = wd === 6 ? mon : addDays(mon, -7);
+    return { from, to: addDays(from, 6) };
+  }
+  const last = addDays(`${today.slice(0, 8)}01`, 40).slice(0, 8) + '01', lastDay = addDays(last, -1);
+  const from = today === lastDay ? `${today.slice(0, 8)}01` : (() => { const p = addDays(`${today.slice(0, 8)}01`, -1); return `${p.slice(0, 8)}01`; })();
+  const end = addDays(addDays(from, 40).slice(0, 8) + '01', -1);
+  return { from, to: end };
+}
+const recapId = kind => (kind === 'w' ? isoWeek(recapRange('w').from) : recapRange('m').from.slice(0, 7));
+function recapDue(kind) {
+  const today = dayKey(), wd = (new Date(`${today}T12:00:00Z`).getUTCDay() + 6) % 7, dom = Number(today.slice(8, 10));
+  if (kind === 'w') return wd === 6 || wd <= 1;
+  const r = recapRange('m');
+  return today === r.to || (today > r.to && dom <= 3);
+}
+const recapNew = x => (recapDue('w') && x.rc.w !== recapId('w')) || (recapDue('m') && x.rc.m !== recapId('m'));
+function recapData(kind) {
+  const { from, to } = recapRange(kind), x = ShuffleSync.xGet(), C = ShuffleSync.card;
+  let sum = 0, media = 0, secs = 0, hits = 0, n = 0, best = null;
+  for (const [k, d] of Object.entries(days)) {
+    if (k < from || k > to) continue;
+    n++; sum += d.sum || 0; media += d.media || 0; secs += d.secs || 0; if (d.hit) hits++;
+    if (!best || (d.sum || 0) > best.sum) best = { day: k, sum: d.sum || 0 };
+  }
+  const found = Object.entries(x.al).filter(([, c]) => c[1] >= from && c[1] <= to);
+  const rare = found.filter(([, c]) => c[0] >= 3).length;
+  let top = null;
+  for (const k of Object.keys(x.al)) { const xp = C.xp(x, k); if (!top || xp > top.xp) top = { k, xp, lv: C.lv(xp) }; }
+  const rz = Object.entries(x.rz.h).filter(([k, e]) => k >= from && k <= to && e[1]).length;
+  const span = Math.round((Date.parse(`${to}T12:00:00Z`) - Date.parse(`${from}T12:00:00Z`)) / 864e5) + 1;
+  return { kind, from, to, span, sum, media, secs, hits, best, found: found.length, rare, top, rz, lv: plLv(x.pl.xp), streak: streakInfo().n, svBest: x.sv.best };
+}
+const RC = { s: [], i: 0, kind: 'w', t: 0 };
+function openRecap(kind) {
+  const r = recapData(kind), de = dd => new Date(`${dd}T12:00:00Z`).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const title = kind === 'w' ? 'Deine Woche' : `Dein ${new Date(`${r.from}T12:00:00Z`).toLocaleDateString('de-DE', { month: 'long', timeZone: 'UTC' })}`;
+  RC.kind = kind;
+  RC.s = [
+    { e: kind === 'w' ? '📅' : '🗓️', big: title, small: `${de(r.from)} bis ${de(r.to)}`, h: 285 },
+    { e: '🎬', big: fmtInt(r.media), small: `Medien geschafft · ${fmtDur(r.secs)} angeschaut`, h: 200 },
+    { e: '🎯', big: `${r.hits} von ${r.span}`, small: `Tagesziele geschafft${r.streak ? ` · Serie gerade ${r.streak}` : ''}`, h: 140 },
+    { e: '➕', big: fmtInt(r.sum), small: r.best && r.best.sum ? `Summe · bester Tag ${de(r.best.day)} mit ${fmtInt(r.best.sum)}` : 'Summe', h: 40 },
+    { e: '🃏', big: fmtInt(r.found), small: `neue Karten${r.rare ? `, davon ${r.rare} episch oder legendär` : ''}`, h: 320, k: r.top ? r.top.k : null, extra: r.top ? `Deine stärkste Karte: ${keyShort(r.top.k)} · Stufe ${r.top.lv}` : '' },
+    { e: '🏆', big: `Stufe ${r.lv}`, small: `Spieler-Stufe · ${r.rz} ${r.rz === 1 ? 'Rätsel' : 'Rätsel'} gelöst · Überleben-Rekord Stufe ${r.svBest || 0}`, h: 45 },
+    { e: '✨', big: kind === 'w' ? 'Bis nächste Woche!' : 'Auf den nächsten Monat!', small: 'Tippe zum Schließen', h: 330, end: true },
+  ];
+  RC.i = 0;
+  $('recap').hidden = false;
+  rcDraw();
+  mgEdit(x => { if (kind === 'w') x.rc.w = recapId('w'); else x.rc.m = recapId('m'); });
+}
+function rcDraw() {
+  const s = RC.s[RC.i], el = $('rcSlide');
+  $('rcBars').replaceChildren(...RC.s.map((_, i) => mk('i', i < RC.i ? 'done' : i === RC.i ? 'on' : '')));
+  $('recap').style.setProperty('--rh', String(s.h));
+  const kids = [mk('div', 'rc-e', s.e), mk('div', 'rc-big', s.big), mk('div', 'rc-small', s.small)];
+  if (s.k) { const th = cardThumb(s.k, 'rc-card'); kids.splice(1, 0, th); }
+  if (s.extra) kids.push(mk('div', 'rc-small', s.extra));
+  el.replaceChildren(...kids);
+  if (!REDUCED && el.animate) el.animate([{ opacity: 0, transform: 'translateY(14px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2, .9, .25, 1.1)' });
+}
+function rcClose() { $('recap').hidden = true; mgRender(); }
+$('rcX').addEventListener('click', e => { e.stopPropagation(); rcClose(); });
+$('recap').addEventListener('click', e => {
+  const back = e.clientX < window.innerWidth * 0.3;
+  if (back) { if (RC.i > 0) { RC.i--; rcDraw(); } return; }
+  if (RC.i >= RC.s.length - 1) { rcClose(); return; }
+  RC.i++; rcDraw();
+});
+document.addEventListener('keydown', e => {
+  if ($('recap').hidden) return;
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); rcClose(); }
+  else if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); if (RC.i < RC.s.length - 1) { RC.i++; rcDraw(); } else rcClose(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); if (RC.i > 0) { RC.i--; rcDraw(); } }
+}, true);
+MG_READY = true;
+setTimeout(mgRender, 0);
 /* Für den Ranking-Teil (Album, Rang-Raten): Münzen, Spieltag, geladene Dateien. */
 if (ShuffleSync.plOn) ShuffleSync.plOn(() => {    // neue Listen vom PC: Auswahl gleich anpassen
   if (!phoneMode()) return;
@@ -16750,6 +17404,14 @@ window.ShuffleGame = {
   coins: () => meta.coins,
   /** Sammelkarten: Punkte (Feld g/s/r/f/d/h), Doppelte einschmelzen, Feed ab einem Medium. */
   cardBump: (k, field, xp) => cardBump(k, field, xp),
+  mgXp: n => mgXp(n),
+  planTick: f => planTick(f),
+  hiLog: (i, t) => hiLog(i, t),
+  mgEv: ev => mgEv(ev),
+  deckToggle: k => deckToggle(k),
+  deckFav: k => deckFav(k),
+  deckPerks: () => deckPerks(ShuffleSync.xGet()),
+  themeNow: () => themeNow(),
   cardFuse: (k, n) => cardFuse(k, n),
   cardFlush: () => cardFlush(),
   feedFrom: k => fdOpen(k),
@@ -17450,7 +18112,7 @@ function fdActivate(n) {
   const s = FD.slides.get(n);
   if (!s) return;
   s.t0 = performance.now(); s.watch = 0; s.playAt = 0;
-  if (!s.e.lock && s.e.kind !== 'x') { const it0 = fdCurItem(s); if (it0) cardBump(it0.k); }   // Karte „gesehen“ (Staub weg)
+  if (!s.e.lock && s.e.kind !== 'x') { const it0 = fdCurItem(s); if (it0) cardBump(it0.k); planTick('fd'); }   // Karte „gesehen“ (Staub weg), Tagesplan
   const now = Date.now();
   for (const it of s.e.items) { const z = FD.seen[it.k]; FD.seen[it.k] = [(z ? z[0] : 0) + 1, now]; }
   if (s.v) {
@@ -17504,7 +18166,7 @@ function fdLike(s, force) {
   const it = fdCurItem(s), was = FD.like[it.k] === 1, on = force != null ? force : !was;
   if (on === was) return;
   if (on) FD.like[it.k] = 1; else delete FD.like[it.k];
-  if (on && !ckLiked.has(`${dayKey()}|${it.k}`)) { ckLiked.add(`${dayKey()}|${it.k}`); cardBump(it.k, 'f', 6); }   // ❤ gibt der Karte Punkte (einmal am Tag)
+  if (on && !ckLiked.has(`${dayKey()}|${it.k}`)) { ckLiked.add(`${dayKey()}|${it.k}`); cardBump(it.k, 'f', 6); mgXp(PL_XP.like); }   // ❤ gibt der Karte Punkte (einmal am Tag)
   fdChanged.it.set(it.k, on ? 1 : 0);
   fdLearn([it], on ? 1.5 : -1.5, s.segs ? [fdPk(it.k, s.seg)] : null);
   fdInfo(s);
@@ -17682,6 +18344,9 @@ function fdOpen(first) {
     const it = FD.pool.find(y => y.k === first);
     if (it) { const e = { kind: it.v ? 'v' : 's', items: [it], seg: -1 }, sg = it.v ? fdSegsKnown(it) : null; if (sg) e.seg = fdChooseSeg(it.k, sg); fdMake(e); }
     else toast('Das Medium ist gerade nicht im Feed (auf diesem Gerät nicht geladen).', 3600);
+  } else {                                         // Jagd: die gesuchte Karte als zweites
+    const hk = huntNow(), it = hk && FD.pool.find(y => y.k === hk);
+    if (it) { fdFill(1); const e = { kind: it.v ? 'v' : 's', items: [it], seg: -1 }, sg = it.v ? fdSegsKnown(it) : null; if (sg) e.seg = fdChooseSeg(it.k, sg); fdMake(e); }
   }
   fdFill(4);
   if (FD.hints < 3) {
@@ -17920,6 +18585,7 @@ function rzStart(daily) {
   const rz = rzBuild(daily);
   if (!rz) { toast('Gerade sind zu wenige gefundene Medien geladen.', 3000); svClose(); return; }
   SV.rz = rz;
+  MG.run = [];
   if (daily) rzSave(rz, false, false);             // Versuch gilt ab jetzt (auch wenn du abbrichst)
   Object.assign(SV, { run: true, lives: 0, level: 1, step: 0, done: 0, joker: false, paused: false, secs: 0, bag: [], last: null, item: null, sum: 0, n: 0 });
   if (settings.click) audioReady();
@@ -18008,6 +18674,7 @@ function rzPick(k, card) {
     coins = want > 0 ? addCoins(want, { quiet: true }) : 0;
     if (ok) { const a = rzByKey(rz.answer); if (a) albumGot(a, 'r'); }
     rz.credit = { sum: rz.sum, secs: rz.secs, n: rz.cnt };          // fürs Tagesziel, sobald das Rätsel zu ist
+    if (ok) { mgXp(PL_XP.rz + (perfect ? PL_XP.rzp : 0)); hiLog('🧩', perfect ? 'Tagesrätsel perfekt gelöst' : 'Tagesrätsel gelöst'); }
     checkBadges({ hold: true });
   }
   const st = rz.daily ? rzStreak() : 0, ans = rzByKey(rz.answer);
@@ -18028,7 +18695,9 @@ function rzPick(k, card) {
     });
     row.append(fin, cp);
   } else row.append(fin, svBtn(`Nochmal üben · ${RZ_PRACTICE}`, '', () => rzStart(false)));
-  card.append(...out, row);
+  card.append(...out);
+  if (rz.daily) endExtras(card, { xp: ok ? PL_XP.rz + (perfect ? PL_XP.rzp : 0) : 0, coins });
+  card.append(row);
   setTimeout(() => { try { fin.focus({ preventScroll: true }); } catch (_) {} }, 60);
 }
 /** Geschaffte Zahlen aus dem Rätsel aufs Tagesziel (ohne Strafen, Bosse und Pausen). */
@@ -18164,8 +18833,10 @@ function svIntro() {
 function svStart() {
   const x = ShuffleSync.xGet(), best = x.sv.best, o = svOpt();
   const start = o.start >= 10 && best >= SV_UNLOCK.s10 ? 10 : o.start >= 5 && best >= SV_UNLOCK.s5 ? 5 : 1, hc = o.hc && best >= SV_UNLOCK.hc;
-  Object.assign(SV, { run: true, lives: hc ? 1 : SV_LIVES, max: hc ? 1 : SV_LIVES, hc, start, th: o.th, level: start, step: 0, done: 0, joker: true, paused: false, secs: 0,
-                      bag: [], last: null, item: null, sum: 0, n: 0, lost: 0, lvLost: 0, log: [], clean: 0, cleanBest: 0, why: { skip: 0, pause: 0, out: 0 } });
+  const pk = deckPerks(x), extra = pk.leg && !hc ? 1 : 0;           // Deck: legendär +1 Leben, Tag-Kombo +1 Joker
+  Object.assign(SV, { run: true, lives: (hc ? 1 : SV_LIVES) + extra, max: (hc ? 1 : SV_LIVES) + extra, hc, start, th: o.th, level: start, step: 0, done: 0, joker: true, jx: pk.tag ? 1 : 0, paused: false, secs: 0,
+                      bag: [], last: null, item: null, sum: 0, n: 0, lost: 0, lvLost: 0, log: [], clean: 0, cleanBest: 0, why: { skip: 0, pause: 0, out: 0 }, xp0: 0 });
+  MG.run = [];
   svEl.style.setProperty('--sv-h', String(svHue(start)));
   clearInterval(SV.beatT);
   SV.beatT = setInterval(() => { if (SV.run && !SV.paused && SV.mode === 'sv' && SV.lives === 1 && !SV.hc && !document.hidden) vibrate([40, 120, 40]); }, 10000);
@@ -18178,6 +18849,7 @@ function svStart() {
 }
 function svPick() {
   const ok = it => usable(it) && !SV.bad.has(it.id);
+  { const hk = huntNow(); if (hk && Math.random() < 0.1) { const it = library.find(i => i.key === hk && ok(i) && i.id !== SV.last); if (it) { SV.last = it.id; return it; } } }
   SV.bag = SV.bag.filter(id => { const it = byId.get(id); return it && ok(it); });
   if (!SV.bag.length) SV.bag = shuffled(library.filter(ok).map(it => it.id));
   if (!SV.bag.length) return null;
@@ -18311,7 +18983,7 @@ function svHud() {
   const f = svFactor(SV.level);
   svStepEl.textContent = `Medium ${SV.step + 1} von ${SV_STEP} · ${svSec(svDur(SV.level))} s${f > 1.01 ? ` · Zahlen ×${svSec(Math.round(f * 10) / 10)}` : ''}`;
   svEl.classList.toggle('last', SV.run && SV.lives === 1);
-  svJokerBtn.disabled = !SV.joker;
+  svJokerBtn.disabled = !SV.joker && !SV.jx;
   svSnd.replaceChildren(useIcon(SV.muted ? 'i-mute' : 'i-vol'));
   svSnd.setAttribute('aria-label', SV.muted ? 'Ton an' : 'Ton aus');
 }
@@ -18343,6 +19015,7 @@ function svDone() {
     if ((SV.level - 1) % SV_SAVE === 0) lines.push(SV.lives < SV.max ? (SV.lives++, 'Rettungspunkt: ein Leben zurück ❤') : 'Rettungspunkt (Leben schon voll)');
     svEl.style.setProperty('--sv-h', String(svHue(SV.level)));
     svEl.classList.remove('lvup'); void svEl.offsetWidth; svEl.classList.add('lvup');
+    mgXp(PL_XP.svl);
     vibrate([18, 40, 18]);
   }
   if (lines.length) svFlash(lines.join('\n'), 2200);
@@ -18394,8 +19067,8 @@ function svExclude() {
   if (!svLose('out')) { svFlash(`„${shortName(it.name)}“ wird nicht mehr gezeigt\n−1 Leben · noch ${SV.lives}`); svNext(); }
 }
 function svUseJoker() {
-  if (svBusy() || !SV.joker || SV.mode === 'rz') return;
-  SV.joker = false;
+  if (svBusy() || (!SV.joker && !SV.jx) || SV.mode === 'rz') return;
+  if (SV.joker) SV.joker = false; else SV.jx--;
   svFlash('🃏 Joker: übersprungen, kein Leben weg');
   svNext();
 }
@@ -18472,6 +19145,7 @@ function svOver(why) {
   const want = (SV_LVL_COINS * done + (rec && SV.level > 1 ? SV_REC_COINS : 0)) * (SV.hc ? 2 : 1);
   const coins = runs <= SV_FREE && want > 0 ? addCoins(want, { quiet: true }) : 0;
   checkBadges({ hold: true });                         // Abzeichen kommen, sobald das Überleben zu ist
+  if (rec && SV.level > 1) hiLog('🛡️', `Überleben: Rekord Stufe ${SV.level}`);
   // Verlauf je Stufe: 🟩 ohne Fehler, 🟨 ein Leben, 🟧 zwei, 🟥 mehr; die letzte Stufe 💀 (verloren) oder 🏁 (beendet)
   const sq = n => (n <= 0 ? '🟩' : n === 1 ? '🟨' : n === 2 ? '🟧' : '🟥');
   const line = `${SV.start > 1 ? '⏩' : ''}${SV.log.map(sq).join('')}${why === 'lives' || why === 'skip' || why === 'pause' || why === 'out' ? '💀' : '🏁'}`;
@@ -18487,7 +19161,7 @@ function svOver(why) {
   const bar = mk('div', `sv-rec${rec && SV.level > 1 ? ' gold' : ''}`), fill = mk('i');
   fill.style.width = `${Math.round(Math.min(1, SV.level / Math.max(1, rec ? SV.level : x.sv.best)) * 100)}%`;
   bar.append(fill);
-  card.append(bar, mk('p', `sv-p${rec && SV.level > 1 ? ' gold' : ''}`, rec && SV.level > 1 ? `🏆 Neuer Rekord!${rec0 ? ` Vorher Stufe ${rec0}.` : ''}` : `Rekord: Stufe ${x.sv.best} · noch ${x.sv.best - SV.level} ${x.sv.best - SV.level === 1 ? 'Stufe' : 'Stufen'} bis dahin`));
+  card.append(bar, mk('p', `sv-p${rec && SV.level > 1 ? ' gold' : ''}`, rec && SV.level > 1 ? `🏆 Neuer Rekord!${rec0 ? ` Vorher Stufe ${rec0}.` : ''}` : x.sv.best <= SV.level ? `Rekord eingestellt: Stufe ${x.sv.best}` : `Rekord: Stufe ${x.sv.best} · noch ${x.sv.best - SV.level} ${x.sv.best - SV.level === 1 ? 'Stufe' : 'Stufen'} bis dahin`));
   card.append(mk('p', 'sv-line', line));
   card.append(mk('p', 'sv-p', coins ? `+${fmtInt(coins)} Münzen${SV.hc ? ' (Hardcore: doppelt)' : ''}` : runs > SV_FREE ? `Heute keine Münzen mehr (${SV_FREE} Läufe gespielt).` : 'Münzen gibt es ab der ersten geschafften Stufe.'));
   const again = svBtn('Nochmal', 'primary', svStart);
@@ -18498,6 +19172,7 @@ function svOver(why) {
   });
   const row = mk('div', 'sv-btns');
   row.append(again, cp, svBtn('Zurück', '', svClose));
+  endExtras(card, { xp: PL_XP.svl * done, coins });
   card.append(row);
   svEl.classList.remove('is-run');
   svPanelShow(card, again);
@@ -21312,7 +21987,7 @@ function choose(side) {
   DU.busy = true;
   const c = CARDS[side];
   c.el.classList.add('win');
-  { const g = GAME(), w = itemOf(f, c.id), l = itemOf(f, CARDS[1 - side].id); if (g && g.cardBump) { if (w) g.cardBump(w.k, 'd', 3); if (l) g.cardBump(l.k); } }   // Sammelkarte: Duell gewonnen
+  { const g = GAME(), w = itemOf(f, c.id), l = itemOf(f, CARDS[1 - side].id); if (g && g.cardBump) { if (w) g.cardBump(w.k, 'd', 3); if (l) g.cardBump(l.k); } if (g && g.mgXp) { g.mgXp(1); g.planTick('du'); } }   // Sammelkarte: Duell gewonnen; Tagesplan
   logOp(f, winA ? 'a' : 'b');
   D.ui.hint++;
   setTimeout(() => { c.el.classList.remove('win'); DU.busy = false; if (topView() === 'duel') renderDuel(); }, 120);
@@ -21322,6 +21997,7 @@ function tie() {
   if (!f || !DU.d || DU.busy || topView() !== 'duel' || topLayer()) return;
   DU.busy = true;
   for (const c of CARDS) c.el.classList.add('eq');
+  { const g = GAME(); if (g && g.planTick) g.planTick('du'); }
   logOp(f, 't');
   setTimeout(() => { for (const c of CARDS) c.el.classList.remove('eq'); DU.busy = false; if (topView() === 'duel') renderDuel(); }, 170);
 }
@@ -22027,7 +22703,10 @@ function alMastered(ch, x) {
 function alCard(o, x, today) {
   const c = x.al[o.k], C = CARD();
   const lv = c ? C.lv(C.xp(x, o.k)) : 0, dust = c ? C.dust(x, o.k, today) : 0, r = c ? c[0] : 0;
-  const b = mk('button', `al-card r${r}${c ? '' : ' off'}${c && r >= 2 ? ' holo' : ''}${dust ? ` dust${dust}` : ''}${c ? ` lv${lv}` : ''}`);
+  const deck = !!c && !!x.dk && x.dk.s.includes(o.k), fr = x.ss && x.ss.fr && x.ss.fr.length ? x.ss.fr[x.ss.fr.length - 1] % 4 : -1;
+  const thm = AL.thm && AL.thm.keys.has(o.k), hunt = !!x.hu && x.hu.k === o.k && x.hu.d === today && !x.hu.ok;
+  const b = mk('button', `al-card r${r}${c ? '' : ' off'}${c && r >= 2 ? ' holo' : ''}${dust ? ` dust${dust}` : ''}${c ? ` lv${lv}` : ''}${deck ? ' deck' : ''}${deck && fr >= 0 ? ` sfr sfr${fr}` : ''}${thm ? ' thm' : ''}${hunt ? ' hunt' : ''}`);
+  if (thm) b.style.setProperty('--thm', AL.thm.color || '#ffcf6b');
   b.type = 'button';
   b.dataset.k = o.k;
   b.setAttribute('aria-label', c ? `${o.n}, ${RAR[r]}, Stufe ${lv}${dust ? ', staubig' : ''}` : `${o.n}, fehlt noch`);
@@ -22044,6 +22723,8 @@ function alCard(o, x, today) {
   if (c) cap.append(mk('span', 'al-st', '★'.repeat(lv) + '☆'.repeat(5 - lv)));
   b.append(cap);
   if (c && c[2] > 1) b.append(mk('span', 'al-x', `×${c[2]}`));
+  if (deck) b.append(mk('span', 'al-dk', '🃏'));
+  if (hunt) b.append(mk('span', 'al-hu', '🎯'));
   return b;
 }
 function alLazy(root0) {
@@ -22083,6 +22764,7 @@ function alSheetEl(sh, x, today, gold) {
 }
 function renderAlbum(dir) {
   const x = albumX(), today = alToday(), C = CARD();
+  { const g = GAME(); AL.thm = g && g.themeNow ? g.themeNow() : null; }
   const { rev, up } = albumReveal(x);
   if ((rev || up) && SYNC) {
     SYNC.xSet(x);
@@ -22098,6 +22780,7 @@ function renderAlbum(dir) {
     for (const ch of newly) x.alm[ch.id] = today;
     SYNC.xSet(x);
     const g = GAME(), got = g ? g.addCoins(ALM_COINS * newly.length) : 0;
+    if (g && g.mgEv) for (const ch of newly) g.mgEv({ t: 'mast', n: ch.name });
     toast(`🏆 ${newly.length === 1 ? `Kapitel „${newly[0].name}“` : `${newly.length} Kapitel`} gemeistert: +${fmt(got || ALM_COINS * newly.length)} Münzen`, 4200);
   }
   $('rkASub').textContent = n ? `${plural(n, 'Karte', 'Karten')}${mastered.size ? ` · ${plural(mastered.size, 'Kapitel', 'Kapitel')} gemeistert` : ''}` : 'Noch leer';
@@ -22275,6 +22958,7 @@ function openAlBig(k, from) {
   $('rkAlBigNo').textContent = o0 ? `#${o0.no} / ${ch.items.length} · ${ch.name}` : '';
   $('rkAlBigRk').hidden = !D.fs.some(f => !f.vf && f.it.some(it => it.k === k));
   $('rkAlBigFd').hidden = !(GAME() && GAME().feedFrom && GAME().fileOf && GAME().fileOf(k));
+  alDeckBtns(k, x0);
   $('rkAlBigN').textContent = keyName(k);
   $('rkAlBigInfo').textContent = alInfo(k, c) + (dust ? ` ${dust === 2 ? 'Sehr staubig' : 'Staubig'}: seit ${C.days(x0, k, today)} Tagen nicht vorgekommen.` : '');
   AB.saved = alNum(k);
@@ -22399,6 +23083,29 @@ function alTurn(toBack) {
   a.onfinish = () => { swap(); card.animate([{ transform: 'perspective(1200px) rotateY(-90deg)' }, { transform: 'perspective(1200px) rotateY(0deg)' }], { duration: 220, easing: 'cubic-bezier(.2, .9, .3, 1.15)' }); };
 }
 $('rkAlBigFlip').addEventListener('click', () => alTurn(true));
+function alDeckBtns(k, x) {
+  const inD = !!x.dk && x.dk.s.includes(k), fav = !!x.dk && x.dk.fav === k;
+  $('rkAlBigDk').textContent = inD ? '🃏 Aus dem Deck' : '🃏 Ins Deck';
+  $('rkAlBigDk').classList.toggle('on', inD);
+  $('rkAlBigFav').textContent = fav ? '♥ Lieblingskarte' : '♡ Lieblingskarte';
+  $('rkAlBigFav').classList.toggle('on', fav);
+}
+$('rkAlBigDk').addEventListener('click', () => {
+  const g = GAME(), k = AB.k;
+  if (!g || !g.deckToggle || !k) return;
+  const r = g.deckToggle(k);
+  if (r === 'full') toast('Dein Deck ist voll. Nimm erst eine Karte heraus (in der großen Karte oder im Profil).', 3600);
+  else toast(r === 'in' ? 'Im Deck: zählt im Spiel doppelt und sammelt schneller Punkte.' : 'Aus dem Deck genommen.', 2800);
+  alDeckBtns(k, albumX());
+  if (topView() === 'album') renderAlbum();
+});
+$('rkAlBigFav').addEventListener('click', () => {
+  const g = GAME(), k = AB.k;
+  if (!g || !g.deckFav || !k) return;
+  const f = g.deckFav(k);
+  toast(f ? '♥ Lieblingskarte: Sie bestimmt jetzt die Farbe auf dem Start.' : 'Keine Lieblingskarte mehr.', 2800);
+  alDeckBtns(k, albumX());
+});
 $('rkAlBigRk').addEventListener('click', async () => {
   const k = AB.k, ro = rarities().get(k);
   const f = (ro && D.fs.find(ff => ff.n === ro.f && ff.it.some(it => it.k === k))) || D.fs.find(ff => !ff.vf && ff.it.some(it => it.k === k));
@@ -22618,7 +23325,7 @@ function guessChoose(dir) {
   const ok = vb === va || (dir === 'up' ? vb < va : vb > va);
   GS.res = { dir, ok };
   if (ok) { GS.streak++; vibe(14); } else vibe([30, 40, 30]);
-  { const g = GAME(), b = itemOf(GS.b.f, GS.b.id), a = itemOf(GS.a.f, GS.a.id); if (g && g.cardBump) { if (b) g.cardBump(b.k, ok ? 'h' : null, ok ? 3 : 0); if (a) g.cardBump(a.k); } }
+  { const g = GAME(), b = itemOf(GS.b.f, GS.b.id), a = itemOf(GS.a.f, GS.a.id); if (g && g.cardBump) { if (b) g.cardBump(b.k, ok ? 'h' : null, ok ? 3 : 0); if (a) g.cardBump(a.k); } if (ok && g && g.mgXp) g.mgXp(1); }
   revealGuess();
   const tok = GS.tok;
   setTimeout(() => {
@@ -22630,6 +23337,18 @@ function guessChoose(dir) {
 async function hlMiss() {
   const g = GAME(), coins = g && g.coins ? g.coins() : 0, tok = GS.tok;
   GS.wrong = { a: GS.a, b: GS.b };
+  const freeCh = !!(g && g.deckPerks && g.deckPerks().epi);          // Deck mit epischer Karte: zweite Chance gratis
+  if (GS.chance && GS.streak >= 2 && freeCh) {
+    const r = await dialog({
+      title: 'Zweite Chance?',
+      text: `Deine Serie steht bei ${fmt(GS.streak)}. Deine epische Deck-Karte schenkt dir eine zweite Chance, einmal pro Lauf.`,
+      buttons: [{ label: 'Weiter (gratis)', kind: 'primary', act: 'go' }, { label: 'Beenden', act: null }],
+    });
+    if (tok !== GS.tok || topView() !== 'guess') return;
+    if (r && r.act === 'go') { GS.chance = false; GS.b = null; GS.res = null; hlNext(false); return; }
+    finishGuess();
+    return;
+  }
   if (GS.chance && GS.streak >= 2 && g && g.spendCoins && coins >= HL_CHANCE) {
     const r = await dialog({
       title: 'Zweite Chance?',
@@ -22658,6 +23377,7 @@ function finishGuess() {
   }
   const want = Math.max(0, GS.streak - (HL_FROM - 1));
   const coins = idx <= HL_FREE && want > 0 && g ? g.addCoins(want) : 0;
+  if (rec && GS.streak >= 3 && g && g.hiLog) g.hiLog('↕️', `Höher oder tiefer: Rekord ${GS.streak}`);
   GS.end = { idx, rec, recF, best, bestF, coins };
   showGuessEnd();
 }
@@ -22680,6 +23400,7 @@ function showGuessEnd() {
     mk('p', 'gs-line', n >= 25 ? 'Unglaublich! Du kennst dein Ranking auswendig.' : n >= 10 ? 'Stark!' : n >= 5 ? 'Nicht schlecht.' : 'Da geht noch mehr.'),
     mk('p', `gs-line${e.rec || e.recF ? ' gold' : ''}`, e.rec ? '🏆 Neuer Rekord!' : e.recF && !GS.src.mix ? `🏆 Neuer Rekord für ${GS.src.f.n}` : e.recF ? '🏆 Neuer Rekord für Gemischt' : `Rekord: ${fmt(e.bestF)}${e.best > e.bestF ? ` hier, ${fmt(e.best)} insgesamt` : ''}`),
     mk('p', 'gs-line', e.coins ? `+${fmt(e.coins)} Münzen` : e.idx > HL_FREE ? `Heute keine Münzen mehr (${HL_FREE} Läufe gespielt).` : `Münzen gibt es ab der ${HL_FROM}. richtigen in Folge.`),
+    ...(n ? [mk('p', 'gs-line', `+${fmt(n)} Erfahrung für deine Spieler-Stufe`)] : []),
   ];
   if (GS.wrong) {
     const w = GS.wrong, wrap = mk('div', 'hl-fix'), r = mk('div', 'hl-fixrow');
@@ -22742,9 +23463,30 @@ function openCard(k) {
   if (!isOpen) open('album'); else if (topView() !== 'album') pushView('album'); else renderAlbum();
   setTimeout(() => { const el = $('rkASpread').querySelector(`.al-card[data-k="${CSS.escape(k)}"]`); openAlBig(k, el); }, 120);
 }
+/** Wochenthema: Ranking-Ordner (ab 5 Medien) und Tags (ab 5 Medien). */
+function themeSources() {
+  const out = [];
+  for (const f of D.fs) if (!f.vf && f.it.length >= 5) out.push({ id: `f:${f.uid}`, n: f.n, kind: 'Ordner', color: `hsl(${fh(f.uid) % 360}, 75%, 65%)`, keys: f.it.map(it => it.k) });
+  const byTag = new Map();
+  for (const [k, a] of Object.entries(D.ft)) for (const t of a) { if (!byTag.has(t)) byTag.set(t, []); byTag.get(t).push(k); }
+  for (const t of D.tags) { const ks = byTag.get(t.i) || []; if (ks.length >= 5) out.push({ id: `t:${t.uid}`, n: t.n, kind: 'Tag', color: `rgb(${PAL[t.c]})`, keys: ks }); }
+  return out;
+}
+/** Deck-Kombos: 3 Karten aus einem Kapitel bzw. mit einem gemeinsamen Tag. */
+function deckInfo(keys) {
+  let chap = false, chapN = '', tag = false, tagN = '';
+  for (const f of D.fs) { if (f.vf) continue; const ks = new Set(f.it.map(it => it.k)); if (keys.filter(k => ks.has(k)).length >= 3) { chap = true; chapN = f.n; break; } }
+  const cnt = new Map();
+  for (const k of keys) for (const t of D.ft[k] || []) cnt.set(t, (cnt.get(t) || 0) + 1);
+  for (const [t, n] of cnt) if (n >= 3) { tag = true; const tg = D.tags.find(y => y.i === t); tagN = tg ? tg.n : ''; break; }
+  return { chap, chapN, tag, tagN };
+}
+const fh = s => { let x = 0x811c9dc5; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193); } return x >>> 0; };
 window.ShuffleRank = {
   open,
   openCard,
+  themeSources,
+  deckInfo,
   note: msg => { if (isOpen) toast(msg, 3200); },
   /** Für den Start: Ordner, mit denen „Höher oder tiefer“ geht. */
   hlSources: () => hlSources().map(f => f.i),
