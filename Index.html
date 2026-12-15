@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="73">
+<meta name="shuffle-version" content="74">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -714,23 +714,50 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px rgba
 }
 #app:not(.is-intro) #intro { opacity: 0; visibility: hidden; pointer-events: none; }
 .deck { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+/* Karten im Hintergrund: .fslot (Parallaxe, Ziehen) > .frame (Lage, Federn) > .fr-in (Schweben, Bild, Glanz).
+   --z = Tiefe (0 hinten … 1 vorn), --gx/--gy (am #deck) = Neigung/Maus für Glanz und Schatten. */
+.fslot { position: absolute; left: 50%; top: 50%; width: 0; height: 0; will-change: transform; }
 .frame {
-  position: absolute; left: 50%; top: 50%;
+  position: absolute; left: 0; top: 0;
   width: var(--w); aspect-ratio: var(--ar);
-  border-radius: 16px; overflow: hidden;
-  background: var(--bg);
-  border: 1px solid rgba(255, 255, 255, .12);
-  box-shadow: 0 30px 60px -25px rgba(0, 0, 0, .85);
-  transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--r)) scale(calc(var(--s, 1) * var(--fit, 1)));
+  transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--r)) scale(calc(var(--s, 1) * var(--fit, 1) * var(--hs, 1)));
   transition: transform .95s var(--spring-bouncy), opacity .6s ease;
-  opacity: .82;
+  opacity: calc(.58 + var(--z, .5) * .38);
   will-change: transform;
 }
-.frame::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(155deg, rgba(255, 255, 255, .16), transparent 42%);
+.fr-in {
+  position: absolute; inset: 0; border-radius: 16px; overflow: hidden;
+  background: var(--bg);
+  border: 1px solid rgba(255, 255, 255, .13);
+  box-shadow: calc(var(--gx, 0) * -16px) calc(26px + var(--gy, 0) * -14px) 56px -24px rgba(0, 0, 0, .85);
+  transition: filter .6s ease;
+  animation: fr-float var(--fd, 12s) ease-in-out var(--fdl, 0s) infinite alternate;
 }
-.frame canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
+@keyframes fr-float { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(var(--fx, 0px), var(--fy, 0px)) rotate(var(--fr, 0deg)); } }
+.fr-in::after {                                        /* Glanz: gleitet mit Maus bzw. Neigung über die Karte */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(112deg, transparent 36%, rgba(255, 255, 255, .2) 50%, transparent 64%), linear-gradient(155deg, rgba(255, 255, 255, .15), transparent 42%);
+  background-size: 320% 320%, 100% 100%;
+  background-position: calc(50% + var(--gx, 0) * 40%) calc(50% + var(--gy, 0) * 32%), 0 0;
+}
+.fr-in canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
+.frame.mid .fr-in { filter: brightness(.86) saturate(.92); }
+.frame.far .fr-in { filter: blur(1.8px) brightness(.7) saturate(.85); }
+html.less-glass .frame.far .fr-in { filter: brightness(.7) saturate(.85); }
+.frame.off .fr-in, html.less-glass .fr-in { animation: none; }
+#app:not(.is-intro) .fr-in { animation-play-state: paused; }
+.frame.hov { --hs: 1.06; }
+.frame.hold { --hs: 1.32; opacity: 1; }
+.frame.hov, .frame.hold { transition: transform .45s var(--spring-snappy, cubic-bezier(.2, .9, .25, 1.15)), opacity .2s ease; }
+.frame.hold .fr-in, .frame.hov .fr-in { filter: none; }
+.fr-name {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 1; padding: 4px 9px; border-radius: 999px; justify-self: center;
+  width: max-content; max-width: calc(100% - 16px); margin: 0 auto;
+  background: rgba(10, 10, 14, .72); color: #fff; font: 650 11px/1.3 var(--font);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+  opacity: 0; transform: translateY(6px); transition: opacity .18s ease, transform .3s var(--spring-snappy, ease);
+}
+.frame.hold .fr-name:not(:empty) { opacity: 1; transform: none; }
 .card { position: relative; width: min(420px, 100%); margin: auto; padding: 28px 24px 22px; border-radius: 28px; transition: opacity .25s ease; }
 .wordmark { display: flex; align-items: center; gap: 12px; }
 .logo {
@@ -2850,6 +2877,7 @@ body.rk-open #app { visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .frame, .media { transition: none; }
+  .fr-in { animation: none; }
   #num.pop, #flash.on, .is-loading #lens .bar, #rangeTag.bump, .chip.bump { animation: none; }
   .prog-bar i, .hist .col i { transition: none; }
   #stage.springing .media, #stage.springing #fade, #stage.flying .media, #stage.flying #fade { transition: none; }
@@ -13874,11 +13902,11 @@ function applyDuration(which, raw, from) {
    um die Glaskarte. */
 /* Winkel (Grad, im Uhrzeigersinn ab „rechts“), an denen die Karten rund um die
    Glaskarte liegen: oben links, oben rechts, unten links, unten rechts, oben, unten. */
-const FRAME_ANGLES = [215, 325, 145, 35, 268, 92];
-const FRAME_SHAPES = [3 / 4, 16 / 9, 1, 9 / 16, 4 / 3, 4 / 5];
+const FRAME_N = 8, FRAME_MIN = 3;            // so viele Karten gibt es; gezeigt werden jedes Mal 3 bis 8
+const FRAME_SHAPES = [3 / 4, 16 / 9, 1, 9 / 16, 4 / 3, 4 / 5, 3 / 2, 2 / 3];
 const FRAME_TONES = [
-  ['#1c2c52', '#5b7fc0'], ['#3b1d2c', '#c0607a'], ['#123a31', '#48a38a'],
-  ['#3d2a10', '#cf9444'], ['#281d4a', '#8a6fe0'], ['#1c282e', '#7a95a0'],
+  ['#1c2c52', '#5b7fc0'], ['#3b1d2c', '#c0607a'], ['#123a31', '#48a38a'], ['#3d2a10', '#cf9444'],
+  ['#281d4a', '#8a6fe0'], ['#1c282e', '#7a95a0'], ['#3a1414', '#d0614f'], ['#10303a', '#4fb3c8'],
 ];
 const FRAME_AREA = 784;        // vmin² (28 × 28): jede Karte wirkt gleich groß, egal welches Format
 const THUMB_CACHE_MAX = 30;
@@ -13897,21 +13925,34 @@ function setShape(f, ratio) {
 function setPlaceholder(f, tone, ratio) {
   const [a, b] = FRAME_TONES[tone % FRAME_TONES.length];
   f.style.setProperty('--bg', `linear-gradient(155deg, ${a}, ${b})`);
-  f.replaceChildren();
+  f._in.replaceChildren();
   f._item = null;
+  f._name.textContent = '';
   setShape(f, ratio);
 }
 
 function buildDeck() {
   FRAME_SHAPES.forEach((ratio, i) => {
-    const f = document.createElement('div');
-    f.className = 'frame';
+    const slot = document.createElement('div'), f = document.createElement('div'), inner = document.createElement('div'), name = document.createElement('span');
+    slot.className = 'fslot';
+    f.className = 'frame off';
+    inner.className = 'fr-in';
+    name.className = 'fr-name';
+    f.append(inner, name);
+    Object.assign(f, { _w: slot, _in: inner, _name: name, _on: false, _z: 0.5, _rot: 0, _fit: 1, _nx: 0.5, _ny: 0.5, _dx: 0, _dy: 0, _vx: 0, _vy: 0, _spring: false });
+    // Schweben: jede Karte in ihrem eigenen Takt (ein paar Pixel, knapp 1 Grad)
+    inner.style.setProperty('--fx', `${rand(-7, 7).toFixed(1)}px`);
+    inner.style.setProperty('--fy', `${rand(-9, 9).toFixed(1)}px`);
+    inner.style.setProperty('--fr', `${rand(-1.1, 1.1).toFixed(2)}deg`);
+    inner.style.setProperty('--fd', `${rand(8, 14).toFixed(1)}s`);
+    inner.style.setProperty('--fdl', `${(-rand(0, 14)).toFixed(1)}s`);
     setPlaceholder(f, i, ratio);
     f.style.setProperty('--x', '0px');
     f.style.setProperty('--y', '0px');
     f.style.setProperty('--r', '0deg');
     f.style.opacity = '0';
-    deck.appendChild(f);
+    slot.append(f);
+    deck.appendChild(slot);
     frames.push(f);
   });
   requestAnimationFrame(() => requestAnimationFrame(() => shuffleDeck(false)));
@@ -13930,117 +13971,126 @@ function deckGeometry() {
     sizes: frames.map(f => [f.offsetWidth, f.offsetHeight]),
   };
 }
-/* Breiter Bildschirm (genug Platz neben der Glaskarte): die Karten liegen locker verstreut in zwei Spalten links und
-   rechts, ganz sichtbar und etwas unter den Rand der Glaskarte geschoben. Sonst (Handy, hochkant, schmal) wie bisher
-   rundherum. Plätze: _slot 0–2 links, 3–5 rechts (je oben, Mitte, unten), _jx/_jy kleine Verschiebung. */
-const SIDE_ROWS = [[0.2, 0.5, 0.8], [0.18, 0.48, 0.79]];   // Höhe der Reihen (Anteil der Bildschirmhöhe) links / rechts
-const SIDE_COLS = [0.6, 0.38, 0.62];                         // Lage in der Spalte (0 = außen, 1 = an der Glaskarte)
-function sideRoom(g) {
-  const W = window.innerWidth, H = window.innerHeight;
-  const room = W / 2 + g.cx - g.hw - 28;                     // Platz links neben der Glaskarte
-  return W > H * 1.15 && room >= 220 ? room : 0;
-}
 let deckMode = 'start';
 const TAB_ORDER = ['start', 'coll', 'shop', 'set'];
-/** Formation je Tab: Sammlung = Fächer unten, Shop = Auslage hinter der Karte, Einstellungen = an den Rand, klein und blass. */
-function formFrames(g) {
-  const W = window.innerWidth, H = window.innerHeight, n = frames.length;
-  frames.forEach((f, i) => {
-    const [w, h] = g.sizes[i];
-    const t = n > 1 ? (i / (n - 1)) * 2 - 1 : 0;
-    let x, y, r, fit, op;
-    if (deckMode === 'coll') {
-      fit = Math.min(0.78, (H * 0.3) / h);
-      x = t * Math.min(W * 0.42, 560);
-      y = H / 2 - h * fit * 0.2 + t * t * h * fit * 0.22;
-      r = t * 18; op = 0.92;
-    } else if (deckMode === 'shop') {
-      fit = 0.8;
-      x = g.cx + t * g.hw * 0.55;
-      y = g.cy + (i % 2 ? -1 : 1) * g.hh * 0.16;
-      r = t * 7; op = 0.95;
-    } else {
-      const right = i % 2 === 1, row = Math.floor(i / 2);
-      fit = 0.7;
-      x = (right ? 1 : -1) * (W / 2 - w * fit * 0.16);
-      y = H * (row / 2 - 0.5) * 0.72;
-      r = (right ? 1 : -1) * (6 + row * 3); op = 0.35;
-    }
-    f._formed = true;
-    f.style.setProperty('--fit', fit.toFixed(3));
-    f.style.setProperty('--x', `${x.toFixed(1)}px`);
-    f.style.setProperty('--y', `${y.toFixed(1)}px`);
-    f.style.setProperty('--r', `${r.toFixed(1)}deg`);
-    f.style.opacity = String(op);
-  });
+/** Wo die Karten hin dürfen. Breiter Bildschirm: links und rechts neben der Oberfläche in der Mitte (Glaskarte, Shop,
+    Einstellungen und Leiste liegen alle in dieser Spalte). Schmal (Handy): überall, am liebsten über und unter der
+    Glaskarte, an den Seiten ragen sie dahinter hervor. */
+function deckRoom(g) {
+  const W = window.innerWidth, H = window.innerHeight;
+  const cx = W / 2 + g.cx, hw = Math.max(g.hw, 240) + 8;
+  const card = { l: W / 2 + g.cx - g.hw, r: W / 2 + g.cx + g.hw, t: H / 2 + g.cy - g.hh, b: H / 2 + g.cy + g.hh };
+  const tb = $('tabbar').getBoundingClientRect();
+  return { W, H, l: cx - hw, r: cx + hw, wide: W > H * 1.1 && cx - hw >= 190, card, tab: tb.width ? { l: tb.left, r: tb.right, t: tb.top, b: tb.bottom } : null };
 }
-/** Tab gewechselt: Stapel nimmt die Formation des Tabs ein, die Rahmen starten versetzt in Richtung des Wechsels. */
+const ovl = (a, b) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
+/** Neue Plätze für die gezeigten Karten (vordere zuerst): je Karte die beste von vielen Zufallslagen, möglichst weit
+    weg von den anderen und nicht über der Oberfläche. Ergebnis: _nx/_ny (Anteil der Bildschirmbreite/-höhe), _fit. */
+function scatterFrames(g, list) {
+  const R = deckRoom(g), { W, H } = R, placed = [], side = [0, 0];
+  const per = R.wide ? Math.ceil(list.length / 2) : list.length;
+  for (const f of list) {
+    const [w, h] = g.sizes[frames.indexOf(f)];
+    if (!w || !h) continue;
+    const fit = R.wide ? Math.min(1.12, ((R.l - 24) * 0.66) / w, (H * Math.min(0.31, 0.92 / per + 0.06)) / h)
+      : Math.min(1.15, (W * 0.46) / w, (H * 0.23) / h);
+    const s = fit * (0.72 + 0.36 * f._z), hw = (w * s) / 2, hh = (h * s) / 2;
+    const left = R.wide ? (side[0] === side[1] ? Math.random() < 0.5 : side[0] < side[1]) : false;
+    let best = null;
+    for (let k = 0; k < 48; k++) {
+      let x;
+      if (R.wide) {
+        const lo = left ? hw * 0.85 + 12 : R.r + hw * 0.8, hi = left ? R.l - hw * 0.8 : W - hw * 0.85 - 12;   // höchstens ein Zehntel unter die Mitte
+        x = lo < hi ? rand(lo, hi) : left ? hi : lo;
+      } else x = rand(hw * 0.55, W - hw * 0.55);
+      const y = rand(hh * 0.75 + 8, Math.max(hh * 0.75 + 9, H - hh * 0.75 - 8));
+      const box = { l: x - hw, r: x + hw, t: y - hh, b: y + hh }, area = 4 * hw * hh;
+      let sc = 2;
+      for (const p of placed) sc = Math.min(sc, Math.hypot((x - p.x) / (hw + p.hw), (y - p.y) / (hh + p.hh)));
+      if (R.tab) sc -= (ovl(box, R.tab) / area) * 1.6;
+      if (!R.wide) sc -= (ovl(box, R.card) / area) * 0.85;
+      sc += Math.random() * 0.06;
+      if (!best || sc > best.sc) best = { x, y, sc };
+    }
+    if (R.wide) side[left ? 0 : 1]++;
+    placed.push({ x: best.x, y: best.y, hw, hh });
+    f._nx = best.x / W; f._ny = best.y / H; f._fit = s;
+  }
+}
+/** Tab gewechselt: neue Verteilung, die Karten starten versetzt in Richtung des Wechsels. */
 function deckForm(mode) {
   if (!TAB_ORDER.includes(mode) || mode === deckMode) return;
   const dir = Math.sign(TAB_ORDER.indexOf(mode) - TAB_ORDER.indexOf(deckMode)) || 1;
   deckMode = mode;
   if (!frames.length || dealing || !app.classList.contains('is-intro')) return;
-  frames.map((f, i) => [f, parseFloat(f.style.getPropertyValue('--x')) || 0, i])
-    .sort((a, b) => dir * (a[1] - b[1]))
-    .forEach(([f], k) => { f.style.transition = ''; f.style.transitionDelay = REDUCED ? '0ms' : `${k * 26}ms`; });
-  requestAnimationFrame(() => layoutDeck());
+  requestAnimationFrame(() => arrangeDeck(dir));
 }
 function placeFrames(g) {
-  if (deckMode !== 'start' && !g.orbit) { formFrames(g); return; }
-  for (const f of frames) if (f._formed) { f._formed = false; f.style.opacity = ''; }
-  const room = g.orbit ? 0 : sideRoom(g);
   const W = window.innerWidth, H = window.innerHeight;
   frames.forEach((f, i) => {
-    const [w, h] = g.sizes[i];
-    if (room) {
-      const slot = Number.isInteger(f._slot) ? f._slot : i, right = slot >= 3, row = slot % 3;
-      const fit = Math.min(1.15, (room * 0.62) / w, (H * 0.27) / h);
-      const cardEdge = right ? W / 2 + g.cx + g.hw : W / 2 + g.cx - g.hw;
-      const inner = cardEdge + (right ? -26 : 26);              // etwas unter die Glaskarte schieben
-      const outer = right ? W - 28 : 28;
-      const fx = SIDE_COLS[row] + (f._jx || 0) * 0.08;
-      const x = outer + (inner - outer) * fx;
-      const y = H * (SIDE_ROWS[right ? 1 : 0][row] + (f._jy || 0) * 0.03);
-      const rot = (f._rot || 0) * 0.75, th = (Math.abs(rot) * Math.PI) / 180;
-      const hx = ((w * Math.cos(th) + h * Math.sin(th)) * fit) / 2, hy = ((w * Math.sin(th) + h * Math.cos(th)) * fit) / 2;
-      const xs = right ? Math.min(x, W - 16 - hx) : Math.max(x, 16 + hx);     // ganz auf dem Bildschirm
-      const ys = Math.min(Math.max(y, 16 + hy), H - 16 - hy);
-      f.style.setProperty('--fit', fit.toFixed(3));
-      f.style.setProperty('--x', `${(xs - W / 2).toFixed(1)}px`);
-      f.style.setProperty('--y', `${(ys - H / 2).toFixed(1)}px`);
-      f.style.setProperty('--r', `${rot.toFixed(1)}deg`);
+    if (!f._on) { f.style.opacity = '0'; f.style.setProperty('--s', '0.6'); return; }
+    if (g.orbit) {
+      const [w, h] = g.sizes[i], th = ((f._angle || 0) * Math.PI) / 180;
+      f.style.setProperty('--x', `${(g.cx + Math.cos(th) * (g.hw + w * f._fit * 0.3)).toFixed(1)}px`);
+      f.style.setProperty('--y', `${(g.cy + Math.sin(th) * (g.hh + h * f._fit * 0.3)).toFixed(1)}px`);
+      f.style.setProperty('--r', `${(f._rot || 0).toFixed(1)}deg`);
       return;
     }
-    const th = ((f._angle || 0) * Math.PI) / 180;
-    f.style.setProperty('--fit', '1');
-    f.style.setProperty('--x', `${(g.cx + Math.cos(th) * (g.hw + w * 0.2)).toFixed(1)}px`);
-    f.style.setProperty('--y', `${(g.cy + Math.sin(th) * (g.hh + h * 0.2)).toFixed(1)}px`);
+    f.style.setProperty('--fit', f._fit.toFixed(3));
+    f.style.setProperty('--x', `${(f._nx * W - W / 2).toFixed(1)}px`);
+    f.style.setProperty('--y', `${(f._ny * H - H / 2).toFixed(1)}px`);
     f.style.setProperty('--r', `${(f._rot || 0).toFixed(1)}deg`);
+    f.style.opacity = '';
   });
 }
-/** Karten so um die Glaskarte legen, dass sie deren Ränder etwas überlappen. */
+/** Karten an ihre Plätze legen (z. B. nach Größenänderung). */
 function layoutDeck() {
   const g = deckGeometry();
   if (g) placeFrames(g);
 }
 
-/** Neue Lage und Drehung für alle Karten (optional mit neuen Vorschaubildern). */
+/** Neue Verteilung, optional mit neuen Vorschaubildern. */
 function shuffleDeck(withThumbs) {
   if (withThumbs) fillThumbs();   // vorhandene Vorschaubilder sofort, neue folgen
-  const angles = shuffled(FRAME_ANGLES);
-  const slots = shuffled([0, 1, 2, 3, 4, 5]);
-  frames.forEach((f, i) => {
-    f._angle = angles[i] + rand(-12, 12);
-    f._rot = rand(-13, 13);
-    f._slot = slots[i % slots.length];
-    f._jx = rand(-1, 1);
-    f._jy = rand(-1, 1);
-    f.style.transition = '';
-    f.style.transitionDelay = REDUCED ? '0ms' : `${i * 55}ms`;
-    f.style.setProperty('--s', '1');
-    f.style.opacity = '';
+  arrangeDeck(0);
+}
+/** 3 bis 8 Karten zeigen (zuerst die mit Bild), jede mit eigener Tiefe und Drehung, neu verteilt. dir: Richtung des
+    Tab-Wechsels (0 = beim Mischen). */
+function arrangeDeck(dir) {
+  const g = deckGeometry();
+  if (!g) return;
+  const n = FRAME_MIN + Math.floor(Math.random() * (FRAME_N - FRAME_MIN + 1));
+  const pick = shuffled(frames.filter(f => f._item)).concat(shuffled(frames.filter(f => !f._item))).slice(0, n), on = new Set(pick);
+  const zs = shuffled(pick.map((_, i) => (i + 0.2 + Math.random() * 0.6) / n));
+  const fresh = [];
+  frames.forEach(f => {
+    const was = f._on;
+    f._on = on.has(f);
+    f.classList.toggle('off', !f._on);
+    f.classList.remove('hov', 'hold');
+    if (!f._on) return;
+    f._z = zs[pick.indexOf(f)];
+    f._rot = rand(-14, 14);
+    f.style.setProperty('--z', f._z.toFixed(3));
+    f._w.style.zIndex = String(1 + Math.round(f._z * 10));
+    f.classList.toggle('far', f._z < 0.34);
+    f.classList.toggle('mid', f._z >= 0.34 && f._z < 0.67);
+    if (!was) fresh.push(f);
   });
-  layoutDeck();
+  scatterFrames(g, pick.slice().sort((a, b) => b._z - a._z));
+  const W = window.innerWidth, H = window.innerHeight;
+  for (const f of pick) f._angle = (Math.atan2(f._ny * H - H / 2 - g.cy, f._nx * W - W / 2 - g.cx) * 180) / Math.PI;   // fürs Karussell
+  pick.slice().sort((a, b) => (dir < 0 ? b._nx - a._nx : a._nx - b._nx)).forEach((f, k) => {
+    f.style.transition = '';
+    f.style.transitionDelay = REDUCED ? '0ms' : `${k * (dir ? 34 : 50)}ms`;
+    f.style.setProperty('--s', '1');
+  });
+  for (const f of frames) if (!f._on) { f.style.transition = ''; f.style.transitionDelay = '0ms'; }
+  for (const f of fresh) { f.style.transition = 'none'; }
+  placeFrames(g);
+  for (const f of fresh) { f.style.setProperty('--s', '0.55'); f.style.opacity = '0'; }    // neue wachsen an ihrem Platz
+  void deck.offsetWidth;
+  for (const f of fresh) { f.style.transition = ''; f.style.setProperty('--s', '1'); f.style.opacity = ''; }
 }
 
 /** Alle Karten hinter der Glaskarte zusammenschieben (erster Teil des Mischens). */
@@ -14048,6 +14098,7 @@ function gatherDeck() {
   const g = deckGeometry();
   if (!g) return;
   frames.forEach((f, i) => {
+    if (!f._on) return;
     f.style.transition = 'transform .36s cubic-bezier(.55, 0, .8, .25), opacity .3s ease';
     f.style.transitionDelay = `${i * 16}ms`;
     f.style.setProperty('--x', `${(g.cx + rand(-16, 16)).toFixed(1)}px`);
@@ -14057,6 +14108,117 @@ function gatherDeck() {
     f.style.opacity = '0.5';
   });
 }
+
+/* ── Tiefe in Bewegung: Parallaxe (Maus am PC, Neigung am Handy), Glanz und Schatten wandern mit; Karten anfassen ── */
+const PX = { gx: 0, gy: 0, tx: 0, ty: 0, raf: 0, last: 0 };
+const DK = { f: null, id: 0, x0: 0, y0: 0, drag: false, hist: [], vx: 0, hov: null };
+function deckRun() { if (!PX.raf) PX.raf = requestAnimationFrame(deckStep); }
+function deckStep(now) {
+  PX.raf = 0;
+  const dt = Math.min(0.05, PX.last ? (now - PX.last) / 1000 : 1 / 60);
+  PX.last = now;
+  let busy = !!DK.f;
+  const k = 1 - Math.pow(0.91, dt * 60);              // weich nachziehen, gleich schnell bei jeder Bildrate
+  PX.gx += (PX.tx - PX.gx) * k;
+  PX.gy += (PX.ty - PX.gy) * k;
+  if (Math.abs(PX.tx - PX.gx) > 0.002 || Math.abs(PX.ty - PX.gy) > 0.002) busy = true;
+  deck.style.setProperty('--gx', PX.gx.toFixed(3));
+  deck.style.setProperty('--gy', PX.gy.toFixed(3));
+  for (const f of frames) {
+    if (f._spring) {                                   // losgelassen: gedämpfte Feder zurück an den Platz
+      f._vx += (-120 * f._dx - 11 * f._vx) * dt;
+      f._vy += (-120 * f._dy - 11 * f._vy) * dt;
+      f._dx += f._vx * dt;
+      f._dy += f._vy * dt;
+      if (Math.abs(f._dx) < 0.4 && Math.abs(f._dy) < 0.4 && Math.hypot(f._vx, f._vy) < 10) { f._dx = f._dy = f._vx = f._vy = 0; f._spring = false; }
+      else busy = true;
+    }
+    const d = REDUCED ? 0 : 4 + 24 * (f._z || 0);       // vorn bewegt sich mehr als hinten
+    const tilt = DK.f === f && DK.drag ? clamp(DK.vx * 0.012, -12, 12) : f._spring ? clamp(f._vx * 0.01, -12, 12) : 0;
+    f._w.style.transform = `translate3d(${(-PX.gx * d + f._dx).toFixed(1)}px, ${(-PX.gy * d * 0.7 + f._dy).toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+  }
+  if (busy && !document.hidden) deckRun(); else PX.last = 0;
+}
+window.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || REDUCED || !app.classList.contains('is-intro')) return;
+  PX.tx = clamp((e.clientX / window.innerWidth - 0.5) * 2, -1, 1);
+  PX.ty = clamp((e.clientY / window.innerHeight - 0.5) * 2, -1, 1);
+  deckRun();
+}, { passive: true });
+if (COARSE && !REDUCED && 'DeviceOrientationEvent' in window) {
+  window.addEventListener('deviceorientation', e => {
+    if (document.hidden || e.gamma == null || !app.classList.contains('is-intro')) return;
+    const tx = clamp(e.gamma / 26, -1, 1), ty = clamp(((e.beta == null ? 45 : e.beta) - 45) / 26, -1, 1);
+    if (Math.abs(tx - PX.tx) < 0.015 && Math.abs(ty - PX.ty) < 0.015) return;
+    PX.tx = tx; PX.ty = ty;
+    deckRun();
+  }, { passive: true });
+}
+/** Karte unter dem Finger bzw. der Maus (die vorderste). */
+function deckHit(x, y) {
+  let best = null;
+  for (const f of frames) {
+    if (!f._on || f.style.opacity === '0') continue;
+    const r = f._in.getBoundingClientRect();
+    if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && (!best || f._z > best._z)) best = f;
+  }
+  return best;
+}
+const deckFree = t => !(t && t.closest && t.closest('.card, #tabbar, button, a, input, select, textarea, label, .sheet, #shop, #settings'));
+function deckHover(f) {
+  if (DK.hov === f) return;
+  if (DK.hov) DK.hov.classList.remove('hov');
+  DK.hov = f;
+  if (f) { f.style.transitionDelay = '0ms'; f.classList.add('hov'); }
+  intro.style.cursor = f ? 'grab' : '';
+}
+intro.addEventListener('pointerdown', e => {
+  if (e.button > 0 || dealing || DK.f || !app.classList.contains('is-intro') || !deckFree(e.target)) return;
+  const f = deckHit(e.clientX, e.clientY);
+  if (!f) return;
+  Object.assign(DK, { f, id: e.pointerId, x0: e.clientX, y0: e.clientY, drag: false, hist: [[e.clientX, e.clientY, e.timeStamp]], vx: 0 });
+  f._dx0 = f._dx; f._dy0 = f._dy; f._spring = false; f._vx = f._vy = 0;
+  f.style.transitionDelay = '0ms';
+  f._name.textContent = f._item ? String(f._item.name || '').replace(/\.[a-z0-9]{2,5}$/i, '') : '';
+  f.classList.add('hold');
+  f._w.style.zIndex = '40';
+  if (e.pointerType === 'mouse') intro.style.cursor = 'grabbing';
+  vibrate(8);
+  try { intro.setPointerCapture(e.pointerId); } catch (_) { /* egal */ }
+  deckRun();
+});
+intro.addEventListener('pointermove', e => {
+  if (!DK.f) {
+    if (e.pointerType === 'mouse' && !dealing && app.classList.contains('is-intro')) deckHover(deckFree(e.target) ? deckHit(e.clientX, e.clientY) : null);
+    return;
+  }
+  if (e.pointerId !== DK.id) return;
+  const dx = e.clientX - DK.x0, dy = e.clientY - DK.y0;
+  if (!DK.drag && Math.hypot(dx, dy) > 6) DK.drag = true;
+  DK.hist.push([e.clientX, e.clientY, e.timeStamp]);
+  while (DK.hist.length > 2 && e.timeStamp - DK.hist[0][2] > 90) DK.hist.shift();
+  const h0 = DK.hist[0], ms = Math.max(1, e.timeStamp - h0[2]);
+  DK.vx = ((e.clientX - h0[0]) / ms) * 1000;
+  if (DK.drag) { DK.f._dx = DK.f._dx0 + dx; DK.f._dy = DK.f._dy0 + dy; }
+  deckRun();
+});
+function deckRelease(e) {
+  if (!DK.f || e.pointerId !== DK.id) return;
+  const f = DK.f, h0 = DK.hist[0], ms = Math.max(1, e.timeStamp - h0[2]), fresh = e.timeStamp - DK.hist[DK.hist.length - 1][2] < 60;
+  DK.f = null;
+  f.classList.remove('hold');
+  f._w.style.zIndex = String(1 + Math.round(f._z * 10));
+  if (DK.drag && fresh) { f._vx = clamp(((e.clientX - h0[0]) / ms) * 1000, -4000, 4000); f._vy = clamp(((e.clientY - h0[1]) / ms) * 1000, -4000, 4000); }   // Schwung mitnehmen
+  if (REDUCED) { f._dx = f._dy = f._vx = f._vy = 0; f._spring = false; } else f._spring = DK.drag || !!(f._dx || f._dy);
+  if (DK.drag || e.type === 'pointerup') { swallowIntroClick = true; setTimeout(() => { swallowIntroClick = false; }, 400); }   // kein Neu-Mischen
+  intro.style.cursor = '';
+  DK.drag = false;
+  deckRun();
+}
+intro.addEventListener('pointerup', deckRelease);
+intro.addEventListener('pointercancel', deckRelease);
+intro.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !DK.f) deckHover(null); });
+intro.addEventListener('touchmove', e => { if (DK.f) e.preventDefault(); }, { passive: false });   // Karte festgehalten: ziehen statt scrollen
 
 /** Easter Egg: einsammeln, neue Vorschaubilder, neu austeilen. */
 async function dealAgain() {
@@ -14077,6 +14239,7 @@ async function orbitDeck() {
   dealing = true;
   const base = frames.map(f => ({ a: f._angle, r: f._rot }));
   frames.forEach(f => {
+    if (!f._on) return;
     f.style.transition = 'opacity .3s ease';
     f.style.transitionDelay = '0ms';
     f.style.setProperty('--s', '1');
@@ -14108,13 +14271,14 @@ async function orbitDeck() {
   dealing = false;
 }
 
-let deckResize = 0;
+let deckResize = 0, deckW = window.innerWidth;
 window.addEventListener('resize', () => {
   cancelAnimationFrame(deckResize);
   deckResize = requestAnimationFrame(() => {
     if (!app.classList.contains('is-intro') || dealing) return;
     frames.forEach(f => { f.style.transitionDelay = '0ms'; });
-    layoutDeck();
+    const W = window.innerWidth;
+    if (Math.abs(W - deckW) > deckW * 0.15) { deckW = W; arrangeDeck(0); } else layoutDeck();
   });
 });
 
@@ -14193,7 +14357,7 @@ function pickPreviewItems(n) {
 function showThumb(f, item, c) {
   f._item = item;
   setShape(f, c.width / c.height);
-  f.replaceChildren(c);
+  f._in.replaceChildren(c);
   if (!REDUCED && f.animate) f.animate([{ filter: 'brightness(1.7)' }, { filter: 'none' }], { duration: 450, easing: 'ease-out' });
 }
 
@@ -14266,7 +14430,7 @@ async function prefetchThumbs(gen) {
 function resetDeck() {
   thumbGen++;
   thumbCache.clear();
-  frames.forEach((f, i) => setPlaceholder(f, i, FRAME_SHAPES[i]));
+  frames.forEach((f, i) => setPlaceholder(f, i, FRAME_SHAPES[i % FRAME_SHAPES.length]));
   shuffleDeck(false);
 }
 
