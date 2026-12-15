@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="72">
+<meta name="shuffle-version" content="73">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -6215,9 +6215,14 @@ function setLocalPrLock() {
   if (!pa) return;
   try { localStorage.setItem(PRLOCK_KEY, JSON.stringify({ day: dayKey(), pr: pa.id, prn: pa.n })); } catch (_) { /* dann eben ohne */ }
 }
+/** Heute noch Aufwärmen offen (nichts gezählt)? Dann ist das Preset noch frei, auch wenn eine ältere Version es schon
+    beim Start gesperrt hat. */
+function warmPending() {
+  try { return !TEST.plain && meta.today.day === dayKey() && meta.today.wu > 0 && !dayStarted(); } catch (_) { return false; }
+}
 /** Heute gesperrt? Dann { pr, prn }, sonst null. */
 function presetLock() {
-  if (!canRemember()) return null;
+  if (!canRemember() || warmPending()) return null;
   const d = todayRec(false);
   if (!d || !d.gl || d.hit) return null;
   const l = localPrLock();                 // nur wo heute gestartet wurde (d.pr kommt evtl. vom anderen Gerät)
@@ -6425,7 +6430,7 @@ function fHave(fp) {
   return n;
 }
 function filterLock() {
-  if (!phoneMode()) return null;
+  if (!phoneMode() || warmPending()) return null;
   const d = todayRec(false);
   if (!d || !d.gl || d.hit) return null;
   try {
@@ -8608,6 +8613,7 @@ function cancelGo() {
 }
 /** Preset des Tages an diesem Gerät festhalten (am Handy: das gewählte Preset vom PC). */
 function lockPresetNow() {
+  if (warmPending()) { try { localStorage.removeItem(PRLOCK_KEY); localStorage.removeItem(FLOCK_KEY); } catch (_) { /* egal */ } }   // alte Sperre ersetzen
   setLocalPrLock();
   setFilterLock();
   const d = todayRec(false), pa = canRemember() ? presetById(P.active) : null;
