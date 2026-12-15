@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="82">
+<meta name="shuffle-version" content="83">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -2356,6 +2356,8 @@ body.fd-open { overflow: hidden; }
 .cflip.r0 .cf-r { color: rgba(255, 255, 255, .65); }
 .cf-n { max-width: 170px; padding: 2px 9px; border-radius: 999px; background: rgba(10, 10, 14, .72); color: #fff; font: 600 11.5px/1.3 var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cflip.flat .cf-in { transform: rotateY(180deg); }
+.sv-pz { margin: 10px 0 0; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, .07); font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; text-align: center; }
+.sv-pz.low { background: rgba(255, 80, 80, .18); color: #ffb3b3; }
 /* Spur statt Karte */
 .cftr { position: fixed; left: 50%; top: calc(var(--sat) + 76px); z-index: 85; display: flex; align-items: center; gap: 8px; padding: 7px 13px 7px 10px;
   border-radius: 999px; background: rgba(12, 12, 16, .84); color: #fff; font: 650 12.5px/1.3 var(--font); pointer-events: none; transform: translate(-50%, 0);
@@ -4199,7 +4201,7 @@ body.rk-open #app { visibility: hidden; }
     <div class="sv-lens"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="bar" id="svRing" cx="50" cy="50" r="46"/></svg><span id="svNum"></span></div>
   </div>
   <div class="sv-ctl">
-    <button type="button" class="pill" id="svPause" title="Pause (Leertaste), kostet ein Leben"><svg class="i"><use href="#i-pause"/></svg>Pause</button>
+    <button type="button" class="pill" id="svPause" title="Pause (Leertaste)"><svg class="i"><use href="#i-pause"/></svg>Pause</button>
     <button type="button" class="pill" id="svJoker" title="Joker (J): überspringen, ohne ein Leben zu verlieren"><svg class="i"><use href="#i-joker"/></svg>Joker</button>
     <button type="button" class="pill" id="svSkip" title="Überspringen (→), kostet ein Leben"><svg class="i"><use href="#i-next"/></svg>Weiter</button>
   </div>
@@ -16323,7 +16325,8 @@ function syncGate(opts) {
    Album: Läuft ein Medium ganz durch (im Spiel oder im Überleben), gibt es seine Karte. Die Seltenheit kommt aus den
    Rankings (siehe Ranking-Teil), ohne fertiges Ranking ist sie „?“. Gespeichert im abgeglichenen Speicher x.
    Überleben: eigenes Spiel nebenher. 3 Leben, jede Stufe 5 Medien, Stufe 1 je 10 s, jede Stufe 5 s mehr (höchstens
-   2 min). Überspringen, „Nicht mehr zeigen“ und Pause kosten ein Leben, der Joker (einmal je Lauf) nicht. Alle 5 Stufen
+   30 s, danach wachsen die Zahlen). Überspringen und „Nicht mehr zeigen“ kosten ein Leben, der Joker (einmal je Lauf) nicht.
+   Pause: je Stufe ein Zeitbudget (5 min, je Stufe 30 s weniger, mindestens 30 s); aufgebraucht = ein Leben. Alle 5 Stufen
    ein Rettungspunkt (+1 Leben). Zählt nicht fürs Tagesziel, keine Strafen. Münzen nur für die ersten 3 Läufe am Tag.
    Jedes Medium hat seine Zahl wie im Spiel (aus Dauer und eingestellter Schwierigkeit), mit Takt-Slider und Takt-Ton.
    Rekord: höchste Stufe, bei gleicher Stufe die größere Summe der geschafften Zahlen. */
@@ -18694,14 +18697,18 @@ $('introTags').addEventListener('click', () => {
   window.ShuffleRank.open('lib');
 });
 
-const SV_LIVES = 3, SV_STEP = 5, SV_MAXDUR = 60, SV_FREE = 3, SV_LVL_COINS = 5, SV_REC_COINS = 25, SV_SAVE = 5;
+const SV_LIVES = 3, SV_STEP = 5, SV_MAXDUR = 30, SV_FREE = 3, SV_LVL_COINS = 5, SV_REC_COINS = 25, SV_SAVE = 5;
+/* Pausenzeit je Stufe (alle Pausen der Stufe zusammen, auch „Lauf beenden?“): Stufe 1 fünf Minuten, je Stufe 30 s weniger */
+const SV_PAUSE0 = 300, SV_PAUSE_STEP = 30, SV_PAUSE_MIN = 30;
+const svPauseMax = l => Math.max(SV_PAUSE_MIN, SV_PAUSE0 - SV_PAUSE_STEP * (l - 1));
+const svClock = s => { const v = Math.max(0, Math.ceil(s)); return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`; };
 /* Freischaltungen (ab Rekord-Stufe): Start ab Stufe 5 / 10, Hardcore (1 Leben, doppelte Münzen), Arena-Farben */
 const SV_UNLOCK = { s5: 10, s10: 15, hc: 10, th: 20 };
 const SV_THEMES = [{ id: 'lvl', n: 'Stufenfarben' }, { id: 'glut', n: 'Glut' }, { id: 'eis', n: 'Eis' }, { id: 'neon', n: 'Neon' }];
 const SVO_KEY = 'shuffle-player/sv-opt';
 const SV_BASE = Number.isFinite(TEST.svBase) ? TEST.svBase : 10, SV_INC = Number.isFinite(TEST.svInc) ? TEST.svInc : 5;
 const svDur = l => Math.min(SV_MAXDUR, SV_BASE + SV_INC * (l - 1));
-/** Ab der Stufe, in der ein Medium die volle Minute läuft, werden statt der Dauer die Zahlen größer: je Stufe eine halbe
+/** Ab der Stufe, in der ein Medium die vollen 30 Sekunden läuft, werden statt der Dauer die Zahlen größer: je Stufe eine halbe
     Schwierigkeitsstufe (über „Unmöglich“ hinaus). */
 const svCap = () => 1 + Math.ceil((SV_MAXDUR - SV_BASE) / Math.max(0.001, SV_INC));
 const svHard = l => Math.max(0, l - svCap()) * 0.5;
@@ -19097,8 +19104,9 @@ function svIntro() {
   const card = mk('div', 'sv-card');
   card.append(mk('p', 'sv-kick', 'Eigenes Spiel · zählt nicht fürs Tagesziel'), mk('h2', '', 'Überleben'));
   const ul = mk('ul', 'sv-rules');
-  for (const t of [`${SV_LIVES} Leben. Überspringen, „Nicht mehr zeigen“ und Pause kosten je eins.`,
-                   `Jede Stufe hat ${SV_STEP} Medien. Auf Stufe 1 läuft jedes ${svSec(svDur(1))} s, jede Stufe ${svSec(SV_INC)} s länger, bis es eine Minute ist. Danach werden die Zahlen von Stufe zu Stufe größer.`,
+  for (const t of [`${SV_LIVES} Leben. Überspringen und „Nicht mehr zeigen“ kosten je eins.`,
+                   `Pause kostet nichts, aber jede Stufe hat nur ${svClock(svPauseMax(1))} min Pausenzeit (alle Pausen zusammen), jede Stufe ${SV_PAUSE_STEP} s weniger, mindestens ${SV_PAUSE_MIN} s. Ist sie aufgebraucht, kostet das ein Leben und es geht weiter.`,
+                   `Jede Stufe hat ${SV_STEP} Medien. Auf Stufe 1 läuft jedes ${svSec(svDur(1))} s, jede Stufe ${svSec(SV_INC)} s länger, bis ${svSec(SV_MAXDUR)} s. Danach werden die Zahlen von Stufe zu Stufe größer.`,
                    'Einmal je Lauf: Joker, überspringen ohne ein Leben zu verlieren.',
                    `Alle ${SV_SAVE} Stufen ein Rettungspunkt: ein Leben zurück.`,
                    'Was ganz durchläuft, kommt als Karte ins Album.']) ul.append(mk('li', '', t));
@@ -19136,7 +19144,8 @@ function svStart() {
   const x = ShuffleSync.xGet(), best = x.sv.best, o = svOpt();
   const start = o.start >= 10 && best >= SV_UNLOCK.s10 ? 10 : o.start >= 5 && best >= SV_UNLOCK.s5 ? 5 : 1, hc = o.hc && best >= SV_UNLOCK.hc;
   const pk = deckPerks(x), extra = hc ? 0 : pk.svLife;              // Deck: legendär +1 Leben (bis +2), Veteranen +1, Tag-Kombo +1 Joker
-  Object.assign(SV, { run: true, lives: (hc ? 1 : SV_LIVES) + extra, max: (hc ? 1 : SV_LIVES) + extra, hc, start, th: o.th, level: start, step: 0, done: 0, joker: true, jx: pk.svJoker, paused: false, secs: 0,
+  svPzStop();
+  Object.assign(SV, { pzLeft: svPauseMax(start), pzT: 0, run: true, lives: (hc ? 1 : SV_LIVES) + extra, max: (hc ? 1 : SV_LIVES) + extra, hc, start, th: o.th, level: start, step: 0, done: 0, joker: true, jx: pk.svJoker, paused: false, secs: 0,
                       bag: [], last: null, item: null, sum: 0, n: 0, lost: 0, lvLost: 0, log: [], clean: 0, cleanBest: 0, why: { skip: 0, pause: 0, out: 0 }, xp0: 0 });
   MG.run = [];
   svEl.style.setProperty('--sv-h', String(svHue(start)));
@@ -19275,7 +19284,7 @@ function svHud() {
     svSkipBtn.title = 'Überspringen (→): dieses Feld bleibt zu';
     return;
   }
-  svPauseBtn.title = 'Pause (Leertaste), kostet ein Leben';
+  svPauseBtn.title = `Pause (Leertaste): noch ${svClock(svPzLeft())} Pausenzeit auf dieser Stufe`;
   svSkipBtn.title = 'Überspringen (→), kostet ein Leben';
   const hearts = [];
   for (let i = 0; i < SV.max; i++) { const h = useIcon(i < SV.lives ? 'i-heart-fill' : 'i-heart'); if (i >= SV.lives) h.classList.add('off'); hearts.push(h); }
@@ -19313,7 +19322,8 @@ function svDone() {
     SV.level++;
     SV.step = 0;
     const f = svFactor(SV.level);
-    lines.push(`Stufe ${SV.level} · ${svSec(svDur(SV.level))} s je Medium${f > 1.01 ? ` · Zahlen ×${svSec(Math.round(f * 10) / 10)}` : ''}`);
+    SV.pzLeft = svPauseMax(SV.level);                                    // neue Stufe: neue Pausenzeit
+    lines.push(`Stufe ${SV.level} · ${svSec(svDur(SV.level))} s je Medium${f > 1.01 ? ` · Zahlen ×${svSec(Math.round(f * 10) / 10)}` : ''} · Pause ${svClock(SV.pzLeft)}`);
     if ((SV.level - 1) % SV_SAVE === 0) lines.push(SV.lives < SV.max ? (SV.lives++, 'Rettungspunkt: ein Leben zurück ❤') : 'Rettungspunkt (Leben schon voll)');
     svEl.style.setProperty('--sv-h', String(svHue(SV.level)));
     svEl.classList.remove('lvup'); void svEl.offsetWidth; svEl.classList.add('lvup');
@@ -19402,12 +19412,51 @@ function svTogglePause() {
   if (SV.paused) { svResume(); return; }
   if (!svPanel.hidden) return;
   if (SV.mode === 'rz') { SV.rz.pz = true; svHold(true); svPausePanel('Dieses Feld bleibt jetzt zu, auch wenn du das Medium danach zu Ende schaust.'); return; }
-  if (svLose('pause')) return;
+  if (svPzLeft() <= 0) {                                               // Pausenzeit dieser Stufe schon aufgebraucht
+    if (!svLose('pause')) svFlash(`Keine Pausenzeit mehr auf dieser Stufe\n−1 Leben · noch ${SV.lives}`, 2400);
+    return;
+  }
   svHold(true);
-  svPausePanel(`Die Pause hat ein Leben gekostet, noch ${SV.lives}.`);
+  svPausePanel('Pause kostet nichts, solange noch Pausenzeit übrig ist. Ist sie um, kostet das ein Leben und es geht weiter.');
+  svPzStart();
+}
+/* Pausenzeit: läuft, solange eine Pause (oder „Lauf beenden?“) offen ist; angezeigt im Pausenfeld */
+const svPzLeft = () => (SV.pzT ? SV.pzLeft - (performance.now() - SV.pzT) / 1000 : SV.pzLeft);
+let svPzTimer = 0;
+function svPzStart() {
+  if (SV.mode === 'rz' || SV.pzT) return;
+  SV.pzT = performance.now();
+  const box = mk('p', 'sv-pz');
+  const card = svPanel.querySelector('.sv-card');
+  if (card) card.insertBefore(box, card.querySelector('.sv-btns'));
+  const tick = () => {
+    const left = svPzLeft();
+    box.textContent = `⏳ Pausenzeit auf Stufe ${SV.level}: noch ${svClock(left)}`;
+    box.classList.toggle('low', left <= 15);
+    if (left <= 0) svPzExpire();
+  };
+  tick();
+  clearInterval(svPzTimer);
+  svPzTimer = setInterval(tick, 250);
+}
+function svPzStop() {
+  clearInterval(svPzTimer);
+  svPzTimer = 0;
+  if (!SV.pzT) return;
+  SV.pzLeft = Math.max(0, svPzLeft());
+  SV.pzT = 0;
+}
+function svPzExpire() {
+  svPzStop();
+  if (!SV.run) return;
+  svPanel.hidden = true;
+  if (svLose('pause')) return;
+  svHold(false);
+  svFlash(`Pausenzeit vorbei\n−1 Leben · noch ${SV.lives}`, 2600);
 }
 function svResume() {
   if (!SV.run) return;
+  svPzStop();
   svPanel.hidden = true;
   svHold(false);
 }
@@ -19423,9 +19472,11 @@ function svAskQuit() {
   row.append(go, svBtn('Beenden', '', () => svOver('quit')));
   card.append(row);
   svPanelShow(card, go);
+  if (svPzLeft() > 0) svPzStart();                                     // zählt auch als Pause
 }
 function svOver(why) {
   if (!SV.run) return;
+  svPzStop();
   SV.run = false;
   SV.tok++;
   SV.paused = false;
@@ -19457,7 +19508,7 @@ function svOver(why) {
               mk('h2', '', `Stufe ${SV.level}${SV.hc ? ' ☠️' : ''}`));
   const stats = mk('div', 'sv-stats');
   const stat = (v, l) => { const s = mk('div', 'sv-stat'); s.append(mk('b', '', v), mk('small', '', l)); return s; };
-  const lostTxt = [SV.why.skip ? `${SV.why.skip}× übersprungen` : '', SV.why.pause ? `${SV.why.pause}× Pause` : '', SV.why.out ? `${SV.why.out}× entfernt` : ''].filter(Boolean).join(', ');
+  const lostTxt = [SV.why.skip ? `${SV.why.skip}× übersprungen` : '', SV.why.pause ? `${SV.why.pause}× Pausenzeit vorbei` : '', SV.why.out ? `${SV.why.out}× entfernt` : ''].filter(Boolean).join(', ');
   stats.append(stat(fmtInt(SV.sum), 'Summe'), stat(fmtInt(SV.done), SV.done === 1 ? 'Medium geschafft' : 'Medien geschafft'),
                stat(`${mmss(SV.secs)}`, 'Minuten durchgehalten'), stat(String(SV.lost), SV.lost ? `Leben verloren (${lostTxt})` : 'Leben verloren'));
   card.append(stats);
