@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="74">
+<meta name="shuffle-version" content="76">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -745,6 +745,8 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px rgba
 .frame.far .fr-in { filter: blur(1.8px) brightness(.7) saturate(.85); }
 html.less-glass .frame.far .fr-in { filter: brightness(.7) saturate(.85); }
 .frame.off .fr-in, html.less-glass .fr-in { animation: none; }
+#rk > .deck { z-index: 0; transition: opacity .3s ease; }
+#rk > .deck.dim { opacity: .38; }
 #app:not(.is-intro) .fr-in { animation-play-state: paused; }
 .frame.hov { --hs: 1.06; }
 .frame.hold { --hs: 1.32; opacity: 1; }
@@ -2367,6 +2369,37 @@ body.rk-open #app { visibility: hidden; }
 .al-card.off { box-shadow: inset 0 0 0 1px var(--rk-line); opacity: .5; }
 .al-card.off .al-th { background: repeating-linear-gradient(45deg, var(--rk-s2) 0 8px, var(--rk-s1) 8px 16px); }
 .al-card.off .al-r { color: var(--fg-3); }
+/* Große Karte im Album */
+.al-big { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; padding: calc(var(--sat, 0px) + 14px) 14px calc(var(--sab, 0px) + 14px);
+  background: rgba(0, 0, 0, .62); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); animation: rk-fade .16s ease; }
+.al-big[hidden] { display: none; }
+.al-big-in { position: relative; width: min(560px, 100%); max-height: 100%; overflow-y: auto; border-radius: 22px; }
+.al-big-card { --c: rgba(255, 255, 255, .16); border-radius: 22px; overflow: hidden; background: #15151b; box-shadow: inset 0 0 0 2px var(--c), 0 30px 80px -20px rgba(0, 0, 0, .8); }
+.al-big-card.r1 { --c: var(--r1); }
+.al-big-card.r2 { --c: var(--r2); }
+.al-big-card.r3 { --c: var(--r3); }
+.al-big-card.r4 { --c: var(--r4); box-shadow: inset 0 0 0 2px var(--r4), 0 0 34px rgba(255, 207, 107, .35), 0 30px 80px -20px rgba(0, 0, 0, .8); }
+.al-big-card.r0 .al-r { color: var(--fg-3); }
+.al-big-media { position: relative; display: grid; place-items: center; min-height: 180px; margin: 2px 2px 0; border-radius: 20px 20px 0 0; overflow: hidden; background: #000; }
+.al-big-media img, .al-big-media video { display: block; width: 100%; max-height: 60vh; object-fit: contain; }
+.al-big-media:fullscreen { margin: 0; border-radius: 0; width: 100vw; height: 100vh; }
+.al-big-media:fullscreen img, .al-big-media:fullscreen video { width: 100%; height: 100%; max-height: none; }
+.al-big-media .ib { position: absolute; top: 10px; z-index: 2; background: rgba(0, 0, 0, .55); color: #fff; }
+.al-big-x { left: 10px; }
+.al-big-fs { right: 10px; }
+.al-big-media:fullscreen .al-big-x { display: none; }
+.al-big-miss { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 5px 12px; border-radius: 999px; background: rgba(0, 0, 0, .72); color: #fff; font-size: 12.5px; white-space: nowrap; }
+.al-big-miss[hidden] { display: none; }
+.al-big-cap { display: grid; gap: 5px; padding: 14px 16px 16px; }
+.al-big-cap .al-r { color: var(--c); }
+.al-big-n { font-size: 18px; line-height: 1.3; word-break: break-word; }
+.al-big-info { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--fg-2); }
+.al-big-num { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 10px 12px; border-radius: 14px; background: var(--rk-s2); }
+.al-big-num span { font-size: 14px; font-weight: 650; }
+.al-big-num input { width: 120px; height: 42px; padding: 0 10px; border-radius: 11px; border: 1px solid var(--rk-line); background: rgba(0, 0, 0, .35); color: inherit;
+  font: 750 19px/1 var(--font); font-variant-numeric: tabular-nums; text-align: center; }
+.al-big-num input:focus { outline: none; border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent); }
+.al-big-num small { flex: 1; text-align: right; font-size: 12px; color: var(--fg-3); }
 .al-empty { grid-column: 1 / -1; margin: 6px 2px; font-size: 14px; line-height: 1.55; color: var(--fg-2); }
 /* Rang-Raten */
 .rk-card.bad::after { box-shadow: inset 0 0 0 3px var(--rk-bad); opacity: 1; }
@@ -2884,7 +2917,44 @@ body.rk-open #app { visibility: hidden; }
 }
 
 /* ───────────── Überleben ───────────── */
-#sv { position: fixed; inset: 0; z-index: 60; background: #000; color: #fff; overflow: hidden; font: 15px/1.45 var(--font); -webkit-user-select: none; user-select: none; }
+#sv { position: fixed; inset: 0; z-index: 60; background: #000; color: #fff; overflow: hidden; font: 15px/1.45 var(--font); -webkit-user-select: none; user-select: none;
+  --sv-h: 340; transition: --sv-h 1.4s ease; }
+@property --sv-h { syntax: '<number>'; inherits: true; initial-value: 340; }
+/* Arena: Licht in der Farbe der Stufe um das Bild herum; Stufe geschafft = kurzes Aufleuchten */
+.sv-arena { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(75% 60% at 50% 50%, transparent 35%, hsla(var(--sv-h), 85%, 48%, .3) 100%),
+    radial-gradient(90% 55% at 50% 115%, hsla(var(--sv-h), 90%, 55%, .42), transparent 70%),
+    radial-gradient(70% 45% at 50% -15%, hsla(calc(var(--sv-h) + 30), 90%, 60%, .22), transparent 70%), #050507; }
+#sv.lvup .sv-arena { animation: sv-lvup 1s ease-out; }
+@keyframes sv-lvup { 0% { filter: brightness(1); } 18% { filter: brightness(2.3) saturate(1.3); } 100% { filter: brightness(1); } }
+/* Nur noch ein Leben: der Rand pulsiert rot wie ein Herzschlag */
+.sv-edge { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .4s ease; box-shadow: inset 0 0 90px 18px rgba(255, 36, 66, .55); }
+#sv.last.is-run .sv-edge { opacity: 1; animation: sv-beat 1.15s ease-in-out infinite; }
+@keyframes sv-beat { 0%, 100% { opacity: .25; } 12% { opacity: 1; } 24% { opacity: .45; } 36% { opacity: .9; } 60% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { #sv.last.is-run .sv-edge { animation: none; opacity: .7; } #sv.lvup .sv-arena { animation: none; } }
+.sv-shard { position: fixed; z-index: 70; pointer-events: none; color: #ff5c7a; }
+.sv-shard svg { width: 100%; height: 100%; display: block; }
+.sv-hc { margin-left: 4px; }
+/* Optionen am Start */
+.sv-opts { display: grid; gap: 10px; margin: 12px 0 4px; }
+.sv-opt-row { display: grid; gap: 5px; }
+.sv-opt-row > small { font-size: 12px; font-weight: 700; color: rgba(255, 255, 255, .6); text-transform: uppercase; letter-spacing: .04em; }
+.sv-segs { display: flex; flex-wrap: wrap; gap: 6px; }
+.sv-seg { flex: 1 1 auto; min-height: 38px; padding: 6px 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .06);
+  color: #fff; font: 650 13.5px/1.25 var(--font); cursor: pointer; transition: background .15s, border-color .15s, transform .15s; }
+.sv-seg small { display: block; font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, .55); }
+.sv-seg.on { background: hsla(var(--sv-h), 80%, 55%, .3); border-color: hsla(var(--sv-h), 85%, 65%, .8); }
+.sv-seg:disabled { cursor: default; opacity: .45; }
+.sv-seg:not(:disabled):active { transform: scale(.97); }
+/* Zusammenfassung */
+.sv-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0 6px; }
+.sv-stat { padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .07); }
+.sv-stat b { display: block; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sv-stat small { font-size: 12px; color: rgba(255, 255, 255, .65); }
+.sv-rec { position: relative; height: 8px; margin: 12px 0 4px; border-radius: 99px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.sv-rec i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: hsl(var(--sv-h), 85%, 60%); }
+.sv-rec.gold i { background: linear-gradient(90deg, #ffcf6b, #ffe7a8); }
+.sv-line { margin: 10px 0 2px; font-size: 18px; letter-spacing: 1px; line-height: 1.35; word-break: break-all; }
 #sv[hidden] { display: none; }
 .sv-stage { position: absolute; inset: 0; touch-action: none; }
 .sv-stage > img, .sv-stage > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; }
@@ -3809,6 +3879,8 @@ body.rk-open #app { visibility: hidden; }
 </div>
 
 <div id="sv" hidden>
+  <div class="sv-arena" aria-hidden="true"></div>
+  <div class="sv-edge" aria-hidden="true"></div>
   <div class="sv-stage" id="svStage"><img id="svImg" alt="" draggable="false" hidden><video id="svVid" playsinline loop hidden></video></div>
   <div class="sv-top">
     <div class="sv-hearts" id="svHearts" role="img"></div>
@@ -4054,6 +4126,25 @@ body.rk-open #app { visibility: hidden; }
   </section>
 
   <div class="rk-dlg" id="rkDlg" hidden><div class="rk-dlg-in" role="dialog" aria-modal="true"></div></div>
+  <div class="al-big" id="rkAlBig" hidden>
+    <div class="al-big-in" role="dialog" aria-modal="true" aria-labelledby="rkAlBigN">
+      <div class="al-big-card" id="rkAlBigCard">
+        <div class="al-big-media" id="rkAlBigMedia">
+          <img alt="" draggable="false" hidden>
+          <video controls loop playsinline hidden></video>
+          <span class="al-big-miss" hidden>Auf diesem Gerät gerade nicht geladen</span>
+          <button type="button" class="ib sm al-big-x" id="rkAlBigX" aria-label="Schließen" title="Schließen (Esc)"><svg class="i"><use href="#i-close"/></svg></button>
+          <button type="button" class="ib sm al-big-fs" id="rkAlBigFs" aria-label="Vollbild" title="Vollbild"><svg class="i"><use href="#i-expand"/></svg></button>
+        </div>
+        <div class="al-big-cap">
+          <span class="al-r" id="rkAlBigR"></span>
+          <b class="al-big-n" id="rkAlBigN"></b>
+          <p class="al-big-info" id="rkAlBigInfo"></p>
+          <label class="al-big-num"><span>Deine Zahl</span><input id="rkAlBigNum" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="13" placeholder="–" aria-describedby="rkAlBigNumH"><small id="rkAlBigNumH">Nur für dich, zählt nirgends</small></label>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="rk-toast" id="rkToast" role="status" aria-live="polite"></div>
   <input type="file" id="rkFile" class="vh" multiple tabindex="-1" aria-hidden="true" accept="image/*,video/*,.mkv,.mov,.m4v,.webm,.avif,.heic,.heif">
   <input type="file" id="rkDir" class="vh" multiple webkitdirectory tabindex="-1" aria-hidden="true">
@@ -4406,16 +4497,23 @@ function xObj(raw) {
     if (!Array.isArray(e)) continue;
     rh[k] = [Math.min(10, Math.max(0, xInt(e[0]))), e[1] ? 1 : 0, e[2] ? 1 : 0, typeof e[3] === 'string' ? e[3].replace(/[^ospm]/g, '').slice(0, 10) : ''];
   }
+  // Sammelalbum: eigene Zahl je Karte [ganze Zahl oder null = gelöscht, Zeitpunkt]
+  const az0 = o.alz && typeof o.alz === 'object' ? o.alz : {}, alz = {};
+  for (const k of Object.keys(az0).sort()) {
+    const e = az0[k], v = Array.isArray(e) ? (e[0] === null ? null : Number(e[0])) : NaN;
+    if (k.includes('|') && k.length <= 300 && (v === null || (Number.isInteger(v) && Math.abs(v) < 1e12))) alz[k] = [v, xInt(e[1])];
+  }
   // Höher oder tiefer: Rekord gesamt, Rekord je Ordner (uid), Spiele heute
   const hl0 = o.hl && typeof o.hl === 'object' ? o.hl : {}, hbs = hl0.bf && typeof hl0.bf === 'object' ? hl0.bf : {}, hbf = {};
   for (const k of Object.keys(hbs).sort()) if (/^[\w-]{1,80}$/.test(k) && xInt(hbs[k]) > 0) hbf[k] = xInt(hbs[k]);
   return {
     v: 1, al,
     alr: [...new Set(rkArr(o.alr).filter(x => typeof x === 'string' && x))].sort(),
-    sv: { best: xInt(sv.best), bestN: xInt(sv.bestN), bestS: xInt(sv.bestS), day: xDay(sv.day), runs: xInt(sv.runs) },
+    sv: { best: xInt(sv.best), bestN: xInt(sv.bestN), bestS: xInt(sv.bestS), day: xDay(sv.day), runs: xInt(sv.runs), clean: xInt(sv.clean), hc: xInt(sv.hc) },
     rg: { best: xInt(rg.best), day: xDay(rg.day), plays: xInt(rg.plays) },
     fd: { w: fw, it: fi },
     rz: { h: rh },
+    alz,
     hl: { best: xInt(hl0.best), bf: hbf, day: xDay(hl0.day), plays: xInt(hl0.plays) },
   };
 }
@@ -4443,10 +4541,11 @@ function xMerge(at, bt) {
   const R = aw ? a.sv : b.sv;
   return rkJ(xObj({
     al, alr: [...a.alr, ...b.alr],
-    sv: { best: R.best, bestN: R.bestN, bestS: R.bestS, day: later(a.sv, b.sv), runs: today(a.sv, b.sv, 'runs') },
+    sv: { best: R.best, bestN: R.bestN, bestS: R.bestS, day: later(a.sv, b.sv), runs: today(a.sv, b.sv, 'runs'), clean: Math.max(a.sv.clean, b.sv.clean), hc: Math.max(a.sv.hc, b.sv.hc) },
     rg: { best: Math.max(a.rg.best, b.rg.best), day: later(a.rg, b.rg), plays: today(a.rg, b.rg, 'plays') },
     fd: { w: newer(a.fd.w, b.fd.w), it: newer(a.fd.it, b.fd.it) },      // Feed: je Eintrag der neuere
     rz: { h: rzM(a.rz.h, b.rz.h) },                                    // Tagesrätsel: je Tag der weitere Stand
+    alz: newer(a.alz, b.alz),                                          // eigene Zahlen im Album: je Karte die neuere
     hl: { best: Math.max(a.hl.best, b.hl.best), bf: hlM(a.hl.bf, b.hl.bf), day: later(a.hl, b.hl), plays: today(a.hl, b.hl, 'plays') },
   }));
 }
@@ -9585,6 +9684,7 @@ function bossDrop(today) {
    abgeschlossenen Mediums (hitNow, hour, minute, exact, triple, firstSkip, schnaps).
    prog(c) gibt bei zählbaren Abzeichen [Stand, Ziel] für den Fortschrittsbalken. */
 const hlBest = () => { try { return ShuffleSync.xGet().hl.best || 0; } catch (_) { return 0; } };
+const svX = () => { try { return ShuffleSync.xGet().sv; } catch (_) { return { best: 0, clean: 0, hc: 0 }; } };
 const BADGES = [
   { id: 'serie3', g: 'Serie', icon: '🔥', name: 'Dran­bleiber', desc: '3 Tage in Folge geschafft', test: c => c.longest() >= 3, prog: c => [c.longest(), 3] },
   { id: 'serie7', g: 'Serie', icon: '📅', name: 'Eine Woche', desc: '7 Tage in Folge geschafft', test: c => c.longest() >= 7, prog: c => [c.longest(), 7] },
@@ -9644,6 +9744,11 @@ const BADGES = [
     test: () => EVENT_IDS.every(e => meta.seen.includes(e)), prog: () => [EVENT_IDS.filter(e => meta.seen.includes(e)).length, EVENT_IDS.length] },
   { id: 'runde', g: 'Sonstiges', icon: '🔄', name: 'Volle Runde', desc: 'Eine ganze Runde mit mindestens 20 Dateien geschafft, ohne eine zu überspringen', test: () => meta.tot.rounds >= 1 },
   { id: 'rekord', g: 'Sonstiges', icon: '📊', name: 'Rekord­jäger', desc: '10 neue Rekorde aufgestellt', test: () => meta.tot.rec >= 10, prog: () => [meta.tot.rec, 10] },
+  { id: 'sv10', g: 'Überleben', icon: '🛡️', name: 'Überlebender', desc: 'Im Überleben Stufe 10 erreicht', test: () => svX().best >= 10, prog: () => [svX().best, 10] },
+  { id: 'sv20', g: 'Überleben', icon: '🪨', name: 'Zäh', desc: 'Im Überleben Stufe 20 erreicht', test: () => svX().best >= 20, prog: () => [svX().best, 20] },
+  { id: 'sv30', g: 'Überleben', icon: '⚔️', name: 'Unkaputtbar', desc: 'Im Überleben Stufe 30 erreicht', test: () => svX().best >= 30, prog: () => [svX().best, 30] },
+  { id: 'svrein', g: 'Überleben', icon: '💎', name: 'Unverwundbar', desc: '10 Stufen hintereinander, ohne ein Leben zu verlieren', test: () => (svX().clean || 0) >= 10, prog: () => [svX().clean || 0, 10] },
+  { id: 'svhc', g: 'Überleben', icon: '☠️', name: 'Hardcore', desc: 'Im Hardcore-Modus (1 Leben) Stufe 10 erreicht', test: () => (svX().hc || 0) >= 10, prog: () => [svX().hc || 0, 10] },
   { id: 'hl10', g: 'Höher oder tiefer', icon: '↕️', name: 'Kenner', desc: '10 in Folge bei „Höher oder tiefer“', test: () => hlBest() >= 10, prog: () => [hlBest(), 10] },
   { id: 'hl25', g: 'Höher oder tiefer', icon: '🧠', name: 'Ranking-Profi', desc: '25 in Folge bei „Höher oder tiefer“', test: () => hlBest() >= 25, prog: () => [hlBest(), 25] },
   { id: 'hl50', g: 'Höher oder tiefer', icon: '🔮', name: 'Gedanken­leser', desc: '50 in Folge bei „Höher oder tiefer“', test: () => hlBest() >= 50, prog: () => [hlBest(), 50] },
@@ -13915,6 +14020,10 @@ const thumbCache = new Map();  // Datei-ID → fertige Vorschau-Leinwand
 let thumbGen = 0;
 let dealing = false;           // Karten sind gerade eingesammelt bzw. drehen sich
 let orbitQueued = false;
+/* Szene: null = Startseite; sonst liegt der Stapel woanders (Ranking) und zeigt nur bestimmte Medien:
+   { host, keys, thumb(k) → Promise<URL>, band() → { l, r } der Inhaltsspalte, touch } */
+let DS = null, sceneGen = 0;
+const deckLive = () => (DS ? true : app.classList.contains('is-intro'));
 
 /** Karte an das Seitenverhältnis ihres Bildes anpassen (zwischen 9:16 und 16:9). */
 function setShape(f, ratio) {
@@ -13960,6 +14069,10 @@ function buildDeck() {
 
 /* Lage der Glaskarte relativ zur Bildschirmmitte und aktuelle Kartengrößen */
 function deckGeometry() {
+  if (DS && frames.length) {
+    const W = window.innerWidth, H = window.innerHeight, b = DS.band ? DS.band() : null, l = b ? b.l : 0, r = b ? b.r : W;
+    return { cx: (l + r) / 2 - W / 2, cy: 0, hw: (r - l) / 2, hh: H / 2, sizes: frames.map(f => [f.offsetWidth, f.offsetHeight]), scene: true };
+  }
   const card = document.querySelector('#intro .card');
   if (!card || !frames.length) return null;
   const cr = card.getBoundingClientRect();
@@ -13978,16 +14091,17 @@ const TAB_ORDER = ['start', 'coll', 'shop', 'set'];
     Glaskarte, an den Seiten ragen sie dahinter hervor. */
 function deckRoom(g) {
   const W = window.innerWidth, H = window.innerHeight;
-  const cx = W / 2 + g.cx, hw = Math.max(g.hw, 240) + 8;
+  const cx = W / 2 + g.cx, hw = (g.scene ? g.hw : Math.max(g.hw, 240)) + 8;
   const card = { l: W / 2 + g.cx - g.hw, r: W / 2 + g.cx + g.hw, t: H / 2 + g.cy - g.hh, b: H / 2 + g.cy + g.hh };
-  const tb = $('tabbar').getBoundingClientRect();
-  return { W, H, l: cx - hw, r: cx + hw, wide: W > H * 1.1 && cx - hw >= 190, card, tab: tb.width ? { l: tb.left, r: tb.right, t: tb.top, b: tb.bottom } : null };
+  const tb = g.scene ? null : $('tabbar').getBoundingClientRect();
+  return { W, H, l: cx - hw, r: cx + hw, wide: W > H * 1.1 && cx - hw >= (g.scene ? 110 : 190), card, tab: tb && tb.width ? { l: tb.left, r: tb.right, t: tb.top, b: tb.bottom } : null };
 }
 const ovl = (a, b) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
 /** Neue Plätze für die gezeigten Karten (vordere zuerst): je Karte die beste von vielen Zufallslagen, möglichst weit
     weg von den anderen und nicht über der Oberfläche. Ergebnis: _nx/_ny (Anteil der Bildschirmbreite/-höhe), _fit. */
 function scatterFrames(g, list) {
   const R = deckRoom(g), { W, H } = R, placed = [], side = [0, 0];
+  deck.classList.toggle('dim', !!DS && !R.wide);       // im Ranking am Handy: hinter dem Inhalt nur blass
   const per = R.wide ? Math.ceil(list.length / 2) : list.length;
   for (const f of list) {
     const [w, h] = g.sizes[frames.indexOf(f)];
@@ -14019,7 +14133,7 @@ function scatterFrames(g, list) {
 }
 /** Tab gewechselt: neue Verteilung, die Karten starten versetzt in Richtung des Wechsels. */
 function deckForm(mode) {
-  if (!TAB_ORDER.includes(mode) || mode === deckMode) return;
+  if (DS || !TAB_ORDER.includes(mode) || mode === deckMode) return;
   const dir = Math.sign(TAB_ORDER.indexOf(mode) - TAB_ORDER.indexOf(deckMode)) || 1;
   deckMode = mode;
   if (!frames.length || dealing || !app.classList.contains('is-intro')) return;
@@ -14051,6 +14165,7 @@ function layoutDeck() {
 
 /** Neue Verteilung, optional mit neuen Vorschaubildern. */
 function shuffleDeck(withThumbs) {
+  if (DS) return;                 // liegt gerade im Ranking; beim Zurückkommen wird neu ausgeteilt
   if (withThumbs) fillThumbs();   // vorhandene Vorschaubilder sofort, neue folgen
   arrangeDeck(0);
 }
@@ -14059,8 +14174,9 @@ function shuffleDeck(withThumbs) {
 function arrangeDeck(dir) {
   const g = deckGeometry();
   if (!g) return;
-  const n = FRAME_MIN + Math.floor(Math.random() * (FRAME_N - FRAME_MIN + 1));
-  const pick = shuffled(frames.filter(f => f._item)).concat(shuffled(frames.filter(f => !f._item))).slice(0, n), on = new Set(pick);
+  const pool = DS ? frames.filter(f => f._item) : frames;    // im Ranking nur Karten mit Bild
+  const n = Math.min(pool.length, FRAME_MIN + Math.floor(Math.random() * (FRAME_N - FRAME_MIN + 1)));
+  const pick = shuffled(pool.filter(f => f._item)).concat(shuffled(pool.filter(f => !f._item))).slice(0, n), on = new Set(pick);
   const zs = shuffled(pick.map((_, i) => (i + 0.2 + Math.random() * 0.6) / n));
   const fresh = [];
   frames.forEach(f => {
@@ -14140,14 +14256,14 @@ function deckStep(now) {
   if (busy && !document.hidden) deckRun(); else PX.last = 0;
 }
 window.addEventListener('pointermove', e => {
-  if (e.pointerType !== 'mouse' || REDUCED || !app.classList.contains('is-intro')) return;
+  if (e.pointerType !== 'mouse' || REDUCED || !deckLive()) return;
   PX.tx = clamp((e.clientX / window.innerWidth - 0.5) * 2, -1, 1);
   PX.ty = clamp((e.clientY / window.innerHeight - 0.5) * 2, -1, 1);
   deckRun();
 }, { passive: true });
 if (COARSE && !REDUCED && 'DeviceOrientationEvent' in window) {
   window.addEventListener('deviceorientation', e => {
-    if (document.hidden || e.gamma == null || !app.classList.contains('is-intro')) return;
+    if (document.hidden || e.gamma == null || !deckLive()) return;
     const tx = clamp(e.gamma / 26, -1, 1), ty = clamp(((e.beta == null ? 45 : e.beta) - 45) / 26, -1, 1);
     if (Math.abs(tx - PX.tx) < 0.015 && Math.abs(ty - PX.ty) < 0.015) return;
     PX.tx = tx; PX.ty = ty;
@@ -14164,61 +14280,119 @@ function deckHit(x, y) {
   }
   return best;
 }
-const deckFree = t => !(t && t.closest && t.closest('.card, #tabbar, button, a, input, select, textarea, label, .sheet, #shop, #settings'));
-function deckHover(f) {
+/** Anfassen: auf der Startseite überall neben der Glaskarte, im Ranking (nur mit Maus) auf freien Flächen. */
+const introFree = t => !(t && t.closest && t.closest('.card, #tabbar, button, a, input, select, textarea, label, .sheet, #shop, #settings'));
+function deckHover(f, host) {
   if (DK.hov === f) return;
   if (DK.hov) DK.hov.classList.remove('hov');
   DK.hov = f;
   if (f) { f.style.transitionDelay = '0ms'; f.classList.add('hov'); }
-  intro.style.cursor = f ? 'grab' : '';
+  if (host) host.style.cursor = f ? 'grab' : '';
 }
-intro.addEventListener('pointerdown', e => {
-  if (e.button > 0 || dealing || DK.f || !app.classList.contains('is-intro') || !deckFree(e.target)) return;
-  const f = deckHit(e.clientX, e.clientY);
-  if (!f) return;
-  Object.assign(DK, { f, id: e.pointerId, x0: e.clientX, y0: e.clientY, drag: false, hist: [[e.clientX, e.clientY, e.timeStamp]], vx: 0 });
-  f._dx0 = f._dx; f._dy0 = f._dy; f._spring = false; f._vx = f._vy = 0;
-  f.style.transitionDelay = '0ms';
-  f._name.textContent = f._item ? String(f._item.name || '').replace(/\.[a-z0-9]{2,5}$/i, '') : '';
-  f.classList.add('hold');
-  f._w.style.zIndex = '40';
-  if (e.pointerType === 'mouse') intro.style.cursor = 'grabbing';
-  vibrate(8);
-  try { intro.setPointerCapture(e.pointerId); } catch (_) { /* egal */ }
-  deckRun();
-});
-intro.addEventListener('pointermove', e => {
-  if (!DK.f) {
-    if (e.pointerType === 'mouse' && !dealing && app.classList.contains('is-intro')) deckHover(deckFree(e.target) ? deckHit(e.clientX, e.clientY) : null);
-    return;
-  }
-  if (e.pointerId !== DK.id) return;
-  const dx = e.clientX - DK.x0, dy = e.clientY - DK.y0;
-  if (!DK.drag && Math.hypot(dx, dy) > 6) DK.drag = true;
-  DK.hist.push([e.clientX, e.clientY, e.timeStamp]);
-  while (DK.hist.length > 2 && e.timeStamp - DK.hist[0][2] > 90) DK.hist.shift();
-  const h0 = DK.hist[0], ms = Math.max(1, e.timeStamp - h0[2]);
-  DK.vx = ((e.clientX - h0[0]) / ms) * 1000;
-  if (DK.drag) { DK.f._dx = DK.f._dx0 + dx; DK.f._dy = DK.f._dy0 + dy; }
-  deckRun();
-});
+function deckBind(host, free, live) {
+  host.addEventListener('pointerdown', e => {
+    if (e.button > 0 || dealing || DK.f || !live() || !free(e.target)) return;
+    const f = deckHit(e.clientX, e.clientY);
+    if (!f) return;
+    Object.assign(DK, { f, host, id: e.pointerId, x0: e.clientX, y0: e.clientY, drag: false, hist: [[e.clientX, e.clientY, e.timeStamp]], vx: 0 });
+    f._dx0 = f._dx; f._dy0 = f._dy; f._spring = false; f._vx = f._vy = 0;
+    f.style.transitionDelay = '0ms';
+    f._name.textContent = f._item ? String(f._item.name || '').replace(/\.[a-z0-9]{2,5}$/i, '') : '';
+    f.classList.add('hold');
+    f._w.style.zIndex = '40';
+    if (e.pointerType === 'mouse') host.style.cursor = 'grabbing';
+    vibrate(8);
+    try { host.setPointerCapture(e.pointerId); } catch (_) { /* egal */ }
+    deckRun();
+  });
+  host.addEventListener('pointermove', e => {
+    if (!DK.f) {
+      if (e.pointerType === 'mouse' && !dealing && live()) deckHover(free(e.target) ? deckHit(e.clientX, e.clientY) : null, host);
+      return;
+    }
+    if (e.pointerId !== DK.id || DK.host !== host) return;
+    const dx = e.clientX - DK.x0, dy = e.clientY - DK.y0;
+    if (!DK.drag && Math.hypot(dx, dy) > 6) DK.drag = true;
+    DK.hist.push([e.clientX, e.clientY, e.timeStamp]);
+    while (DK.hist.length > 2 && e.timeStamp - DK.hist[0][2] > 90) DK.hist.shift();
+    const h0 = DK.hist[0], ms = Math.max(1, e.timeStamp - h0[2]);
+    DK.vx = ((e.clientX - h0[0]) / ms) * 1000;
+    if (DK.drag) { DK.f._dx = DK.f._dx0 + dx; DK.f._dy = DK.f._dy0 + dy; }
+    deckRun();
+  });
+  host.addEventListener('pointerup', deckRelease);
+  host.addEventListener('pointercancel', deckRelease);
+  host.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !DK.f) deckHover(null, host); });
+  host.addEventListener('touchmove', e => { if (DK.f && DK.host === host) e.preventDefault(); }, { passive: false });   // Karte festgehalten: ziehen statt scrollen
+}
 function deckRelease(e) {
   if (!DK.f || e.pointerId !== DK.id) return;
-  const f = DK.f, h0 = DK.hist[0], ms = Math.max(1, e.timeStamp - h0[2]), fresh = e.timeStamp - DK.hist[DK.hist.length - 1][2] < 60;
+  const f = DK.f, host = DK.host, h0 = DK.hist[0], ms = Math.max(1, e.timeStamp - h0[2]), fresh = e.timeStamp - DK.hist[DK.hist.length - 1][2] < 60;
   DK.f = null;
   f.classList.remove('hold');
   f._w.style.zIndex = String(1 + Math.round(f._z * 10));
   if (DK.drag && fresh) { f._vx = clamp(((e.clientX - h0[0]) / ms) * 1000, -4000, 4000); f._vy = clamp(((e.clientY - h0[1]) / ms) * 1000, -4000, 4000); }   // Schwung mitnehmen
   if (REDUCED) { f._dx = f._dy = f._vx = f._vy = 0; f._spring = false; } else f._spring = DK.drag || !!(f._dx || f._dy);
-  if (DK.drag || e.type === 'pointerup') { swallowIntroClick = true; setTimeout(() => { swallowIntroClick = false; }, 400); }   // kein Neu-Mischen
-  intro.style.cursor = '';
+  if (host === intro && (DK.drag || e.type === 'pointerup')) { swallowIntroClick = true; setTimeout(() => { swallowIntroClick = false; }, 400); }   // kein Neu-Mischen
+  if (host) host.style.cursor = '';
   DK.drag = false;
   deckRun();
 }
-intro.addEventListener('pointerup', deckRelease);
-intro.addEventListener('pointercancel', deckRelease);
-intro.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !DK.f) deckHover(null); });
-intro.addEventListener('touchmove', e => { if (DK.f) e.preventDefault(); }, { passive: false });   // Karte festgehalten: ziehen statt scrollen
+deckBind(intro, introFree, () => !DS && app.classList.contains('is-intro'));
+const deckHosts = new WeakSet([intro]);
+/** Stapel woanders zeigen (Ranking) mit bestimmten Medien, oder (null) zurück auf die Startseite. */
+function deckScene(sc) {
+  const gen = ++sceneGen;
+  if (!sc) {
+    if (!DS) return;
+    DS = null;
+    deck.classList.remove('dim');
+    if (deck.parentElement !== intro) intro.prepend(deck);
+    for (const f of frames) { f._item = null; f._on = false; f.classList.add('off'); f.style.opacity = '0'; }
+    fillThumbs();
+    arrangeDeck(0);
+    return;
+  }
+  DS = sc;
+  thumbGen++;                                          // Startseite füllt gerade? abbrechen
+  if (deck.parentElement !== sc.host) sc.host.prepend(deck);
+  if (!deckHosts.has(sc.host)) {
+    deckHosts.add(sc.host);
+    const host = sc.host;
+    deckBind(host, t => !!DS && DS.host === host && DS.touch && !!t && !!t.matches && t.matches('.rk-view, .rk-scroll'), () => !!DS && DS.host === host);
+  }
+  for (const f of frames) {                            // erst alle weg, dann die neuen Bilder
+    f._on = false; f._item = null;
+    f.classList.add('off'); f.classList.remove('hov', 'hold');
+    f.style.transitionDelay = '0ms';
+    f.style.opacity = '0';
+    f.style.setProperty('--s', '0.6');
+  }
+  const keys = shuffled((sc.keys || []).slice()).slice(0, 40);
+  if (!keys.length) return;
+  const order = shuffled(frames.slice());
+  let filled = 0, shown = false;
+  const show = () => { if (gen === sceneGen && !shown) { shown = true; arrangeDeck(0); } };
+  const t = setTimeout(show, 1400);                    // spätestens dann zeigen, was schon da ist
+  (async () => {
+    for (const k of keys) {
+      if (filled >= FRAME_N || gen !== sceneGen) break;
+      let u = null;
+      try { u = await sc.thumb(k); } catch (_) { u = null; }
+      if (!u || gen !== sceneGen) continue;
+      const im = new Image();
+      im.alt = ''; im.draggable = false; im.decoding = 'async'; im.src = u;
+      try { await im.decode(); } catch (_) { continue; }
+      if (gen !== sceneGen) return;
+      const f = order[filled++];
+      setShape(f, im.naturalWidth / Math.max(1, im.naturalHeight));
+      f._in.replaceChildren(im);
+      f._item = { name: k.slice(0, Math.max(0, k.lastIndexOf('|'))) || k, key: k };
+    }
+    clearTimeout(t);
+    show();
+  })();
+}
 
 /** Easter Egg: einsammeln, neue Vorschaubilder, neu austeilen. */
 async function dealAgain() {
@@ -14275,7 +14449,7 @@ let deckResize = 0, deckW = window.innerWidth;
 window.addEventListener('resize', () => {
   cancelAnimationFrame(deckResize);
   deckResize = requestAnimationFrame(() => {
-    if (!app.classList.contains('is-intro') || dealing) return;
+    if (!deckLive() || dealing) return;
     frames.forEach(f => { f.style.transitionDelay = '0ms'; });
     const W = window.innerWidth;
     if (Math.abs(W - deckW) > deckW * 0.15) { deckW = W; arrangeDeck(0); } else layoutDeck();
@@ -14430,6 +14604,7 @@ async function prefetchThumbs(gen) {
 function resetDeck() {
   thumbGen++;
   thumbCache.clear();
+  if (DS) return;
   frames.forEach((f, i) => setPlaceholder(f, i, FRAME_SHAPES[i % FRAME_SHAPES.length]));
   shuffleDeck(false);
 }
@@ -16299,6 +16474,8 @@ window.ShuffleGame = {
   addCoins: n => addCoins(n, { quiet: true }),
   spendCoins: n => spendCoins(n),
   coins: () => meta.coins,
+  /** Bilder im Hintergrund im Ranking: deckScene({ host, keys, thumb, band, touch }) oder deckScene(null). */
+  deckScene: sc => deckScene(sc),
   /** Lautstärke (0 … 1, Reglerstellung wie im Spiel); setVolume(v, commit). */
   volume: () => settings.volume,
   setVolume: (v, commit) => setVolume(v, commit),
@@ -17251,15 +17428,45 @@ $('introTags').addEventListener('click', () => {
   window.ShuffleRank.open('lib');
 });
 
-const SV_LIVES = 3, SV_STEP = 5, SV_MAXDUR = 120, SV_FREE = 3, SV_LVL_COINS = 5, SV_REC_COINS = 25, SV_SAVE = 5;
+const SV_LIVES = 3, SV_STEP = 5, SV_MAXDUR = 60, SV_FREE = 3, SV_LVL_COINS = 5, SV_REC_COINS = 25, SV_SAVE = 5;
+/* Freischaltungen (ab Rekord-Stufe): Start ab Stufe 5 / 10, Hardcore (1 Leben, doppelte Münzen), Arena-Farben */
+const SV_UNLOCK = { s5: 10, s10: 15, hc: 10, th: 20 };
+const SV_THEMES = [{ id: 'lvl', n: 'Stufenfarben' }, { id: 'glut', n: 'Glut' }, { id: 'eis', n: 'Eis' }, { id: 'neon', n: 'Neon' }];
+const SVO_KEY = 'shuffle-player/sv-opt';
 const SV_BASE = Number.isFinite(TEST.svBase) ? TEST.svBase : 10, SV_INC = Number.isFinite(TEST.svInc) ? TEST.svInc : 5;
 const svDur = l => Math.min(SV_MAXDUR, SV_BASE + SV_INC * (l - 1));
+/** Ab der Stufe, in der ein Medium die volle Minute läuft, werden statt der Dauer die Zahlen größer: je Stufe eine halbe
+    Schwierigkeitsstufe (über „Unmöglich“ hinaus). */
+const svCap = () => 1 + Math.ceil((SV_MAXDUR - SV_BASE) / Math.max(0.001, SV_INC));
+const svHard = l => Math.max(0, l - svCap()) * 0.5;
+function svFactor(l) {
+  const s = svHard(l);
+  if (!s) return 1;
+  const D = svDur(l), a = rangeFor(D, currentLevel(), false), b = rangeFor(D, currentLevel() + s, false);
+  return b.mid / Math.max(0.001, a.mid);
+}
+function svOpt() {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(SVO_KEY) || 'null'); } catch (_) { o = null; }
+  o = o && typeof o === 'object' ? o : {};
+  return { start: [1, 5, 10].includes(o.start) ? o.start : 1, hc: !!o.hc, th: SV_THEMES.some(t => t.id === o.th) ? o.th : 'lvl' };
+}
+function svOptSet(p) { try { localStorage.setItem(SVO_KEY, JSON.stringify({ ...svOpt(), ...p })); } catch (_) { /* egal */ } }
+/** Farbton der Arena je Stufe (Thema). */
+function svHue(l) {
+  const th = SV.mode === 'rz' ? '' : SV.th;
+  if (SV.mode === 'rz') return 42;
+  if (th === 'glut') return [8, 22, 0, 32, 14][(l - 1) % 5];
+  if (th === 'eis') return [195, 210, 182, 222, 200][(l - 1) % 5];
+  if (th === 'neon') return [300, 150, 190, 330, 95][(l - 1) % 5];
+  return (340 + (l - 1) * 47) % 360;
+}
 const svSec = v => String(Math.round(v * 10) / 10).replace('.', ',');   // 10 → „10“, 0,35 → „0,4“
 const svEl = $('sv'), svImg = $('svImg'), svVid = $('svVid'), svStage = $('svStage'), svHearts = $('svHearts'), svLvl = $('svLvl'),
       svStepEl = $('svStep'), svRing = $('svRing'), svNum = $('svNum'), svNumBox = $('svNumBox'), svBeat = $('svBeat'),
       svBeatFill = $('svBeatFill'), svBeatThumb = $('svBeatThumb'), svPanel = $('svPanel'), svMsg = $('svMsg'),
       svJokerBtn = $('svJoker'), svPauseBtn = $('svPause'), svSkipBtn = $('svSkip'), svSnd = $('svSnd'), svQuit = $('svQuit');
-const SV = { mode: 'sv', rz: null, open: false, run: false, lives: 0, level: 1, step: 0, done: 0, joker: true, item: null, D: 0, t0: 0, acc: 0, ready: false,
+const SV = { mode: 'sv', rz: null, max: 3, hc: false, start: 1, th: 'lvl', lost: 0, lvLost: 0, log: [], clean: 0, cleanBest: 0, why: { skip: 0, pause: 0, out: 0 }, beatT: 0, open: false, run: false, lives: 0, level: 1, step: 0, done: 0, joker: true, item: null, D: 0, t0: 0, acc: 0, ready: false,
              paused: false, bag: [], last: null, bad: new Set(), secs: 0, raf: 0, tok: 0, muted: false, lock: null,
              n: 0, sum: 0, ck: 1, bpos: 0, bflip: false };
 const SV_RING = 2 * Math.PI * 46;
@@ -17374,6 +17581,8 @@ function rzOpen() {
   SV.muted = settings.muted;
   svEl.hidden = false;
   svEl.classList.add('is-rz');
+  svEl.classList.remove('last');
+  svEl.style.setProperty('--sv-h', '42');
   document.body.classList.add('sv-open');
   rzIntro();
   if (ShuffleSync.on()) ShuffleSync.check();          // vielleicht schon am anderen Gerät gespielt
@@ -17598,8 +17807,10 @@ function svClose() {
     if (rz && rz.credit) { const c = rz.credit; rz.credit = null; creditExtra(c.sum, c.secs, c.n); }
     SV.mode = 'sv';
     updateModeRow();
-    setTimeout(flushBadges, 400);
   }
+  clearInterval(SV.beatT);
+  svEl.classList.remove('last', 'lvup');
+  setTimeout(flushBadges, 400);
   if (ShuffleSync.on() && ShuffleSync.isBlocked()) ShuffleSync.reopen();   // kam inzwischen ein neuer Stand?
 }
 function svPanelShow(card, focus) {
@@ -17609,29 +17820,57 @@ function svPanelShow(card, focus) {
 }
 function svIntro() {
   svStopMedia();
-  svEl.classList.remove('is-run');
-  const x = ShuffleSync.xGet(), left = Math.max(0, SV_FREE - svToday(x));
+  svEl.classList.remove('is-run', 'last');
+  const x = ShuffleSync.xGet(), left = Math.max(0, SV_FREE - svToday(x)), best = x.sv.best, o = svOpt();
+  SV.th = o.th;
+  svEl.style.setProperty('--sv-h', String(svHue(o.start >= 10 && best >= SV_UNLOCK.s10 ? 10 : o.start >= 5 && best >= SV_UNLOCK.s5 ? 5 : 1)));
   const card = mk('div', 'sv-card');
   card.append(mk('p', 'sv-kick', 'Eigenes Spiel · zählt nicht fürs Tagesziel'), mk('h2', '', 'Überleben'));
   const ul = mk('ul', 'sv-rules');
   for (const t of [`${SV_LIVES} Leben. Überspringen, „Nicht mehr zeigen“ und Pause kosten je eins.`,
-                   `Jede Stufe hat ${SV_STEP} Medien. Auf Stufe 1 läuft jedes ${svSec(svDur(1))} s, jede Stufe ${svSec(SV_INC)} s länger.`,
+                   `Jede Stufe hat ${SV_STEP} Medien. Auf Stufe 1 läuft jedes ${svSec(svDur(1))} s, jede Stufe ${svSec(SV_INC)} s länger, bis es eine Minute ist. Danach werden die Zahlen von Stufe zu Stufe größer.`,
                    'Einmal je Lauf: Joker, überspringen ohne ein Leben zu verlieren.',
                    `Alle ${SV_SAVE} Stufen ein Rettungspunkt: ein Leben zurück.`,
-                   'Jedes Medium hat seine Zahl mit Takt wie im Spiel. Rekord: höchste Stufe, bei gleicher Stufe die größere Summe.',
                    'Was ganz durchläuft, kommt als Karte ins Album.']) ul.append(mk('li', '', t));
   card.append(ul);
-  card.append(mk('p', 'sv-p', x.sv.best ? `Rekord: Stufe ${x.sv.best} · Summe ${fmtInt(x.sv.bestS)}` : 'Noch kein Rekord.'));
-  card.append(mk('p', 'sv-p', left ? `Münzen gibt es heute noch für ${left === 1 ? 'einen Lauf' : `${left} Läufe`}: ${SV_LVL_COINS} je geschaffte Stufe, ${SV_REC_COINS} für einen neuen Rekord.`
+  card.append(mk('p', 'sv-p', best ? `Rekord: Stufe ${best} · Summe ${fmtInt(x.sv.bestS)}${x.sv.hc ? ` · Hardcore Stufe ${x.sv.hc}` : ''}` : 'Noch kein Rekord.'));
+  // Optionen (freigeschaltet über den Rekord)
+  const opts = mk('div', 'sv-opts');
+  const seg = (label, sub, on, locked, fn) => {
+    const b = mk('button', `sv-seg${on ? ' on' : ''}`, label);
+    b.type = 'button';
+    if (sub || locked) b.append(mk('small', '', locked ? `🔒 ab Rekord Stufe ${locked}` : sub));
+    b.disabled = !!locked;
+    b.addEventListener('click', () => { fn(); svIntro(); });
+    return b;
+  };
+  const row = (title, kids) => { const r = mk('div', 'sv-opt-row'), s = mk('div', 'sv-segs'); s.append(...kids); r.append(mk('small', '', title), s); return r; };
+  const st = o.start >= 10 && best >= SV_UNLOCK.s10 ? 10 : o.start >= 5 && best >= SV_UNLOCK.s5 ? 5 : 1, hc = o.hc && best >= SV_UNLOCK.hc;
+  opts.append(
+    row('Start', [seg('Stufe 1', '', st === 1, 0, () => svOptSet({ start: 1 })),
+                  seg('Stufe 5', '', st === 5, best >= SV_UNLOCK.s5 ? 0 : SV_UNLOCK.s5, () => svOptSet({ start: 5 })),
+                  seg('Stufe 10', '', st === 10, best >= SV_UNLOCK.s10 ? 0 : SV_UNLOCK.s10, () => svOptSet({ start: 10 }))]),
+    row('Modus', [seg('Normal', `${SV_LIVES} Leben`, !hc, 0, () => svOptSet({ hc: false })),
+                  seg('Hardcore ☠️', '1 Leben · doppelte Münzen', hc, best >= SV_UNLOCK.hc ? 0 : SV_UNLOCK.hc, () => svOptSet({ hc: true }))]),
+    row('Arena', SV_THEMES.map((t, i) => seg(t.n, '', o.th === t.id, i && best < SV_UNLOCK.th ? SV_UNLOCK.th : 0, () => svOptSet({ th: t.id })))));
+  card.append(opts);
+  card.append(mk('p', 'sv-p', left ? `Münzen gibt es heute noch für ${left === 1 ? 'einen Lauf' : `${left} Läufe`}: ${SV_LVL_COINS} je geschaffte Stufe, ${SV_REC_COINS} für einen neuen Rekord${hc ? ', alles doppelt' : ''}.`
     : 'Heute gibt es keine Münzen mehr, Rekorde zählen aber.'));
   const go = svBtn('Los geht’s', 'primary', svStart);
-  const row = mk('div', 'sv-btns');
-  row.append(go, svBtn('Zurück', '', svClose));
-  card.append(row);
+  const btns = mk('div', 'sv-btns');
+  btns.append(go, svBtn('Zurück', '', svClose));
+  card.append(btns);
   svPanelShow(card, go);
 }
 function svStart() {
-  Object.assign(SV, { run: true, lives: SV_LIVES, level: 1, step: 0, done: 0, joker: true, paused: false, secs: 0, bag: [], last: null, item: null, sum: 0, n: 0 });
+  const x = ShuffleSync.xGet(), best = x.sv.best, o = svOpt();
+  const start = o.start >= 10 && best >= SV_UNLOCK.s10 ? 10 : o.start >= 5 && best >= SV_UNLOCK.s5 ? 5 : 1, hc = o.hc && best >= SV_UNLOCK.hc;
+  Object.assign(SV, { run: true, lives: hc ? 1 : SV_LIVES, max: hc ? 1 : SV_LIVES, hc, start, th: o.th, level: start, step: 0, done: 0, joker: true, paused: false, secs: 0,
+                      bag: [], last: null, item: null, sum: 0, n: 0, lost: 0, lvLost: 0, log: [], clean: 0, cleanBest: 0, why: { skip: 0, pause: 0, out: 0 } });
+  svEl.style.setProperty('--sv-h', String(svHue(start)));
+  clearInterval(SV.beatT);
+  SV.beatT = setInterval(() => { if (SV.run && !SV.paused && SV.mode === 'sv' && SV.lives === 1 && !SV.hc && !document.hidden) vibrate([40, 120, 40]); }, 10000);
+  if (SV.hc) setTimeout(() => vibrate([40, 120, 40]), 400);
   if (settings.click) audioReady();               // Takt-Ton: braucht den Tipp auf „Los geht's“
   svPanel.hidden = true;
   svEl.classList.add('is-run');
@@ -17669,7 +17908,7 @@ function svNext() {
   if (!it) { svOver('empty'); return; }
   Object.assign(SV, { item: it, D: rz ? rz.d[rz.pos] : svDur(SV.level), acc: 0, t0: 0, ready: false });
   if (rz) SV.n = rz.n[rz.pos];
-  else { const r = rangeFor(SV.D, currentLevel(), false); SV.n = weightedInt(r.lo, r.hi, settings.peak, kOf(settings.weight)); }   // Zahl wie im Spiel: aus Dauer und Schwierigkeit
+  else { const r = rangeFor(SV.D, currentLevel() + svHard(SV.level), false); SV.n = weightedInt(r.lo, r.hi, settings.peak, kOf(settings.weight)); }   // Zahl wie im Spiel: aus Dauer und Schwierigkeit (ab der vollen Minute größer)
   SV.ck = 1;
   SV.bflip = SV.bpos > 0.5;                         // steht der Slider oben, geht es nach unten weiter
   cancelClicks();
@@ -17754,6 +17993,7 @@ function svHud() {
   svHearts.hidden = !!rz;
   svJokerBtn.hidden = !!rz;
   if (rz) {
+    svEl.classList.remove('last');
     svLvl.textContent = rz.daily ? 'Tagesrätsel' : 'Übungsrätsel';
     svStepEl.textContent = `Medium ${Math.min(RZ_N, rz.pos + 1)} von ${RZ_N} · ${rz.cnt} ${rz.cnt === 1 ? 'Feld' : 'Felder'} offen`;
     svSnd.replaceChildren(useIcon(SV.muted ? 'i-mute' : 'i-vol'));
@@ -17765,11 +18005,13 @@ function svHud() {
   svPauseBtn.title = 'Pause (Leertaste), kostet ein Leben';
   svSkipBtn.title = 'Überspringen (→), kostet ein Leben';
   const hearts = [];
-  for (let i = 0; i < SV_LIVES; i++) { const h = useIcon(i < SV.lives ? 'i-heart-fill' : 'i-heart'); if (i >= SV.lives) h.classList.add('off'); hearts.push(h); }
+  for (let i = 0; i < SV.max; i++) { const h = useIcon(i < SV.lives ? 'i-heart-fill' : 'i-heart'); if (i >= SV.lives) h.classList.add('off'); hearts.push(h); }
   svHearts.replaceChildren(...hearts);
-  svHearts.setAttribute('aria-label', `${SV.lives} von ${SV_LIVES} Leben`);
-  svLvl.textContent = `Stufe ${SV.level}`;
-  svStepEl.textContent = `Medium ${SV.step + 1} von ${SV_STEP} · ${svSec(svDur(SV.level))} s`;
+  svHearts.setAttribute('aria-label', `${SV.lives} von ${SV.max} Leben`);
+  svLvl.textContent = `Stufe ${SV.level}${SV.hc ? ' ☠️' : ''}`;
+  const f = svFactor(SV.level);
+  svStepEl.textContent = `Medium ${SV.step + 1} von ${SV_STEP} · ${svSec(svDur(SV.level))} s${f > 1.01 ? ` · Zahlen ×${svSec(Math.round(f * 10) / 10)}` : ''}`;
+  svEl.classList.toggle('last', SV.run && SV.lives === 1);
   svJokerBtn.disabled = !SV.joker;
   svSnd.replaceChildren(useIcon(SV.muted ? 'i-mute' : 'i-vol'));
   svSnd.setAttribute('aria-label', SV.muted ? 'Ton an' : 'Ton aus');
@@ -17790,10 +18032,17 @@ function svDone() {
   const g = albumGot(it);
   const lines = [];
   if (SV.step >= SV_STEP) {
+    SV.log.push(SV.lvLost);
+    SV.clean = SV.lvLost ? 0 : SV.clean + 1;
+    SV.cleanBest = Math.max(SV.cleanBest, SV.clean);
+    SV.lvLost = 0;
     SV.level++;
     SV.step = 0;
-    lines.push(`Stufe ${SV.level} · ${svSec(svDur(SV.level))} s je Medium`);
-    if ((SV.level - 1) % SV_SAVE === 0) lines.push(SV.lives < SV_LIVES ? (SV.lives++, 'Rettungspunkt: ein Leben zurück ❤') : 'Rettungspunkt (Leben schon voll)');
+    const f = svFactor(SV.level);
+    lines.push(`Stufe ${SV.level} · ${svSec(svDur(SV.level))} s je Medium${f > 1.01 ? ` · Zahlen ×${svSec(Math.round(f * 10) / 10)}` : ''}`);
+    if ((SV.level - 1) % SV_SAVE === 0) lines.push(SV.lives < SV.max ? (SV.lives++, 'Rettungspunkt: ein Leben zurück ❤') : 'Rettungspunkt (Leben schon voll)');
+    svEl.style.setProperty('--sv-h', String(svHue(SV.level)));
+    svEl.classList.remove('lvup'); void svEl.offsetWidth; svEl.classList.add('lvup');
     vibrate([18, 40, 18]);
   }
   if (g && g.msg) lines.push(g.msg);
@@ -17801,8 +18050,28 @@ function svDone() {
   svNext();
 }
 /** Ein Leben weg. true = vorbei. */
+/** Herz zerbricht: zwei Hälften fliegen auseinander. */
+function svBreakHeart(i) {
+  const hEl = svHearts.children[i];
+  if (!hEl || REDUCED || !hEl.getBoundingClientRect) return;
+  const r = hEl.getBoundingClientRect();
+  for (const side of [0, 1]) {
+    const s = mk('span', 'sv-shard');
+    s.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;clip-path:inset(0 ${side ? 0 : 50}% 0 ${side ? 50 : 0}%)`;
+    s.append(useIcon('i-heart-fill'));
+    document.body.append(s);
+    const a = s.animate([{ transform: 'none', opacity: 1 },
+                         { transform: `translate(${side ? 16 : -16}px, -8px) rotate(${side ? 18 : -18}deg)`, opacity: 1, offset: 0.35 },
+                         { transform: `translate(${side ? 26 : -26}px, 46px) rotate(${side ? 40 : -40}deg)`, opacity: 0 }], { duration: 750, easing: 'cubic-bezier(.3, .6, .5, 1)' });
+    a.onfinish = a.oncancel = () => s.remove();
+  }
+}
 function svLose(why) {
+  if (SV.lives > 0) svBreakHeart(SV.lives - 1);
   SV.lives = Math.max(0, SV.lives - 1);
+  SV.lost++; SV.lvLost++; SV.clean = 0;
+  if (why === 'pause') SV.why.pause++; else if (why === 'out') SV.why.out++; else SV.why.skip++;
+  if (SV.lives === 1 && !SV.hc) vibrate([40, 120, 40, 260, 40, 120, 40]);
   svHud();
   vibrate([30, 50, 30]);
   svEl.classList.remove('hit'); void svEl.offsetWidth; svEl.classList.add('hit');
@@ -17823,7 +18092,7 @@ function svExclude() {
   saveLists();
   renderExcluded();
   updateLibraryUI();
-  if (!svLose('skip')) { svFlash(`„${shortName(it.name)}“ wird nicht mehr gezeigt\n−1 Leben · noch ${SV.lives}`); svNext(); }
+  if (!svLose('out')) { svFlash(`„${shortName(it.name)}“ wird nicht mehr gezeigt\n−1 Leben · noch ${SV.lives}`); svNext(); }
 }
 function svUseJoker() {
   if (svBusy() || !SV.joker || SV.mode === 'rz') return;
@@ -17886,27 +18155,50 @@ function svOver(why) {
   SV.run = false;
   SV.tok++;
   SV.paused = false;
+  clearInterval(SV.beatT);
   svStopMedia();
   svWake(false);
   clearTimeout(svMsgT); svMsg.classList.remove('on');
-  const x = ShuffleSync.xGet(), today = dayKey();
+  svEl.classList.remove('last');
+  const x = ShuffleSync.xGet(), today = dayKey(), rec0 = x.sv.best;
   const runs = svToday(x) + 1;
   const rec = SV.level > x.sv.best || (SV.level === x.sv.best && SV.sum > x.sv.bestS);
   if (rec) { x.sv.best = SV.level; x.sv.bestS = SV.sum; x.sv.bestN = SV.done; }
   x.sv.day = today;
   x.sv.runs = runs;
+  x.sv.clean = Math.max(x.sv.clean || 0, SV.cleanBest);
+  if (SV.hc) x.sv.hc = Math.max(x.sv.hc || 0, SV.level);
   ShuffleSync.xSet(x);
-  const want = SV_LVL_COINS * (SV.level - 1) + (rec && SV.level > 1 ? SV_REC_COINS : 0);
+  const done = Math.max(0, SV.level - SV.start);
+  const want = (SV_LVL_COINS * done + (rec && SV.level > 1 ? SV_REC_COINS : 0)) * (SV.hc ? 2 : 1);
   const coins = runs <= SV_FREE && want > 0 ? addCoins(want, { quiet: true }) : 0;
+  checkBadges({ hold: true });                         // Abzeichen kommen, sobald das Überleben zu ist
+  // Verlauf je Stufe: 🟩 ohne Fehler, 🟨 ein Leben, 🟧 zwei, 🟥 mehr; die letzte Stufe 💀 (verloren) oder 🏁 (beendet)
+  const sq = n => (n <= 0 ? '🟩' : n === 1 ? '🟨' : n === 2 ? '🟧' : '🟥');
+  const line = `${SV.start > 1 ? '⏩' : ''}${SV.log.map(sq).join('')}${why === 'lives' || why === 'skip' || why === 'pause' || why === 'out' ? '💀' : '🏁'}`;
   const card = mk('div', 'sv-card');
   card.append(mk('p', 'sv-kick', why === 'quit' ? 'Lauf beendet' : why === 'empty' ? 'Keine Medien mehr' : 'Keine Leben mehr'),
-              mk('h2', '', `Stufe ${SV.level}`),
-              mk('p', 'sv-p', `Summe ${fmtInt(SV.sum)} · ${fmtInt(SV.done)} ${SV.done === 1 ? 'Medium' : 'Medien'} · ${mmss(SV.secs)} min`));
-  card.append(mk('p', `sv-p${rec && SV.level > 1 ? ' gold' : ''}`, rec && SV.level > 1 ? '🏆 Neuer Rekord!' : `Rekord: Stufe ${x.sv.best} · Summe ${fmtInt(x.sv.bestS)}`));
-  card.append(mk('p', 'sv-p', coins ? `+${fmtInt(coins)} Münzen` : runs > SV_FREE ? `Heute keine Münzen mehr (${SV_FREE} Läufe gespielt).` : 'Münzen gibt es ab Stufe 2.'));
+              mk('h2', '', `Stufe ${SV.level}${SV.hc ? ' ☠️' : ''}`));
+  const stats = mk('div', 'sv-stats');
+  const stat = (v, l) => { const s = mk('div', 'sv-stat'); s.append(mk('b', '', v), mk('small', '', l)); return s; };
+  const lostTxt = [SV.why.skip ? `${SV.why.skip}× übersprungen` : '', SV.why.pause ? `${SV.why.pause}× Pause` : '', SV.why.out ? `${SV.why.out}× entfernt` : ''].filter(Boolean).join(', ');
+  stats.append(stat(fmtInt(SV.sum), 'Summe'), stat(fmtInt(SV.done), SV.done === 1 ? 'Medium geschafft' : 'Medien geschafft'),
+               stat(`${mmss(SV.secs)}`, 'Minuten durchgehalten'), stat(String(SV.lost), SV.lost ? `Leben verloren (${lostTxt})` : 'Leben verloren'));
+  card.append(stats);
+  const bar = mk('div', `sv-rec${rec && SV.level > 1 ? ' gold' : ''}`), fill = mk('i');
+  fill.style.width = `${Math.round(Math.min(1, SV.level / Math.max(1, rec ? SV.level : x.sv.best)) * 100)}%`;
+  bar.append(fill);
+  card.append(bar, mk('p', `sv-p${rec && SV.level > 1 ? ' gold' : ''}`, rec && SV.level > 1 ? `🏆 Neuer Rekord!${rec0 ? ` Vorher Stufe ${rec0}.` : ''}` : `Rekord: Stufe ${x.sv.best} · noch ${x.sv.best - SV.level} ${x.sv.best - SV.level === 1 ? 'Stufe' : 'Stufen'} bis dahin`));
+  card.append(mk('p', 'sv-line', line));
+  card.append(mk('p', 'sv-p', coins ? `+${fmtInt(coins)} Münzen${SV.hc ? ' (Hardcore: doppelt)' : ''}` : runs > SV_FREE ? `Heute keine Münzen mehr (${SV_FREE} Läufe gespielt).` : 'Münzen gibt es ab der ersten geschafften Stufe.'));
   const again = svBtn('Nochmal', 'primary', svStart);
+  const cp = svBtn('Ergebnis kopieren', '', () => {
+    const [y, m, d] = today.split('-');
+    const txt = `Shuffle-Überleben ${d}.${m}.${y}${SV.hc ? ' ☠️' : ''}\nStufe ${SV.level} · Summe ${fmtInt(SV.sum)}\n${line}`;
+    try { navigator.clipboard.writeText(txt).then(() => toast('Ergebnis kopiert.', 2000), () => toast(txt, 6000)); } catch (_) { toast(txt, 6000); }
+  });
   const row = mk('div', 'sv-btns');
-  row.append(again, svBtn('Zurück', '', svClose));
+  row.append(again, cp, svBtn('Zurück', '', svClose));
   card.append(row);
   svEl.classList.remove('is-run');
   svPanelShow(card, again);
@@ -19338,6 +19630,8 @@ function open(v) {
 }
 function finishClose() {
   isOpen = false;
+  deckSig = '';
+  { const g = GAME(); if (g && g.deckScene) g.deckScene(null); }
   for (const el of Object.values(VIEWS)) {
     el.classList.remove('on');
     for (const m of el.querySelectorAll('video')) { try { m.pause(); } catch (_) {} }
@@ -19347,7 +19641,33 @@ function finishClose() {
   flush();
   window.dispatchEvent(new Event('rk:closed'));
 }
+/* ── Bilder im Hintergrund wie auf der Startseite: im Ordner nur dessen Medien, im Album die gesammelten ── */
+let deckSig = '';
+function deckBand() {
+  const v = VIEWS[topView()], sc = v && v.querySelector('.rk-scroll');
+  let l = Infinity, r = -Infinity;
+  if (sc) for (const c of sc.children) {
+    const b = c.getBoundingClientRect();
+    if (b.width > 0 && b.width < window.innerWidth - 4) { l = Math.min(l, b.left); r = Math.max(r, b.right); }
+  }
+  return l < r ? { l, r } : null;
+}
+function deckFor(v) {
+  const g = GAME();
+  if (!g || !g.deckScene) return;
+  let keys = [], sig = v || '';
+  const all = () => { const s = new Set(); for (const f of D.fs) for (const it of f.it) s.add(it.k); if (!s.size && g.allMedia) for (const m of g.allMedia()) s.add(m.k); return [...s]; };
+  if (v === 'home') keys = all();
+  else if (v === 'tags') { keys = Object.keys(D.ft); if (keys.length < 3) keys = all(); }
+  else if (v === 'folder' && FV.f) { keys = FV.f.it.map(it => it.k); sig = `folder:${FV.f.i}:${FV.f.it.length}`; }
+  else if (v === 'album') keys = Object.keys(albumX().al);
+  else sig = 'none';                                  // Duell, Ansicht, Profi-Taggen, Höher oder tiefer: ohne
+  if (sig === deckSig) return;
+  deckSig = sig;
+  g.deckScene({ host: root, keys, thumb: k => thumbKey(k), band: deckBand, touch: !COARSE });
+}
 function enter(v) {
+  deckFor(v);
   if (v === 'home') renderHome();
   else if (v === 'folder') { renderFolder(); if (FV.scroll) $('rkFScroll').scrollTop = FV.scroll; }
   else if (v === 'duel') renderDuel();
@@ -21518,9 +21838,124 @@ $('rkAActs').addEventListener('click', async e => {
     renderAlbum();
   }
 });
+/* ── Große Karte: Bild oder Video (abspielbar, Vollbild), Infos und eine eigene Zahl je Karte ── */
+const AB = { k: null, url: '', saved: null, t: 0 };
+const abBox = $('rkAlBig'), abMedia = $('rkAlBigMedia'), abImg = abMedia.querySelector('img'), abVid = abMedia.querySelector('video'), abNum = $('rkAlBigNum');
+function alInfo(k, c) {
+  const ro = rarities().get(k), lines = [];
+  const d = Math.max(0, c[2] - 1 - c[3]);
+  lines.push(`${c[2] === 1 ? 'Einmal' : `${fmt(c[2])}-mal`} ganz gesehen${d ? `, davon ${plural(d, 'doppelte', 'doppelte')} zum Eintauschen` : ''}.`);
+  if (c[1]) lines.push(`Gesammelt am ${dayDE(c[1])}.`);
+  if (ro) lines.push(`Bestes Ranking: „${ro.f}“, Platz ${fmt(ro.pl)} von ${fmt(ro.of)}.`);
+  else if (!c[0]) lines.push('Es steht noch in keinem fertigen Ranking mit mindestens 10 Medien. Danach wird die Karte aufgedeckt.');
+  return lines.join(' ');
+}
+const alNum = k => { const e = (albumX().alz || {})[k]; return e && e[0] != null ? e[0] : null; };
+function openAlBig(k, from) {
+  const c = albumX().al[k];
+  if (!c) return;
+  AB.k = k;
+  $('rkAlBigCard').className = `al-big-card r${c[0]}`;
+  $('rkAlBigR').textContent = RAR[c[0]];
+  $('rkAlBigN').textContent = keyName(k);
+  $('rkAlBigInfo').textContent = alInfo(k, c);
+  AB.saved = alNum(k);
+  abNum.value = AB.saved == null ? '' : String(AB.saved);
+  const src = fileForKey(k), miss = abMedia.querySelector('.al-big-miss');
+  miss.hidden = !!src;
+  $('rkAlBigFs').hidden = !FS_OK || !src;
+  abImg.hidden = abVid.hidden = true;
+  if (src) {
+    AB.url = URL.createObjectURL(src.file);
+    if (src.video) {
+      abVid.hidden = false;
+      volOn(abVid);
+      abVid.muted = false;
+      abVid.src = AB.url;
+      const p = abVid.play();
+      if (p && p.catch) p.catch(() => {});
+    } else { abImg.hidden = false; abImg.src = AB.url; }
+  } else {
+    abImg.hidden = false;
+    abImg.removeAttribute('src');
+    thumbKey(k).then(u => { if (AB.k === k && u) abImg.src = u; });
+  }
+  abBox.hidden = false;
+  const card = $('rkAlBigCard');
+  if (from && from.isConnected && !mq('(prefers-reduced-motion: reduce)') && card.animate) {   // wächst aus der kleinen Karte
+    const r0 = from.getBoundingClientRect(), r1 = card.getBoundingClientRect();
+    if (r1.width > 0) card.animate([
+      { transform: `translate(${(r0.left + r0.width / 2 - (r1.left + r1.width / 2)).toFixed(1)}px, ${(r0.top + r0.height / 2 - (r1.top + r1.height / 2)).toFixed(1)}px) scale(${(r0.width / r1.width).toFixed(3)})`, opacity: 0.4 },
+      { transform: 'none', opacity: 1 },
+    ], { duration: 420, easing: 'cubic-bezier(.2, .9, .25, 1.12)' });
+  }
+  pushLayer('alcard', closeAlBig);
+}
+/** Eigene Zahl speichern (ganze Zahl; leer = löschen). */
+function saveAlNum() {
+  const k = AB.k;
+  if (!k || !SYNC) return;
+  const s = abNum.value.trim(), v = s === '' || s === '-' ? null : parseInt(s, 10);
+  if (v !== null && !Number.isInteger(v)) return;
+  if (v === AB.saved) return;
+  const x = albumX();
+  if (!x.alz) x.alz = {};
+  if (v === null && !x.alz[k]) return;
+  x.alz[k] = [v, Date.now()];
+  SYNC.xSet(x);
+  AB.saved = v;
+}
+function closeAlBig() {
+  clearTimeout(AB.t);
+  saveAlNum();
+  if (document.activeElement === abNum) abNum.blur();
+  const fe = document.fullscreenElement || document.webkitFullscreenElement;
+  if (fe && abBox.contains(fe)) { const ex = document.exitFullscreen || document.webkitExitFullscreen; try { const r = ex && ex.call(document); if (r && r.catch) r.catch(() => {}); } catch (_) {} }
+  stopVid(abVid);
+  abImg.removeAttribute('src');
+  if (AB.url) { URL.revokeObjectURL(AB.url); AB.url = ''; }
+  abBox.hidden = true;
+  AB.k = null;
+}
+abNum.addEventListener('input', () => {
+  let s = abNum.value.replace(/[^\d-]/g, '');
+  s = (s.startsWith('-') ? '-' : '') + s.replace(/-/g, '');
+  s = s.slice(0, s.startsWith('-') ? 13 : 12);
+  if (s !== abNum.value) abNum.value = s;
+  clearTimeout(AB.t);
+  AB.t = setTimeout(saveAlNum, 700);
+});
+abNum.addEventListener('change', () => { clearTimeout(AB.t); saveAlNum(); });
+abVid.addEventListener('volumechange', () => {        // am Video-Regler verstellt: merken wie im Spiel
+  const g = GAME(), v = abVid.volume;
+  if (!g || !g.setVolume || abVid.hidden || Math.abs(v - vidVol()) < 0.005) return;
+  g.setVolume(Math.sqrt(v), true);
+  volAll();
+});
+abNum.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); abNum.blur(); } });
+$('rkAlBigX').addEventListener('click', () => back());
+abBox.addEventListener('click', e => { if (e.target === abBox) back(); });
+$('rkAlBigFs').addEventListener('click', () => {
+  const fe = document.fullscreenElement || document.webkitFullscreenElement;
+  try {
+    if (fe === abMedia) { const ex = document.exitFullscreen || document.webkitExitFullscreen; const r = ex && ex.call(document); if (r && r.catch) r.catch(() => {}); return; }
+    const req = abMedia.requestFullscreen || abMedia.webkitRequestFullscreen;
+    const r = req && req.call(abMedia);
+    if (r && r.catch) r.catch(() => toast('Vollbild geht hier gerade nicht.'));
+  } catch (_) { toast('Vollbild geht hier gerade nicht.'); }
+});
+const abFsSync = () => {
+  const on = (document.fullscreenElement || document.webkitFullscreenElement) === abMedia, b = $('rkAlBigFs');
+  b.querySelector('use').setAttribute('href', on ? '#i-shrink' : '#i-expand');
+  b.setAttribute('aria-label', on ? 'Vollbild beenden' : 'Vollbild');
+  b.title = on ? 'Vollbild beenden' : 'Vollbild';
+};
+document.addEventListener('fullscreenchange', abFsSync);
+document.addEventListener('webkitfullscreenchange', abFsSync);
 $('rkAGrid').addEventListener('click', e => {
   const b = e.target.closest('.al-card');
   if (!b) return;
+  if (albumX().al[b.dataset.k]) { openAlBig(b.dataset.k, b); return; }
   const k = b.dataset.k, c = albumX().al[k], ro = rarities().get(k), lines = [];
   if (c) {
     lines.push(`Seltenheit: ${RAR[c[0]]}.`);
@@ -21532,7 +21967,10 @@ $('rkAGrid').addEventListener('click', e => {
   else if (c && !c[0]) lines.push('Es steht noch in keinem fertigen Ranking mit mindestens 10 Medien. Danach wird die Karte aufgedeckt.');
   dialog({ title: keyName(k), text: lines.join(' '), buttons: [{ label: 'OK', kind: 'primary', act: null }] });
 });
-if (SYNC && SYNC.xOn) SYNC.xOn(() => { if (isOpen && topView() === 'album') renderAlbum(); });
+if (SYNC && SYNC.xOn) SYNC.xOn(() => {
+  if (isOpen && topView() === 'album') renderAlbum();
+  if (AB.k && document.activeElement !== abNum) { AB.saved = alNum(AB.k); abNum.value = AB.saved == null ? '' : String(AB.saved); }   // Zahl vom anderen Gerät
+});
 
 /* ═══════════ Höher oder tiefer ═══════════
    Oben ein Medium mit seinem Platz, unten ein neues: steht es in deinem Ranking höher oder tiefer? Richtig: das untere rückt
@@ -21817,7 +22255,7 @@ window.ShuffleRank = {
   hold(keep) { if (keep) flush(); held = true; clearTimeout(saveT); dirty = false; },
   rarityOf,
   isOpen: () => isOpen,
-  _t: { D: () => D, eng, folderById, itemOf, ranksOf, eEstimate, estimateN, duelNow, VER: () => VER, flush, thumbUrl, GS: () => GS, hlBegin, hlSources, hlVal, rarities, loadedCount, openFolder, rt, libSync, VF, reloadFromSync, openViewer, SG: () => SG, FV, loadSuggestions,
+  _t: { D: () => D, eng, folderById, itemOf, ranksOf, eEstimate, estimateN, duelNow, VER: () => VER, flush, thumbUrl, GS: () => GS, hlBegin, hlSources, hlVal, openAlBig, AB, rarities, loadedCount, openFolder, rt, libSync, VF, reloadFromSync, openViewer, SG: () => SG, FV, loadSuggestions,
        DU: () => DU, cards: () => CARDS.map(c => c.id), topView, openGuess, openDuel, startRanking, sugBack, NO: () => NO, DS },
 };
 })();
