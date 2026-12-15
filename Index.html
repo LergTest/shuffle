@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="71">
+<meta name="shuffle-version" content="72">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -901,6 +901,10 @@ html.less-glass .buy-sheet { -webkit-backdrop-filter: none !important; backdrop-
   font: 650 14px/1 var(--font-num); font-variant-numeric: tabular-nums; cursor: pointer; text-shadow: none;
 }
 .hub-chip svg { width: 16px; height: 16px; color: var(--gold); }
+.hub-chip.fs-touch { padding-left: 9px; padding-right: 9px; }
+.hub-chip.fs-touch svg { color: var(--fg-2); }
+/* Vollbild-Knöpfe nur am Handy (am PC gibt es die Taste F) */
+@media (hover: hover) and (pointer: fine) { .fs-touch { display: none !important; } }
 #intro .lead { margin: 12px 2px 2px; font-size: 15px; }
 .day, .mode, .row-btn {                                         /* flache Flächen in der Glaskarte (kein Glas auf Glas) */
   -webkit-appearance: none; appearance: none; font: inherit; color: var(--fg); text-align: left; cursor: pointer;
@@ -3323,6 +3327,7 @@ body.rk-open #app { visibility: hidden; }
             <h1 id="introTitle">Shuffle</h1>
           </div>
           <div class="hub-stats">
+            <button type="button" class="hub-chip fs-touch" data-fsm aria-label="Vollbild" hidden><svg class="i"><use href="#i-expand"/></svg></button>
             <button type="button" class="hub-chip" id="hubCoins" title="Münzen · zum Shop"><svg class="i coin"><use href="#i-coin"/></svg><b id="hubCoinsN">0</b></button>
           </div>
         </header>
@@ -3781,6 +3786,7 @@ body.rk-open #app { visibility: hidden; }
     <div class="sv-hearts" id="svHearts" role="img"></div>
     <div class="sv-lvl"><b id="svLvl"></b><small id="svStep"></small></div>
     <div class="rz-mos mini" id="svMos" aria-hidden="true"></div>
+    <button type="button" class="sv-ib fs-touch" data-fsm aria-label="Vollbild" hidden><svg class="i"><use href="#i-expand"/></svg></button>
     <button type="button" class="sv-ib" id="svSnd" aria-label="Ton aus" title="Ton (M)"><svg class="i"><use href="#i-vol"/></svg></button>
     <button type="button" class="sv-ib" id="svQuit" aria-label="Lauf beenden" title="Lauf beenden (Esc)"><svg class="i"><use href="#i-close"/></svg></button>
   </div>
@@ -3803,6 +3809,7 @@ body.rk-open #app { visibility: hidden; }
     <button type="button" class="fd-ib" id="fdClose" aria-label="Schließen" title="Schließen (Esc)"><svg class="i"><use href="#i-close"/></svg></button>
     <b class="fd-title">Für dich</b>
     <div class="fd-right">
+    <button type="button" class="fd-ib fs-touch" data-fsm aria-label="Vollbild" hidden><svg class="i"><use href="#i-expand"/></svg></button>
     <button type="button" class="fd-ib" id="fdAuto" aria-pressed="true" aria-label="Teile laufen automatisch weiter" title="Teile automatisch weiter (A)" hidden><svg class="i"><use id="fdAutoUse" href="#i-parts"/></svg></button>
     <div class="fd-vol" id="fdVolBox">
       <input type="range" id="fdVol" min="0" max="100" step="1" value="100" aria-label="Lautstärke" title="Lautstärke (+ / −)">
@@ -3949,6 +3956,7 @@ body.rk-open #app { visibility: hidden; }
     <header class="rk-head">
       <button type="button" class="ib sm" data-back aria-label="Zurück" title="Zurück (Esc)"><svg class="i"><use href="#i-back"/></svg></button>
       <h2 class="rk-title" id="rkTTitle">Tags</h2>
+      <button type="button" class="ib sm fs-touch" data-fs aria-label="Vollbild" title="Vollbild (F)" hidden><svg class="i"><use href="#i-expand"/></svg></button>
     </header>
     <div class="rk-scroll">
       <div class="rk-tnew">
@@ -3987,6 +3995,7 @@ body.rk-open #app { visibility: hidden; }
     <header class="rk-head">
       <button type="button" class="ib sm" data-back aria-label="Zurück" title="Zurück (Esc)"><svg class="i"><use href="#i-back"/></svg></button>
       <div class="rk-ht"><h2 class="rk-title" id="rkATitle">Sammelalbum</h2><small id="rkASub"></small></div>
+      <button type="button" class="ib sm fs-touch" data-fs aria-label="Vollbild" title="Vollbild (F)" hidden><svg class="i"><use href="#i-expand"/></svg></button>
     </header>
     <div class="rk-scroll" id="rkAScroll">
       <div class="al-sum" id="rkASum"></div>
@@ -4002,6 +4011,7 @@ body.rk-open #app { visibility: hidden; }
     <header class="rk-head">
       <button type="button" class="ib sm" data-back aria-label="Zurück zum Ordner" title="Zurück (Esc)"><svg class="i"><use href="#i-close"/></svg></button>
       <div class="rk-ht"><h2 class="rk-title" id="rkGTitle">Höher oder tiefer</h2><small id="rkGSub"></small></div>
+      <button type="button" class="ib sm fs-touch" data-fs aria-label="Vollbild" title="Vollbild (F)" hidden><svg class="i"><use href="#i-expand"/></svg></button>
     </header>
     <div class="rk-bar"><i id="rkGBar"></i></div>
     <p class="rk-dhint" id="rkGHint">Steht das untere in deinem Ranking höher oder tiefer als das obere?</p>
@@ -8596,9 +8606,17 @@ function cancelGo() {
   clearTimeout(go.hide);
   go.hide = setTimeout(() => { if (!go.on) goEl.classList.remove('on'); }, 350);   // nach dem Ausblenden ganz weg
 }
+/** Preset des Tages an diesem Gerät festhalten (am Handy: das gewählte Preset vom PC). */
+function lockPresetNow() {
+  setLocalPrLock();
+  setFilterLock();
+  const d = todayRec(false), pa = canRemember() ? presetById(P.active) : null;
+  if (d && d.gl && pa && d.pr !== pa.id && !dayStarted()) { d.pr = pa.id; d.prn = pa.n; saveDays(); }   // beim Aufwärmen gewechselt
+}
 function endWarm() {
   cancelGo();
   warming = false;
+  if (state.started) lockPresetNow();
   meta.today.wu = 0;
   saveMeta();
   app.classList.remove('is-warm');
@@ -10263,13 +10281,12 @@ function start(opts = {}) {
   state.started = true;
   playDay = dayKey();
   lockGoal();                     // Tagesziel für heute festlegen, falls noch nicht geschehen
-  setLocalPrLock();               // Preset des Tages an diesem Gerät
-  setFilterLock();                // … am Handy das gewählte Preset vom PC
   renderGoalUI();
   app.classList.remove('is-intro');
   setPlaying(true);
   enterBreak();                   // läuft gerade eine Pause (z. B. nach dem Neuladen), geht es damit weiter
   beginWarm();                    // erster Start am Tag: erst aufwärmen
+  if (!warming) lockPresetNow();  // Preset des Tages; beim Aufwärmen erst mit „Los!“ (bis dahin noch wechselbar)
   showNext();
 }
 
@@ -11058,6 +11075,11 @@ function toggleFS() {
 }
 function onFSChange() {
   const on = isFS();
+  for (const b of document.querySelectorAll('[data-fsm]')) {
+    b.querySelector('use').setAttribute('href', on ? '#i-shrink' : '#i-expand');
+    b.setAttribute('aria-label', on ? 'Vollbild beenden' : 'Vollbild');
+    b.title = on ? 'Vollbild beenden' : 'Vollbild';
+  }
   fsUse.setAttribute('href', on ? '#i-shrink' : '#i-expand');
   btnFs.setAttribute('aria-label', on ? 'Vollbild beenden' : 'Vollbild');
   $('fsLbl').textContent = on ? 'Vollbild beenden' : 'Vollbild';
@@ -11200,7 +11222,7 @@ function leaveCost() {
   if (!state.started || onBreak) return '';
   if (meta.pr) return 'pause';
   const d = todayRec(false);
-  return state.playing && curItem() && d && d.gl && (!d.hit || zugabeOn(d)) ? 'skip' : '';
+  return state.playing && curItem() && !warming && d && d.gl && (!d.hit || zugabeOn(d)) ? 'skip' : '';   // Aufwärmen kostet nichts
 }
 function renderLeave() {
   clearTimeout(leaveArmT);
@@ -17961,6 +17983,10 @@ function updBoot() {
    11 · Start
    ═══════════════════════════════════════════════════════════════════════ */
 if (!FS_OK) btnFs.hidden = fsAlt.hidden = true; else onFSChange();
+for (const b of document.querySelectorAll('[data-fsm]')) {          // Vollbild-Knöpfe am Handy (Start, Für dich, Überleben)
+  b.hidden = !FS_OK;
+  b.addEventListener('click', e => { e.stopPropagation(); toggleFS(); });
+}
 buzzRow.hidden = !CAN_BUZZ;
 if (actx) { actx.fillStyle = '#000'; actx.fillRect(0, 0, ambient.width, ambient.height); }
 fillKeys(sheetKeys);
