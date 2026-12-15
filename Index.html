@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="79">
+<meta name="shuffle-version" content="80">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -15,7 +15,7 @@
   • Geräte abgleichen (freiwillig, Einstellungen): Der Spielstand liegt dann gepackt in einem privaten
     GitHub Gist und ist auf PC und Handy gleich. Vor dem Start wird abgeglichen, beim Spielen hochgeladen;
     haben zwei Geräte ohne Abgleich gespielt, werden die Stände zusammengeführt. Kopplung per QR-Code.
-    Runde und Presets bleiben je Gerät; das Preset des Tages gilt je Gerät ab dem ersten Start dort.
+    Fortschritt und Presets bleiben je Gerät; das Preset des Tages gilt je Gerät ab dem ersten Start dort.
     Dazu eine Sicherung des Spielstands als Datei. Dateien werden an Name + Größe erkannt.
   • Zahlenbereich:  Untergrenze u(d) = 2·d − 10,  Obergrenze o(d) = 3·d
     (d = Anzeigedauer in Sekunden; exakt durch alle drei Stützpunkte).
@@ -33,7 +33,7 @@
     als zufälliger Ausschnitt. Sehr lange Videos (über dreimal die Höchstdauer)
     laufen etwa jedes dritte Mal länger: bis zu einem Drittel ihrer Länge,
     höchstens 4 Minuten.
-  • Fortschritt (Runde, Summe der Zahlen …) wird im Browser gespeichert. In Chrome
+  • Fortschritt (Geschafftes, Summe der Zahlen …) wird im Browser gespeichert. In Chrome
     und Edge (PC und Android) merkt sich der Player außerdem die gewählten Dateien
     und Ordner und lädt sie beim nächsten Öffnen mit „Weitermachen“.
   • Takt-Ton: weicher Klick (Web Audio) genau an den Umkehrpunkten des Takt-Sliders,
@@ -42,7 +42,9 @@
   • Steuerung: Pause nur mit dem Pauseknopf (am PC auch Leertaste). Handy: nach links
     wischen = überspringen, nach rechts = nicht mehr zeigen, nach oben = Joker,
     doppelt tippen = Favorit. PC: dieselben Gesten mit der Maus, dazu Tasten (Übersicht mit „?“).
-  • Favoriten mit eigener Ansicht und eigenem Durchlauf, der die Runde nicht verändert.
+  • Favoriten mit eigener Ansicht und eigenem Durchlauf, der den Fortschritt nicht verändert.
+  • Reihenfolge: Zufall mit Gedächtnis (keine Runden): gerade Gezeigtes ist eine Weile gesperrt, lange nicht
+    Gezeigtes kommt wahrscheinlicher. Sammelkarten mit Fundchance nach Seltenheit, Spuren und Glanz-Versionen.
   • Tagesziel: jeden Tag zufällig 15 bis 60 Minuten (geheim), umgerechnet in eine
     Summe; ab und zu ein großer Tag mit 1,5 Stunden, sonst jeden Tag ein oder zwei
     zufällige Tagesereignisse. Überspringen, Pausen und Abbrechen kosten die Zahl als Strafe;
@@ -64,7 +66,7 @@
   • Pause mit dem Pauseknopf: sofort die Zahl als Strafe, danach je Minute noch einmal die Zahl, in ganzen
     Schritten über die Minute verteilt (läuft auch im Hintergrund weiter, höchstens bis 4 Uhr).
   • Presets: mehrere gemerkte Auswahlen (Ordner/Dateien) mit Namen, Übersicht auf dem Startbildschirm, je Preset
-    eigener Rundenfortschritt. Das Preset des Tages wird beim ersten Start festgelegt und bleibt bis zum Tagesziel.
+    eigener Fortschritt. Das Preset des Tages wird beim ersten Start festgelegt und bleibt bis zum Tagesziel.
   • „Zum Startbildschirm“ auch aus der Wiedergabe (Einstellungen, Bilanz, jede Pause); es gilt dasselbe wie beim
     Verlassen der App: laufendes Medium zählt wie Überspringen, eine laufende Pause läuft weiter bis zum nächsten Start.
   • Ranking (eigener Bereich, Knopf auf dem Startbildschirm): Ranking-Ordner mit eigenen Medien, 1v1 in Runden
@@ -2338,6 +2340,52 @@ body.fd-open { overflow: hidden; }
 .cflip.r0 .cf-r { color: rgba(255, 255, 255, .65); }
 .cf-n { max-width: 170px; padding: 2px 9px; border-radius: 999px; background: rgba(10, 10, 14, .72); color: #fff; font: 600 11.5px/1.3 var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cflip.flat .cf-in { transform: rotateY(180deg); }
+/* Spur statt Karte */
+.cftr { position: fixed; left: 50%; top: calc(var(--sat) + 76px); z-index: 85; display: flex; align-items: center; gap: 8px; padding: 7px 13px 7px 10px;
+  border-radius: 999px; background: rgba(12, 12, 16, .84); color: #fff; font: 650 12.5px/1.3 var(--font); pointer-events: none; transform: translate(-50%, 0);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .4), inset 0 0 0 1px rgba(255, 255, 255, .1); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); white-space: nowrap; }
+.cftr.full { box-shadow: 0 8px 22px rgba(0, 0, 0, .4), inset 0 0 0 1px rgba(255, 207, 107, .55), 0 0 16px rgba(255, 207, 107, .25); }
+.cft-i { font-size: 14px; line-height: 1; }
+.cft-d, .al-fa { display: flex; gap: 4px; }
+.cft-d i, .al-fa i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .2); }
+.cft-d i.on, .al-fa i.on { background: #ffcf6b; box-shadow: 0 0 6px rgba(255, 207, 107, .7); }
+/* Glanz-Version: Perlmutt-Folie – schimmernder Regenbogenrand, der umläuft, und ein Lichtstreif über die ganze Karte
+   (bewusst anders als Gold = legendär) */
+@property --ga { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.al-card.glz, .al-big-card.glz, .cflip.glz .cf-front { background: linear-gradient(135deg, #3d3752 0%, #1b1a23 40%, #33405a 66%, #1e1b26 100%); }
+.al-big-card.glz { position: relative; box-shadow: 0 0 46px rgba(200, 180, 255, .22), 0 30px 80px -20px rgba(0, 0, 0, .8); }
+.al-card.glz::before, .al-big-card.glz::before, .cflip.glz .cf-front::before {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; padding: 2.5px;
+  background: conic-gradient(from var(--ga), #fff4c9, #ffb0de, #b9a8ff, #9fdcff, #b4ffd8, #fff4c9);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: glz-spin 4s linear infinite;
+}
+.al-big-card.glz::before { z-index: 6; padding: 3px; }
+.al-card.glz { box-shadow: 0 0 14px rgba(200, 180, 255, .4), 0 4px 10px rgba(0, 0, 0, .35); }
+.al-card.glz::after, .al-big-card.glz::after, .cflip.glz .cf-front::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; mix-blend-mode: screen;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 250, 235, .5) 46%, rgba(255, 190, 235, .3) 50%, rgba(170, 220, 255, .3) 54%, transparent 62%) no-repeat;
+  background-size: 260% 100%; animation: glz-sweep 3.4s ease-in-out infinite;
+}
+.al-big-card.glz::after { z-index: 5; opacity: .55; }
+@keyframes glz-sweep { 0% { background-position: 120% 0; } 55%, 100% { background-position: -20% 0; } }
+@keyframes glz-spin { to { --ga: 360deg; } }
+.al-glz { position: absolute; left: 7px; top: 21px; z-index: 4; font-size: 15px; line-height: 1; color: #fff;
+  text-shadow: 0 0 5px #ffb0de, 0 0 10px #9fdcff, 0 1px 2px #000; }
+.cflip.glz .cf-k { background: linear-gradient(90deg, #6d4f8f, #3f6f9a, #6d4f8f); }
+.al-chip.glz b { background: linear-gradient(90deg, #ffd8f0, #c9d8ff, #d4ffe9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .al-card.glz::after, .al-big-card.glz::after, .cflip.glz .cf-front::after { animation: none; background-position: 50% 0; }
+  .al-card.glz::before, .al-big-card.glz::before, .cflip.glz .cf-front::before { animation: none; }
+}
+/* Fehlende Karte mit Spuren */
+.al-fa { position: absolute; left: 0; right: 0; bottom: 34px; z-index: 4; justify-content: center; }
+.al-fa i { width: 6px; height: 6px; }
+.al-card.off.fa-full { outline-color: rgba(255, 207, 107, .6); }
+/* Jagd auf eine fehlende Karte: verdeckt */
+.pf-th.miss { position: relative; overflow: hidden; }
+.pf-th.miss::before { content: ""; position: absolute; inset: 0; -webkit-backdrop-filter: blur(7px) brightness(.5); backdrop-filter: blur(7px) brightness(.5); }
+.pf-th.miss::after { content: "?"; position: relative; font: 800 22px/1 var(--font); color: #fff; text-shadow: 0 1px 4px #000; }
 .fd-info b small { margin-left: 6px; font-size: 13px; font-weight: 500; opacity: .75; font-variant-numeric: tabular-nums; }
 .fd-tags { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 8px; overflow: hidden; }
 .fd-tags.more { pointer-events: auto; cursor: pointer; }
@@ -4764,6 +4812,10 @@ function xObj(raw) {
   const wkId = v => (typeof v === 'string' && /^\d{4}-W\d{2}$/.test(v) ? v : '');
   const moId = v => (typeof v === 'string' && /^\d{4}-\d{2}$/.test(v) ? v : '');
   for (const k of Object.keys(alm0).sort()) if (/^[\w:-]{1,90}$/.test(k) && xDay(alm0[k])) alm[k] = xDay(alm0[k]);
+  // Fundchance: Spuren je fehlende Karte {Schlüssel: Anzahl}, Glanz-Versionen je gesammelte Karte {Schlüssel: Tag}
+  const fa0 = ob(o.fa), fa = {}, gz0 = ob(o.gz), gz = {};
+  for (const k of Object.keys(fa0).sort()) if (keyOk(k) && !al[k] && xInt(fa0[k]) > 0) fa[k] = Math.min(9, xInt(fa0[k]));
+  for (const k of Object.keys(gz0).sort()) if (keyOk(k) && al[k] && xDay(gz0[k])) gz[k] = xDay(gz0[k]);
   // Sammelalbum: eigene Zahl je Karte [ganze Zahl oder null = gelöscht, Zeitpunkt]
   const az0 = o.alz && typeof o.alz === 'object' ? o.alz : {}, alz = {};
   for (const k of Object.keys(az0).sort()) {
@@ -4781,7 +4833,7 @@ function xObj(raw) {
     fd: { w: fw, it: fi },
     rz: { h: rh },
     alz,
-    ck, cks: xDay(o.cks), alm,
+    ck, cks: xDay(o.cks), alm, fa, gz,
     pl: { xp: xInt(pl0.xp), rw: xInt(pl0.rw) },
     dk: { s: [...new Set(rkArr(dk0.s).filter(keyOk))].slice(0, 5), fav: keyOk(dk0.fav) ? dk0.fav : '', t: xInt(dk0.t) },
     dp: { d: xDay(dp0.d), du: xInt(dp0.du), fd: xInt(dp0.fd), ch: dp0.ch ? 1 : 0 },
@@ -4807,6 +4859,9 @@ function almM(p, q) { const out = { ...p }; for (const [k, d] of Object.entries(
 const CK_LV = [0, 60, 160, 320, 600];          // Punkte ab Stufe 1 … 5
 const CARD = {
   LV: CK_LV,
+  DROP: [0.6, 0.6, 0.35, 0.2, 0.1],              // Fundchance einer fehlenden Karte je Seltenheit (?, normal … legendär)
+  FA: 3,                                          // so viele Spuren, dann ist die Karte beim nächsten Schaffen sicher
+  GZ: 0.04,                                       // Chance auf die Glanz-Version, wenn man eine gesammelte Karte wieder schafft
   lv: xp => { let l = 1; for (let i = 1; i < CK_LV.length; i++) if (xp >= CK_LV[i]) l = i + 1; return l; },
   next: xp => { const t = CK_LV.find(v => v > xp); return t == null ? null : t; },
   /** Punkte; ohne Eintrag aus „ganz gesehen“ geschätzt (10 je Mal). */
@@ -4842,6 +4897,7 @@ function xMerge(at, bt) {
     rz: { h: rzM(a.rz.h, b.rz.h) },                                    // Tagesrätsel: je Tag der weitere Stand
     alz: newer(a.alz, b.alz),                                          // eigene Zahlen im Album: je Karte die neuere
     ck: ckM(a.ck, b.ck), cks: a.cks && b.cks ? (a.cks < b.cks ? a.cks : b.cks) : a.cks || b.cks, alm: almM(a.alm, b.alm),
+    fa: hlM(a.fa, b.fa), gz: almM(a.gz, b.gz),                        // Spuren: die meisten; Glanz: der frühere Tag
     pl: { xp: Math.max(a.pl.xp, b.pl.xp), rw: Math.max(a.pl.rw, b.pl.rw) },
     dk: a.dk.t >= b.dk.t ? a.dk : b.dk,                                // Deck: die neuere Auswahl
     dp: a.dp.d === b.dp.d ? { d: a.dp.d, du: Math.max(a.dp.du, b.dp.du), fd: Math.max(a.dp.fd, b.dp.fd), ch: a.dp.ch || b.dp.ch } : a.dp.d > b.dp.d ? a.dp : b.dp,
@@ -5944,10 +6000,10 @@ const state = {
 let warming = false;                    // diese Wiedergabe wärmt gerade auf (Aufwärmen am Tagesanfang)
 const go = { on: false, timers: [], hide: 0 };   // Countdown 3, 2, 1, Los! läuft
 const ABORT = Symbol('abort');
-/** Medium zurück in die Reihenfolge seines Durchlaufs (kommt in dieser Runde später noch). */
+/** Medium zurück: im Favoriten-Durchlauf in dessen Reihenfolge, sonst den Zug zurücknehmen (es ist wieder so dran wie vorher). */
 function backToBag(item, run) {
-  const list = run === 'fav' ? favRun.bag : bag;
-  if (!list.includes(item.id)) list.splice(Math.floor(Math.random() * (list.length + 1)), 0, item.id);
+  if (run !== 'fav') { memBack(item); return; }
+  if (!favRun.bag.includes(item.id)) favRun.bag.splice(Math.floor(Math.random() * (favRun.bag.length + 1)), 0, item.id);
 }
 let token = 0;             // verwirft veraltete Ladevorgänge
 let videoUrl = null;       // aktuell im <video> geladene Datei
@@ -5959,9 +6015,9 @@ let ambientUntil = 0;
 /* ═══════════════════════════════════════════════════════════════════════
    5 · Dateiliste & Zufallsreihenfolge
    ═══════════════════════════════════════════════════════════════════════
-   „Shuffle-Bag“: Jede Datei kommt pro Runde genau einmal dran, danach wird
-   neu gemischt (Fisher-Yates). Über Rundengrenzen hinweg gibt es keine
-   direkte Wiederholung. */
+   Zufall mit Gedächtnis (seit v80, vorher Runden): Jede Datei wird zufällig gezogen.
+   Was gerade dran war, ist eine Weile gesperrt; danach steigt die Chance, je
+   länger es nicht dran war. Noch nie Gezogenes hat die höchste Chance. */
 const IMG_EXT = /\.(jpe?g|jfif|pjpeg|png|apng|gif|webp|avif|bmp|svg|ico|heic|heif)$/i;
 const VID_EXT = /\.(mp4|m4v|webm|mov|ogv|mkv|3gp)$/i;
 const library = [];
@@ -5970,8 +6026,48 @@ let fileIdx = null;                  // Schlüssel → Datei aus allem Geladenen
 const byId = new Map();
 const seen = new Set();
 let nextId = 1;
-let bag = [];
 let lastId = null;
+/* Gedächtnis: n zählt die Züge, at Schlüssel → Zug (Reihenfolge = zuletzt gezogen hinten), prev der Wert davor
+   (zum Zurücknehmen). Gesperrt sind die letzten memCd(L) Züge; das Gewicht danach wächst mit (Alter − Sperre)^1,5.
+   Übersprungenes ist nur halb so lange gesperrt. Gehört zum Fortschritt des Presets (je Gerät). */
+const mem = { n: 0, at: new Map(), prev: new Map() };
+const memCd = L => (L <= 4 ? 0 : Math.min(40, Math.floor(L * 0.4)));
+function memMark(item) {
+  mem.prev.set(item.key, mem.at.has(item.key) ? mem.at.get(item.key) : null);
+  mem.n += 1;
+  mem.at.delete(item.key);
+  mem.at.set(item.key, mem.n);
+}
+function memBack(item) {
+  if (!item || !mem.prev.has(item.key)) return;
+  const p = mem.prev.get(item.key);
+  mem.prev.delete(item.key);
+  if (p == null) mem.at.delete(item.key);
+  else mem.at.set(item.key, p);
+}
+function memSkip(key) {
+  const a = mem.at.get(key);
+  if (a != null) mem.at.set(key, a - Math.ceil(memCd(library.filter(usable).length) / 2));
+}
+function memPick(ok) {
+  const all = library.filter(ok);
+  if (!all.length) return null;
+  const pool = all.length > 1 ? all.filter(i => i.id !== lastId) : all, L = all.length, cd = memCd(L);
+  const ageOf = i => { const a = mem.at.get(i.key); return a == null ? 2 * L + cd : mem.n - a; };
+  const w = pool.map(i => { const age = ageOf(i); return age <= cd ? 0 : Math.pow(age - cd, 1.5); });
+  const tot = w.reduce((s, v) => s + v, 0);
+  if (!(tot > 0)) return pool.reduce((b, i) => (ageOf(i) > ageOf(b) ? i : b), pool[0]);   // alles gesperrt: das älteste
+  let r = Math.random() * tot, k = -1;
+  for (let j = 0; j < pool.length; j++) { if (!w[j]) continue; k = j; r -= w[j]; if (r < 0) break; }
+  return pool[k];
+}
+function memLoad(m) {
+  mem.at.clear(); mem.prev.clear(); mem.n = 0;
+  if (!m || typeof m !== 'object') return;
+  mem.n = Math.max(0, Math.floor(Number(m.n) || 0));
+  if (Array.isArray(m.at)) for (const e of m.at) if (Array.isArray(e) && typeof e[0] === 'string' && Number.isFinite(Number(e[1]))) mem.at.set(e[0], Math.min(mem.n, Math.floor(Number(e[1]))));
+}
+const memSnap = () => ({ n: mem.n, at: [...mem.at].slice(-4000) });
 const favs = new Set();       // Schlüssel der Favoriten (Reihenfolge = wann hinzugefügt)
 const excluded = new Set();   // Schlüssel der Dateien, die nicht mehr gezeigt werden
 /** Darf drankommen: lässt sich abspielen und wurde nicht ausgeschlossen. */
@@ -6012,7 +6108,6 @@ function addFiles(list, opts = {}) {
     library.push(item);
     fileIdx = null;
     byId.set(item.id, item);
-    if (state.started && (bag.length || bgLoad) && !progress.done.has(key) && !progress.skipped.has(key)) bag.splice(Math.floor(Math.random() * (bag.length + 1)), 0, item.id);
     res.added++;
   }
   updateLibraryUI();
@@ -6031,32 +6126,17 @@ function reportAdded(res, { remembered = false, notRemembered = false } = {}) {
   toast(msg, notRemembered && res.added ? 6500 : 3400);
 }
 
-function refillBag() {
-  bag = shuffled(library.filter(usable).map(i => i.id));
-}
-
-/* Fortschritt: Eine Runde ist vorbei, wenn jede abspielbare Datei einmal dran war.
+/* Fortschritt: welche Dateien schon mindestens einmal geschafft sind (seit v80 ohne Runden).
    „Geschafft“ zählt eine Datei, wenn ihre Anzeigezeit abgelaufen ist;
-   wer vorher weiterschaltet, überspringt sie (zählt nicht als geschafft). */
-const progress = { round: 0, done: new Set(), skipped: new Set(), ever: new Set(), last: null, shown: 0, watched: 0, sum: 0, roundSum: 0 };
+   wer vorher weiterschaltet, überspringt sie (zählt nicht als geschafft). streak: geschafft am Stück. */
+const STREAK_BADGE = 20;
+const progress = { round: 0, done: new Set(), skipped: new Set(), ever: new Set(), last: null, shown: 0, watched: 0, sum: 0, roundSum: 0, streak: 0 };
 let progressOpen = false;
 
+/** Fortschritt beginnen (round 1 = hat begonnen; Runden gibt es seit v80 nicht mehr). */
 function newRound() {
-  if (progress.round > 0) {
-    const ok = library.filter(usable);
-    const done = ok.filter(i => progress.done.has(i.key)).length;
-    progress.last = { round: progress.round, done, total: ok.length, sum: progress.roundSum };
-    if (done === ok.length && ok.length >= 20) { meta.tot.rounds += 1; saveMeta(); setTimeout(() => checkBadges(), 0); }   // Abzeichen „Volle Runde“
-    if (ok.length >= 3) {   // bei sehr kleinen Listen wäre der Hinweis zu häufig
-      toast(done === ok.length
-        ? `Geschafft: Alle ${ok.length} Dateien sind durch. Runde ${progress.round + 1} beginnt.`
-        : `Runde ${progress.round} ist durch: ${done} von ${ok.length} Dateien geschafft. Runde ${progress.round + 1} beginnt.`, 5200);
-    }
-  }
-  progress.round += 1;
-  progress.roundSum = 0;
-  progress.done.clear();
-  progress.skipped.clear();
+  if (progress.round > 0) return;
+  progress.round = 1;
   renderProgress();
   saveProgress();
 }
@@ -6068,8 +6148,8 @@ function newRound() {
     'abort'    abgebrochen: zu lange weg, Startbildschirm oder Favoriten-Wechsel (wie 'skip')
     'fail'     ließ sich nicht abspielen (zählt als übersprungen, ohne Strafe)
     'excluded' wird nicht mehr gezeigt (zählt weder noch)
-    'abandon'  Wechsel zwischen „alle“ und „nur Favoriten“: kommt im eigenen Durchlauf später wieder.
-    Tagesziel und Verlauf zählen beide Durchläufe, die Runde nur den normalen. */
+    'abandon'  Wechsel zwischen „alle“ und „nur Favoriten“: der Zug zählt nicht, es kommt später wieder.
+    Tagesziel und Verlauf zählen beide Durchläufe, der Fortschritt nur den normalen. */
 function finishCurrent(how) {
   const cur = state.current;
   if (!cur || cur.finished) return;
@@ -6079,7 +6159,7 @@ function finishCurrent(how) {
   const key = cur.item.key;
   const back = list => list.splice(Math.floor(Math.random() * (list.length + 1)), 0, cur.item.id);
   recordDay(cur, how, secs);
-  if (how === 'done') { const g = albumGot(cur.item, 'g'); if (g && (g.neu || g.msg)) cardFlip(cur.item, g); }
+  if (how === 'done') { const g = albumGot(cur.item, 'g'); if (g && g.fx) cardFlip(cur.item, g); }
   if (cur.run === 'fav') {
     if (how === 'done') { favRun.done.add(key); favRun.skipped.delete(key); }
     else if (how !== 'done' && how !== 'excluded' && how !== 'abandon' && !favRun.done.has(key)) favRun.skipped.add(key);
@@ -6094,15 +6174,19 @@ function finishCurrent(how) {
     progress.ever.add(key);
     progress.sum += cur.number || 0;        // nur geschaffte Zahlen zählen, übersprungene nicht
     progress.roundSum += cur.number || 0;
+    progress.streak += 1;
+    if (progress.streak === STREAK_BADGE) { meta.tot.rounds += 1; saveMeta(); setTimeout(() => checkBadges(), 0); }   // Abzeichen „Am Stück“
   } else if (how === 'skip' || how === 'fail' || how === 'joker' || how === 'abort') {
     if (!progress.done.has(key)) progress.skipped.add(key);
-  } else if (how === 'abandon') back(bag);
+    if (how !== 'fail') { progress.streak = 0; memSkip(key); }      // übersprungen: kommt früher wieder
+  } else if (how === 'abandon') memBack(cur.item);
   renderProgress();
   saveProgress();
 }
 
 function resetProgress() {
-  Object.assign(progress, { round: 0, last: null, shown: 0, watched: 0, sum: 0, roundSum: 0 });
+  Object.assign(progress, { round: 0, last: null, shown: 0, watched: 0, sum: 0, roundSum: 0, streak: 0 });
+  memLoad(null);
   progress.done.clear();
   progress.skipped.clear();
   progress.ever.clear();
@@ -6110,34 +6194,17 @@ function resetProgress() {
 
 function pickNext() {
   if (runMode === 'fav') return pickFav();
+  const take = it => { lastId = it.id; memMark(it); return it; };
   const fav = favDue();                                   // der Favorit des Tages ist dran
-  if (fav) { bag = bag.filter(id => id !== fav.id); lastId = fav.id; return fav; }
+  if (fav) return take(fav);
   if (hasEv('herz') && Math.random() < (Number.isFinite(TEST.heart) ? TEST.heart : HEART_P)) {   // Herzenstag: öfter ein Favorit
     const pool = library.filter(i => usable(i) && favs.has(i.key) && i.id !== lastId);
-    if (pool.length) {
-      const it = pool[Math.floor(Math.random() * pool.length)];
-      bag = bag.filter(id => id !== it.id);
-      lastId = it.id;
-      return it;
-    }
+    if (pool.length) return take(pool[Math.floor(Math.random() * pool.length)]);
   }
   { const hk = huntNow();                                  // Jagd: die gesuchte Karte kommt öfter dran
-    if (hk && Math.random() < (Number.isFinite(TEST.huntP) ? TEST.huntP : 0.08)) { const it = library.find(i => i.key === hk && usable(i) && i.id !== lastId); if (it) { bag = bag.filter(id => id !== it.id); lastId = it.id; return it; } } }
-  bag = bag.filter(id => { const it = byId.get(id); return it && usable(it); });
-  if (!bag.length && bgLoad) {                            // lädt noch: Runde nicht beenden
-    bag = shuffled(library.filter(i => usable(i) && !progress.done.has(i.key) && !progress.skipped.has(i.key) && i.id !== lastId).map(i => i.id));
-    if (!bag.length) bag = shuffled(library.filter(i => usable(i) && i.id !== lastId).map(i => i.id));   // zur Überbrückung
-  }
-  if (!bag.length) { newRound(); refillBag(); }
-  if (!bag.length) return null;
-  const last = bag.length - 1;
-  if (last > 0 && bag[last] === lastId) {            // keine direkte Wiederholung
-    const j = Math.floor(Math.random() * last);
-    [bag[j], bag[last]] = [bag[last], bag[j]];
-  }
-  const item = byId.get(bag.pop());
-  lastId = item.id;
-  return item;
+    if (hk && Math.random() < (Number.isFinite(TEST.huntP) ? TEST.huntP : 0.08)) { const it = library.find(i => i.key === hk && usable(i) && i.id !== lastId); if (it) return take(it); } }
+  const it = memPick(usable);                              // Zufall mit Gedächtnis
+  return it ? take(it) : null;
 }
 
 function countText() {
@@ -6171,7 +6238,6 @@ function unloadLibrary() {
   fileIdx = null;
   byId.clear();
   seen.clear();
-  bag = [];
   lastId = null;
   Object.assign(favRun, { bag: [], lastId: null, round: 0 });
   favRun.done.clear();
@@ -6194,7 +6260,7 @@ function clearLibrary() {
     updateLibraryUI();
     resetDeck();
     renderPresets();
-    toast('Liste geleert. Deine Runde bleibt gespeichert.');
+    toast('Liste geleert. Dein Fortschritt bleibt gespeichert.');
     return;
   }
   pool.length = 0; poolH.length = 0; poolKeys.clear();
@@ -6435,7 +6501,7 @@ async function diagnose(item) {
 /* ═══════════════════════════════════════════════════════════════════════
    5c · Fortschritt speichern (alle Browser) und Dateien merken (Chrome/Edge)
    ═══════════════════════════════════════════════════════════════════════
-   Fortschritt: Runde, geschaffte und übersprungene Dateien, Summe der Zahlen,
+   Fortschritt: geschaffte und übersprungene Dateien, Gedächtnis der Reihenfolge, Summe der Zahlen,
    angeschaute Zeit und Automatik-Stufe liegen im Browser-Speicher (localStorage).
    Dateien werden über einen Schlüssel aus Name, Größe und Änderungsdatum erkannt;
    wählst du dieselben Dateien wieder, geht es dort weiter.
@@ -6468,6 +6534,8 @@ function progressSnapshot() {
     watched: progress.watched + (cur && cur.run !== 'fav' && !cur.warm ? clamp(elapsed(), 0, cur.D) : 0),
     sum: progress.sum,
     roundSum: progress.roundSum,
+    streak: progress.streak,
+    mem: memSnap(),
     auto: isAuto() && a.used
       ? { idx: a.idx, left: a.left, side: a.side, w: a.w, n: a.n, lastSide: a.lastSide, lastW: a.lastW, lastN: a.lastN, long: a.long, dip: a.dip }
       : null,
@@ -6503,7 +6571,16 @@ function loadProgress() {
   progress.watched = num(d.watched);
   progress.sum = Math.floor(num(d.sum));
   progress.roundSum = Math.floor(num(d.roundSum));
+  progress.streak = Math.floor(num(d.streak));
+  progMigrate();
+  memLoad(d.mem);
   savedAuto = d.auto && typeof d.auto === 'object' ? d.auto : null;
+}
+
+/** Seit v80: „geschafft“ gilt für immer (früher je Runde) – alles, was je geschafft war, zählt mit. */
+function progMigrate() {
+  for (const k of progress.ever) progress.done.add(k);
+  for (const k of progress.done) { progress.ever.add(k); progress.skipped.delete(k); }
 }
 
 /** Gespeicherte Automatik-Stufe übernehmen (nach resetAuto() beim Start). */
@@ -6522,25 +6599,20 @@ function applySavedAuto() {
   });
 }
 
-/** Kurzfassung für Startseite: „Runde 3: 12 von 40 geschafft, Summe der Zahlen 1.234.“ */
+/** Kurzfassung für Startseite: „12 von 40 schon geschafft, Summe der Zahlen 1.234.“ */
 function progressLine() {
   if (!progress.shown) return '';
   const ok = library.filter(usable);
   const sum = hasEv('blind') ? 'Summe der Zahlen geheim' : `Summe der Zahlen ${progress.sum.toLocaleString('de-DE')}`;
-  const round = Math.max(1, progress.round);
-  if (!ok.length) return `Runde ${round}, ${sum}.`;
+  if (!ok.length) return `${sum}.`;
   const done = ok.filter(i => progress.done.has(i.key)).length;
-  return `Runde ${round}: ${done} von ${ok.length} geschafft, ${sum}.`;
+  return `${done} von ${ok.length} schon geschafft, ${sum}.`;
 }
 
 /** Fortschritt auf Wunsch neu beginnen (Taste im Fortschrittsmenü). */
 function resetProgressNow() {
   resetProgress();
-  if (state.started) {
-    progress.round = 1;
-    const cur = state.current;
-    bag = shuffled(library.filter(i => usable(i) && (!cur || i.id !== cur.item.id)).map(i => i.id));
-  }
+  if (state.started) progress.round = 1;
   saveProgress(true);
   renderProgress();
   updateLibraryUI();
@@ -6692,7 +6764,7 @@ function lockBlock(then) {
   lockOffer(p ? p.n : d.prn || 'dein Preset', then);
   return true;
 }
-const PROG_FIELDS = ['round', 'done', 'skipped', 'ever', 'last', 'shown', 'watched', 'sum', 'roundSum'];
+const PROG_FIELDS = ['round', 'done', 'skipped', 'ever', 'last', 'shown', 'watched', 'sum', 'roundSum', 'streak', 'mem'];
 function stashProgress() {
   const p = presetById(P.active);
   if (!p) return;
@@ -6714,6 +6786,9 @@ function unstashProgress(p) {
     progress.watched = num(g.watched);
     progress.sum = Math.floor(num(g.sum));
     progress.roundSum = Math.floor(num(g.roundSum));
+    progress.streak = Math.floor(num(g.streak));
+    progMigrate();
+    memLoad(g.mem);
   }
   saveProgress(true);
   renderProgress();
@@ -7432,7 +7507,6 @@ function excludeCurrent(noFreeze) {
   excluded.add(item.key);
   favs.delete(item.key);
   saveLists();
-  bag = bag.filter(id => id !== item.id);
   favRun.bag = favRun.bag.filter(id => id !== item.id);
   updateLibraryUI();
   renderExcluded();
@@ -7448,8 +7522,7 @@ function excludeCurrent(noFreeze) {
   return true;
 }
 
-/** Ausgeschlossene wieder zeigen (optional samt Favorit). Sie kommen in der
-    laufenden Runde noch einmal dran, aber nicht sofort. */
+/** Ausgeschlossene wieder zeigen (optional samt Favorit). Sie kommen wieder dran, aber nicht sofort. */
 function restoreExcluded(keys, favKeys = []) {
   let n = 0;
   for (const k of keys) if (excluded.delete(k)) n++;
@@ -7459,7 +7532,6 @@ function restoreExcluded(keys, favKeys = []) {
     const add = (list, id) => { if (!list.includes(id)) list.splice(Math.floor(Math.random() * (list.length + 1)), 0, id); };
     for (const it of library) {
       if (!keys.includes(it.key) || !usable(it)) continue;
-      add(bag, it.id);
       if (favs.has(it.key) && favRun.round > 0) add(favRun.bag, it.id);
     }
   }
@@ -8485,7 +8557,7 @@ const meta = {
   deck: [],             // Kartenstapel der Tagesereignisse (noch nicht gezogen)
   recent: [],           // die zuletzt gezogenen Tagesereignisse (kommen im neuen Stapel nach hinten)
   known: [...EVENT_IDS],   // Tagesereignisse, die es beim letzten Speichern schon gab (neue kommen nach einem Update gleich in den Stapel)
-  // seit Beginn (bleibt, auch wenn alte Tage gelöscht werden); zg Zugaben, rounds Runden ohne Überspringen,
+  // seit Beginn (bleibt, auch wenn alte Tage gelöscht werden); zg Zugaben, rounds 20 am Stück ohne Überspringen,
   // fotd Favorit des Tages geschafft, rec Rekorde
   tot: { sum: 0, media: 0, gold: 0, lead: 0, alch: 0, jk: 0, zg: 0, rounds: 0, fotd: 0, rec: 0, hits: 0,
          // Münzen verdient / ausgegeben, Einkäufe, Glücksrad, Truhen, Aufgaben (alle drei), Bosse besiegt / geflohen,
@@ -9499,7 +9571,7 @@ function freshDay() {
   const cur = state.current;
   if (cur && !cur.finished) {                          // kommt später wieder dran, ohne heute etwas einzutragen
     cur.finished = true;
-    if (!cur.warm) (cur.run === 'fav' ? favRun.bag : bag).splice(Math.floor(Math.random() * ((cur.run === 'fav' ? favRun.bag : bag).length + 1)), 0, cur.item.id);
+    if (!cur.warm) backToBag(cur.item, cur.run);
   }
   settleAway();                                        // mitten im Medium weg: Strafe für den Tag davor
   backToIntro();
@@ -10072,7 +10144,7 @@ const BADGES = [
   { id: 'turbo', g: 'Sonstiges', icon: '🚀', name: 'Turbo bezwungen', desc: 'Einen Turbo-Tag geschafft', test: c => c.anyDay(d => d.hit && dayEvs(d).includes('turbo')) },
   { id: 'alles', g: 'Sonstiges', icon: '🎲', name: 'Alles erlebt', desc: 'Jedes Tagesereignis einmal gehabt',
     test: () => EVENT_IDS.every(e => meta.seen.includes(e)), prog: () => [EVENT_IDS.filter(e => meta.seen.includes(e)).length, EVENT_IDS.length] },
-  { id: 'runde', g: 'Sonstiges', icon: '🔄', name: 'Volle Runde', desc: 'Eine ganze Runde mit mindestens 20 Dateien geschafft, ohne eine zu überspringen', test: () => meta.tot.rounds >= 1 },
+  { id: 'runde', g: 'Sonstiges', icon: '🔄', name: 'Am Stück', desc: `${STREAK_BADGE} Medien am Stück geschafft, ohne eines zu überspringen`, test: () => meta.tot.rounds >= 1 },
   { id: 'rekord', g: 'Sonstiges', icon: '📊', name: 'Rekord­jäger', desc: '10 neue Rekorde aufgestellt', test: () => meta.tot.rec >= 10, prog: () => [meta.tot.rec, 10] },
   { id: 'sv10', g: 'Überleben', icon: '🛡️', name: 'Überlebender', desc: 'Im Überleben Stufe 10 erreicht', test: () => svX().best >= 10, prog: () => [svX().best, 10] },
   { id: 'sv20', g: 'Überleben', icon: '🪨', name: 'Zäh', desc: 'Im Überleben Stufe 20 erreicht', test: () => svX().best >= 20, prog: () => [svX().best, 20] },
@@ -10744,10 +10816,6 @@ function start(opts = {}) {
   runMode = opts.mode === 'fav' && favCount() ? 'fav' : 'all';
   if (runMode === 'fav') queueFav(opts.first || null);
   if (progress.round === 0) newRound();
-  if (!bag.length && progress.round > 0) {
-    // gespeicherte Runde fortsetzen: nur Dateien, die in dieser Runde noch nicht dran waren
-    bag = shuffled(library.filter(i => usable(i) && !progress.done.has(i.key) && !progress.skipped.has(i.key)).map(i => i.id));
-  }
   primeVideo();
   if (settings.click) audioReady();
   closeSheet();
@@ -10773,7 +10841,7 @@ function backToIntro() {
   warming = false;
   app.classList.remove('is-warm');
   if (onBreak) { onBreak = false; clearInterval(breakTimer); stopBreakShow(); app.classList.remove('on-break', 'on-shift'); }   // läuft beim nächsten Start weiter
-  if (state.loadingItem && !state.loadingWarm) backToBag(state.loadingItem, state.loadingRun);   // lud gerade: kommt in der Runde noch
+  if (state.loadingItem && !state.loadingWarm) backToBag(state.loadingItem, state.loadingRun);   // lud gerade: der Zug zählt nicht
   else if (state.switching) dropUnshown();
   pauseDue = false;
   state.started = false;
@@ -10806,7 +10874,7 @@ function backToIntro() {
 
 /* Fehlversuch festhalten. Nicht unterstützte Formate und Bilder werden sofort
    übersprungen; Lade- und Dekodierfehler (auf Handys oft vorübergehend) bekommen
-   in der nächsten Runde noch eine Chance und werden erst beim zweiten Mal
+   später noch eine Chance und werden erst beim zweiten Mal
    dauerhaft übersprungen. */
 function recordFailure(item, err) {
   const code = item.kind === 'video' && vid.error ? vid.error.code : 0;
@@ -11986,7 +12054,7 @@ function renderFavs() {
     ? 'Deine Favoriten sind gerade nicht geladen. Wähle die Dateien oder Ordner aus, dann tauchen sie hier wieder auf.'
     : `Noch keine Favoriten. Tippe beim Abspielen doppelt auf ein Bild oder Video${COARSE ? '' : ' (am PC: Doppelklick oder Taste L)'}.`;
   const notes = [];
-  if (items.length) notes.push(`${COARSE ? 'Tippe' : 'Klicke'} auf ein Bild, um ab dort nur Favoriten zu sehen. Das läuft getrennt von deiner normalen Runde.`);
+  if (items.length) notes.push(`${COARSE ? 'Tippe' : 'Klicke'} auf ein Bild, um ab dort nur Favoriten zu sehen. Das läuft getrennt vom normalen Spiel.`);
   if (missing > 0 && items.length) notes.push(`${missing} ${missing === 1 ? 'weiterer Favorit ist' : 'weitere Favoriten sind'} gerade nicht geladen.`);
   favNote.textContent = notes.join(' ');
   favNote.hidden = !notes.length;
@@ -14063,12 +14131,12 @@ function renderProgress() {
   }
   const open = Math.max(0, total - done - skipped - now);
   const width = n => `${total ? (n / total) * 100 : 0}%`;
-  progPct.textContent = `${total ? Math.floor((done / total) * 100) : 0} %`;   // 100 % erst, wenn wirklich alle durch sind
-  progRound.textContent = progress.round > 0 ? `Runde ${progress.round}` : '';
+  progPct.textContent = `${total ? Math.floor((done / total) * 100) : 0} %`;   // 100 % erst, wenn wirklich alle einmal geschafft sind
+  progRound.textContent = progress.streak > 1 ? `🔥 ${progress.streak} am Stück` : '';
   barDone.style.width = width(done);
   barNow.style.width = width(now);
   barSkip.style.width = width(skipped);
-  progLine.textContent = `${done} von ${total} ${total === 1 ? 'Datei' : 'Dateien'} geschafft`;
+  progLine.textContent = `${done} von ${total} ${total === 1 ? 'Datei' : 'Dateien'} schon geschafft`;
   const part = (cls, text) => {
     const span = document.createElement('span');
     const sw = document.createElement('i');
@@ -14079,7 +14147,7 @@ function renderProgress() {
   const parts = [];
   if (now) parts.push(part('now', 'läuft gerade'));
   if (skipped) parts.push(part('skip', `${skipped} übersprungen`));
-  parts.push(part('open', `${open} offen`));
+  parts.push(part('open', `${open} noch nicht dran`));
   progDetail.replaceChildren(...parts);
   progKinds.replaceChildren();
   const fmtInt = n => n.toLocaleString('de-DE');
@@ -14099,13 +14167,11 @@ function renderProgress() {
   // Summe aller Zahlen oben rechts, deren Anzeigezeit abgelaufen ist (übersprungene zählen nicht)
   const bl = hasEv('blind');                            // Blindflug: Summen verraten die Zahlen
   row('Summe der Zahlen', bl ? '?' : fmtInt(progress.sum), both ? 'total rule-top' : 'total');
-  if (progress.round > 1) row('davon diese Runde', bl ? '?' : fmtInt(progress.roundSum), 'sub');
   progKinds.hidden = false;
   const lines = [];
-  if (state.started && runMode === 'fav') lines.push('Gerade laufen nur Favoriten. Das zählt nicht zu dieser Runde, aber zum Tagesziel.');
+  if (state.started && runMode === 'fav') lines.push('Gerade laufen nur Favoriten. Das zählt nicht zum Fortschritt hier, aber zum Tagesziel.');
   if (excluded.size) { const nx = library.filter(i => !i.broken && excluded.has(i.key)).length; if (nx) lines.push(`${nx} ausgeschlossene ${nx === 1 ? 'Datei zählt' : 'Dateien zählen'} nicht mit.`); }
-  if (progress.last) lines.push(`Runde ${progress.last.round}: ${progress.last.done} von ${progress.last.total} geschafft${bl ? '' : `, Summe ${fmtInt(progress.last.sum)}`}.`);
-  if (progress.round > 1) lines.push(`Mindestens einmal geschafft: ${ok.filter(i => progress.ever.has(i.key)).length} von ${total}.`);
+  lines.push(`Die Reihenfolge ist Zufall mit Gedächtnis: Was gerade dran war, kommt eine Weile nicht, was lange nicht dran war, kommt eher.`);
   const watched = progress.watched + (cur && cur.run !== 'fav' ? clamp(elapsed(), 0, cur.D) : 0);
   if (progress.shown) lines.push(`Insgesamt: ${progress.shown} ${progress.shown === 1 ? 'Medium' : 'Medien'}, ${fmtSpan(watched)} angeschaut.`);
   progNote.textContent = lines.join(' ');
@@ -15231,7 +15297,6 @@ skipRetry.addEventListener('click', () => {
     it.broken = false;
     it.fails = 0;
     n++;
-    if (state.started) bag.splice(Math.floor(Math.random() * (bag.length + 1)), 0, it.id);
   }
   updateLibraryUI();
   if (n) toast(`${n} ${n === 1 ? 'Datei wird' : 'Dateien werden'} erneut versucht.`);
@@ -16015,7 +16080,7 @@ function renderSync() {
   if (!s.on) {
     syncNoteEl.textContent = 'Gleicht deinen Spielstand zwischen PC und Handy ab: Verlauf, Tagesziele, Schulden, Münzen, Abzeichen, '
       + 'Favoriten und deine Rankings. Läuft über ein kostenloses GitHub-Konto. Bilder und Videos bleiben auf dem Gerät, '
-      + 'Runde und Presets auch: jedes Gerät hat seine eigenen.';
+      + 'Fortschritt und Presets auch: jedes Gerät hat seine eigenen.';
     privacyEl.textContent = PRIVACY_OFF;
     return;
   }
@@ -16023,7 +16088,7 @@ function renderSync() {
   if (s.last) parts.push(`Zuletzt abgeglichen: ${syncWhen(s.last)}.`);
   if (s.err) parts.push(syncErrText(s.err));
   else if (s.pending) parts.push('Neue Änderungen werden gleich hochgeladen.');
-  parts.push('Rankings und Tags werden mit abgeglichen. Runde, Presets und gemerkte Ordner bleiben auf jedem Gerät für sich.');
+  parts.push('Rankings und Tags werden mit abgeglichen. Fortschritt, Presets und gemerkte Ordner bleiben auf jedem Gerät für sich.');
   syncNoteEl.textContent = parts.join(' ');
   privacyEl.textContent = s.err
     ? '☁ Gerade kein Abgleich möglich. Bilder und Videos bleiben auf dem Gerät.'
@@ -16230,26 +16295,47 @@ function syncGate(opts) {
    Jedes Medium hat seine Zahl wie im Spiel (aus Dauer und eingestellter Schwierigkeit), mit Takt-Slider und Takt-Ton.
    Rekord: höchste Stufe, bei gleicher Stufe die größere Summe der geschafften Zahlen. */
 const RAR_NAME = ['?', 'normal', 'selten', 'episch', 'legendär'];
-/** Karte gutschreiben. Ergebnis: { msg } für einen Hinweis bei seltenen neuen oder aufgewerteten Karten. */
-function albumGot(item, src) {
+/** Karte gutschreiben. Fehlt sie noch, gibt es sie nur mit einer Chance je Seltenheit (CARD.DROP), sonst eine Spur;
+    nach CARD.FA Spuren ist sie beim nächsten Schaffen sicher. Schon gesammelt: eine Doppelte, selten als Glanz-Version.
+    opt.sure: sicher (Lösung im Tagesrätsel), opt.lv: Stufe im Überleben (ab 10 doppelte Chance). Die gejagte Karte ist sicher.
+    Ergebnis: { msg, r, neu, glz, trace, need, fx } – fx: es gibt etwas zu zeigen (Fund-Moment oder Spur). */
+const GZ_BONUS = 30;
+function albumGot(item, src, opt) {
   if (!item || !item.key) return null;
-  cardBump(item.key, src || 'g', 10);
+  opt = opt || {};
+  const C = ShuffleSync.card, k = item.key, today = dayKey();
   if (!src || src === 'g') mgXp(PL_XP.med);
   let r = 0;
   try { r = window.ShuffleRank && window.ShuffleRank.rarityOf ? window.ShuffleRank.rarityOf(item.key) : 0; } catch (_) { r = 0; }
-  const x = ShuffleSync.xGet(), c = x.al[item.key];
-  let msg = '';
+  const x = ShuffleSync.xGet(), c = x.al[k], hunt = huntNow() === k;
+  let msg = '', glz = false;
   if (!c) {
-    x.al[item.key] = [r, dayKey(), 1, 0];
+    const tr = x.fa[k] || 0;
+    let p = Number.isFinite(TEST.drop) ? TEST.drop : C.DROP[r] != null ? C.DROP[r] : C.DROP[0];
+    if (src === 's' && opt.lv >= 10) p *= 2;                     // gute Läufe im Überleben: doppelte Chance
+    if (!(opt.sure || hunt || tr >= C.FA || Math.random() < p)) {
+      x.fa[k] = tr + 1;                                           // keine Karte, aber eine Spur
+      ShuffleSync.xSet(x);
+      return { r, trace: tr + 1, need: C.FA, neu: false, glz: false, msg: '', fx: true };
+    }
+    delete x.fa[k];
+    x.al[k] = [r, today, 1, 0];
     if (r >= 2) msg = `🃏 Neue Karte, ${RAR_NAME[r]}: ${shortName(item.name)}`;
   } else {
     c[2] += 1;
     if (r > c[0]) { msg = c[0] ? `🃏 Karte aufgewertet: jetzt ${RAR_NAME[r]}` : `🃏 Karte aufgedeckt: ${RAR_NAME[r]}`; c[0] = r; }
+    if (!x.gz[k]) {
+      let q = Number.isFinite(TEST.glz) ? TEST.glz : C.GZ;
+      if (hunt) q = Math.min(1, q * 5);                           // Jagd: Glanz viel wahrscheinlicher
+      if (Math.random() < q) { x.gz[k] = today; glz = true; }
+    }
   }
   ShuffleSync.xSet(x);
-  if (!c) MG.run.push(item.key);                    // für den Abschluss: neue Karten in diesem Lauf
+  cardBump(k, src || 'g', 10 + (glz ? GZ_BONUS : 0));
+  if (!c) MG.run.push(k);                           // für den Abschluss: neue Karten in diesem Lauf
   if (r === 4 && (!c || msg)) hiLog('💎', `Legendäre Karte: ${shortName(item.name)}`);
-  return { msg, r, neu: !c };
+  if (glz) hiLog('✨', `Glanz-Version: ${shortName(item.name)}`);
+  return { msg, r, neu: !c, glz, fx: !c || !!msg || glz };
 }
 /* ── Sammelkarten: Punkte und Lebenslauf aus allen Spielarten. Gesammelt und alle paar Sekunden gespeichert.
    Felder: g Spiel, s Überleben, r Tagesrätsel, f ❤ im Feed, d Duell gewonnen, h Höher oder tiefer. Jedes Vorkommen setzt
@@ -16346,11 +16432,13 @@ function mgDay(x) {
   if (x.wk.id !== wk) x.wk = { id: wk, p: 0, ok: 0 };
   const si = ssIdx(today);
   if (x.ss.id !== si) x.ss = { id: si, p: 0, got: 0, fr: x.ss.fr };
-  if (x.hu.d !== today) {                                    // Jagd: an manchen Tagen eine gefundene, geladene Karte
-    const cand = library.filter(i => usable(i) && x.al[i.key]).map(i => i.key).sort();
+  if (x.hu.d !== today) {                                    // Jagd: an manchen Tagen eine geladene Karte, gesammelt oder fehlend
+    const lib = library.filter(usable), cand = lib.filter(i => x.al[i.key]).map(i => i.key).sort();
     if (cand.length >= 5) {
       const on = rnd01(`hunt|${today}`) < (Number.isFinite(TEST.hunt) ? TEST.hunt : 0.45);
-      x.hu = on ? { d: today, k: cand[Math.floor(rnd01(`huntk|${today}`) * cand.length)], ok: 0, no: 0 } : { d: today, k: '', ok: 0, no: 1 };
+      const miss = lib.filter(i => !x.al[i.key]).map(i => i.key).sort();
+      const pool = miss.length && rnd01(`huntm|${today}`) < (Number.isFinite(TEST.huntMiss) ? TEST.huntMiss : 0.5) ? miss : cand;
+      x.hu = on ? { d: today, k: pool[Math.floor(rnd01(`huntk|${today}`) * pool.length)], ok: 0, no: 0 } : { d: today, k: '', ok: 0, no: 1 };
     }
   }
 }
@@ -16560,15 +16648,16 @@ async function cardFlipNext() {
   const o = CF.q.shift();
   if (!o) { CF.busy = false; return; }
   CF.busy = true;
+  if (o.g.trace) { cardTrace(o); return; }
   let url = '';
   try { const c = await thumbFor(o.item); url = c.toDataURL('image/jpeg', 0.8); } catch (_) { url = ''; }
-  const el = mk('div', `cflip r${o.g.r || 0}`), inner = mk('div', 'cf-in'), back = mk('div', 'cf-face cf-back'), front = mk('div', 'cf-face cf-front'), im = mk('span', 'cf-img');
+  const el = mk('div', `cflip r${o.g.r || 0}${o.g.glz ? ' glz' : ''}`), inner = mk('div', 'cf-in'), back = mk('div', 'cf-face cf-back'), front = mk('div', 'cf-face cf-front'), im = mk('span', 'cf-img');
   el.setAttribute('aria-hidden', 'true');
   back.append(useIcon('i-shuffle'));
   if (url) im.style.backgroundImage = `url("${url}")`;
   front.append(im, mk('b', 'cf-r', rarLabel(o.g.r)));
   inner.append(back, front);
-  el.append(mk('small', 'cf-k', o.g.neu ? 'Neue Karte' : 'Karte aufgewertet'), inner, mk('span', 'cf-n', shortName(o.item.name)));
+  el.append(mk('small', 'cf-k', o.g.neu ? 'Neue Karte' : o.g.glz ? '✨ Glanz-Version!' : 'Karte aufgewertet'), inner, mk('span', 'cf-n', shortName(o.item.name)));
   document.body.append(el);
   const done = () => { el.remove(); setTimeout(cardFlipNext, 150); };
   if (REDUCED || !el.animate) { el.classList.add('flat'); setTimeout(done, 1900); return; }
@@ -16578,6 +16667,23 @@ async function cardFlipNext() {
     const a = el.animate([{ opacity: 1, transform: 'translate(-50%, 0) scale(1)' }, { opacity: 0, transform: 'translate(-50%, -10px) scale(.92)' }], { duration: 300, easing: 'ease-in', fill: 'forwards' });
     a.onfinish = done;
   }, 2200);
+}
+/** Keine Karte, aber eine Spur: kleiner Hinweis mit Punkten (voll = beim nächsten Mal sicher). */
+function cardTrace(o) {
+  const n = o.g.trace, need = o.g.need, full = n >= need, el = mk('div', `cftr${full ? ' full' : ''}`), dots = mk('span', 'cft-d');
+  el.setAttribute('aria-hidden', 'true');
+  for (let i = 1; i <= need; i++) dots.append(mk('i', i <= n ? 'on' : ''));
+  el.append(mk('span', 'cft-i', '🐾'), mk('span', 'cft-t', full ? 'Spur voll: beim nächsten Mal sicher' : 'Noch keine Karte, aber eine Spur'), dots);
+  document.body.append(el);
+  const done = () => { el.remove(); setTimeout(cardFlipNext, 120); };
+  if (REDUCED || !el.animate) { setTimeout(done, 1500); return; }
+  el.animate([{ opacity: 0, transform: 'translate(-50%, -12px) scale(.9)' }, { opacity: 1, transform: 'translate(-50%, 0) scale(1)' }], { duration: 260, easing: 'cubic-bezier(.2, .9, .25, 1.2)', fill: 'forwards' });
+  const dot = dots.children[Math.min(n, need) - 1];
+  if (dot) dot.animate([{ transform: 'scale(2.4)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 460, delay: 200, easing: 'cubic-bezier(.2, .9, .25, 1.4)', fill: 'backwards' });
+  setTimeout(() => {
+    const a = el.animate([{ opacity: 1, transform: 'translate(-50%, 0)' }, { opacity: 0, transform: 'translate(-50%, -8px)' }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
+    a.onfinish = done;
+  }, 1500);
 }
 /* ── Oberfläche: Stufen-Chip und Tagesplan auf dem Start, Profil, Abschluss der Spielarten, Rückblick ── */
 var HUB_SHOW = false, MG_READY = false;            // var: wird schon beim Start (vor dieser Stelle) gesetzt
@@ -16647,7 +16753,10 @@ function renderProf() {
   // Jagd
   if (x.hu.d === today && x.hu.k) {
     const r = mk('div', 'pf-row');
-    r.append(cardThumb(x.hu.k), mk('span', '', x.hu.ok ? `Gefunden: ${keyShort(x.hu.k)} ist eine Stufe gestiegen.` : `Heute gejagt: ${keyShort(x.hu.k)}. Sie kommt irgendwo vor, im Spiel, im Überleben oder im Feed. Findest du sie, steigt sie eine Stufe.`));
+    const miss = !x.al[x.hu.k] && !x.hu.ok;
+    r.append(cardThumb(x.hu.k, miss ? 'pf-th miss' : ''), mk('span', '', x.hu.ok ? `Gefunden: ${keyShort(x.hu.k)} ist eine Stufe gestiegen.`
+      : miss ? 'Heute gejagt: eine Karte, die dir noch fehlt. Sie kommt im Spiel und im Überleben öfter dran. Schaffst du sie, gehört sie dir sicher und steigt gleich eine Stufe.'
+      : `Heute gejagt: ${keyShort(x.hu.k)}. Sie kommt irgendwo vor, im Spiel, im Überleben oder im Feed. Findest du sie, steigt sie eine Stufe, und die Chance auf ihre Glanz-Version ist viel höher.`));
     secs.push(profSec(x.hu.ok ? '🎯 Jagd erfolgreich' : '🎯 Jagd', r));
   }
   // Wochenthema
@@ -17396,7 +17505,7 @@ if (TEST.expose) window.__shuf = {
   cached: () => [...srcFiles.keys()].length, preloading: () => preloading, idx: () => mediaIndex().size,
   enc: a => hEnc(new Set(a)), dec: t => [...hDec(t)].sort((p, q) => p - q), h32: s => fh32(s),
   order: () => library.map(i => i.name),
-  bagInfo: () => ({ round: progress.round, bag: bag.length, seen: progress.done.size + progress.skipped.size, cur: state.current ? 1 : 0, lib: library.length, bg: !!bgLoad }),
+  bagInfo: () => ({ round: progress.round, mem: mem.at.size, n: mem.n, seen: progress.done.size + progress.skipped.size, cur: state.current ? 1 : 0, lib: library.length, bg: !!bgLoad }),
 };
 window.ShuffleGame = {
   addCoins: n => addCoins(n, { quiet: true }),
@@ -18602,7 +18711,7 @@ function rzStep(how) {
   rz.st[rz.pos] = how;
   if (how === 'ok') {
     rz.sum += SV.n; rz.cnt++; rz.secs += SV.D;
-    if (rz.daily) { const g = albumGot(it, 'r'); if (g && (g.neu || g.msg)) cardFlip(it, g); }
+    if (rz.daily) { const g = albumGot(it, 'r'); if (g && g.fx) cardFlip(it, g); }
     const c = svMos.children[rz.pos];
     if (c) { c.classList.add('on', 'pop'); }
     vibrate(14);
@@ -18672,7 +18781,7 @@ function rzPick(k, card) {
     rzSave(rz, ok, perfect);
     const want = RZ_TILE * rz.cnt + (ok ? RZ_RIGHT : 0) + (perfect ? RZ_PERFECT : 0);
     coins = want > 0 ? addCoins(want, { quiet: true }) : 0;
-    if (ok) { const a = rzByKey(rz.answer); if (a) albumGot(a, 'r'); }
+    if (ok) { const a = rzByKey(rz.answer); if (a) albumGot(a, 'r', { sure: true }); }   // erraten: die Lösung ist sicher
     rz.credit = { sum: rz.sum, secs: rz.secs, n: rz.cnt };          // fürs Tagesziel, sobald das Rätsel zu ist
     if (ok) { mgXp(PL_XP.rz + (perfect ? PL_XP.rzp : 0)); hiLog('🧩', perfect ? 'Tagesrätsel perfekt gelöst' : 'Tagesrätsel gelöst'); }
     checkBadges({ hold: true });
@@ -19000,8 +19109,8 @@ function svDone() {
   SV.done++;
   SV.sum += SV.n;
   SV.step++;
-  const g = albumGot(it, 's');
-  if (g && (g.neu || g.msg)) cardFlip(it, g);
+  const g = albumGot(it, 's', { lv: SV.level });
+  if (g && g.fx) cardFlip(it, g);
   const lines = [];
   if (SV.step >= SV_STEP) {
     SV.log.push(SV.lvLost);
@@ -22705,11 +22814,12 @@ function alCard(o, x, today) {
   const lv = c ? C.lv(C.xp(x, o.k)) : 0, dust = c ? C.dust(x, o.k, today) : 0, r = c ? c[0] : 0;
   const deck = !!c && !!x.dk && x.dk.s.includes(o.k), fr = x.ss && x.ss.fr && x.ss.fr.length ? x.ss.fr[x.ss.fr.length - 1] % 4 : -1;
   const thm = AL.thm && AL.thm.keys.has(o.k), hunt = !!x.hu && x.hu.k === o.k && x.hu.d === today && !x.hu.ok;
-  const b = mk('button', `al-card r${r}${c ? '' : ' off'}${c && r >= 2 ? ' holo' : ''}${dust ? ` dust${dust}` : ''}${c ? ` lv${lv}` : ''}${deck ? ' deck' : ''}${deck && fr >= 0 ? ` sfr sfr${fr}` : ''}${thm ? ' thm' : ''}${hunt ? ' hunt' : ''}`);
+  const glz = !!c && !!(x.gz || {})[o.k], fa = c ? 0 : (x.fa || {})[o.k] || 0, need = C.FA || 3;
+  const b = mk('button', `al-card r${r}${c ? '' : ' off'}${glz ? ' glz' : ''}${fa >= need ? ' fa-full' : ''}${c && r >= 2 ? ' holo' : ''}${dust ? ` dust${dust}` : ''}${c ? ` lv${lv}` : ''}${deck ? ' deck' : ''}${deck && fr >= 0 ? ` sfr sfr${fr}` : ''}${thm ? ' thm' : ''}${hunt ? ' hunt' : ''}`);
   if (thm) b.style.setProperty('--thm', AL.thm.color || '#ffcf6b');
   b.type = 'button';
   b.dataset.k = o.k;
-  b.setAttribute('aria-label', c ? `${o.n}, ${RAR[r]}, Stufe ${lv}${dust ? ', staubig' : ''}` : `${o.n}, fehlt noch`);
+  b.setAttribute('aria-label', c ? `${o.n}, ${RAR[r]}${glz ? ', Glanz-Version' : ''}, Stufe ${lv}${dust ? ', staubig' : ''}` : `${o.n}, fehlt noch${fa ? `, ${fa} von ${need} Spuren` : ''}`);
   const th = mk('span', 'al-th');
   th.append(ico(o.v ? 'i-video' : 'i-photo'));
   const u = c ? THU.get(o.k) : null;
@@ -22725,6 +22835,13 @@ function alCard(o, x, today) {
   if (c && c[2] > 1) b.append(mk('span', 'al-x', `×${c[2]}`));
   if (deck) b.append(mk('span', 'al-dk', '🃏'));
   if (hunt) b.append(mk('span', 'al-hu', '🎯'));
+  if (glz) b.append(mk('span', 'al-glz', '✦'));
+  if (fa) {                                                     // Spuren: voll = beim nächsten Schaffen sicher
+    const d = mk('span', 'al-fa');
+    d.title = fa >= need ? 'Spur voll: beim nächsten Mal sicher' : `${fa} von ${need} Spuren`;
+    for (let i = 1; i <= need; i++) d.append(mk('i', i <= fa ? 'on' : ''));
+    b.append(d);
+  }
   return b;
 }
 function alLazy(root0) {
@@ -22787,6 +22904,7 @@ function renderAlbum(dir) {
   const cnt = [0, 0, 0, 0, 0];
   let dusty = 0;
   for (const k of keys) { cnt[x.al[k][0]]++; if (C.dust(x, k, today)) dusty++; }
+  const glzN = keys.filter(k => (x.gz || {})[k]).length;
   const chips = [];
   for (const r of [4, 3, 2, 1, 0]) {
     if (!cnt[r] && r !== 4) continue;
@@ -22795,6 +22913,7 @@ function renderAlbum(dir) {
     c.append(dot, mk('b', '', fmt(cnt[r])), ` ${RAR[r]}`);
     chips.push(c);
   }
+  if (glzN) { const c = mk('span', 'al-chip glz'); c.append(mk('b', '', `✦ ${fmt(glzN)}`), ' Glanz'); chips.push(c); }
   if (dusty) { const c = mk('span', 'al-chip'); c.append(mk('b', '', fmt(dusty)), ' staubig'); chips.push(c); }
   $('rkASum').replaceChildren(...(n ? chips : []));
   // Doppelte eintauschen oder einschmelzen, volles Kapitel abholen
@@ -22949,10 +23068,11 @@ function openAlBig(k, from) {
   if (!c) return;
   AB.k = k;
   const x0 = albumX(), C = CARD(), lv = C.lv(C.xp(x0, k)), today = alToday(), dust = C.dust(x0, k, today);
-  $('rkAlBigCard').className = `al-big-card r${c[0]}${c[0] >= 2 ? ' holo' : ''}${dust ? ` dust${dust}` : ''}`;
+  const glz = !!(x0.gz || {})[k];
+  $('rkAlBigCard').className = `al-big-card r${c[0]}${c[0] >= 2 ? ' holo' : ''}${glz ? ' glz' : ''}${dust ? ` dust${dust}` : ''}`;
   $('rkAlBigBack').hidden = true;
   for (const el of [abMedia, $('rkAlBigCard').querySelector('.al-big-cap')]) el.hidden = false;
-  $('rkAlBigR').textContent = RAR[c[0]];
+  $('rkAlBigR').textContent = glz ? `${RAR[c[0]]} · ✦ Glanz` : RAR[c[0]];
   $('rkAlBigStars').textContent = '★'.repeat(lv) + '☆'.repeat(5 - lv);
   const ch = (AL.chaps.length ? AL.chaps : alChapters(x0)).find(cc => cc.items.some(o => o.k === k)), o0 = ch ? ch.items.find(o => o.k === k) : null;
   $('rkAlBigNo').textContent = o0 ? `#${o0.no} / ${ch.items.length} · ${ch.name}` : '';
@@ -23164,7 +23284,12 @@ $('rkABook').addEventListener('click', e => {
     const d = Math.max(0, c[2] - 1 - c[3]);
     lines.push(`${c[2] === 1 ? 'Einmal' : `${fmt(c[2])}-mal`} ganz gesehen${d ? `, davon ${plural(d, 'doppelte', 'doppelte')} zum Eintauschen` : ''}.`);
     if (c[1]) lines.push(`Gesammelt am ${dayDE(c[1])}.`);
-  } else lines.push('Noch nicht gesammelt. Lass es im Spiel oder im Überleben einmal ganz durchlaufen.');
+  } else {
+    const fa = (albumX().fa || {})[k] || 0, need = CARD().FA || 3;
+    lines.push('Noch nicht gesammelt. Schaffst du es im Spiel, im Überleben oder im Tagesrätsel, bekommst du die Karte mit etwas Glück: Je seltener sie ist, desto kleiner die Chance.');
+    lines.push(fa >= need ? `Spur voll (${need} von ${need}): Beim nächsten Schaffen gehört sie dir sicher.`
+      : `Klappt es nicht, gibt es eine Spur${fa ? ` (gerade ${fa} von ${need})` : ''}. Nach ${need} Spuren ist sie beim nächsten Mal sicher.`);
+  }
   if (ro) lines.push(`Bestes Ranking: „${ro.f}“, Platz ${fmt(ro.pl)} von ${fmt(ro.of)}.`);
   else if (c && !c[0]) lines.push('Es steht noch in keinem fertigen Ranking mit mindestens 10 Medien. Danach wird die Karte aufgedeckt.');
   dialog({ title: keyName(k), text: lines.join(' '), buttons: [{ label: 'OK', kind: 'primary', act: null }] });
