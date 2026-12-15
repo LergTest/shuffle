@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="80">
+<meta name="shuffle-version" content="81">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -998,6 +998,22 @@ html.less-glass .buy-sheet { -webkit-backdrop-filter: none !important; backdrop-
 .pf-perks li i { font-style: normal; }
 .pf-perks li.on { color: var(--fg); }
 .pf-perks li.on i { color: #5ee08a; }
+.pf-sub { margin: 12px 0 6px; font-size: 12px; font-weight: 750; color: var(--fg-2); }
+.pf-tr { font-size: 10px; line-height: 1.2; letter-spacing: 1px; }
+.pf-combos { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.pf-combos li { padding: 7px 10px 8px; border-radius: 11px; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
+.pf-combos li.on { background: rgba(94, 224, 138, .08); box-shadow: inset 0 0 0 1px rgba(94, 224, 138, .35); }
+.pf-combos li.kd { box-shadow: inset 0 0 0 1px rgba(255, 207, 107, .55); }
+.pf-combos li.on.kd { box-shadow: inset 0 0 0 1px rgba(94, 224, 138, .45), 0 0 14px rgba(255, 207, 107, .22); }
+.pf-combos li.secret { opacity: .62; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .03) 0 8px, transparent 8px 16px); }
+.pc-h { display: flex; align-items: center; gap: 7px; font-size: 13.5px; }
+.pc-i { width: 20px; font-style: normal; text-align: center; }
+.pc-h b { font-weight: 750; }
+.pc-kd { padding: 1px 7px; border-radius: 999px; background: rgba(255, 207, 107, .16); color: #ffd98a; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+.pc-st { margin-left: auto; font-size: 12px; color: var(--fg-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pf-combos li.on .pc-st { color: #5ee08a; font-weight: 700; }
+.pc-need { display: block; margin: 2px 0 0 27px; font-size: 12px; line-height: 1.4; color: var(--fg-3); }
+.pf-combos li.on .pc-need { color: var(--fg-2); }
 .pf-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pf-btns .pill { height: 42px; font-size: 13.5px; }
 .hi-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
@@ -4768,6 +4784,9 @@ let xMemo = null;
 const xHooks = [];
 const xDay = d => (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : '');
 const xInt = v => Math.floor(n0(v));
+/* Tagesplan: Zähler (Duelle, Feed, Herzen, Spuren, Eingeschmolzenes, Höher-oder-tiefer-Serie, Überleben-Stufe, am Stück)
+   und Häkchen (Truhe, Kombo aktiviert, Kombo des Tages, Frischlinge-Joker) */
+const DP_N = ['du', 'fd', 'fl', 'fa', 'fu', 'hs', 'sl', 'st'], DP_F = ['ch', 'ko', 'kd', 'jk'];
 function xObj(raw) {
   const o = raw && typeof raw === 'object' ? raw : {};
   const src = o.al && typeof o.al === 'object' ? o.al : {};
@@ -4836,7 +4855,10 @@ function xObj(raw) {
     ck, cks: xDay(o.cks), alm, fa, gz,
     pl: { xp: xInt(pl0.xp), rw: xInt(pl0.rw) },
     dk: { s: [...new Set(rkArr(dk0.s).filter(keyOk))].slice(0, 5), fav: keyOk(dk0.fav) ? dk0.fav : '', t: xInt(dk0.t) },
-    dp: { d: xDay(dp0.d), du: xInt(dp0.du), fd: xInt(dp0.fd), ch: dp0.ch ? 1 : 0 },
+    dp: Object.assign({ d: xDay(dp0.d), it: rkArr(dp0.it).filter(s => typeof s === 'string' && /^[a-z0-9]{1,6}$/.test(s)).slice(0, 6),
+                        kc: typeof dp0.kc === 'string' && /^[a-z]{3}$/.test(dp0.kc) ? dp0.kc : '' },
+                      Object.fromEntries(DP_N.map(f => [f, xInt(dp0[f])])), Object.fromEntries(DP_F.map(f => [f, dp0[f] ? 1 : 0]))),
+    dkx: [...new Set(rkArr(o.dkx).filter(s => typeof s === 'string' && /^[a-z]{3}$/.test(s)))].sort(),
     wk: { id: wkId(wk0.id), p: xInt(wk0.p), ok: wk0.ok ? 1 : 0 },
     ss: { id: xInt(ss0.id), p: xInt(ss0.p), got: Math.min(10, xInt(ss0.got)), fr: [...new Set(rkArr(ss0.fr).map(xInt))].sort((a, b) => a - b) },
     hu: { d: xDay(hu0.d), k: keyOk(hu0.k) ? hu0.k : '', ok: hu0.ok ? 1 : 0, no: hu0.no ? 1 : 0 },
@@ -4900,7 +4922,9 @@ function xMerge(at, bt) {
     fa: hlM(a.fa, b.fa), gz: almM(a.gz, b.gz),                        // Spuren: die meisten; Glanz: der frühere Tag
     pl: { xp: Math.max(a.pl.xp, b.pl.xp), rw: Math.max(a.pl.rw, b.pl.rw) },
     dk: a.dk.t >= b.dk.t ? a.dk : b.dk,                                // Deck: die neuere Auswahl
-    dp: a.dp.d === b.dp.d ? { d: a.dp.d, du: Math.max(a.dp.du, b.dp.du), fd: Math.max(a.dp.fd, b.dp.fd), ch: a.dp.ch || b.dp.ch } : a.dp.d > b.dp.d ? a.dp : b.dp,
+    dp: a.dp.d === b.dp.d ? Object.assign({ d: a.dp.d, it: a.dp.it.length && (!b.dp.it.length || a.dp.it.join() <= b.dp.it.join()) ? a.dp.it : b.dp.it, kc: a.dp.kc || b.dp.kc },
+      Object.fromEntries(DP_N.map(f => [f, Math.max(a.dp[f], b.dp[f])])), Object.fromEntries(DP_F.map(f => [f, a.dp[f] || b.dp[f]]))) : a.dp.d > b.dp.d ? a.dp : b.dp,
+    dkx: [...a.dkx, ...b.dkx],                                         // entdeckte geheime Kombos: alle
     wk: a.wk.id === b.wk.id ? { id: a.wk.id, p: Math.max(a.wk.p, b.wk.p), ok: a.wk.ok || b.wk.ok } : a.wk.id > b.wk.id ? a.wk : b.wk,
     ss: a.ss.id === b.ss.id ? { id: a.ss.id, p: Math.max(a.ss.p, b.ss.p), got: Math.max(a.ss.got, b.ss.got), fr: [...a.ss.fr, ...b.ss.fr] }
       : { ...(a.ss.id > b.ss.id ? a.ss : b.ss), fr: [...a.ss.fr, ...b.ss.fr] },
@@ -6054,7 +6078,12 @@ function memPick(ok) {
   if (!all.length) return null;
   const pool = all.length > 1 ? all.filter(i => i.id !== lastId) : all, L = all.length, cd = memCd(L);
   const ageOf = i => { const a = mem.at.get(i.key); return a == null ? 2 * L + cd : mem.n - a; };
-  const w = pool.map(i => { const age = ageOf(i); return age <= cd ? 0 : Math.pow(age - cd, 1.5); });
+  let x = null, pk = null;
+  try { x = ShuffleSync.xGet(); pk = deckPerks(x); } catch (_) { x = null; }
+  const today = dayKey(), deck = new Set(pk ? pk.keys : []);
+  const boost = i => (x && pk.missW > 1 && !x.al[i.key] ? pk.missW : 1)                                  // Straße: fehlende Karten öfter
+    * (x && pk.dustW > 1 && deck.has(i.key) && ShuffleSync.card.dust(x, i.key, today) ? pk.dustW : 1);   // Staubfänger: staubige Deck-Karten öfter
+  const w = pool.map(i => { const age = ageOf(i); return age <= cd ? 0 : Math.pow(age - cd, 1.5) * boost(i); });
   const tot = w.reduce((s, v) => s + v, 0);
   if (!(tot > 0)) return pool.reduce((b, i) => (ageOf(i) > ageOf(b) ? i : b), pool[0]);   // alles gesperrt: das älteste
   let r = Math.random() * tot, k = -1;
@@ -6130,6 +6159,7 @@ function reportAdded(res, { remembered = false, notRemembered = false } = {}) {
    „Geschafft“ zählt eine Datei, wenn ihre Anzeigezeit abgelaufen ist;
    wer vorher weiterschaltet, überspringt sie (zählt nicht als geschafft). streak: geschafft am Stück. */
 const STREAK_BADGE = 20;
+const DST = { d: '', n: 0 };                // heute am Stück (für den Tagesplan)
 const progress = { round: 0, done: new Set(), skipped: new Set(), ever: new Set(), last: null, shown: 0, watched: 0, sum: 0, roundSum: 0, streak: 0 };
 let progressOpen = false;
 
@@ -6175,10 +6205,13 @@ function finishCurrent(how) {
     progress.sum += cur.number || 0;        // nur geschaffte Zahlen zählen, übersprungene nicht
     progress.roundSum += cur.number || 0;
     progress.streak += 1;
+    if (DST.d !== dayKey()) Object.assign(DST, { d: dayKey(), n: 0 });
+    DST.n += 1;
+    planMax('st', DST.n);                                                 // Tagesplan: heute am Stück
     if (progress.streak === STREAK_BADGE) { meta.tot.rounds += 1; saveMeta(); setTimeout(() => checkBadges(), 0); }   // Abzeichen „Am Stück“
   } else if (how === 'skip' || how === 'fail' || how === 'joker' || how === 'abort') {
     if (!progress.done.has(key)) progress.skipped.add(key);
-    if (how !== 'fail') { progress.streak = 0; memSkip(key); }      // übersprungen: kommt früher wieder
+    if (how !== 'fail') { progress.streak = 0; DST.n = 0; memSkip(key); }   // übersprungen: kommt früher wieder
   } else if (how === 'abandon') memBack(cur.item);
   renderProgress();
   saveProgress();
@@ -7928,7 +7961,7 @@ function recordDay0(cur, how, secs) {
     meta.leadRun = cur.lead ? meta.leadRun + 1 : 0;
     if (meta.goldRun >= 2) d.g2 = true;
     // Münzen fürs Schauen: eine je 100 geschaffter Summe (mit Gold, Lotterie usw.); im Blindflug erst in den Topf
-    meta.coinFrac += gain / COIN_PER;
+    meta.coinFrac += gain * (deckNow() || { coinMul: 1 }).coinMul / COIN_PER;      // Deck: normale Karten +10 % je Karte
     const whole = Math.floor(meta.coinFrac);
     if (whole > 0) {
       meta.coinFrac -= whole;
@@ -16312,11 +16345,15 @@ function albumGot(item, src, opt) {
   if (!c) {
     const tr = x.fa[k] || 0;
     let p = Number.isFinite(TEST.drop) ? TEST.drop : C.DROP[r] != null ? C.DROP[r] : C.DROP[0];
+    const pk = deckPerks(x);
+    if (!Number.isFinite(TEST.drop)) p = Math.min(1, p + pk.dropAdd);   // Deck: Stufe 5, Regenbogen
     if (src === 's' && opt.lv >= 10) p *= 2;                     // gute Läufe im Überleben: doppelte Chance
     if (!(opt.sure || hunt || tr >= C.FA || Math.random() < p)) {
-      x.fa[k] = tr + 1;                                           // keine Karte, aber eine Spur
+      const n = Math.min(C.FA, tr + pk.faN);                      // keine Karte, aber eine Spur (Glanz-Karte im Deck: zwei)
+      x.fa[k] = n;
       ShuffleSync.xSet(x);
-      return { r, trace: tr + 1, need: C.FA, neu: false, glz: false, msg: '', fx: true };
+      planTick('fa');
+      return { r, trace: n, need: C.FA, neu: false, glz: false, msg: '', fx: true };
     }
     delete x.fa[k];
     x.al[k] = [r, today, 1, 0];
@@ -16325,7 +16362,7 @@ function albumGot(item, src, opt) {
     c[2] += 1;
     if (r > c[0]) { msg = c[0] ? `🃏 Karte aufgewertet: jetzt ${RAR_NAME[r]}` : `🃏 Karte aufgedeckt: ${RAR_NAME[r]}`; c[0] = r; }
     if (!x.gz[k]) {
-      let q = Number.isFinite(TEST.glz) ? TEST.glz : C.GZ;
+      let q = (Number.isFinite(TEST.glz) ? TEST.glz : C.GZ) * deckPerks(x).gzMul;   // Glanzstück: dreimal so oft
       if (hunt) q = Math.min(1, q * 5);                           // Jagd: Glanz viel wahrscheinlicher
       if (Math.random() < q) { x.gz[k] = today; glz = true; }
     }
@@ -16356,7 +16393,7 @@ function cardBump(k, field, xp) {
 const keyShort = k => shortName(k.slice(0, Math.max(0, k.lastIndexOf('|'))) || k);
 function cardFlush() {
   clearTimeout(ckT);
-  if (!ckPend.size && !MG.xp && !MG.du && !MG.fd && !MG.hi.length && !MG.ev.length) return;
+  if (!ckPend.size && !MG.xp && !Object.keys(MG.pc).length && !Object.keys(MG.pm).length && !MG.hi.length && !MG.ev.length) return;
   const x = ShuffleSync.xGet(), C = ShuffleSync.card, today = dayKey(), notes = [], rw = mgRw();
   mgDay(x);
   if (!x.cks) x.cks = today;
@@ -16369,23 +16406,25 @@ function cardFlush() {
     let mul = 1;
     if (x.dk.s.includes(k)) mul *= perks.cardMul;                    // Deck-Karten sammeln schneller
     if (thm && thm.keys.has(k)) mul *= 2;                             // Wochenthema: doppelte Punkte
-    e[0] += Math.round(p.xp * mul) + (dusty ? CK_DUST_BONUS : 0);
+    e[0] += Math.round(p.xp * mul) + (dusty ? CK_DUST_BONUS * perks.dustW : 0);
     for (const [f, n] of Object.entries(p.n)) e[CK_F[f]] += n;
     e[7] = today;
-    if (thm && thm.keys.has(k)) { const n = (p.n.g || 0) + (p.n.s || 0) + (p.n.r || 0); if (n) weekAdd(x, rw, n, thm); }
+    if (thm && thm.keys.has(k)) { const n = (p.n.g || 0) + (p.n.s || 0) + (p.n.r || 0); if (n) weekAdd(x, rw, n * perks.weekMul, thm); }
     if (x.hu.d === today && x.hu.k === k && !x.hu.ok && c) huntWin(x, rw, k, e);
     if (!c) continue;
-    if (dusty) notes.push(`✨ Entstaubt: ${keyShort(k)} (+${CK_DUST_BONUS} Punkte)`);
+    if (dusty) notes.push(`✨ Entstaubt: ${keyShort(k)} (+${CK_DUST_BONUS * perks.dustW} Punkte)`);
     const lv1 = C.lv(e[0]);
     if (lv1 > lv0) { notes.push(`⭐ ${keyShort(k)} ist jetzt Stufe ${lv1}`); plAdd(x, rw, PL_XP.cardlv * (lv1 - lv0)); }
     if (lv1 === 5 && lv0 < 5) hiAdd(x, '🌟', `${keyShort(k)} hat Stufe 5 erreicht`);
   }
   ckPend.clear();
-  if (MG.du) { x.dp.du += MG.du; MG.du = 0; }
-  if (MG.fd) { x.dp.fd += MG.fd; MG.fd = 0; }
+  for (const [f, n] of Object.entries(MG.pc)) x.dp[f] = (x.dp[f] || 0) + n;
+  for (const [f, v] of Object.entries(MG.pm)) x.dp[f] = Math.max(x.dp[f] || 0, v);
+  MG.pc = {}; MG.pm = {};
   for (const [i, t] of MG.hi.splice(0)) hiAdd(x, i, t);
   for (const ev of MG.ev.splice(0)) mgEvent(x, rw, ev);
   if (MG.xp) { plAdd(x, rw, MG.xp); MG.xp = 0; }
+  deckDaily(x, rw);
   ShuffleSync.xSet(x);
   rw.notes.unshift(...notes);
   mgPay(rw);
@@ -16414,19 +16453,26 @@ function isoWeek(day) {
   const w = 1 + Math.round(((d - w1) / 864e5 - 3 + ((w1.getUTCDay() + 6) % 7)) / 7);
   return `${y}-W${String(w).padStart(2, '0')}`;
 }
-const MG = { xp: 0, du: 0, fd: 0, hi: [], ev: [], run: [] };       // gesammelt bis zum nächsten Schreiben
+const MG = { xp: 0, pc: {}, pm: {}, hi: [], ev: [], run: [] };   // gesammelt bis zum nächsten Schreiben (pc Zähler, pm Höchstwerte)
 const mgRw = () => ({ coins: 0, joker: 0, notes: [] });
 const mgSoon = () => { clearTimeout(ckT); ckT = setTimeout(cardFlush, 1200); };
 /** Erfahrung für die Spieler-Stufe (gesammelt). */
 function mgXp(n) { if (n > 0) { MG.xp += n; mgSoon(); } }
-function planTick(f) { if (f === 'du') MG.du++; else if (f === 'fd') MG.fd++; mgSoon(); }
+function planTick(f, n = 1) {
+  if (f === 'du') { try { n *= deckPerks(ShuffleSync.xGet()).duelMul; } catch (_) { /* egal */ } }   // Kampfgeist: Duelle zählen doppelt
+  MG.pc[f] = (MG.pc[f] || 0) + n;
+  mgSoon();
+}
+function planMax(f, v) { if (v > (MG.pm[f] || 0)) { MG.pm[f] = v; mgSoon(); } }
 function hiLog(icon, text) { MG.hi.push([icon, text]); mgSoon(); }
 function mgEv(ev) { MG.ev.push(ev); mgSoon(); }
 function rnd01(seed) { let s = fh32(seed) || 1; s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; }
 /** Neuer Tag / neue Woche / neue Saison: Zähler zurücksetzen, Jagd auslosen. */
 function mgDay(x) {
   const today = dayKey();
-  if (x.dp.d !== today) x.dp = { d: today, du: 0, fd: 0, ch: 0 };
+  if (x.dp.d !== today) x.dp = Object.assign({ d: today, it: [], kc: '' }, Object.fromEntries(['du', 'fd', 'fl', 'fa', 'fu', 'hs', 'sl', 'st', 'ch', 'ko', 'kd', 'jk'].map(f => [f, 0])));
+  if (!x.dp.it.length && library.some(usable)) x.dp.it = planPick(x, today);     // erst wählen, wenn Medien geladen sind
+  if (!x.dp.kc) x.dp.kc = kdPick(x, today);
   if (x.hi.d !== today) x.hi = { d: today, l: [] };
   const wk = isoWeek(today);
   if (x.wk.id !== wk) x.wk = { id: wk, p: 0, ok: 0 };
@@ -16521,19 +16567,115 @@ function mgEdit(fn) {
   mgPay(rw);
   return r;
 }
-/* ── Deck: 3 Plätze (4 ab Spieler-Stufe 5, 5 ab 10). Jede Deck-Karte zählt im Spiel doppelt (golden) und sammelt 50 %
-   mehr Punkte. Legendär: im Überleben +1 Leben. Episch: bei Höher oder tiefer die zweite Chance gratis. Selten: 10 %
-   mehr Erfahrung. Kombos ab 3 Karten: gleiches Kapitel (Karten-Punkte doppelt), gleicher Tag (ein Joker mehr im
-   Überleben), gleiche Seltenheit (25 % mehr Erfahrung). ── */
+/* ── Deck: 3 Plätze (4 ab Spieler-Stufe 5, 5 ab 10). Jede Deck-Karte ist im Spiel golden und sammelt 50 % mehr Punkte.
+   Eigenschaften je Karte: nach Seltenheit (legendär +1 Leben im Überleben, bis +2; episch zweite Chance bei Höher oder tiefer;
+   selten +10 % Erfahrung je Karte; normal +10 % Münzen fürs Schauen je Karte), dazu Glanz (Spuren doppelt) und Stufe 5
+   (+5 Prozentpunkte Fundchance je Karte). Dazu Kombos aus mehreren Karten, einige geheim, bis man sie zum ersten Mal schafft.
+   Jeden Tag ist eine Kombo die „Kombo des Tages“: einmal aktiv = 20 Münzen und 40 Erfahrung. ── */
+const DK_COMBOS = [
+  { id: 'kap', i: '📖', n: 'Kapitel', of: 3, need: 'Drei Karten aus einem Ordner', fx: 'Deck-Karten sammeln doppelte Punkte' },
+  { id: 'tag', i: '🏷️', n: 'Tag', of: 3, need: 'Drei Karten mit einem gemeinsamen Tag', fx: 'Im Überleben ein Joker mehr' },
+  { id: 'dri', i: '🎴', n: 'Drilling', of: 3, need: 'Drei gleich seltene Karten', fx: '25 % mehr Erfahrung' },
+  { id: 'reg', i: '🌈', n: 'Regenbogen', of: 4, need: 'Normal, selten, episch und legendär im Deck', fx: 'Fundchance für fehlende Karten +10 %' },
+  { id: 'str', i: '🔢', n: 'Straße', of: 3, need: 'Drei aufeinanderfolgende Nummern aus einem Kapitel', fx: 'Fehlende Karten kommen im Tagesziel doppelt so oft dran' },
+  { id: 'bit', i: '🎞️', n: 'Bild & Ton', of: 4, need: 'Mindestens zwei Bilder und zwei Videos', fx: 'Tagesrätsel: 50 % mehr Münzen' },
+  { id: 'vet', i: '🎖️', n: 'Veteranen', of: 3, need: 'Drei Karten auf Stufe 5', fx: 'Im Überleben noch ein Leben mehr' },
+  { id: 'woc', i: '📅', n: 'Wochenheld', of: 3, need: 'Drei Karten aus dem Wochenthema', fx: 'Die Wochenaufgabe zählt doppelt' },
+  { id: 'glz', i: '✦', n: 'Glanzstück', of: 2, secret: 1, hint: 'Zwei, die glänzen …', need: 'Zwei Glanz-Karten', fx: 'Glanz-Versionen kommen dreimal so oft' },
+  { id: 'stb', i: '🕸️', n: 'Staubfänger', of: 3, secret: 1, hint: 'Alt, aber nicht vergessen …', need: 'Drei staubige Karten', fx: 'Staubige Deck-Karten kommen öfter dran, Entstauben gibt dreifach' },
+  { id: 'fri', i: '🌱', n: 'Frischlinge', of: 3, secret: 1, hint: 'Ganz neu im Album …', need: 'Drei Karten, die du in den letzten 7 Tagen gefunden hast', fx: 'Jeden Tag ein Joker fürs Tagesziel' },
+  { id: 'kmp', i: '⚔️', n: 'Kampfgeist', of: 3, secret: 1, hint: 'Im Ranking gestählt …', need: 'Drei Karten mit je mindestens 10 gewonnenen Duellen', fx: 'Duelle zählen doppelt: Erfahrung und Tagesplan' },
+  { id: 'chm', i: '🏆', n: 'Champion', of: 2, secret: 1, hint: 'Die Besten ihres Ordners …', need: 'Zwei Karten, die in ihrem Ranking auf Platz 1 stehen', fx: 'Höher oder tiefer: Münzen schon ab der 3. richtigen in Folge' },
+];
+const DK_RT = { 4: ['❤️', 'im Überleben +1 Leben'], 3: ['🔁', 'bei Höher oder tiefer die zweite Chance gratis'], 2: ['📈', '+10 % Erfahrung'], 1: ['🪙', '+10 % Münzen fürs Schauen im Tagesziel'] };
+/** Eigenschaften einer Karte im Deck: [[Symbol, Text], …]. */
+function deckTraits(x, k) {
+  const c = x.al[k], C = ShuffleSync.card, out = [];
+  if (!c) return out;
+  if (DK_RT[c[0]]) out.push(DK_RT[c[0]]);
+  if ((x.gz || {})[k]) out.push(['✦', 'Spuren zählen doppelt']);
+  if (C.lv(C.xp(x, k)) >= 5) out.push(['🍀', 'Fundchance +5 %']);
+  return out;
+}
+/** Für die große Karte im Album: was die Karte im Deck bringt. */
+function deckTrait(k) {
+  let x;
+  try { x = ShuffleSync.xGet(); } catch (_) { return ''; }
+  if (!x.al[k]) return '';
+  const t = deckTraits(x, k);
+  return t.length ? `Im Deck bringt sie: ${t.map(e => e[1]).join(', ')}.` : 'Im Deck: noch keine eigene Eigenschaft (erst mit einer Seltenheit aus einem Ranking), zählt aber für Kombos.';
+}
+const DKP = { sig: '', t: 0, p: null };
 function deckPerks(x) {
-  const s = (x.dk.s || []).filter(k => x.al[k]), rs = s.map(k => x.al[k][0]);
+  const today = dayKey(), s = (x.dk.s || []).filter(k => x.al[k]), gz = x.gz || {};
+  const sig = `${today}|${s.map(k => `${k}:${x.al[k][0]}${gz[k] ? 'g' : ''}`).join('\n')}`, now = performance.now();
+  if (DKP.p && DKP.sig === sig && now - DKP.t < 2000) return DKP.p;
+  const C = ShuffleSync.card, rs = s.map(k => x.al[k][0]), cnt = r => rs.filter(v => v === r).length;
   let info = null;
   try { info = window.ShuffleRank && window.ShuffleRank.deckInfo ? window.ShuffleRank.deckInfo(s) : null; } catch (_) { info = null; }
-  const p = { n: s.length, leg: rs.includes(4), epi: rs.includes(3), sel: rs.includes(2), chap: !!(info && info.chap), tag: !!(info && info.tag),
-              rar: s.length >= 3 && [1, 2, 3, 4].some(r => rs.filter(v => v === r).length >= 3), chapN: info && info.chapN, tagN: info && info.tagN };
-  p.cardMul = p.chap ? 2 : 1.5;
-  p.xpMul = 1 + (p.sel ? 0.1 : 0) + (p.rar ? 0.25 : 0);
+  info = info || {};
+  const lv5 = s.filter(k => C.lv(C.xp(x, k)) >= 5).length, glz = s.filter(k => gz[k]).length;
+  const vid = s.filter(k => VID_EXT.test(k.slice(0, k.lastIndexOf('|')))).length, img = s.length - vid;
+  const fresh = s.filter(k => x.al[k][1] && dayNo(today) - dayNo(x.al[k][1]) < 7).length;
+  let thmN = 0;
+  try { const t = themeNow(); if (t) thmN = s.filter(k => t.keys.has(k)).length; } catch (_) { thmN = 0; }
+  const have = { kap: info.chapMax || 0, tag: info.tagMax || 0, dri: Math.max(0, ...[1, 2, 3, 4].map(cnt)), reg: [1, 2, 3, 4].filter(r => cnt(r)).length,
+                 str: info.street || 0, bit: Math.min(img, 2) + Math.min(vid, 2), vet: lv5, woc: thmN, glz,
+                 stb: s.filter(k => C.dust(x, k, today) > 0).length, fri: fresh, kmp: s.filter(k => ((x.ck || {})[k] || [])[5] >= 10).length, chm: info.champ || 0 };
+  const combo = {};
+  for (const c of DK_COMBOS) combo[c.id] = { on: have[c.id] >= c.of, have: Math.min(have[c.id], c.of), of: c.of };
+  const on = id => combo[id].on;
+  const p = { n: s.length, keys: s, combo, legN: cnt(4), selN: cnt(2), norN: cnt(1), lv5N: lv5, glzN: glz,
+              leg: cnt(4) > 0, epi: cnt(3) > 0, sel: cnt(2) > 0, chap: on('kap'), tag: on('tag'), rar: on('dri'), chapN: info.chapN, tagN: info.tagN, strN: info.streetN };
+  p.cardMul = on('kap') ? 2 : 1.5;
+  p.xpMul = 1 + 0.1 * cnt(2) + (on('dri') ? 0.25 : 0);
+  p.coinMul = 1 + 0.1 * cnt(1);
+  p.svLife = Math.min(2, cnt(4)) + (on('vet') ? 1 : 0);
+  p.svJoker = on('tag') ? 1 : 0;
+  p.hlFree = p.epi;
+  p.hlFrom = on('chm') ? 3 : 5;
+  p.dropAdd = 0.05 * lv5 + (on('reg') ? 0.1 : 0);
+  p.faN = glz ? 2 : 1;
+  p.gzMul = on('glz') ? 3 : 1;
+  p.missW = on('str') ? 2 : 1;
+  p.dustW = on('stb') ? 3 : 1;
+  p.rzMul = on('bit') ? 1.5 : 1;
+  p.weekMul = on('woc') ? 2 : 1;
+  p.duelMul = on('kmp') ? 2 : 1;
+  p.joker = on('fri');
+  Object.assign(DKP, { sig, t: now, p });
   return p;
+}
+const deckNow = () => { try { return deckPerks(ShuffleSync.xGet()); } catch (_) { return null; } };
+/** Kombo des Tages: aus den bekannten Kombos (geheime erst, wenn entdeckt), fest für den ganzen Tag. */
+function kdPick(x, today) {
+  const list = DK_COMBOS.filter(c => !c.secret || x.dkx.includes(c.id));
+  return list[Math.floor(rnd01(`kd|${today}`) * list.length)].id;
+}
+const kdToday = x => DK_COMBOS.find(c => c.id === (x.dp.d === dayKey() && x.dp.kc ? x.dp.kc : kdPick(x, dayKey())));
+/** Geheime Kombos entdecken, Kombo des Tages, Frischlinge-Joker, Tagesplan-Häkchen. */
+function deckDaily(x, rw) {
+  if (!(x.dk.s || []).length) return false;
+  const p = deckPerks(x), on = DK_COMBOS.filter(c => p.combo[c.id].on);
+  let ch = false;
+  for (const c of on) {
+    if (!c.secret || x.dkx.includes(c.id)) continue;
+    x.dkx.push(c.id);
+    rw.notes.push(`🔓 Geheime Kombo entdeckt: ${c.i} ${c.n}! ${c.fx}.`);
+    hiAdd(x, '🔓', `Geheime Kombo „${c.n}“ entdeckt`);
+    ch = true;
+  }
+  if (on.length && !x.dp.ko) { x.dp.ko = 1; ch = true; }
+  const kd = kdToday(x);
+  if (kd && p.combo[kd.id].on && !x.dp.kd) {
+    x.dp.kd = 1;
+    rw.coins += 20;
+    plAdd(x, rw, 40);
+    rw.notes.push(`⭐ Kombo des Tages „${kd.n}“ aktiv: +20 Münzen und 40 Erfahrung`);
+    ch = true;
+  }
+  if (p.joker && !x.dp.jk) { x.dp.jk = 1; rw.joker += 1; rw.notes.push('🌱 Frischlinge: ein Joker fürs Tagesziel'); ch = true; }
+  return ch;
 }
 let DECK_MEMO = { t: -1, s: new Set() };
 function deckHas(k) {
@@ -16542,27 +16684,57 @@ function deckHas(k) {
   return (x.dk.s || []).includes(k);
 }
 function deckToggle(k) {
-  return mgEdit(x => {
+  return mgEdit((x, rw) => {
     const s = x.dk.s || [];
-    if (s.includes(k)) { x.dk.s = s.filter(y => y !== k); x.dk.t = Date.now(); return 'out'; }
+    if (s.includes(k)) { x.dk.s = s.filter(y => y !== k); x.dk.t = Date.now(); deckDaily(x, rw); return 'out'; }
     if (s.length >= deckSlots(plLv(x.pl.xp))) return 'full';
     x.dk.s = [...s, k]; x.dk.t = Date.now();
+    deckDaily(x, rw);
     return 'in';
   });
 }
 function deckFav(k) { return mgEdit(x => { x.dk.fav = x.dk.fav === k ? '' : k; x.dk.t = Date.now(); FAV_TINT = null; return x.dk.fav; }); }
 /* ── Tagesplan: 5 Dinge am Tag, alle geschafft = Truhe ── */
 const WEEK_GOAL = 20;
+const dpv = f => (x, dp) => dp[f] || 0;
+const planRk = () => { try { return !!(window.ShuffleRank && window.ShuffleRank.themeSources && window.ShuffleRank.themeSources().some(s => s.kind === 'Ordner')); } catch (_) { return false; } };
+const planFeed = x => library.filter(i => usable(i) && x.al[i.key]).length >= 3;
+const planMiss = x => library.filter(i => usable(i) && !x.al[i.key]).length;
+const planRz = x => !!x.rz.h[dayKey()] || rzFound().length >= RZ_N + 1;
+const planCards = x => Object.keys(x.al).length >= 3;
+/* g: Bereich (je Tag höchstens ein Punkt je Bereich), of: Ziel, pct: als Prozent zeigen, ok: heute möglich? */
+const PLAN_POOL = [
+  { id: 'goal', g: 'goal', i: '🎯', n: 'Tagesziel schaffen', of: 1, pct: 1, val: (x, dp, t, d) => (d && d.hit ? 1 : d && d.gv ? Math.min(0.99, d.sum / Math.max(1, goalAll(d))) : 0) },
+  { id: 'rz', g: 'rz', i: '🧩', n: 'Tagesrätsel spielen', of: 1, val: (x, dp, t) => (x.rz.h[t] ? 1 : 0), ok: planRz },
+  { id: 'rzw', g: 'rz', i: '🧩', n: 'Tagesrätsel erraten', of: 1, val: (x, dp, t) => (x.rz.h[t] && x.rz.h[t][1] ? 1 : 0), ok: planRz },
+  { id: 'sv', g: 'sv', i: '🛡️', n: 'Ein Lauf im Überleben', of: 1, val: (x, dp, t) => (x.sv.day === t && x.sv.runs > 0 ? 1 : 0) },
+  { id: 'sv5', g: 'sv', i: '🛡️', n: 'Überleben: Stufe 5 erreichen', of: 1, val: (x, dp) => ((dp.sl || 0) >= 5 ? 1 : 0) },
+  { id: 'du', g: 'du', i: '⚔️', n: '10 Duelle im Ranking', of: 10, val: dpv('du'), ok: planRk },
+  { id: 'du25', g: 'du', i: '⚔️', n: '25 Duelle im Ranking', of: 25, val: dpv('du'), ok: planRk },
+  { id: 'hl', g: 'hl', i: '↕️', n: 'Höher oder tiefer: 5 richtig in Folge', of: 5, val: dpv('hs'), ok: planRk },
+  { id: 'fd', g: 'fd', i: '📱', n: '5 Medien in „Für dich“', of: 5, val: dpv('fd'), ok: planFeed },
+  { id: 'fdl', g: 'fd', i: '❤️', n: '3 Herzen in „Für dich“ vergeben', of: 3, val: dpv('fl'), ok: planFeed },
+  { id: 'nc', g: 'ka', i: '🃏', n: '2 neue Karten finden', of: 2, val: (x, dp, t) => Object.values(x.al).filter(c => c[1] === t).length, ok: x => planMiss(x) >= 2 },
+  { id: 'fa', g: 'ka', i: '🐾', n: 'Eine Spur sammeln', of: 1, val: dpv('fa'), ok: x => planMiss(x) >= 1 },
+  { id: 'fu', g: 'ka', i: '♨️', n: 'Doppelte einschmelzen', of: 1, val: dpv('fu'), ok: x => Object.values(x.al).some(c => c[2] - 1 - c[3] > 0) },
+  { id: 'st', g: 'sp', i: '🔥', n: '10 Medien am Stück schaffen', of: 10, val: dpv('st') },
+  { id: 'ko', g: 'dk', i: '🃏', n: 'Eine Kombo im Deck aktivieren', of: 1, val: dpv('ko'), ok: planCards },
+  { id: 'kd', g: 'dk', i: '⭐', n: 'Kombo des Tages aktivieren', of: 1, val: dpv('kd'), ok: planCards },
+];
+/** Die Punkte für heute: Tagesziel und 4 aus verschiedenen Bereichen (fest je Tag, gleich auf allen Geräten). */
+function planPick(x, today) {
+  if (Array.isArray(TEST.plan)) return TEST.plan.slice(0, 6);
+  const avail = PLAN_POOL.filter(p => p.id !== 'goal' && (!p.ok || p.ok(x)));
+  const gs = [...new Set(avail.map(p => p.g))].map(g => [g, rnd01(`plan|${today}|${g}`)]).sort((a, b) => a[1] - b[1]).slice(0, 4).map(e => e[0]);
+  return ['goal', ...gs.map(g => { const c = avail.filter(p => p.g === g); return c[Math.floor(rnd01(`planp|${today}|${g}`) * c.length)].id; })];
+}
 function planItems(x) {
-  const today = dayKey(), d = todayRec(false), dp = x.dp.d === today ? x.dp : { du: 0, fd: 0, ch: 0 };
-  const sv = x.sv.day === today ? x.sv.runs : 0;
-  return [
-    { id: 'goal', i: '🎯', n: 'Tagesziel schaffen', p: d && d.hit ? 1 : d && d.gv ? Math.min(0.99, d.sum / Math.max(1, goalAll(d))) : 0 },
-    { id: 'rz', i: '🧩', n: 'Tagesrätsel spielen', p: x.rz.h[today] ? 1 : 0 },
-    { id: 'sv', i: '🛡️', n: 'Ein Lauf im Überleben', p: sv > 0 ? 1 : 0 },
-    { id: 'du', i: '⚔️', n: '10 Duelle im Ranking', p: Math.min(1, dp.du / 10), v: `${Math.min(10, dp.du)}/10` },
-    { id: 'fd', i: '📱', n: '5 Medien in „Für dich“', p: Math.min(1, dp.fd / 5), v: `${Math.min(5, dp.fd)}/5` },
-  ];
+  const today = dayKey(), d = todayRec(false), dp = x.dp.d === today ? x.dp : {};
+  const ids = dp.it && dp.it.length ? dp.it : planPick(x, today);
+  return ids.map(id => PLAN_POOL.find(p => p.id === id)).filter(Boolean).map(p => {
+    const val = p.val(x, dp, today, d), pr = Math.min(1, val / p.of);
+    return { id: p.id, i: p.i, n: p.n, p: pr, v: p.of > 1 ? `${Math.min(p.of, Math.floor(val))}/${p.of}` : '', yn: p.of === 1 && !p.pct };
+  });
 }
 function planChest() {
   return mgEdit((x, rw) => {
@@ -16631,6 +16803,7 @@ function cardFuse(k, n) {
   e[0] += CK_FUSE * n;
   e[8] += n;
   ShuffleSync.xSet(x);
+  planTick('fu', n);
   return { n, lv0, lv1: C.lv(e[0]), xp: e[0] };
 }
 window.addEventListener('pagehide', cardFlush);
@@ -16713,7 +16886,7 @@ function mgRender() {
     }));
     const ex = [];
     const chest = mk('span', `plan-chest${x.dp.ch ? ' done' : all ? ' ready' : ''}`, x.dp.ch ? '✓' : '🎁');
-    chest.title = x.dp.ch ? 'Truhe von heute geöffnet' : all ? 'Alles geschafft: Truhe öffnen!' : 'Schaffe alle 5 für die Truhe';
+    chest.title = x.dp.ch ? 'Truhe von heute geöffnet' : all ? 'Alles geschafft: Truhe öffnen!' : `Schaffe alle ${items.length} für die Truhe`;
     ex.push(chest);
     if (x.hu.d === dayKey() && x.hu.k) { const hu = mk('span', `plan-tag${x.hu.ok ? ' ok' : ''}`, x.hu.ok ? '🎯✓' : '🎯'); hu.title = x.hu.ok ? 'Jagd erfolgreich' : 'Heute wird eine Karte gejagt'; ex.push(hu); }
     if (recapNew(x)) { const rc = mk('span', 'plan-tag new', '📊'); rc.title = 'Neuer Rückblick'; ex.push(rc); }
@@ -16745,11 +16918,11 @@ function renderProf() {
     mk('p', 'pf-note', `Nächste Stufe: +${fmtInt(20 + 10 * (lv + 1))} Münzen. ${nextUnlock}. Erfahrung gibt es überall: Tagesziel, Medien, Überleben, Rätsel, Duelle, Höher oder tiefer, Feed.`)));
   // Tagesplan
   const items = planItems(x), all = items.every(it => it.p >= 1), ul = mk('ul', 'pf-plan');
-  for (const it of items) { const li = mk('li', it.p >= 1 ? 'ok' : ''); li.append(mk('i', '', it.i), mk('span', '', it.n), mk('b', '', it.p >= 1 ? '✓' : it.v || `${Math.round(it.p * 100)} %`)); ul.append(li); }
-  const cb = mk('button', 'pill primary pf-chest', x.dp.ch ? 'Truhe geöffnet ✓' : all ? '🎁 Truhe öffnen' : '🎁 Truhe: alle 5 schaffen');
+  for (const it of items) { const li = mk('li', it.p >= 1 ? 'ok' : ''); li.append(mk('i', '', it.i), mk('span', '', it.n), mk('b', '', it.p >= 1 ? '✓' : it.v || (it.yn ? 'offen' : `${Math.round(it.p * 100)} %`))); ul.append(li); }
+  const cb = mk('button', 'pill primary pf-chest', x.dp.ch ? 'Truhe geöffnet ✓' : all ? '🎁 Truhe öffnen' : `🎁 Truhe: alle ${items.length} schaffen`);
   cb.type = 'button'; cb.disabled = !!x.dp.ch || !all;
   cb.addEventListener('click', () => { if (planChest()) { confetti(); vibrate([30, 60, 30]); } });
-  secs.push(profSec('Heute', ul, cb));
+  secs.push(profSec('Heute', ul, cb, mk('p', 'pf-note', 'Jeden Tag andere Punkte: das Tagesziel und vier aus Rätsel, Überleben, Ranking, Feed, Karten, Spiel und Deck.')));
   // Jagd
   if (x.hu.d === today && x.hu.k) {
     const r = mk('div', 'pf-row');
@@ -16778,7 +16951,9 @@ function renderProf() {
   for (let i = 0; i < slots; i++) {
     const k = x.dk.s[i], s = mk('div', `pf-slot${k ? ` r${(x.al[k] || [0])[0]}` : ' empty'}`);
     if (k) {
-      s.append(cardThumb(k, 'pf-slot-th'), mk('small', '', keyShort(k)), mk('b', '', '★'.repeat(C.lv(C.xp(x, k)))));
+      const tr = deckTraits(x, k), te = mk('span', 'pf-tr', tr.map(e => e[0]).join(' ') || '–');
+      te.title = tr.length ? tr.map(e => e[1]).join(' · ') : 'Noch keine eigene Eigenschaft';
+      s.append(cardThumb(k, 'pf-slot-th'), mk('small', '', keyShort(k)), mk('b', '', '★'.repeat(C.lv(C.xp(x, k)))), te);
       const rm = mk('button', 'pf-rm', '✕'); rm.type = 'button'; rm.title = 'Aus dem Deck nehmen';
       rm.addEventListener('click', () => { deckToggle(k); });
       s.append(rm);
@@ -16791,15 +16966,30 @@ function renderProf() {
   }
   for (let i = slots; i < 5; i++) { const s = mk('div', 'pf-slot locked'); s.append(mk('small', '', `ab Stufe ${i === 3 ? 5 : 10}`)); dk.append(s); }
   const pl = mk('ul', 'pf-perks');
-  const perk = (on, t) => { const li = mk('li', on ? 'on' : ''); li.append(mk('i', '', on ? '✓' : '○'), mk('span', '', t)); pl.append(li); };
-  perk(perks.n > 0, 'Jede Deck-Karte zählt im Spiel doppelt (golden) und sammelt 50 % mehr Punkte');
-  perk(perks.leg, 'Legendäre Karte: im Überleben +1 Leben');
-  perk(perks.epi, 'Epische Karte: bei Höher oder tiefer die zweite Chance gratis');
-  perk(perks.sel, 'Seltene Karte: 10 % mehr Erfahrung');
-  perk(perks.chap, `Kombo Kapitel (3 aus einem Ordner${perks.chapN ? `: „${perks.chapN}“` : ''}): Deck-Karten sammeln doppelte Punkte`);
-  perk(perks.tag, `Kombo Tag (3 mit einem gemeinsamen Tag${perks.tagN ? `: „${perks.tagN}“` : ''}): im Überleben ein Joker mehr`);
-  perk(perks.rar, 'Kombo Seltenheit (3 gleich selten): 25 % mehr Erfahrung');
-  secs.push(profSec(`Deck · ${x.dk.s.length}/${slots}`, dk, pl));
+  const perk = (on, ic, t) => { const li = mk('li', on ? 'on' : ''); li.append(mk('i', '', on ? '✓' : '○'), mk('span', '', `${ic} ${t}`)); pl.append(li); };
+  const each = (n, unit, what) => (n > 1 ? `+${n * unit} % ${what}` : `+${unit} % ${what}${n ? '' : ' je Karte'}`);
+  perk(perks.n > 0, '🌟', 'Jede Deck-Karte ist im Spiel golden und sammelt 50 % mehr Punkte');
+  perk(perks.legN > 0, '❤️', `Legendär: im Überleben +${Math.max(1, Math.min(2, perks.legN))} Leben${perks.legN ? '' : ' je Karte, bis +2'}`);
+  perk(perks.epi, '🔁', 'Episch: bei Höher oder tiefer die zweite Chance gratis');
+  perk(perks.selN > 0, '📈', `Selten: ${each(perks.selN, 10, 'Erfahrung')}`);
+  perk(perks.norN > 0, '🪙', `Normal: ${each(perks.norN, 10, 'Münzen fürs Schauen im Tagesziel')}`);
+  perk(perks.glzN > 0, '✦', 'Glanz-Karte: Spuren zählen doppelt');
+  perk(perks.lv5N > 0, '🍀', `Karte auf Stufe 5: ${each(perks.lv5N, 5, 'Fundchance')}`);
+  const kd = kdToday(x), known = c => !c.secret || x.dkx.includes(c.id), cl = mk('ul', 'pf-combos');
+  const rank = c => (perks.combo[c.id].on ? 0 : known(c) ? 1 : 2);
+  const list = DK_COMBOS.map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(e => e[0]);
+  for (const c of list) {
+    const st = perks.combo[c.id], kn = known(c), isKd = !!kd && kd.id === c.id;
+    const li = mk('li', `${st.on ? 'on' : ''}${kn ? '' : ' secret'}${isKd ? ' kd' : ''}`), head = mk('div', 'pc-h');
+    head.append(mk('i', 'pc-i', kn ? c.i : '🔒'), mk('b', '', kn ? c.n : 'Geheime Kombo'));
+    if (isKd) head.append(mk('span', 'pc-kd', x.dp.kd ? '⭐ Kombo des Tages ✓' : '⭐ Kombo des Tages'));
+    head.append(mk('span', 'pc-st', st.on ? '✓ aktiv' : kn ? `${st.have}/${st.of}` : ''));
+    li.append(head, mk('small', 'pc-need', kn ? `${c.need}${c.id === 'str' && st.on && perks.strN ? ` („${perks.strN}“)` : c.id === 'kap' && st.on && perks.chapN ? ` („${perks.chapN}“)` : c.id === 'tag' && st.on && perks.tagN ? ` („${perks.tagN}“)` : ''}: ${c.fx}.` : c.hint));
+    cl.append(li);
+  }
+  const nOn = DK_COMBOS.filter(c => perks.combo[c.id].on).length, nSec = DK_COMBOS.filter(c => c.secret && !known(c)).length;
+  secs.push(profSec(`Deck · ${x.dk.s.length}/${slots}`, dk, mk('h4', 'pf-sub', 'Eigenschaften'), pl, mk('h4', 'pf-sub', `Kombos · ${nOn} aktiv`), cl,
+    mk('p', 'pf-note', `Tausch die Karten, um andere Kombos zu bauen. Die Kombo des Tages gibt einmal am Tag 20 Münzen und 40 Erfahrung, sobald sie aktiv ist.${nSec ? ` ${nSec} ${nSec === 1 ? 'Kombo ist' : 'Kombos sind'} noch geheim und ${nSec === 1 ? 'zeigt' : 'zeigen'} sich, wenn du sie zum ersten Mal schaffst.` : ''}`)));
   // Lieblingskarte
   if (x.dk.fav) { const r = mk('div', 'pf-row'); r.append(cardThumb(x.dk.fav), mk('span', '', `${keyShort(x.dk.fav)} bestimmt die Farbe auf dem Start. Ändern kannst du sie in der großen Karte im Album.`)); secs.push(profSec('♥ Lieblingskarte', r)); }
   // Highlights
@@ -16927,6 +17117,7 @@ document.addEventListener('keydown', e => {
 }, true);
 MG_READY = true;
 setTimeout(mgRender, 0);
+setTimeout(() => { try { if ((ShuffleSync.xGet().dk.s || []).length) mgEdit((x, rw) => deckDaily(x, rw)); } catch (_) { /* egal */ } }, 2500);   // Frischlinge-Joker, Kombo des Tages
 /* Für den Ranking-Teil (Album, Rang-Raten): Münzen, Spieltag, geladene Dateien. */
 if (ShuffleSync.plOn) ShuffleSync.plOn(() => {    // neue Listen vom PC: Auswahl gleich anpassen
   if (!phoneMode()) return;
@@ -17520,6 +17711,8 @@ window.ShuffleGame = {
   deckToggle: k => deckToggle(k),
   deckFav: k => deckFav(k),
   deckPerks: () => deckPerks(ShuffleSync.xGet()),
+  planMax: (f, v) => planMax(f, v),
+  deckTrait: k => deckTrait(k),
   themeNow: () => themeNow(),
   cardFuse: (k, n) => cardFuse(k, n),
   cardFlush: () => cardFlush(),
@@ -18275,7 +18468,7 @@ function fdLike(s, force) {
   const it = fdCurItem(s), was = FD.like[it.k] === 1, on = force != null ? force : !was;
   if (on === was) return;
   if (on) FD.like[it.k] = 1; else delete FD.like[it.k];
-  if (on && !ckLiked.has(`${dayKey()}|${it.k}`)) { ckLiked.add(`${dayKey()}|${it.k}`); cardBump(it.k, 'f', 6); mgXp(PL_XP.like); }   // ❤ gibt der Karte Punkte (einmal am Tag)
+  if (on && !ckLiked.has(`${dayKey()}|${it.k}`)) { ckLiked.add(`${dayKey()}|${it.k}`); cardBump(it.k, 'f', 6); mgXp(PL_XP.like); planTick('fl'); }   // ❤ gibt der Karte Punkte (einmal am Tag), Tagesplan
   fdChanged.it.set(it.k, on ? 1 : 0);
   fdLearn([it], on ? 1.5 : -1.5, s.segs ? [fdPk(it.k, s.seg)] : null);
   fdInfo(s);
@@ -18779,7 +18972,7 @@ function rzPick(k, card) {
   let coins = 0;
   if (rz.daily) {
     rzSave(rz, ok, perfect);
-    const want = RZ_TILE * rz.cnt + (ok ? RZ_RIGHT : 0) + (perfect ? RZ_PERFECT : 0);
+    const want = Math.round((RZ_TILE * rz.cnt + (ok ? RZ_RIGHT : 0) + (perfect ? RZ_PERFECT : 0)) * (deckNow() || { rzMul: 1 }).rzMul);   // Bild & Ton: +50 %
     coins = want > 0 ? addCoins(want, { quiet: true }) : 0;
     if (ok) { const a = rzByKey(rz.answer); if (a) albumGot(a, 'r', { sure: true }); }   // erraten: die Lösung ist sicher
     rz.credit = { sum: rz.sum, secs: rz.secs, n: rz.cnt };          // fürs Tagesziel, sobald das Rätsel zu ist
@@ -18942,8 +19135,8 @@ function svIntro() {
 function svStart() {
   const x = ShuffleSync.xGet(), best = x.sv.best, o = svOpt();
   const start = o.start >= 10 && best >= SV_UNLOCK.s10 ? 10 : o.start >= 5 && best >= SV_UNLOCK.s5 ? 5 : 1, hc = o.hc && best >= SV_UNLOCK.hc;
-  const pk = deckPerks(x), extra = pk.leg && !hc ? 1 : 0;           // Deck: legendär +1 Leben, Tag-Kombo +1 Joker
-  Object.assign(SV, { run: true, lives: (hc ? 1 : SV_LIVES) + extra, max: (hc ? 1 : SV_LIVES) + extra, hc, start, th: o.th, level: start, step: 0, done: 0, joker: true, jx: pk.tag ? 1 : 0, paused: false, secs: 0,
+  const pk = deckPerks(x), extra = hc ? 0 : pk.svLife;              // Deck: legendär +1 Leben (bis +2), Veteranen +1, Tag-Kombo +1 Joker
+  Object.assign(SV, { run: true, lives: (hc ? 1 : SV_LIVES) + extra, max: (hc ? 1 : SV_LIVES) + extra, hc, start, th: o.th, level: start, step: 0, done: 0, joker: true, jx: pk.svJoker, paused: false, secs: 0,
                       bag: [], last: null, item: null, sum: 0, n: 0, lost: 0, lvLost: 0, log: [], clean: 0, cleanBest: 0, why: { skip: 0, pause: 0, out: 0 }, xp0: 0 });
   MG.run = [];
   svEl.style.setProperty('--sv-h', String(svHue(start)));
@@ -19247,6 +19440,7 @@ function svOver(why) {
   if (rec) { x.sv.best = SV.level; x.sv.bestS = SV.sum; x.sv.bestN = SV.done; }
   x.sv.day = today;
   x.sv.runs = runs;
+  planMax('sl', SV.level);                                              // Tagesplan: erreichte Stufe
   x.sv.clean = Math.max(x.sv.clean || 0, SV.cleanBest);
   if (SV.hc) x.sv.hc = Math.max(x.sv.hc || 0, SV.level);
   ShuffleSync.xSet(x);
@@ -22096,7 +22290,7 @@ function choose(side) {
   DU.busy = true;
   const c = CARDS[side];
   c.el.classList.add('win');
-  { const g = GAME(), w = itemOf(f, c.id), l = itemOf(f, CARDS[1 - side].id); if (g && g.cardBump) { if (w) g.cardBump(w.k, 'd', 3); if (l) g.cardBump(l.k); } if (g && g.mgXp) { g.mgXp(1); g.planTick('du'); } }   // Sammelkarte: Duell gewonnen; Tagesplan
+  { const g = GAME(), w = itemOf(f, c.id), l = itemOf(f, CARDS[1 - side].id); if (g && g.cardBump) { if (w) g.cardBump(w.k, 'd', 3); if (l) g.cardBump(l.k); } if (g && g.mgXp) { g.mgXp(g.deckPerks ? g.deckPerks().duelMul : 1); g.planTick('du'); } }   // Sammelkarte: Duell gewonnen; Tagesplan (Kampfgeist doppelt)
   logOp(f, winA ? 'a' : 'b');
   D.ui.hint++;
   setTimeout(() => { c.el.classList.remove('win'); DU.busy = false; if (topView() === 'duel') renderDuel(); }, 120);
@@ -23060,6 +23254,7 @@ function alInfo(k, c) {
   if (c[1]) lines.push(`Gesammelt am ${dayDE(c[1])}.`);
   if (ro) lines.push(`Bestes Ranking: „${ro.f}“, Platz ${fmt(ro.pl)} von ${fmt(ro.of)}.`);
   else if (!c[0]) lines.push('Es steht noch in keinem fertigen Ranking mit mindestens 10 Medien. Danach wird die Karte aufgedeckt.');
+  { const g = GAME(), t = g && g.deckTrait ? g.deckTrait(k) : ''; if (t) lines.push(t); }
   return lines.join(' ');
 }
 const alNum = k => { const e = (albumX().alz || {})[k]; return e && e[0] != null ? e[0] : null; };
@@ -23305,6 +23500,8 @@ if (SYNC && SYNC.xOn) SYNC.xOn(() => {
    Lauf gibt es eine zweite Chance für ein paar Münzen. „Ein Ordner“ (echte Plätze) oder „Gemischt“ (alle Rankings, als
    „Top X %“). Münzen ab der 5. richtigen in Folge, nur in den ersten 3 Läufen am Tag. Rekorde gesamt und je Ordner. */
 const HL_FREE = 3, HL_MIN = 4, HL_FROM = 5, HL_CHANCE = 5, HL_MIX = 'mix';
+/** Münzen ab der … richtigen in Folge (Deck-Kombo Champion: schon ab der 3.). */
+const hlFrom = () => { try { const g = GAME(); return (g && g.deckPerks && g.deckPerks().hlFrom) || HL_FROM; } catch (_) { return HL_FROM; } };
 const GS = { src: null, a: null, b: null, streak: 0, res: null, done: false, busy: false, chance: true, used: new Set(), pool: [], end: null, wrong: null, tok: 0 };
 const GC = [0, 1].map(i => {
   const el = $(`rkG${i}`), media = el.querySelector('.rk-media');
@@ -23500,7 +23697,8 @@ function finishGuess() {
     best = x.hl.best; bestF = x.hl.bf[key] || 0;
     SYNC.xSet(x);
   }
-  const want = Math.max(0, GS.streak - (HL_FROM - 1));
+  const from = hlFrom(), want = Math.max(0, GS.streak - (from - 1));
+  if (g && g.planMax) g.planMax('hs', GS.streak);                       // Tagesplan: beste Serie heute
   const coins = idx <= HL_FREE && want > 0 && g ? g.addCoins(want) : 0;
   if (rec && GS.streak >= 3 && g && g.hiLog) g.hiLog('↕️', `Höher oder tiefer: Rekord ${GS.streak}`);
   GS.end = { idx, rec, recF, best, bestF, coins };
@@ -23524,7 +23722,7 @@ function showGuessEnd() {
     mk('p', 'gs-line', n === 1 ? 'richtig in Folge' : 'richtig in Folge'),
     mk('p', 'gs-line', n >= 25 ? 'Unglaublich! Du kennst dein Ranking auswendig.' : n >= 10 ? 'Stark!' : n >= 5 ? 'Nicht schlecht.' : 'Da geht noch mehr.'),
     mk('p', `gs-line${e.rec || e.recF ? ' gold' : ''}`, e.rec ? '🏆 Neuer Rekord!' : e.recF && !GS.src.mix ? `🏆 Neuer Rekord für ${GS.src.f.n}` : e.recF ? '🏆 Neuer Rekord für Gemischt' : `Rekord: ${fmt(e.bestF)}${e.best > e.bestF ? ` hier, ${fmt(e.best)} insgesamt` : ''}`),
-    mk('p', 'gs-line', e.coins ? `+${fmt(e.coins)} Münzen` : e.idx > HL_FREE ? `Heute keine Münzen mehr (${HL_FREE} Läufe gespielt).` : `Münzen gibt es ab der ${HL_FROM}. richtigen in Folge.`),
+    mk('p', 'gs-line', e.coins ? `+${fmt(e.coins)} Münzen` : e.idx > HL_FREE ? `Heute keine Münzen mehr (${HL_FREE} Läufe gespielt).` : `Münzen gibt es ab der ${hlFrom()}. richtigen in Folge.`),
     ...(n ? [mk('p', 'gs-line', `+${fmt(n)} Erfahrung für deine Spieler-Stufe`)] : []),
   ];
   if (GS.wrong) {
@@ -23597,14 +23795,28 @@ function themeSources() {
   for (const t of D.tags) { const ks = byTag.get(t.i) || []; if (ks.length >= 5) out.push({ id: `t:${t.uid}`, n: t.n, kind: 'Tag', color: `rgb(${PAL[t.c]})`, keys: ks }); }
   return out;
 }
-/** Deck-Kombos: 3 Karten aus einem Kapitel bzw. mit einem gemeinsamen Tag. */
+/** Für die Deck-Kombos: meiste Karten aus einem Ordner, längste Folge von Nummern (Straße), meiste mit einem Tag,
+    wie viele auf Platz 1 ihres Rankings stehen (Champion). */
 function deckInfo(keys) {
-  let chap = false, chapN = '', tag = false, tagN = '';
-  for (const f of D.fs) { if (f.vf) continue; const ks = new Set(f.it.map(it => it.k)); if (keys.filter(k => ks.has(k)).length >= 3) { chap = true; chapN = f.n; break; } }
+  let chap = false, chapN = '', chapMax = 0, street = 0, streetN = '', tag = false, tagN = '', tagMax = 0, champ = 0;
+  for (const f of D.fs) {
+    if (f.vf) continue;
+    const pos = keys.map(k => f.it.findIndex(it => it.k === k)).filter(i => i >= 0).sort((a, b) => a - b);
+    if (pos.length > chapMax) chapMax = pos.length;
+    if (pos.length >= 3 && !chap) { chap = true; chapN = f.n; }
+    let run = pos.length ? 1 : 0, best = run;
+    for (let i = 1; i < pos.length; i++) { run = pos[i] === pos[i - 1] + 1 ? run + 1 : 1; best = Math.max(best, run); }
+    if (best > street) { street = best; streetN = f.n; }
+  }
   const cnt = new Map();
   for (const k of keys) for (const t of D.ft[k] || []) cnt.set(t, (cnt.get(t) || 0) + 1);
-  for (const [t, n] of cnt) if (n >= 3) { tag = true; const tg = D.tags.find(y => y.i === t); tagN = tg ? tg.n : ''; break; }
-  return { chap, chapN, tag, tagN };
+  for (const [t, n] of cnt) {
+    if (n > tagMax) tagMax = n;
+    if (n >= 3 && !tag) { tag = true; const tg = D.tags.find(y => y.i === t); tagN = tg ? tg.n : ''; }
+  }
+  const rr = rarities();
+  for (const k of keys) { const ro = rr.get(k); if (ro && ro.pl === 1) champ++; }
+  return { chap, chapN, chapMax, street, streetN, tag, tagN, tagMax, champ };
 }
 const fh = s => { let x = 0x811c9dc5; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193); } return x >>> 0; };
 window.ShuffleRank = {
