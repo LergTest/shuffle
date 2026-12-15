@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="76">
+<meta name="shuffle-version" content="77">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -5878,7 +5878,7 @@ function unloadLibrary() {
 }
 
 function clearLibrary() {
-  if (lockBlock()) return;
+  if (lockBlock(clearLibrary)) return;
   if (phoneMode() && filterOn()) {
     unloadLibrary();
     pool.length = 0; poolH.length = 0; poolKeys.clear(); fileIdx = null;
@@ -6357,13 +6357,31 @@ function presetLock() {
 }
 function lockText(d) {
   const p = presetById(d.pr);
-  return `Heute bleibt es an diesem Gerät bei „${p ? p.n : d.prn || 'deinem Preset'}“, bis dein Tagesziel geschafft ist. Danach kannst du wechseln.`;
+  return `Heute bleibt es an diesem Gerät bei „${p ? p.n : d.prn || 'deinem Preset'}“, bis dein Tagesziel geschafft ist. Wechseln vorher kostet ${LOCK_PRICE} Münzen.`;
 }
-/** Ändern gesperrt? Dann Hinweis zeigen und true. */
-function lockBlock() {
+/* Sperre gegen Münzen: einmal zahlen, dann ist heute wieder alles frei, bis du startest; dann gilt das Preset, mit dem du
+   startest (wieder gesperrt). */
+const LOCK_PRICE = 50;
+function unlockToday() {
+  try { localStorage.removeItem(PRLOCK_KEY); localStorage.removeItem(FLOCK_KEY); } catch (_) { /* egal */ }
+  renderPresets();
+}
+function lockOffer(name, then) {
+  const can = meta.coins >= LOCK_PRICE;
+  toast(`🔒 Heute ist „${name}“ dein Preset, bis das Tagesziel geschafft ist. ${can ? `Für ${LOCK_PRICE} Münzen kannst du trotzdem wechseln.` : `Wechseln kostet ${LOCK_PRICE} Münzen, dir fehlen noch ${fmtInt(LOCK_PRICE - meta.coins)}.`}`, 7000,
+    can ? { label: `Wechseln · ${LOCK_PRICE} Münzen`, fn: () => {
+      if (!spendCoins(LOCK_PRICE)) { toast(`Dafür fehlen dir Münzen.`, 2600); return; }
+      unlockToday();
+      toast(`Entsperrt (−${LOCK_PRICE} Münzen). Mit dem Preset, mit dem du jetzt startest, geht es heute weiter.`, 4200);
+      if (then) then();
+    } } : null, true);
+}
+/** Ändern gesperrt? Dann Angebot (50 Münzen) zeigen und true; then = was danach passieren soll. */
+function lockBlock(then) {
   const d = presetLock();
   if (!d) return false;
-  toast(`🔒 ${lockText(d)}`, 5200);
+  const p = presetById(d.pr);
+  lockOffer(p ? p.n : d.prn || 'dein Preset', then);
   return true;
 }
 const PROG_FIELDS = ['round', 'done', 'skipped', 'ever', 'last', 'shown', 'watched', 'sum', 'roundSum'];
@@ -6571,7 +6589,7 @@ function setFilterLock() {
   const fp = fcur === '*' ? null : fFind(fcur);
   lsSet(FLOCK_KEY, JSON.stringify({ day: dayKey(), k: fp ? fcur : '*', n: fp ? fp.n : 'Alle' }));
 }
-const fLockText = lk => `Heute bleibt es an diesem Gerät bei „${lk.n}“, bis dein Tagesziel geschafft ist. Danach kannst du wechseln.`;
+const fLockText = lk => `Heute bleibt es an diesem Gerät bei „${lk.n}“, bis dein Tagesziel geschafft ist. Wechseln vorher kostet ${LOCK_PRICE} Münzen.`;
 /** Welches Preset gilt gerade: Preset des Tages, sonst das zuletzt gewählte (gibt es das nicht mehr: alle). */
 function chosenKey() {
   const lk = filterLock();
@@ -6648,7 +6666,7 @@ function applyFilter(k, info = {}) {
 function useFilter(k) {
   if (state.started || restoring) return;
   const lk = filterLock();
-  if (lk && lk.k !== k) { toast(`🔒 ${fLockText(lk)}`, 5200); return; }
+  if (lk && lk.k !== k) { lockOffer(lk.n, () => useFilter(k)); return; }
   const fp = k === '*' ? null : fFind(k);
   if (fp && !fp.set) { toast(`Welche Dateien in „${fp.n}“ stecken, weiß dieses Gerät noch nicht. Lade das Preset einmal am PC, dann kommt die Liste hierher.`, 6500); return; }
   const wasEmpty = !pool.length;
@@ -6805,7 +6823,7 @@ const PICK_TYPES = [{
 
 /** „Dateien wählen“ bzw. „Ordner“: mit Merken, wo möglich, sonst klassisch. */
 async function pickFiles(dir) {
-  if (lockBlock()) return;                              // heute bleibt die Auswahl, bis das Ziel geschafft ist
+  if (lockBlock(() => pickFiles(dir))) return;           // heute bleibt die Auswahl, bis das Ziel geschafft ist (oder 50 Münzen)
   if (!canRemember()) { (dir ? dirInput : fileInput).click(); return; }
   let handles;
   try {
@@ -14674,7 +14692,7 @@ async function usePreset(id) {
   if (restoring && !state.started) { toast('Moment, das Preset lädt noch.', 2400); return; }
   if (state.started || restoring) return;
   const lock = presetLock();
-  if (lock && id !== lock.pr) { toast(`🔒 ${lockText(lock)}`, 5200); return; }
+  if (lock && id !== lock.pr) { const lp = presetById(lock.pr); lockOffer(lp ? lp.n : lock.prn || 'dein Preset', () => usePreset(id)); return; }
   const p = presetById(id);
   if (!p) return;
   if (id === P.active) {
@@ -14805,7 +14823,7 @@ async function psFinalize() {
   if (name && name !== p.n) { p.n = name; savePresets(); }
   const lock = presetLock();
   if (p.id !== P.active) {
-    if (lock) { if (wasNew || PD.added) toast(`„${p.n}“ ist gespeichert. Laden kannst du es, sobald dein Tagesziel geschafft ist.`, 5200); }
+    if (lock) { if (wasNew || PD.added) toast(`„${p.n}“ ist gespeichert. Laden kannst du es, sobald dein Tagesziel geschafft ist, oder vorher für ${LOCK_PRICE} Münzen.`, 5200); }
     else if (wasNew && !state.started) await usePreset(p.id);          // neues Preset gleich laden
   } else if (PD.removed && !lock && !state.started) {                   // aus dem aktiven Preset entfernt: neu laden
     stashProgress();
