@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="85">
+<meta name="shuffle-version" content="89">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -2232,9 +2232,8 @@ svg.i.coin { width: 16px; height: 16px; display: inline-block; vertical-align: -
   -webkit-appearance: none; appearance: none; border: 0; background: none; color: inherit; font: inherit;
   display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; text-align: left; cursor: pointer;
 }
-.dn-medals { flex: none; display: flex; }
-.dn-medals .ev-medal { width: 46px; height: 46px; font-size: 24px; }
-.dn-medals .ev-medal + .ev-medal { margin-left: -14px; }
+.dn-medals { flex: none; display: flex; gap: 8px; }
+.dn-medals .ev-medal { width: 44px; height: 44px; font-size: 23px; }
 .dn-medals .ev-medal.big { font: 800 15px/1 var(--font-num); color: var(--gold); }
 .dn-medals.roll { animation: diceroll .5s ease-in both; }
 .dn-txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
@@ -2357,6 +2356,8 @@ body.fd-open { overflow: hidden; }
 .cf-n { max-width: 170px; padding: 2px 9px; border-radius: 999px; background: rgba(10, 10, 14, .72); color: #fff; font: 600 11.5px/1.3 var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cflip.flat .cf-in { transform: rotateY(180deg); }
 /* Profil: Reiter, am PC zweispaltig */
+.pf-page { display: flex; flex-direction: column; }
+.pf-col { display: contents; }
 .pf-tabs { position: sticky; top: -16px; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: -4px 0 14px; padding: 4px; border-radius: 14px;
   background: rgba(20, 20, 26, .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
 .pf-tabs button { padding: 8px 6px; border: 0; border-radius: 10px; background: transparent; color: var(--fg-2); font: 650 13.5px/1.1 var(--font); cursor: pointer; }
@@ -2364,8 +2365,8 @@ body.fd-open { overflow: hidden; }
 .pf-tabs small { font-weight: 600; color: var(--fg-3); font-variant-numeric: tabular-nums; }
 @media (min-width: 1000px) and (pointer: fine) {
   #prof, #app.is-intro #prof { width: min(900px, calc(100vw - 2 * var(--gap))); }
-  .pf-page { column-count: 2; column-gap: 22px; }
-  .pf-page > * { break-inside: avoid; }
+  .pf-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+  .pf-col { display: block; min-width: 0; }
 }
 .pf-plan li.fail { opacity: .55; }
 .pf-plan li .pl-t { min-width: 0; }
@@ -2660,6 +2661,7 @@ body.rk-open #app { visibility: hidden; }
 .al-gem { position: absolute; right: 10px; top: 10px; z-index: 4; width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg);
   background: var(--c); box-shadow: 0 0 7px var(--c), inset 0 0 0 1px rgba(255, 255, 255, .55); }
 .al-card.r0 .al-gem { background: rgba(255, 255, 255, .35); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); }
+.al-card.pre .al-gem { background: transparent; box-shadow: inset 0 0 0 1.5px var(--c), 0 0 6px var(--c); }   /* vorläufig: hohler Stein */
 .al-cap { display: grid; gap: 0; min-width: 0; padding: 4px 7px 6px; }
 .al-n { font-size: 11px; line-height: 1.3; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .al-st { font-size: 10px; line-height: 1.2; letter-spacing: 1px; color: #ffcf6b; }
@@ -3807,6 +3809,7 @@ body.rk-open #app { visibility: hidden; }
           <div class="dn-acts">
             <button type="button" class="pill sm" id="dnReroll" hidden></button>
             <button type="button" class="pill sm" id="dnBet" hidden><span aria-hidden="true">🤞</span>Tageswette</button>
+            <button type="button" class="pill sm" id="dnCut" hidden></button>
             <button type="button" class="link" id="dnSet">Einstellungen anpassen</button>
           </div>
         </div>
@@ -4870,6 +4873,8 @@ function xObj(raw) {
     if (!k || !Array.isArray(c)) continue;
     const n = Math.max(1, xInt(c[2]));
     al[k] = [Math.min(4, Math.max(0, xInt(c[0]))), xDay(c[1]), n, Math.min(n - 1, Math.max(0, xInt(c[3])))];
+    const rt = Math.max(0, xInt(c[4])), pf = xInt(c[5]) === 1 ? 1 : 0;   // eingestuft um (s), vorläufig
+    if (rt || pf) al[k].push(rt, pf);
   }
   const sv = o.sv && typeof o.sv === 'object' ? o.sv : {}, rg = o.rg && typeof o.rg === 'object' ? o.rg : {};
   // Feed „Für dich“: Gewicht je Tag (uid) und ❤ (1) / weniger davon (−1) je Datei, jeweils mit Zeitpunkt
@@ -4963,6 +4968,16 @@ const CARD = {
   FK_VAL: [2, 2, 4, 8, 16],                       // Funken je eingeschmolzener Doppelter (nach Seltenheit)
   FK_COST: [40, 40, 80, 160, 320],                // Funken für eine fehlende Karte (nach Seltenheit)
   GZ: 0.04,                                       // Chance auf die Glanz-Version, wenn man eine gesammelte Karte wieder schafft
+  /** Seltenheit einer Karte nachziehen (o = { r, pre } aus den Rankings). Vorläufige – und gerade fertig gewordene –
+      folgen dem Stand in beide Richtungen, sonst geht es nur nach oben. Gibt 'rev' | 'up' | 'down' | 'f' | '' zurück. */
+  rarSet(c, o) {
+    if (!c || !o || !o.r) return '';
+    const was = c[0], pf = c[5] === 1, follow = !!o.pre || pf, np = o.pre ? 1 : 0;
+    let res = '';
+    if (follow ? o.r !== was : o.r > was) { c[0] = o.r; res = !was ? 'rev' : o.r > was ? 'up' : 'down'; }
+    if (res || np !== (pf ? 1 : 0)) { c[4] = Math.floor(Date.now() / 1000); c[5] = np; return res || 'f'; }
+    return res;
+  },
   lv: xp => { let l = 1; for (let i = 1; i < CK_LV.length; i++) if (xp >= CK_LV[i]) l = i + 1; return l; },
   next: xp => { const t = CK_LV.find(v => v > xp); return t == null ? null : t; },
   /** Punkte; ohne Eintrag aus „ganz gesehen“ geschätzt (10 je Mal). */
@@ -4982,7 +4997,11 @@ function xMerge(at, bt) {
   const al = { ...a.al };
   for (const [k, c] of Object.entries(b.al)) {
     const m = al[k];
-    al[k] = m ? [Math.max(m[0], c[0]), m[1] && c[1] ? (m[1] < c[1] ? m[1] : c[1]) : m[1] || c[1], Math.max(m[2], c[2]), Math.max(m[3], c[3])] : c;
+    if (!m) { al[k] = c; continue; }
+    const ta = m[4] || 0, tb = c[4] || 0, w = ta === tb ? null : ta > tb ? m : c;   // Seltenheit: die neuere Einstufung gewinnt
+    al[k] = [w ? w[0] : Math.max(m[0], c[0]), m[1] && c[1] ? (m[1] < c[1] ? m[1] : c[1]) : m[1] || c[1], Math.max(m[2], c[2]), Math.max(m[3], c[3])];
+    const pf = w ? w[5] || 0 : m[5] || c[5] ? 1 : 0;
+    if (ta || tb || pf) al[k].push(Math.max(ta, tb), pf);
   }
   const today = (p, q, f) => (p.day === q.day ? Math.max(p[f], q[f]) : p.day > q.day ? p[f] : q[f]);
   const later = (p, q) => (p.day > q.day ? p.day : q.day);
@@ -5110,7 +5129,8 @@ function merge(L, R, B) {
   const out = {};
   const put2 = (k, v) => { if (typeof v === 'string') out[k] = v; };
   put2(DAYS, mergeDays(w, o));
-  put2(META, mergeMeta(P(w[META]), P(o[META]), b && P(b[META]), w[META], o[META], !!b));
+  const wTd = ((P(w[META]) || {}).today || {}).day || '', wDay = wTd ? daysOf(w)[wTd] : null;   // heute schon gestartet (Ziel fest)?
+  put2(META, mergeMeta(P(w[META]), P(o[META]), b && P(b[META]), w[META], o[META], !!b, !!(wDay && wDay.gl)));
   put2(LISTS, mergeLists(P(w[LISTS]), P(o[LISTS]), b && P(b[LISTS]), w[LISTS], o[LISTS]));
   put2(BIG, w[BIG] ?? o[BIG]);
   put2(SET_KEY, w[SET_KEY] ?? o[SET_KEY]);
@@ -5134,7 +5154,7 @@ function mergeDays(w, o) {
   }
   return JSON.stringify({ ...A, days });
 }
-function mergeMeta(w, o, b, wt, ot, hb) {
+function mergeMeta(w, o, b, wt, ot, hb, wLk) {
   if (!w) return ot;
   if (!o) return wt;
   const bm = b || {};
@@ -5161,9 +5181,24 @@ function mergeMeta(w, o, b, wt, ot, hb) {
     if (ot0.pot && typeof ot0.pot === 'object') { fix.coins -= n0(ot0.pot.c); fix.jokers -= n0(ot0.pot.j); }   // Blindflug-Topf
     if (ot0.betPrev && ot0.betPrev.st === 'won') fix.coins -= n0(ot0.betPrev.w);                              // Wette vom Vortag
   }
+  // Tagesziel gesenkt: Es gilt der heutige Tag dieses Geräts. Was das andere seit dem letzten Abgleich gekauft hat, wird
+  // übernommen, solange hier noch nicht gestartet wurde (doppelt Gekauftes zurück), sonst gibt es die Münzen zurück.
+  let today = w.today;
+  const og = n0(ot0.gc), bg = ot0.day && bt0.day === ot0.day ? n0(bt0.gc) : 0;
+  const inf = [...(Array.isArray(wt0.evs) ? wt0.evs : []), ...(Array.isArray(ot0.evs) ? ot0.evs : [])].includes('inflation');
+  const cost = (a, z) => { let s = 0; for (let i = a; i < z; i++) { const p = [100, 200][Math.min(i, 1)]; s += inf ? Math.round((p * 1.5) / 10) * 10 : p; } return s; };
+  if (ot0.day && ot0.day > (wt0.day || '')) { if (hb && og > bg) fix.coins += cost(bg, og); }   // hier noch der alte Tag: zurück
+  else if (wt0.day && wt0.day === ot0.day) {
+    const wg = n0(wt0.gc);
+    if (og > bg) {
+      const g = wLk ? wg : Math.min(2, Math.max(wg, og));
+      if (hb) fix.coins += wLk ? cost(bg, og) : cost(bg, Math.min(wg, og));
+      if (g !== wg) today = { ...wt0, gc: g };
+    }
+  }
   const bal2 = (k, f) => Math.max(0, (hb ? n0(w[k]) + n0(o[k]) - n0(bm[k]) : Math.max(n0(w[k]), n0(o[k]))) + f);
   return JSON.stringify({
-    ...w, tot, badges, up,
+    ...w, today, tot, badges, up,
     coins: bal2('coins', fix.coins), jokers: bal2('jokers', fix.jokers), shields: bal2('shields', fix.shields),
     items: perKey(w.items, o.items, bm.items, bal),
     themes: uni(w.themes, o.themes), sounds: uni(w.sounds, o.sounds), hints: uni(w.hints, o.hints),
@@ -7924,6 +7959,8 @@ function lockGoal() {
   Object.assign(d, computeGoal(dayKey()), { gl: true, big: isBigDay(), evs: [...todayEvs()], ls: settingsLabel(), lsig: rateSig(), pr: pa ? pa.id : 0, prn: pa ? pa.n : '' });
   if (pa) { pa.u = Date.now(); savePresets(); }
   d.debt = Math.min(todayDebt(), d.gn || d.gv);   // Schulden höchstens so viel wie ein normales Tagesziel
+  const gc = cutGoal(d.gv, d.debt);                 // mit Münzen gesenkt: zuerst die Schulden, dann das Ziel (Minuten wachsen mit)
+  if (gc.a) { d.gm = Math.max(1, Math.round(d.gm * gc.gv / d.gv)); d.gv = gc.gv; d.debt = gc.debt; }
   d.br = planBreaks((d.gm * (d.gv + d.debt)) / d.gv);
   if (d.evs.includes('doppelschicht')) d.br = [];   // Doppelschicht: die Schichtpause ersetzt die normalen Pausen
   if (d.evs.includes('eiszeit')) d.br = [];         // Eiszeit: keine Pausen
@@ -7949,7 +7986,8 @@ function goalTarget() {
     const cg = computeGoal(k);
     goalPreview = { sig, gv: cg.gv, debt: Math.min(todayDebt(), cg.gn) };
   }
-  return goalPreview.gv + goalPreview.debt;
+  const gc = cutGoal(goalPreview.gv, goalPreview.debt);
+  return gc.gv + gc.debt;
 }
 /** Sekunden des laufenden Mediums, die noch in keinem Tag stecken. */
 function liveSecs() {
@@ -7958,9 +7996,9 @@ function liveSecs() {
 }
 function syncHit(d) { d.hit = d.gv > 0 && d.sum >= goalAll(d) && !d.dlf; }   // Deadline verpasst: zählt nicht mehr
 function goalState() {
-  const target = goalTarget(), d = todayRec(false), value = d ? d.sum : 0, locked = !!(d && d.gl);
+  const target = goalTarget(), d = todayRec(false), value = d ? d.sum : 0, locked = !!(d && d.gl), pv = locked ? null : cutGoal(goalPreview.gv, goalPreview.debt);
   return { d, target, value, frac: target > 0 ? clamp(value / target, 0, 1) : 0, hit: target > 0 && value >= target && !(d && d.dlf),
-           locked, pen: d ? d.pen : 0, debt: locked ? d.debt : goalPreview.debt, base: locked ? d.gv : goalPreview.gv,
+           locked, pen: d ? d.pen : 0, debt: locked ? d.debt : pv.debt, base: locked ? d.gv : pv.gv,
            big: locked ? d.big : isBigDay() };
 }
 
@@ -8522,6 +8560,7 @@ const LOT_F = 5;                                   // Lotterie: das Los zählt f
 const PCARD_MAX = 5, UMB_MAX = 3;                  // Vorrat an Pausenkarten und Schirmen
 const PACK_MAX = 9, SN_MAX = 50, GP_MAX = 5;      // Sammeln: Kartenpäckchen, Spürnase-Versuche, Glanzpolituren
 const DK_BUY = [2000, 4000];                       // zusätzliche Deck-Plätze (dauerhaft)
+const GC_MAX = 2, GC_PRICE = [100, 200], GC_F = 0.1;   // Tagesziel senken: je 10 %, höchstens zweimal am Tag, nur vor dem ersten Start
 const GOLDH_SECS = 600, GOLDH_F = 3;               // Goldstunde: 10 Minuten (Abspielzeit) dreimal so oft Gold
 const INFLATION = 1.5;
 const WHEEL_PRICE = 50;
@@ -8536,6 +8575,7 @@ const SHOP = [
   { id: 'pcard', icon: '☕', name: 'Pausen­karte', price: 100, text: 'Bei deiner nächsten Pause fällt die Strafe fürs Drücken weg. Jede Minute Pause kostet trotzdem.' },
   { id: 'umb', icon: '☂️', name: 'Schirm', price: 150, text: 'Fängt die nächste Strafe fürs Überspringen, Abbrechen oder Entfernen ab.' },
   { id: 'goldh', icon: '✨', name: 'Gold­stunde', price: 150, text: 'Ab sofort 10 Minuten lang dreimal so oft Gold.' },
+  { id: 'gcut', icon: '📉', name: 'Ziel senken', price: 100, text: 'Dein heutiges Tagesziel wird 10 % kleiner, zuerst gehen die Schulden weg. Nur vor dem ersten Start, höchstens zweimal am Tag (das zweite Mal kostet 200).' },
 ];
 const SHOP_BY_ID = new Map(SHOP.map(s => [s.id, s]));
 
@@ -8813,7 +8853,7 @@ function loadMeta() {
     favDone: td.favDone === true, rr: int(td.rr),
     pot: td.pot && typeof td.pot === 'object' && (int(td.pot.c) || int(td.pot.j)) ? { c: int(td.pot.c), j: int(td.pot.j) } : null,
     bet: parseBet(td.bet), betPrev: parseBet(td.betPrev), sw: int(td.sw), chk: td.chk === true,
-    inv: Array.isArray(td.inv) ? td.inv.filter(x => BOSS_BY_ID.has(x)).slice(0, 2) : [], tax: int(td.tax),
+    inv: Array.isArray(td.inv) ? td.inv.filter(x => BOSS_BY_ID.has(x)).slice(0, 2) : [], tax: int(td.tax), gc: Math.min(2, int(td.gc)),
   };
   if (migrate || meta.news < 3) saveMeta();
 }
@@ -8847,6 +8887,23 @@ const todayEvs = () => (meta.today.day === dayKey() ? meta.today.evs : []);
 const hasEv = id => todayEvs().includes(id);
 const dayEvs = d => (d && Array.isArray(d.evs) ? d.evs : []);
 const todayDebt = () => (meta.today.day === dayKey() ? meta.today.debt : 0);
+/** Tagesziel mit Münzen gesenkt: so oft heute, Preis des nächsten Mals. */
+const todayCuts = () => (meta.today.day === dayKey() ? meta.today.gc || 0 : 0);
+const cutPrice = () => priceOf(GC_PRICE[Math.min(todayCuts(), GC_MAX - 1)]);
+/** Ziel nach n-mal Senken: je 10 % des ganzen Ziels, zuerst weg von den Schulden. */
+function cutGoal(gv, debt, n) {
+  n = n == null ? todayCuts() : n;
+  const a = n > 0 ? Math.round((gv + debt) * GC_F * n) : 0, fd = Math.min(debt, a);
+  return { gv: Math.max(1, gv - (a - fd)), debt: debt - fd, a, fd };
+}
+/** Warum das Senken gerade nicht geht ('' = geht). */
+function cutBlock() {
+  const d = todayRec(false);
+  if ((d && d.gl) || state.started) return 'Ziel steht heute schon fest';
+  if (todayCuts() >= GC_MAX) return 'Heute schon zweimal gesenkt';
+  if (meta.today.day === dayKey() && meta.today.bet) return 'Nach der Tageswette nicht mehr';
+  return '';
+}
 /** Tempo des Tages: Turbo 20 % schneller, Zeitlupe 20 % langsamer (Zahlen und Ziel wachsen bzw. schrumpfen mit). */
 const tempoFactor = () => (hasEv('turbo') ? 1.2 : hasEv('zeitlupe') ? 0.8 : 1);
 const halfDur = x => Math.max(Math.min(x, 2), x / 2);
@@ -12312,6 +12369,7 @@ function renderHubDay(gs, n, show) {
   $$('hubDayVal').textContent = gs.hit ? `Summe ${fmtInt(gs.value)}` : blind ? 'Geheim (Blindflug)' : `${fmtInt(gs.value)} von ${fmtInt(gs.target)}`;
   const d = gs.d, sw = shiftWait(), more = [];
   if (!gs.hit && !(d && d.gl)) more.push('Wird beim ersten Start festgelegt');
+  if (todayCuts()) more.push(`📉 ${todayCuts() * 10} % kleiner`);
   else if (!gs.hit && !blind && gs.target > gs.value) more.push(`noch ${fmtInt(gs.target - gs.value)} bis zum Ziel`);
   if (d && d.zd) more.push('Zugabe geschafft');
   else if (zugabeOn(d)) more.push(`Zugabe ${fmtInt(zugabeVal(d))} von ${fmtInt(zugabeNeed(d))}`);
@@ -12874,7 +12932,7 @@ function renderDayNew(show) {
   const on = !!show && !TEST.plain && !state.started && t.day === k && !(d && d.gl);
   box.hidden = !on;
   if (!on) { dayNewKey = ''; return; }
-  const key = [k, t.evs.join(','), isBigDay(), betOpen(), canReroll(), meta.jokers, meta.coins].join('|');
+  const key = [k, t.evs.join(','), isBigDay(), betOpen(), canReroll(), meta.jokers, meta.coins, todayCuts(), !!t.bet].join('|');
   if (key === dayNewKey) return;
   dayNewKey = key;
   renderDayCard();                                 // füllt die Tageskarte (Einzelheiten); daraus die Kurzfassung
@@ -12892,6 +12950,9 @@ function renderDayNew(show) {
   if (!rr.hidden && canReroll()) rr.replaceChildren(useIcon('i-dice'), 'Neu würfeln · 1 Joker');
   else rr.hidden = true;                           // geht gerade nicht: steht samt Grund in den Einzelheiten
   $$('dnBet').hidden = !betOpen();
+  const cut = $$('dnCut');
+  cut.hidden = !!cutBlock();
+  if (!cut.hidden) cut.replaceChildren(mk('span', '', '📉'), `Ziel −10 % · `, coinIcon(), fmtInt(cutPrice()));
   if (dayNewIn && !REDUCED) { box.classList.remove('in'); void box.offsetWidth; box.classList.add('in'); }
   dayNewIn = false;
 }
@@ -13370,10 +13431,12 @@ function shopStock(id) {
   if (id === 'shield') return [meta.shields, SHIELD_MAX];
   if (id === 'pcard') return [meta.items.pcard, PCARD_MAX];
   if (id === 'umb') return [meta.items.umb, UMB_MAX];
+  if (id === 'gcut') return [todayCuts(), GC_MAX];
   return [meta.goldLeft > 0 ? 1 : 0, Infinity];
 }
 /** Warum gerade nicht kaufbar ('' = geht). */
 function shopBlock(id, price) {
+  if (id === 'gcut') { const w = cutBlock(); if (w) return w; }
   const [have, max] = shopStock(id);
   if (have >= max) return 'Vorrat voll';
   if (id === 'goldh' && hasEv('pech')) return 'Heute Pechsträhne';
@@ -13397,12 +13460,13 @@ function renderShop() {
   shopEv.textContent = notes.join(' ');
   shopEv.hidden = !notes.length;
   shopItems.replaceChildren(...SHOP.map(it => {
-    const price = priceOf(it.price), [have, max] = shopStock(it.id), why = shopBlock(it.id, price);
+    const price = it.id === 'gcut' ? cutPrice() : priceOf(it.price), [have, max] = shopStock(it.id), why = shopBlock(it.id, price);
     const li = mk('li', 'shop-item');
     const top = mk('div', 'si-top');
     top.append(mk('span', 'si-ico', it.icon));
     const nm = mk('div', 'si-name');
-    nm.append(mk('b', '', it.name), mk('small', '', it.id === 'goldh' ? (meta.goldLeft > 0 ? `läuft noch ${fmtSpan(meta.goldLeft)}` : 'gerade aus') : `du hast ${have} von ${max}`));
+    nm.append(mk('b', '', it.name), mk('small', '', it.id === 'goldh' ? (meta.goldLeft > 0 ? `läuft noch ${fmtSpan(meta.goldLeft)}` : 'gerade aus')
+      : it.id === 'gcut' ? cutSub() : `du hast ${have} von ${max}`));
     top.append(nm);
     li.append(top, mk('p', 'si-text', it.text), buyButton(it.id, price, 'Kaufen', why));
     return li;
@@ -13449,12 +13513,27 @@ function buyHint(id) {
   renderBadges();
   checkBadges({ bought: true });
 }
+/** Tagesziel senken: Texte für Shop, Nachfrage und Meldung. */
+function cutSub() {
+  const n = todayCuts(), w = cutBlock();
+  return w === 'Ziel steht heute schon fest' ? (n ? `heute ${n * 10} % gesenkt` : 'geht wieder vor dem nächsten ersten Start') : `heute ${n} von ${GC_MAX}-mal`;
+}
+function cutAsk() {
+  const now = goalTarget(), gs = goalState(), cur = cutGoal(goalPreview.gv, goalPreview.debt), nx = cutGoal(goalPreview.gv, goalPreview.debt, todayCuts() + 1);
+  if (blindGoal(gs)) return 'Dein geheimes Tagesziel wird 10 % kleiner.';
+  const fd = nx.fd - cur.fd, debt = fd > 0 ? ` Davon ${fmtInt(fd)} weniger Schulden.` : '';
+  return `Dein Tagesziel heute: ${fmtInt(now)} → ${fmtInt(nx.gv + nx.debt)}.${debt} Nur vor dem ersten Start.`;
+}
+function cutDone() {
+  const gs = goalState();
+  return blindGoal(gs) ? '📉 Dein geheimes Tagesziel ist jetzt kleiner.' : `📉 Tagesziel gesenkt: jetzt ${fmtInt(gs.target)}`;
+}
 function shopBuy(id) {
   const it = SHOP_BY_ID.get(id);
   if (!it) return;
-  const price = priceOf(it.price), why = shopBlock(id, price);
+  const price = id === 'gcut' ? cutPrice() : priceOf(it.price), why = shopBlock(id, price);
   if (why) { toast(why === 'Vorrat voll' ? `${it.name}: Dein Vorrat ist schon voll.` : `${it.name}: ${why}.`, 3000); return; }
-  if (!shopArm(id, { icon: it.icon, name: it.name, text: it.text, price }, () => shopBuy(id))) return;
+  if (!shopArm(id, { icon: it.icon, name: it.name, text: id === 'gcut' ? cutAsk() : it.text, price }, () => shopBuy(id))) return;
   if (!spendCoins(price)) return;
   meta.tot.buys += 1;
   if (id === 'joker') meta.jokers += 1;
@@ -13462,9 +13541,10 @@ function shopBuy(id) {
   else if (id === 'pcard') meta.items.pcard += 1;
   else if (id === 'umb') meta.items.umb += 1;
   else if (id === 'goldh') meta.goldLeft += GOLDH_SECS;
+  else if (id === 'gcut') { ensureDay(); meta.today.gc = todayCuts() + 1; }
   saveMeta();
   vibrate([12, 30, 12]);
-  toast(id === 'goldh' ? '✨ Goldstunde läuft: 10 Minuten lang dreimal so oft Gold.' : `${it.icon} ${it.name} gekauft.`, 2800);
+  toast(id === 'goldh' ? '✨ Goldstunde läuft: 10 Minuten lang dreimal so oft Gold.' : id === 'gcut' ? cutDone() : `${it.icon} ${it.name} gekauft.`, 2800);
   renderJokerUI(id === 'joker');
   renderLiveChips();
   renderShop();
@@ -16554,7 +16634,12 @@ function albumGot(item, src, opt) {
   const C = ShuffleSync.card, k = item.key, today = dayKey();
   if (!src || src === 'g') mgXp(PL_XP.med);
   let r = 0;
-  try { r = window.ShuffleRank && window.ShuffleRank.rarityOf ? window.ShuffleRank.rarityOf(item.key) : 0; } catch (_) { r = 0; }
+  let pre = false;
+  try {
+    const R = window.ShuffleRank, ri = R && R.rarityInfo ? R.rarityInfo(item.key) : null;
+    r = R && R.rarityOf ? R.rarityOf(item.key) : 0;
+    pre = !!(ri && ri.pre && ri.r === r);                        // vorläufig: Ranking läuft noch
+  } catch (_) { r = 0; }
   const x = ShuffleSync.xGet(), c = x.al[k], hunt = huntNow() === k;
   let msg = '', glz = false;
   if (!c) {
@@ -16574,10 +16659,14 @@ function albumGot(item, src, opt) {
     }
     delete x.fa[k];
     x.al[k] = [r, today, 1, 0];
+    if (pre) x.al[k].push(Math.floor(Date.now() / 1000), 1);
     if (r >= 2) msg = `🎴 Neue Karte, ${RAR_NAME[r]}: ${shortName(item.name)}`;
   } else {
     c[2] += 1;
-    if (r > c[0]) { msg = c[0] ? `🎴 Karte aufgewertet: jetzt ${RAR_NAME[r]}` : `🎴 Karte aufgedeckt: ${RAR_NAME[r]}`; c[0] = r; }
+    const rs = r ? C.rarSet(c, { r, pre }) : '';             // vorläufige folgen dem Ranking auch nach unten
+    if (rs === 'up') msg = `🎴 Karte aufgewertet: jetzt ${RAR_NAME[r]}`;
+    else if (rs === 'rev') msg = `🎴 Karte aufgedeckt: ${RAR_NAME[r]}`;
+    else if (rs === 'down') msg = `🎴 Karte neu eingestuft: jetzt ${RAR_NAME[r]}`;
     if (!x.gz[k]) {
       let q = (Number.isFinite(TEST.glz) ? TEST.glz : C.GZ) * deckPerks(x).gzMul;   // Glanzstück: dreimal so oft
       if (hunt) q = Math.min(1, q * 5);                           // Jagd: Glanz viel wahrscheinlicher
@@ -17375,7 +17464,15 @@ function renderProf() {
     tabs.append(b);
   }
   const page = mk('div', 'pf-page');
-  page.append(...pages[PF.tab]);
+  // Am PC zwei feste Spalten: rechts der Tagesplan, die Kombos, Wochenthema und Rückblick; am Handy bleibt die Reihenfolge
+  const RIGHT = { heute: ['Tagesplan'], deck: ['🔗'], saison: ['Wochenthema', 'Rückblick'] }[PF.tab];
+  const ca = mk('div', 'pf-col'), cb = mk('div', 'pf-col');
+  pages[PF.tab].forEach((s, i) => {
+    const t = ((s.querySelector('h3') || {}).textContent || '').trim();
+    s.style.order = String(i);
+    (RIGHT.some(w => t.startsWith(w)) ? cb : ca).append(s);
+  });
+  page.append(ca, cb);
   box.replaceChildren(tabs, page);
 }
 $('profBody').addEventListener('click', e => { const b = e.target.closest('button[data-swap]'); if (b) { swapTask(Number(b.dataset.swap)); renderProf(); mgRender(); } });
@@ -17981,6 +18078,7 @@ $('dnReroll').addEventListener('click', () => {
   doReroll(false);
 });
 $('dnBet').addEventListener('click', () => openBet(false));
+$('dnCut').addEventListener('click', () => shopBuy('gcut'));
 $('dnSet').addEventListener('click', () => openDayCheck());
 $('hubHelp').addEventListener('click', () => (COARSE ? openCoach(null) : openModal(helpEl)));   // Handy: Gesten, PC: Tasten
 /* ── Rundgang: beim ersten Mal (und über Einstellungen → Hilfe) einmal über die Startseite ── */
@@ -20498,7 +20596,7 @@ function eSettle(s) {
       }
       if (s.runs.length >= 2) {
         const a = s.runs.shift(), b = s.runs.shift();
-        s.cur = { a, b, out: [], f: (a[0] + b[0] + s.round) & 1 };
+        s.cur = { a, b, out: [], f: (a[0] + b[0] + s.round) & 1, na: 0, nb: 0 };
         continue;
       }
       if (s.runs.length === 1) s.next.push(s.runs.shift());
@@ -20562,9 +20660,9 @@ function eApply(s, op) {
     if (!d) return false;
     if (!s.order) {
       const c = s.cur;
-      if (op === 'a') c.out.push(c.a.shift());
-      else if (op === 'b') c.out.push(c.b.shift());
-      else { c.out.push(c.a.shift(), c.b.shift()); s.eq.add(pk(d.a, d.b)); }
+      if (op === 'a') { c.out.push(c.a.shift()); c.na++; }
+      else if (op === 'b') { c.out.push(c.b.shift()); c.nb++; }
+      else { c.out.push(c.a.shift(), c.b.shift()); c.na++; c.nb++; s.eq.add(pk(d.a, d.b)); }
     } else {
       const I = s.ins;
       if (op === 'a') I.hi = d.mid;
@@ -20662,6 +20760,28 @@ function logOp(f, op) {
   f.u = Date.now();
   bump();
   save();
+}
+/** Vorläufige Plätze, solange das Ranking läuft: in jeder schon sortierten Gruppe ab 8 Medien der Platz darin.
+    Die Startreihenfolge ist zufällig, jede Gruppe also eine Zufallsauswahl. Beim Zusammenlegen zählen die schon
+    einsortierten Medien in der großen Gruppe, die übrigen noch in ihrer alten. Map id → { p, m }. */
+const PRE_MIN = 8;
+function preEst(s) {
+  if (!s || s.order) return new Map();
+  if (s._pe && s._pev === s.ver) return s._pe;
+  const out = new Map(), par = new Map();
+  const top = x => { while (par.has(x)) x = par.get(x); return x; };
+  for (const p of s.eq) { const [a, b] = String(p).split(',').map(Number); const ra = top(a), rb = top(b); if (ra !== rb) par.set(ra, rb); }
+  const put = (arr, m, off) => { let p = 0; arr.forEach((id, i) => { if (!(i && top(arr[i - 1]) === top(id))) p = off + i + 1; out.set(id, { p, m }); }); };
+  for (const r of [...s.runs, ...s.next]) if (r.length >= PRE_MIN) put(r, r.length, 0);
+  const c = s.cur;
+  if (c) {
+    const m = c.out.length + c.a.length + c.b.length, na = c.na || 0, nb = c.nb || 0;
+    if (m >= PRE_MIN) put(c.out, m, 0);
+    if (na + c.a.length >= PRE_MIN) put(c.a, na + c.a.length, na);
+    if (nb + c.b.length >= PRE_MIN) put(c.b, nb + c.b.length, nb);
+  }
+  s._pe = out; s._pev = s.ver;
+  return out;
 }
 function ranksOf(f) {
   const s = eng(f);
@@ -23401,7 +23521,9 @@ window.addEventListener('drop', async e => {
 /* ═══════════ Nach außen ═══════════ */
 /* ═══════════ Seltenheit für Album und Spiel ═══════════
    Aus jedem fertigen Ranking mit mindestens 10 Medien: Platz in Prozent. Top 5 % legendär, Top 20 % episch,
-   Top 50 % selten, sonst normal (1–4). Steht ein Medium in mehreren Rankings, zählt die beste Platzierung. */
+   Top 50 % selten, sonst normal (1–4). Läuft ein Ranking noch, gibt es vorläufige Seltenheiten aus den schon
+   sortierten Gruppen ab 8 Medien (pre). Steht ein Medium in mehreren Rankings, zählt die beste Einstufung
+   (bei gleicher Stufe die fertige). */
 const RAR = ['?', 'Normal', 'Selten', 'Episch', 'Legendär'];
 const RAR_VAL = [1, 1, 2, 4, 8];             // Münzen je doppelter Karte beim Eintauschen
 const RAR_MIN = 10, PAGE_COINS = 50;
@@ -23409,24 +23531,39 @@ const GAME = () => window.ShuffleGame || null;
 let rarC = null, rarV = -1;
 function rarities() {
   if (rarC && rarV === VER) return rarC;
-  const m = new Map();
+  const m = new Map(), rOf = pct => (pct < 0.05 ? 4 : pct < 0.2 ? 3 : pct < 0.5 ? 2 : 1);
+  const put = (k, o) => { const p = m.get(k); if (!p || o.r > p.r || (o.r === p.r && (p.pre && !o.pre || (!p.pre === !o.pre && o.pct < p.pct)))) m.set(k, o); };
   for (const f of D.fs) {
     const s = eng(f);
-    if (!s || !s.order || s.order.length < RAR_MIN) continue;
-    const rk = ranksOf(f), n = s.order.length;
-    for (const id of s.order) {
+    if (!s) continue;
+    if (s.order) {
+      if (s.order.length < RAR_MIN) continue;
+      const rk = ranksOf(f), n = s.order.length;
+      for (const id of s.order) {
+        const it = itemOf(f, id);
+        if (!it) continue;
+        const pl = rk.get(id) || n, pct = (pl - 1) / n;
+        put(it.k, { r: rOf(pct), pct, f: f.n, pl, of: n });
+      }
+      continue;
+    }
+    const n = eIds(s).size;
+    if (n < RAR_MIN) continue;
+    for (const [id, e] of preEst(s)) {                       // läuft noch: vorläufig
       const it = itemOf(f, id);
       if (!it) continue;
-      const pl = rk.get(id) || n, pct = (pl - 1) / n;
-      const r = pct < 0.05 ? 4 : pct < 0.2 ? 3 : pct < 0.5 ? 2 : 1;
-      const o = m.get(it.k);
-      if (!o || r > o.r || (r === o.r && pct < o.pct)) m.set(it.k, { r, pct, f: f.n, pl, of: n });
+      const pct = (e.p - 0.5) / e.m;
+      put(it.k, { r: rOf(pct), pct, f: f.n, pl: 0, of: n, pre: true, gp: e.p, gm: e.m });
     }
   }
   rarC = m; rarV = VER;
   return m;
 }
 const rarityOf = k => { const o = rarities().get(k); return o ? o.r : 0; };
+const rarTxt = ro => (ro.pre
+  ? `Vorläufig aus „${ro.f}“: Platz ${fmt(ro.gp)} in einer sortierten Gruppe von ${fmt(ro.gm)}, also etwa die besten ${Math.max(1, Math.round(ro.pct * 100))} %. Kann sich beim Weiterranken noch ändern.`
+  : `Bestes Ranking: „${ro.f}“, Platz ${fmt(ro.pl)} von ${fmt(ro.of)}.`);
+const RAR_NONE = 'Noch keine Seltenheit: Die gibt es, sobald das Medium in einem Ranking mit mindestens 10 Medien in einer Gruppe ab 8 sortiert ist.';
 const keyName = k => { const i = k.lastIndexOf('|'); return i > 0 ? k.slice(0, i) : k; };
 const dayDE = d => (d ? `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}` : '');
 function fileForKey(k) {
@@ -23507,7 +23644,7 @@ function alMastered(ch, x) {
 }
 function alCard(o, x, today) {
   const c = x.al[o.k], C = CARD();
-  const lv = c ? C.lv(C.xp(x, o.k)) : 0, dust = c ? C.dust(x, o.k, today) : 0, r = c ? c[0] : 0;
+  const lv = c ? C.lv(C.xp(x, o.k)) : 0, dust = c ? C.dust(x, o.k, today) : 0, r = c ? c[0] : 0, pre = !!c && r > 0 && c[5] === 1;
   const deck = !!c && !!x.dk && x.dk.s.includes(o.k), fr = x.ss && x.ss.fr && x.ss.fr.length ? x.ss.fr[x.ss.fr.length - 1] % 4 : -1;
   const thm = AL.thm && AL.thm.keys.has(o.k), hunt = !!x.hu && x.hu.k === o.k && x.hu.d === today && !x.hu.ok;
   const glz = !!c && !!(x.gz || {})[o.k], fa = c ? 0 : (x.fa || {})[o.k] || 0, need = C.FA || 3;
@@ -23515,7 +23652,8 @@ function alCard(o, x, today) {
   if (thm) b.style.setProperty('--thm', AL.thm.color || '#ffcf6b');
   b.type = 'button';
   b.dataset.k = o.k;
-  b.setAttribute('aria-label', c ? `${o.n}, ${RAR[r]}${glz ? ', Glanz-Version' : ''}, Stufe ${lv}${dust ? ', staubig' : ''}` : `${o.n}, fehlt noch${fa ? `, ${fa} von ${need} Spuren` : ''}`);
+  if (pre) { b.classList.add('pre'); b.title = 'Seltenheit vorläufig: Das Ranking läuft noch.'; }
+  b.setAttribute('aria-label', c ? `${o.n}, ${RAR[r]}${pre ? ' (vorläufig)' : ''}${glz ? ', Glanz-Version' : ''}, Stufe ${lv}${dust ? ', staubig' : ''}` : `${o.n}, fehlt noch${fa ? `, ${fa} von ${need} Spuren` : ''}`);
   const th = mk('span', 'al-th');
   th.append(ico(o.v ? 'i-video' : 'i-photo'));
   const u = c ? THU.get(o.k) : null;
@@ -23556,9 +23694,14 @@ function alLazy(root0) {
 }
 /** Karten aufdecken oder aufwerten, wenn Rankings inzwischen fertig sind. */
 function albumReveal(x) {
-  let rev = 0, up = 0;
-  for (const [k, c] of Object.entries(x.al)) { const r = rarityOf(k); if (r > c[0]) { if (c[0]) up++; else rev++; c[0] = r; } }
-  return { rev, up };
+  let rev = 0, up = 0, down = 0, ch = 0;
+  const rr = rarities(), C = CARD();
+  if (!C.rarSet) return { rev, up, down, ch };
+  for (const [k, c] of Object.entries(x.al)) {
+    const res = C.rarSet(c, rr.get(k));
+    if (res === 'rev') rev++; else if (res === 'up') up++; else if (res === 'down') down++; else if (res) ch++;
+  }
+  return { rev, up, down, ch };
 }
 function alSheetEl(sh, x, today, gold) {
   const el = mk('div', `al-sheet${gold ? ' gold' : ''}${sh ? '' : ' blank'}`);
@@ -23578,10 +23721,11 @@ function alSheetEl(sh, x, today, gold) {
 function renderAlbum(dir) {
   const x = albumX(), today = alToday(), C = CARD();
   { const g = GAME(); AL.thm = g && g.themeNow ? g.themeNow() : null; }
-  const { rev, up } = albumReveal(x);
-  if ((rev || up) && SYNC) {
+  const { rev, up, down, ch } = albumReveal(x);
+  if ((rev || up || down || ch) && SYNC) {
     SYNC.xSet(x);
-    toast([rev ? `${plural(rev, 'Karte', 'Karten')} aufgedeckt` : '', up ? `${plural(up, 'Karte', 'Karten')} aufgewertet` : ''].filter(Boolean).join(', ') + '.', 3200);
+    if (rev || up || down) toast([rev ? `${plural(rev, 'Karte', 'Karten')} aufgedeckt` : '', up ? `${plural(up, 'Karte', 'Karten')} aufgewertet` : '',
+      down ? `${plural(down, 'Karte', 'Karten')} neu eingestuft` : ''].filter(Boolean).join(', ') + '.', 3200);
   }
   const keys = Object.keys(x.al), n = keys.length;
   // Kapitel meistern: einmal 100 Münzen
@@ -23744,8 +23888,8 @@ function alInfo(k, c) {
   const d = Math.max(0, c[2] - 1 - c[3]);
   lines.push(`${c[2] === 1 ? 'Einmal' : `${fmt(c[2])}-mal`} ganz gesehen${d ? `, davon ${plural(d, 'doppelte', 'doppelte')} zum Eintauschen` : ''}.`);
   if (c[1]) lines.push(`Gesammelt am ${dayDE(c[1])}.`);
-  if (ro) lines.push(`Bestes Ranking: „${ro.f}“, Platz ${fmt(ro.pl)} von ${fmt(ro.of)}.`);
-  else if (!c[0]) lines.push('Es steht noch in keinem fertigen Ranking mit mindestens 10 Medien. Danach wird die Karte aufgedeckt.');
+  if (ro) lines.push(rarTxt(ro));
+  else if (!c[0]) lines.push(RAR_NONE);
   { const g = GAME(), t = g && g.deckTrait ? g.deckTrait(k) : ''; if (t) lines.push(t); }
   return lines.join(' ');
 }
@@ -23759,7 +23903,7 @@ function openAlBig(k, from) {
   $('rkAlBigCard').className = `al-big-card r${c[0]}${c[0] >= 2 ? ' holo' : ''}${glz ? ' glz' : ''}${dust ? ` dust${dust}` : ''}`;
   $('rkAlBigBack').hidden = true;
   for (const el of [abMedia, $('rkAlBigCard').querySelector('.al-big-cap')]) el.hidden = false;
-  $('rkAlBigR').textContent = glz ? `${RAR[c[0]]} · ✦ Glanz` : RAR[c[0]];
+  $('rkAlBigR').textContent = `${RAR[c[0]]}${c[0] && c[5] === 1 ? ' · vorläufig' : ''}${glz ? ' · ✦ Glanz' : ''}`;
   $('rkAlBigStars').textContent = '★'.repeat(lv) + '☆'.repeat(5 - lv);
   const ch = (AL.chaps.length ? AL.chaps : alChapters(x0)).find(cc => cc.items.some(o => o.k === k)), o0 = ch ? ch.items.find(o => o.k === k) : null;
   $('rkAlBigNo').textContent = o0 ? `#${o0.no} / ${ch.items.length} · ${ch.name}` : '';
@@ -23967,7 +24111,7 @@ $('rkABook').addEventListener('click', e => {
   if (albumX().al[b.dataset.k]) { openAlBig(b.dataset.k, b); return; }
   const k = b.dataset.k, c = albumX().al[k], ro = rarities().get(k), lines = [];
   if (c) {
-    lines.push(`Seltenheit: ${RAR[c[0]]}.`);
+    lines.push(`Seltenheit: ${RAR[c[0]]}${c[5] === 1 ? ' (vorläufig)' : ''}.`);
     const d = Math.max(0, c[2] - 1 - c[3]);
     lines.push(`${c[2] === 1 ? 'Einmal' : `${fmt(c[2])}-mal`} ganz gesehen${d ? `, davon ${plural(d, 'doppelte', 'doppelte')} zum Eintauschen` : ''}.`);
     if (c[1]) lines.push(`Gesammelt am ${dayDE(c[1])}.`);
@@ -23977,8 +24121,8 @@ $('rkABook').addEventListener('click', e => {
     lines.push(fa >= need ? `Spur voll (${need} von ${need}): Beim nächsten Schaffen gehört sie dir sicher.`
       : `Klappt es nicht, gibt es eine Spur${fa ? ` (gerade ${fa} von ${need})` : ''}. Nach ${need} Spuren ist sie beim nächsten Mal sicher.`);
   }
-  if (ro) lines.push(`Bestes Ranking: „${ro.f}“, Platz ${fmt(ro.pl)} von ${fmt(ro.of)}.`);
-  else if (c && !c[0]) lines.push('Es steht noch in keinem fertigen Ranking mit mindestens 10 Medien. Danach wird die Karte aufgedeckt.');
+  if (ro) lines.push(rarTxt(ro));
+  else if (c && !c[0]) lines.push(RAR_NONE);
   const g = GAME(), off = !c && g && g.traceOffer ? g.traceOffer(k) : null, cr = !c && g && g.craftOffer ? g.craftOffer(k) : null, buttons = [{ label: 'OK', kind: 'primary', act: null }];
   if (off) buttons.unshift({ label: off.why ? `🐾 ${off.why}` : `🐾 Spur kaufen · ${fmt(off.price)} Münzen`, act: 'fa', disabled: !!off.why });
   if (cr) buttons.unshift({ label: cr.why ? `⚡ Herstellen: ${fmt(cr.cost)} Funken (${cr.why.replace(/^Dir fehlen /, 'noch ')})` : `⚡ Herstellen · ${fmt(cr.cost)} Funken`, act: 'fk', disabled: !!cr.why });
@@ -24337,6 +24481,8 @@ window.ShuffleRank = {
   ask: dialog,
   hold(keep) { if (keep) flush(); held = true; clearTimeout(saveT); dirty = false; },
   rarityOf,
+  /** Seltenheit samt „vorläufig“ (Ranking läuft noch). */
+  rarityInfo: k => { const o = rarities().get(k); return o ? { r: o.r, pre: !!o.pre } : null; },
   isOpen: () => isOpen,
   _t: { D: () => D, eng, folderById, itemOf, ranksOf, eEstimate, estimateN, duelNow, VER: () => VER, flush, thumbUrl, GS: () => GS, hlBegin, hlSources, hlVal, openAlBig, AB, AL, alFlip, renderAlbum, openCard, rarities, loadedCount, openFolder, rt, libSync, VF, reloadFromSync, openViewer, SG: () => SG, FV, loadSuggestions,
        DU: () => DU, cards: () => CARDS.map(c => c.id), topView, openGuess, openDuel, startRanking, sugBack, NO: () => NO, DS },
