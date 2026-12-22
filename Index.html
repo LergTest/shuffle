@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="97">
+<meta name="shuffle-version" content="98">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -3398,6 +3398,87 @@ body.rk-open #app { visibility: hidden; }
 }
 
 /* ───────────── Überleben ───────────── */
+/* ═══════════ Slotmaschine ═══════════ */
+.mode.slot-entry svg { color: #6fe3b4; }
+.mode.slot-entry.locked { opacity: .6; }
+.slot { position: fixed; inset: 0; z-index: 61; overflow: hidden auto; overscroll-behavior: contain; color: #fff; font: 15px/1.45 var(--font); background: radial-gradient(70% 46% at 44% 38%, rgba(var(--tint), .34), transparent 75%), linear-gradient(#15141b, #09090d); -webkit-user-select: none; user-select: none; }
+.slot[hidden] { display: none; }
+body.slot-open { overflow: hidden; }
+.sl-in { isolation: isolate; min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; padding: calc(var(--sat) + 10px) 14px calc(var(--sab) + 18px); }
+.sl-top { width: min(560px, 100%); display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.sl-top h2 { flex: 1; margin: 0; font-size: 19px; font-weight: 750; letter-spacing: -.01em; }
+#slReset { height: 34px; padding: 0 12px; font-size: 13px; background: rgba(255, 207, 107, .16); color: #ffd98a; }
+.sl-mach { position: relative; display: flex; align-items: flex-end; margin: auto 0 0; padding-left: 20px; }
+/* Gehäuse */
+.sl-body { position: relative; width: min(290px, 66vw); padding: 13px; border-radius: 34px; background: linear-gradient(100deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .08) 24%, rgba(0, 0, 0, .18) 70%, rgba(255, 255, 255, .2)), rgb(var(--tint)); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8), inset 0 1px 1px rgba(255, 255, 255, .7), inset 0 -3px 8px rgba(0, 0, 0, .35); }
+.sl-reel { position: relative; height: clamp(300px, 50vh, 460px); overflow: hidden; border-radius: 23px; background: #050507; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .7); }
+.sl-reel::after { content: ""; position: absolute; inset: 0; z-index: 20; border-radius: inherit; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, .85), transparent 26%, transparent 74%, rgba(0, 0, 0, .85)); box-shadow: inset 0 0 26px rgba(0, 0, 0, .9); }
+.sl-row { position: absolute; left: 7px; right: 7px; top: calc(50% - var(--sl-h) / 2); height: var(--sl-h); --sl-h: calc(clamp(300px, 50vh, 460px) * .198); box-sizing: border-box; display: grid; place-content: center; justify-items: center; gap: 2px; padding: 6px 12px; overflow: hidden; border-radius: 17px; text-align: center; will-change: transform; background: #26252e center / cover no-repeat; }
+.sl-row .sl-tx { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 100%; overflow-wrap: anywhere; font-size: 16px; font-weight: 700; line-height: 1.22; }
+.sl-row i { font-style: normal; font-size: 17px; line-height: 1.1; }
+.sl-row small { font-size: 11.5px; opacity: .75; }
+.sl-row.t-t { background: #f3efe6; color: #1b1a20; }
+.sl-row.t-l { background: linear-gradient(#2c5fd6, #214aa9); }
+.sl-row.t-m .sl-tx { -webkit-line-clamp: 1; font-size: 12.5px; }
+.sl-row.img { place-content: end center; }
+.sl-row.img i { display: none; }
+.sl-row.img .sl-tx { padding: 2px 9px; border-radius: 99px; background: rgba(0, 0, 0, .58); font-size: 11.5px; font-weight: 600; }
+.slot.spin .sl-row { filter: none; }
+/* Gewinnlinie */
+.sl-line { position: absolute; z-index: 21; left: 5px; right: 5px; top: 50%; height: calc(clamp(300px, 50vh, 460px) * .212); transform: translateY(-50%); border-radius: 20px; pointer-events: none; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .28); transition: box-shadow .3s ease; }
+.slot.has .sl-line { box-shadow: inset 0 0 0 3px #fff, 0 0 26px rgba(var(--tint), .9); }
+.slot.done .sl-line { box-shadow: inset 0 0 0 3px #5ee08a, 0 0 26px rgba(94, 224, 138, .7); }
+.slot.has .sl-reel::after { background: linear-gradient(rgba(0, 0, 0, .9), rgba(0, 0, 0, .5) 38%, transparent 40%, transparent 60%, rgba(0, 0, 0, .5) 62%, rgba(0, 0, 0, .9)); }
+.slot.pay .sl-body { animation: sl-pay .8s cubic-bezier(.2, .8, .3, 1); }
+@keyframes sl-pay { 25% { transform: translateY(-10px) scale(1.02); } 55% { transform: translateY(3px); } }
+/* Hebel rechts am Gehäuse */
+.sl-side { position: relative; align-self: stretch; width: 76px; }
+.sl-box { position: absolute; left: -3px; bottom: 26%; width: 50px; height: 46px; border-radius: 0 15px 15px 0; background: linear-gradient(rgba(255, 255, 255, .3), rgba(0, 0, 0, .3)), rgb(var(--tint)); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .55), 0 12px 24px -8px rgba(0, 0, 0, .7); }
+.sl-lever { position: absolute; left: -8px; bottom: calc(26% + 8px); width: 72px; height: 48%; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.sl-lever:active { cursor: grabbing; }
+.sl-lever:disabled { cursor: default; }
+.sl-arm { position: absolute; left: 50%; bottom: 15px; width: 9px; margin-left: -4.5px; border-radius: 9px; background: linear-gradient(90deg, #8b8b95, #f4f4f8 45%, #75757f); transform-origin: 50% 100%; }
+.sl-ball { position: absolute; left: 50%; bottom: -7px; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff, #ff7a8c 22%, #e0213f 60%, #8d0a22); box-shadow: 0 8px 18px rgba(0, 0, 0, .5); transition: filter .25s ease; }
+.sl-lever:disabled .sl-ball { filter: grayscale(.85) brightness(.7); }
+.sl-lever:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 20px; }
+/* Darunter */
+.sl-info { width: min(420px, 100%); min-height: 150px; margin: 20px 0 auto; display: grid; justify-items: center; align-content: start; gap: 11px; text-align: center; }
+.sl-hint { margin: 0; font-size: 14px; color: rgba(255, 255, 255, .68); }
+.sl-what { margin: 0; font-size: 20px; font-weight: 750; line-height: 1.3; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; white-space: pre-line; }
+.sl-info a.pill { color: #fff; text-decoration: none; display: inline-flex; align-items: center; }
+.sl-do { min-width: 220px; height: 52px; font-size: 17px; }
+.sl-rw { display: flex; align-items: center; gap: 13px; padding: 12px 20px 12px 13px; border-radius: 20px; background: rgba(94, 224, 138, .13); text-align: left; }
+.sl-check { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #5ee08a; color: #06250f; font-size: 23px; animation: sl-chk .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes sl-chk { from { transform: scale(0) rotate(-40deg); } }
+.sl-rw div { display: grid; } .sl-rw div b { font-size: 16px; } .sl-rw div span { font-size: 14.5px; } .sl-rw div small { font-size: 12px; color: #ffd98a; }
+.sl-fx { position: fixed; z-index: 5; font-size: 22px; pointer-events: none; }
+.sl-msg { position: fixed; z-index: 9; left: 50%; bottom: calc(var(--sab) + 26px); width: max-content; max-width: min(360px, 88vw); box-sizing: border-box; padding: 11px 18px; border-radius: 99px; background: rgba(20, 20, 26, .96); box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 12px 30px rgba(0, 0, 0, .5); font-size: 14px; text-align: center; opacity: 0; transform: translate(-50%, 14px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+.sl-msg.on { opacity: 1; transform: translate(-50%, 0); }
+.sl-view { position: fixed; inset: 0; z-index: 7; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 12px; padding: calc(var(--sat) + 10px) 10px calc(var(--sab) + 14px); background: rgba(0, 0, 0, .94); }
+.sl-view[hidden], .sl-panel[hidden] { display: none; }
+.sl-view img, .sl-view video { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+/* Inhalt der Walze */
+.sl-panel { position: fixed; inset: 0; z-index: 6; overflow-y: auto; overscroll-behavior: contain; background: #111117; }
+.sl-pin { width: min(560px, 100%); box-sizing: border-box; margin: 0 auto; padding: calc(var(--sat) + 10px) 16px calc(var(--sab) + 30px); }
+.sl-pin h3 { margin: 22px 0 8px; font-size: 15px; font-weight: 700; }
+.sl-seg { display: flex; gap: 4px; padding: 4px; border-radius: 15px; background: rgba(255, 255, 255, .07); }
+.sl-seg button { flex: 1; min-height: 40px; border: 0; border-radius: 11px; background: none; color: rgba(255, 255, 255, .75); font: 650 14px/1.1 var(--font); cursor: pointer; }
+.sl-seg button[aria-pressed="true"] { background: #fff; color: #0b0b0f; }
+.sl-form { display: grid; gap: 8px; margin-top: 10px; }
+.sl-form textarea, .sl-form input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 14px; background: rgba(255, 255, 255, .06); color: #fff; font: 16px/1.35 var(--font); outline: none; resize: none; }
+.sl-form textarea:focus, .sl-form input:focus { border-color: rgba(255, 255, 255, .5); }
+.sl-form [hidden] { display: none; }
+.sl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sl-list li { display: flex; align-items: center; gap: 11px; min-height: 48px; padding: 6px 6px 6px 14px; border-radius: 14px; background: rgba(255, 255, 255, .06); }
+.sl-list li i { font-style: normal; } .sl-list li span { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 14.5px; line-height: 1.35; }
+.sl-found { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.sl-found[hidden] { display: none; }
+.sl-hit { min-width: 0; padding: 0 0 7px; border: 0; border-radius: 13px; overflow: hidden; background: rgba(255, 255, 255, .07); color: #fff; font: 500 12px/1.2 var(--font); cursor: pointer; }
+.sl-hit i { display: block; aspect-ratio: 1; margin-bottom: 6px; background: rgba(255, 255, 255, .07) center / cover no-repeat; }
+.sl-hit span { display: block; padding: 0 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 900px) and (min-height: 560px) { .sl-body { width: 310px; } }
+@media (max-height: 700px) { .sl-info { margin-top: 12px; min-height: 120px; } }
+@media (prefers-reduced-motion: reduce) { .slot.pay .sl-body, .sl-check { animation: none; } }
 #sv { position: fixed; inset: 0; z-index: 60; background: #000; color: #fff; overflow: hidden; font: 15px/1.45 var(--font); -webkit-user-select: none; user-select: none;
   --sv-h: 340; transition: --sv-h 1.4s ease; }
 @property --sv-h { syntax: '<number>'; inherits: true; initial-value: 340; }
@@ -3631,6 +3712,7 @@ body.rk-open #app { visibility: hidden; }
   <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6 5.4 6.1v5.3c0 4.2 2.8 7.4 6.6 8.9 3.8-1.5 6.6-4.7 6.6-8.9V6.1z"/><path d="m9.2 12.1 2 2 3.8-4"/></g></symbol>
   <symbol id="i-medal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.6 11 9.8M16 3.6 13 9.8"/><circle cx="12" cy="15" r="5.4"/></g><path fill="currentColor" d="m12 12.2.86 1.76 1.94.28-1.4 1.37.33 1.93L12 16.63l-1.73.91.33-1.93-1.4-1.37 1.94-.28z"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.2" y="5.6" width="15.6" height="14.2" rx="3.2"/><path d="M4.2 10h15.6M8.4 3.6v3.6M15.6 3.6v3.6"/></g><circle cx="12" cy="14.9" r="1.7" fill="currentColor"/></symbol>
+  <symbol id="i-slot" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 3h7.5a2.5 2.5 0 0 1 2.5 2.5v13a2.5 2.5 0 0 1-2.5 2.5H6a2.5 2.5 0 0 1-2.5-2.5v-13A2.5 2.5 0 0 1 6 3zM6.5 9h6.5M6.5 15h6.5M16 15.5h3.5V8"/><circle cx="19.5" cy="6" r="1.7" fill="currentColor"/></symbol>
   <symbol id="i-pulse" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12.6h4.1l2.2-5.2 3.6 10 2.3-4.8H21"/></symbol>
   <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 10h11v3.8a4.6 4.6 0 0 1-4.6 4.6h-1.8a4.6 4.6 0 0 1-4.6-4.6z"/><path d="M16.2 11.4h1.2a2.1 2.1 0 0 1 0 4.2h-1.6"/><path d="M8.8 4.2c-.7.9.7 1.7 0 2.7M12.4 4.2c-.7.9.7 1.7 0 2.7"/></g></symbol>
   <symbol id="i-umbrella" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 12a8.4 8.4 0 0 1 16.8 0c-1.4-1.1-2.8-1.1-4.2 0-1.4-1.1-2.8-1.1-4.2 0-1.4-1.1-2.8-1.1-4.2 0-1.4-1.1-2.8-1.1-4.2 0z"/><path d="M12 12v6a2 2 0 0 1-4 0M12 3.6v-.4"/></g></symbol>
@@ -3987,6 +4069,7 @@ body.rk-open #app { visibility: hidden; }
           <button type="button" class="mode rz-entry" id="btnRiddle" hidden title="Jeden Tag ein Rätsel aus 10 gefundenen Medien"><svg class="i"><use href="#i-puzzle"/></svg><b>Tagesrätsel</b><small id="rzSub">10 Medien, ein Bild</small></button>
           <button type="button" class="mode hl-entry" id="btnHL" hidden title="Steht das Neue in deinem Ranking höher oder tiefer?"><svg class="i"><use href="#i-updown"/></svg><b>Höher oder tiefer</b><small id="hlSub">Kennst du dein Ranking?</small></button>
           <button type="button" class="mode sv-entry" id="btnSurvive" hidden title="Eigenes Spiel nebenher: 3 Leben, jede Stufe dauert länger"><svg class="i"><use href="#i-pulse"/></svg><b>Überleben</b><small>3 Leben, eigener Rekord</small></button>
+          <button type="button" class="mode slot-entry" id="btnSlot" hidden title="Einmal am Tag drehen, wenn das Tagesziel geschafft ist"><svg class="i"><use href="#i-slot"/></svg><b>Slotmaschine</b><small id="slSub">Einmal drehen</small></button>
         </div>
       </div>
       <div class="pg" id="pgColl" hidden>
@@ -4403,6 +4486,42 @@ body.rk-open #app { visibility: hidden; }
   <input type="file" id="dirInput" class="vh" multiple webkitdirectory tabindex="-1" aria-hidden="true">
 </div>
 
+<div id="slot" class="slot" hidden role="dialog" aria-modal="true" aria-labelledby="slTitle">
+  <div class="sl-in">
+    <div class="sl-top">
+      <button type="button" class="ib sm" id="slX" aria-label="Zurück"><svg class="i"><use href="#i-back"/></svg></button>
+      <h2 id="slTitle">Slotmaschine</h2>
+      <button type="button" class="pill sm" id="slReset" title="Nur zum Testen">↺ Reset</button>
+      <button type="button" class="pill sm" id="slEditB">Inhalt</button>
+    </div>
+    <div class="sl-mach">
+      <div class="sl-body"><div class="sl-reel" id="slReel"><div class="sl-line" aria-hidden="true"></div></div></div>
+      <div class="sl-side"><div class="sl-box" aria-hidden="true"></div>
+        <button type="button" class="sl-lever" id="slLever" aria-label="Hebel ziehen und drehen"><span class="sl-arm" id="slArm"></span><span class="sl-ball" id="slBall"></span></button></div>
+    </div>
+    <div class="sl-info" id="slInfo" aria-live="polite"></div>
+  </div>
+  <div class="sl-panel" id="slPanel" hidden>
+    <div class="sl-pin">
+      <div class="sl-top"><button type="button" class="ib sm" id="slEditX" aria-label="Zurück zur Maschine"><svg class="i"><use href="#i-back"/></svg></button><h2>Inhalt der Walze</h2></div>
+      <h3>Hinzufügen</h3>
+      <div class="sl-seg" id="slKind" role="group" aria-label="Art"><button type="button" data-v="t">✏️ Text</button><button type="button" data-v="l">🔗 Link</button><button type="button" data-v="m">🎬 Medium</button></div>
+      <div class="sl-form">
+        <textarea id="slV" maxlength="1500" aria-label="Inhalt" autocapitalize="sentences"></textarea>
+        <input type="text" id="slN" maxlength="80" placeholder="Name (kann leer bleiben)" aria-label="Name des Links" autocomplete="off" hidden>
+        <button type="button" class="pill primary" id="slAdd">Hinzufügen</button>
+        <div class="sl-found" id="slFound" hidden></div>
+      </div>
+      <h3>Zufällige Medien aus deiner Liste</h3>
+      <div class="sl-seg" id="slSrc" role="group" aria-label="Zufällige Medien"><button type="button" data-v="all">Alle</button><button type="button" data-v="fav">Nur Favoriten</button><button type="button" data-v="off">Keine</button></div>
+      <h3 id="slListN">Einträge</h3>
+      <ul class="sl-list" id="slList"></ul>
+      <p class="sl-hint">Texte, Links und Medien kommen gleich oft dran, egal wie viele es jeweils sind.</p>
+    </div>
+  </div>
+  <div class="sl-view" id="slView" hidden></div>
+  <div class="sl-msg" id="slMsg" role="status"></div>
+</div>
 <div id="sv" hidden>
   <div class="sv-arena" aria-hidden="true"></div>
   <div class="sv-edge" aria-hidden="true"></div>
@@ -5099,6 +5218,18 @@ function xObj(raw) {
     if (!/^[a-z0-9]{6,16}$/.test(k) || v === undefined || Object.keys(prs).length >= 300) continue;
     prs[k] = [v && typeof v === 'object' ? { n: plStr(v.n, 40) || 'Preset', d: [...new Set(rkArr(v.d).filter(s => typeof s === 'string' && s.length <= 400))].slice(0, 400).sort() } : null, xInt(e[1])];
   }
+  // Slotmaschine: heutige Drehung (sl), eigene Einträge (sle: { id: [{ t Art, v Inhalt, n Name } oder null, Zeitpunkt] }), zufällige Medien (slo)
+  const sl0 = ob(o.sl), sle0 = ob(o.sle), sle = {}, slt = v => (['m', 'l', 't'].includes(v) ? v : ''), str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+  const web = v => /^https?:\/\//i.test(v);
+  for (const k of Object.keys(sle0).sort()) {
+    const e = sle0[k], v = Array.isArray(e) ? e[0] : undefined;
+    if (!/^[a-z0-9]{6,16}$/.test(k) || v === undefined || Object.keys(sle).length >= 500) continue;
+    sle[k] = [v && typeof v === 'object' && slt(v.t) && str(v.v, 1500) && (v.t !== 'l' || web(v.v)) ? { t: v.t, v: str(v.v, 1500), n: str(v.n, 80) } : null, xInt(e[1])];
+  }
+  const sld = xDay(sl0.d) && slt(sl0.t) && (sl0.t !== 'l' || web(str(sl0.v, 1500)));
+  const sl = { d: sld ? sl0.d : '', t: sld ? sl0.t : '', k: sld ? str(sl0.k, 300) : '', n: sld ? str(sl0.n, 120) : '', v: sld ? str(sl0.v, 1500) : '', ok: sld && sl0.ok ? 1 : 0, r: sld ? str(sl0.r, 120) : '', u: xInt(sl0.u),
+               h: rkArr(sl0.h).filter(s => typeof s === 'string' && s.length <= 300).slice(0, 8) };
+  const slo0 = rkArr(o.slo), slo = [['all', 'fav', 'off'].includes(slo0[0]) ? slo0[0] : 'all', xInt(slo0[1])];
   // Höher oder tiefer: Rekord gesamt, Rekord je Ordner (uid), Spiele heute
   const hl0 = o.hl && typeof o.hl === 'object' ? o.hl : {}, hbs = hl0.bf && typeof hl0.bf === 'object' ? hl0.bf : {}, hbf = {};
   for (const k of Object.keys(hbs).sort()) if (/^[\w-]{1,80}$/.test(k) && xInt(hbs[k]) > 0) hbf[k] = xInt(hbs[k]);
@@ -5117,7 +5248,7 @@ function xObj(raw) {
                         kc: typeof dp0.kc === 'string' && /^[a-z]{3}$/.test(dp0.kc) ? dp0.kc : '' },
                       Object.fromEntries(DP_N.map(f => [f, xInt(dp0[f])])), Object.fromEntries(DP_F.map(f => [f, dp0[f] ? 1 : 0]))),
     dkx: [...new Set(rkArr(o.dkx).filter(s => typeof s === 'string' && /^[a-z]{3}$/.test(s)))].sort(),
-    cx: [...new Set(rkArr(o.cx).filter(s => typeof s === 'string' && /^[a-z]{3}$/.test(s)))].sort(), fkb: xInt(o.fkb), at, prs,
+    cx: [...new Set(rkArr(o.cx).filter(s => typeof s === 'string' && /^[a-z]{3}$/.test(s)))].sort(), fkb: xInt(o.fkb), at, prs, sl, sle, slo,
     wk: { id: wkId(wk0.id), p: xInt(wk0.p), ok: wk0.ok ? 1 : 0 },
     ss: { id: xInt(ss0.id), p: xInt(ss0.p), got: Math.min(10, xInt(ss0.got)), fr: [...new Set(rkArr(ss0.fr).map(xInt))].sort((a, b) => a - b) },
     hu: { d: xDay(hu0.d), k: keyOk(hu0.k) ? hu0.k : '', ok: hu0.ok ? 1 : 0, no: hu0.no ? 1 : 0 },
@@ -5212,6 +5343,9 @@ function xMerge(at, bt, ct) {
     dp: a.dp.d === b.dp.d ? Object.assign({ d: a.dp.d, it: a.dp.it.length && (!b.dp.it.length || a.dp.it.join() <= b.dp.it.join()) ? a.dp.it : b.dp.it, kc: a.dp.kc || b.dp.kc },
       Object.fromEntries(DP_N.map(f => [f, ['hs', 'sl', 'st'].includes(f) ? Math.max(a.dp[f], b.dp[f]) : xAdd(a.dp[f], b.dp[f], cv('dp', 'd', f))])), Object.fromEntries(DP_F.map(f => [f, a.dp[f] || b.dp[f]]))) : a.dp.d > b.dp.d ? a.dp : b.dp,
     dkx: [...a.dkx, ...b.dkx],                                         // entdeckte geheime Kombos: alle
+    // Slot: der neuere Tag; am selben Tag gilt das Abgehakte, sonst die erste Drehung
+    sl: a.sl.d !== b.sl.d ? (a.sl.d > b.sl.d ? a.sl : b.sl) : a.sl.ok !== b.sl.ok ? (a.sl.ok ? a.sl : b.sl) : (a.sl.u !== b.sl.u ? a.sl.u < b.sl.u : rkJ(a.sl) <= rkJ(b.sl)) ? a.sl : b.sl,
+    sle: newer(a.sle, b.sle), slo: a.slo[1] !== b.slo[1] ? (a.slo[1] > b.slo[1] ? a.slo : b.slo) : a.slo[0] <= b.slo[0] ? a.slo : b.slo,
     prs: newer(a.prs, b.prs),                                         // Presets: je Preset die neuere Änderung
     cx: [...a.cx, ...b.cx], fkb: xAdd(a.fkb, b.fkb, c0 && c0.fkb),
     at: { n: addM(a.at.n, b.at.n, c0 && c0.at.n), x: hlM(a.at.x, b.at.x), k: addM(a.at.k, b.at.k, c0 && c0.at.k), s: a.at.s && b.at.s ? (a.at.s < b.at.s ? a.at.s : b.at.s) : a.at.s || b.at.s,
@@ -13240,6 +13374,8 @@ function updateModeRow() {
   let hs = 0;
   try { hs = window.ShuffleRank && window.ShuffleRank.hlSources ? window.ShuffleRank.hlSources().length : 0; } catch (_) { hs = 0; }
   hb.hidden = !hs;
+  document.getElementById('btnSlot').hidden = !library.some(usable);
+  try { slTile(); } catch (_) { /* noch nicht bereit */ }
   const vis = [...row.children].filter(b => !b.hidden);
   vis.forEach((b, i) => b.classList.toggle('wide', vis.length % 2 === 1 && i === vis.length - 1));
   row.hidden = vis.length === 0;
@@ -13713,6 +13849,7 @@ let introTodayShown = '';
 function renderIntroToday(gs, n) {
   const show = library.length > 0 || Object.keys(days).length > 0;
   introToday.hidden = !show;
+  try { slTile(); } catch (_) { /* noch nicht bereit */ }
   { const d = todayRec(false); $('introIce').hidden = !(library.length && hasEv('eiszeit') && !gs.hit && !(d && d.dlf)); }
   renderHubDay(gs, n, show);
   if (!show) return;
@@ -17836,7 +17973,7 @@ stage.addEventListener('pointercancel', e => {
 app.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && state.started && !gest) pokeUI(); });
 
 window.addEventListener('keydown', e => {
-  if (rkOpen() || document.body.classList.contains('sv-open') || document.body.classList.contains('fd-open')) return;   // Ranking, Überleben und Feed haben eigene Tasten
+  if (rkOpen() || document.body.classList.contains('sv-open') || document.body.classList.contains('slot-open') || document.body.classList.contains('fd-open')) return;   // Ranking, Überleben und Feed haben eigene Tasten
   const t = e.target;
   const typing = t && t.matches && t.matches('input:not([type="range"]):not([type="checkbox"])');
   // Strg+Z / ⌘Z: Ausschließen rückgängig machen
@@ -18401,6 +18538,7 @@ function cardNote(lines) {
   const msg = lines.length > 2 ? `${lines[0]}\n… und ${lines.length - 1} weitere` : lines.join('\n');
   if (rkOpen() && window.ShuffleRank && window.ShuffleRank.note) window.ShuffleRank.note(msg);
   else if (SV.open) svFlash(msg, 2400);
+  else if (!$('slot').hidden) slFlash(msg);
   else toast(msg, 3400);
 }
 /* ═══════════ Alles verbinden: Spieler-Stufe, Deck, Tagesplan, Wochenthema, Saison, Jagd, Highlights, Rückblick ═══════════
@@ -19312,7 +19450,7 @@ function atMode() {
 function atTick() {
   const now = Date.now(), m = document.hidden ? '' : atMode(), dt = AT.t ? Math.min(10, (now - AT.t) / 1000) : 0;
   AT.t = now;
-  if (!document.hidden && !SV.open && !FD.open && !rkOpen() && badgeQueue.length) flushBadges();
+  if (!document.hidden && !SV.open && !FD.open && !rkOpen() && $('slot').hidden && badgeQueue.length) flushBadges();
   if (!m || !(dt > 0)) return;
   if (now - AT.last > 600000) AT.ses = 0;                    // zehn Minuten nichts: neue Sitzung
   AT.last = now;
@@ -19382,7 +19520,7 @@ function atInit() {
 function atBadges() {
   if (!AT.ready) return;
   clearTimeout(AT.bT);
-  AT.bT = setTimeout(() => { secretTheme(); checkBadges({ hold: SV.open || FD.open || rkOpen() || state.started }); }, 1200);
+  AT.bT = setTimeout(() => { secretTheme(); checkBadges({ hold: !$('slot').hidden || SV.open || FD.open || rkOpen() || state.started }); }, 1200);
 }
 /** Alle Zahlen für die Alltime-Seite und den Rückblick. */
 function atData() {
@@ -19519,6 +19657,7 @@ function atPages() {
   const ends = [['es', 'übersprungen'], ['ep', 'Pausenzeit vorbei'], ['eo', 'Medium entfernt'], ['eq', 'selbst beendet']].map(([k, t]) => [n[k] || 0, t]).sort((a, b) => b[0] - a[0]);
   P.push(profSec('Andere Spielarten', rows(
     atRow('Duelle im Ranking', fmtInt(o.duels)),
+    n.so ? atRow('Slotmaschine gemacht', `${fmtInt(n.so)}-mal`) : null,
     atRow('Tagesrätsel gelöst', fmtInt(o.rz[0]), o.rz[1] ? `${fmtInt(o.rz[1])}-mal perfekt` : ''),
     n.sr ? atRow('Läufe im Überleben', fmtInt(n.sr), ends[0][0] ? `endet meistens so: ${ends[0][1]} (${atPct(ends[0][0], n.sr)})` : '') : atRow('Läufe im Überleben', '–', 'wird ab jetzt gezählt'),
     n.sl && n.sr ? atRow('Überleben im Schnitt', `Stufe ${fmtInt(n.sl / n.sr)}`) : null,
@@ -19552,6 +19691,389 @@ function openAll() {
 }
 if (AT_ON) { setInterval(atTick, 5000); setTimeout(atInit, 2600); }
 if (TEST.at) window.__at = AT;
+/* ═══════════ Slotmaschine ═══════════
+   Einmal am Tag drehen (sobald das Tagesziel geschafft ist): Eine Walze mit eigenen Texten, Links und Medien bleibt auf einem Eintrag
+   stehen. Der gilt bis zum nächsten Tag. „Gemacht“ hakt ihn ab und bringt eine zufällige Belohnung.
+   x.sl = heutige Drehung, x.sle = eigene Einträge, x.slo = welche zufälligen Medien dabei sind (alles abgeglichen).
+   SLOT_TEST: Testversion – immer offen, Reset oben rechts. Drehungen liegen dann nur auf diesem Gerät, Belohnungen werden nur gezeigt. */
+const SLOT_TEST = !TEST.slotReal;
+const SL_KEY = 'shuffle-player/slot-test';
+const slEl = $('slot'), slReel = $('slReel'), slLever = $('slLever'), slInfo = $('slInfo');
+const SLT = { open: false, hist: false, spin: false, p: 0, strip: [], rows: [], th: new Map(), raf: 0, view: '', add: 't', url: '' };
+const SL_NONE = { d: '', t: '', k: '', n: '', v: '', ok: 0, r: '', u: 0, h: [] };
+function slGet() {
+  let s = null;
+  if (SLOT_TEST) { try { s = JSON.parse(localStorage.getItem(SL_KEY) || 'null'); } catch (_) { s = null; } } else { try { s = ShuffleSync.xGet().sl; } catch (_) { s = null; } }
+  s = { ...SL_NONE, ...(s || {}) };
+  return s.d === dayKey() ? s : { ...SL_NONE, h: s.h || [] };
+}
+function slSet(s) {
+  s.u = Date.now();
+  if (SLOT_TEST) { lsSet(SL_KEY, JSON.stringify(s)); return; }
+  const x = ShuffleSync.xGet();
+  x.sl = s;
+  ShuffleSync.xSet(x);
+}
+const slOpenNow = () => SLOT_TEST || goalState().hit;
+const slOwn = () => { try { return Object.entries(ShuffleSync.xGet().sle).filter(e => e[1][0]).map(([id, [e, u]]) => ({ id, ...e, u })).sort((a, b) => b.u - a.u); } catch (_) { return []; } };
+const slMode = () => { try { return ShuffleSync.xGet().slo[0] || 'all'; } catch (_) { return 'all'; } };
+/** Medium zum Schlüssel: aus der Liste, sonst aus allem, was geladen ist. */
+function slItem(k) {
+  const it = library.find(i => i.key === k && usable(i));
+  if (it) return it;
+  const f = mediaIndex().get(k) || rootFile(k);
+  return f ? { id: `sl|${k}`, key: k, name: f.name, file: f, kind: kindOf(f), url: '' } : null;
+}
+/** Alles, was auf der Walze stehen kann, nach Art. */
+function slPool() {
+  const own = slOwn(), m = slMode(), g = { m: [], l: [], t: [] };
+  for (const e of own) g[e.t].push({ t: e.t, k: e.id, n: e.n, v: e.v });
+  if (m !== 'off') for (const it of library) if (usable(it) && (m === 'all' || favs.has(it.key))) g.m.push({ t: 'm', k: it.key, n: it.name, v: it.key });
+  return g;
+}
+/** Zufälliger Eintrag: erst die Art (jede gleich oft), dann der Eintrag; die letzten kommen nicht gleich wieder. */
+function slDraw(g, skip) {
+  const ts = Object.keys(g).filter(t => g[t].length);
+  if (!ts.length) return null;
+  const l = g[ts[Math.floor(Math.random() * ts.length)]], ok = l.filter(e => !skip.includes(e.k)), a = ok.length ? ok : l;
+  return a[Math.floor(Math.random() * a.length)];
+}
+/** Streifen für die Walze; Medien kommen aus einer kleinen Auswahl, damit nicht der halbe Stick gelesen wird. */
+function slStrip(n, at, win) {
+  const g = slPool();
+  if (g.m.length > 8) {
+    const quick = g.m.filter(e => { const i = library.find(y => y.key === e.v); return i && (thumbCache.has(i.id) || SF.pvHas(i.key)); });
+    g.m = shuffled(quick.length >= 6 ? quick : g.m).slice(0, 8);
+  }
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(i === at && win ? win : slDraw(g, out.slice(-3).map(e => (e ? e.k : ''))));
+  return out;
+}
+const SL_IC = { l: '🔗', t: '✏️', m: '🎬' };
+function slThumb(e) {
+  if (!e || e.t !== 'm' || SLT.th.has(e.v)) return;
+  SLT.th.set(e.v, '');
+  const it = slItem(e.v);
+  if (!it || (SF.isLazy(it.file) && !SF.can(it.file) && !SF.pvHas(it.key))) return;
+  thumbFor(it).then(c => { SLT.th.set(e.v, c.toDataURL('image/jpeg', 0.8)); for (const r of SLT.rows) if (r._e && r._e.v === e.v) slFill(r, r._e); }).catch(() => {});
+}
+function slFill(r, e) {
+  r._e = e;
+  const u = e && e.t === 'm' ? SLT.th.get(e.v) : '';
+  r.className = `sl-row ${e ? `t-${e.t}` : 'none'}${u ? ' img' : ''}`;
+  r.style.backgroundImage = u ? `url("${u}")` : '';
+  if (!e) { r.replaceChildren(mk('b', '', '?')); return; }
+  const kids = [mk('span', 'sl-tx', e.t === 't' ? e.v : e.t === 'l' ? e.n || slHost(e.v) : shortName(e.n || nameOfKey(e.v), 40))];
+  if (e.t !== 't') kids.unshift(mk('i', '', SL_IC[e.t]));
+  if (e.t === 'l' && e.n) kids.push(mk('small', '', slHost(e.v)));
+  r.replaceChildren(...kids);
+}
+const slHost = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (_) { return u; } };
+/** Walze zeichnen: neun Felder liegen auf einem Zylinder, in der Mitte am größten, am Rand schmal. */
+function slPaint() {
+  const H = slReel.clientHeight || 420, R = H / 2, step = 0.42, base = Math.round(SLT.p);
+  for (let j = 0; j < SLT.rows.length; j++) {
+    const i = base + j - 4, a = (i - SLT.p) * step, r = SLT.rows[j], e = SLT.strip[i] || null;
+    if (r._i !== i || r._s !== SLT.strip) { r._i = i; r._s = SLT.strip; slFill(r, e); slThumb(e); }
+    const c = Math.cos(a), vis = Math.abs(a) < 1.45;
+    r.style.visibility = vis ? '' : 'hidden';
+    if (!vis) continue;
+    r.style.transform = `translate3d(0, ${(R * Math.sin(a)).toFixed(1)}px, 0) scale(${(0.9 + 0.1 * c).toFixed(3)}, ${c.toFixed(3)})`;
+    r.style.filter = `brightness(${(0.32 + 0.68 * c * c).toFixed(2)})`;
+    r.style.zIndex = String(10 - Math.abs(Math.round(i - SLT.p)));
+  }
+}
+function slTick(up, soft) {
+  vibrate(soft ? 4 : 8);
+  if (!settings.click || !clk.ctx || clk.ctx.state !== 'running') return;
+  playClickWith('relais', clk.ctx.currentTime + 0.01, up, 0.09, Math.max(0.25, settings.clickVol * 0.7));
+}
+/** Hebel gezogen. */
+function slSpin() {
+  const s = slGet();
+  if (SLT.spin || s.d) return;
+  if (!slOpenNow()) { slFlash('🔒 Erst das Tagesziel schaffen.'); return; }
+  const win = slDraw(slPool(), s.h);
+  if (!win) { slFlash('Die Walze ist noch leer. Füge erst etwas hinzu.'); slEdit(); return; }
+  if (settings.click) audioReady();
+  // Ergebnis steht sofort fest und ist gespeichert (auch wenn du mitten im Drehen zumachst)
+  slSet({ d: dayKey(), t: win.t, k: win.k, n: (win.n || '').slice(0, 120), v: win.v, ok: 0, r: '', h: [win.k, ...s.h].slice(0, 8) });
+  const N = 46, from = SLT.p - Math.round(SLT.p), old = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map(d => SLT.strip[Math.round(SLT.p) + d]);
+  const strip = slStrip(N + 10, N + 4, win);
+  for (let i = 0; i < 9; i++) if (old[i]) strip[i] = old[i];
+  SLT.strip = strip; SLT.p = 4 + from; SLT.spin = true;
+  slThumb(win);
+  slEl.classList.add('spin'); slEl.classList.remove('done');
+  slRender();
+  const p0 = SLT.p, D = N + 4 - p0, T = REDUCED ? 500 : 4600, t0 = performance.now();
+  let last = Math.round(p0), lt = 0;
+  const run = now => {
+    const q = Math.min(1, (now - t0) / T);
+    // Anlauf, dann lange auslaufen; ganz am Ende ein Stück zu weit und zurück
+    const e = q < 0.88 ? (1 - Math.pow(1 - q / 0.88, 3.1)) * 1.006 : 1 + 0.006 * Math.cos(((q - 0.88) / 0.12) * Math.PI * 1.5) * (1 - (q - 0.88) / 0.12);
+    SLT.p = p0 + D * e;
+    const r = Math.round(SLT.p);
+    if (r !== last) { last = r; if (now - lt > 34) { lt = now; slTick(r % 2 === 0, q < 0.5); } }
+    slPaint();
+    if (q < 1 && SLT.open) { SLT.raf = requestAnimationFrame(run); return; }
+    SLT.p = N + 4; SLT.spin = false;
+    slPaint();
+    slEl.classList.remove('spin');
+    vibrate([22, 50, 22]);
+    slBurst(14, ['✨', '⭐']);
+    slRender();
+    slTile();
+  };
+  SLT.raf = requestAnimationFrame(run);
+}
+/* Belohnung: w = Gewicht */
+const SL_RW = [
+  { w: 34, k: 'coins', lo: 25, hi: 60 }, { w: 16, k: 'coins', lo: 65, hi: 120 }, { w: 4, k: 'coins', lo: 200, hi: 200 },
+  { w: 22, k: 'card' }, { w: 9, k: 'sn' }, { w: 6, k: 'joker' }, { w: 5, k: 'gp' }, { w: 4, k: 'spin' },
+];
+/** Auslosen und (außer im Test) gutschreiben. Gibt [Symbol, Text] zurück. */
+function slReward() {
+  let r = pickW(SL_RW), n = r.k === 'coins' ? Math.round((r.lo + Math.random() * (r.hi - r.lo)) / 5) * 5 : 0;
+  if ((r.k === 'gp' && meta.items.gp >= GP_MAX) || (r.k === 'sn' && meta.items.sn + 10 > SN_MAX) || (r.k === 'joker' && meta.jokers >= JOKER_MAX)) { r = { k: 'coins' }; n = 80; }   // Vorrat voll
+  const book = !SLOT_TEST;
+  if (r.k === 'coins') { if (book) n = addCoins(n, { quiet: true }); return ['🪙', `+${fmtInt(n)} Münzen`]; }
+  if (r.k === 'joker') { if (book) giveJoker(1); return ['🃏', 'Ein Joker']; }
+  if (r.k === 'sn') { if (book) { meta.items.sn += 10; saveMeta(); } return ['🐾', 'Spürnase: 10-mal doppelte Fundchance']; }
+  if (r.k === 'gp') { if (book) { meta.items.gp += 1; saveMeta(); } return ['✨', 'Eine Glanzpolitur']; }
+  if (r.k === 'spin') { if (book) { meta.items.spin += 1; saveMeta(); } return ['🎡', 'Ein Freidreh am Glücksrad']; }
+  const miss = colMiss(), it = miss[Math.floor(Math.random() * miss.length)];
+  if (!it) { if (book) n = addCoins(100, { quiet: true }); return ['🪙', '+100 Münzen']; }
+  if (book) { const g = albumGot(it, 'p', { sure: true }); if (g && g.fx) setTimeout(() => cardFlip(it, g), 900); return ['🎴', `Neue Karte: ${shortName(it.name, 40)}`]; }
+  return ['🎴', 'Eine neue Karte'];
+}
+function slDone() {
+  const s = slGet();
+  if (!s.d || s.ok || SLT.spin) return;
+  s.ok = 1;
+  s.r = '…';
+  slSet({ ...s });                                          // erst abhaken, dann auszahlen: nie doppelt
+  const [i, t] = slReward();
+  s.r = `${i} ${t}`;
+  slSet({ ...s });
+  if (!SLOT_TEST) { mgXp(20); hiLog('🎰', 'Slotmaschine: gemacht'); atAdd('so'); renderCoins(); checkBadges({ hold: true }); }
+  vibrate([18, 40, 18, 40, 30]);
+  slEl.classList.add('pay');
+  setTimeout(() => slEl.classList.remove('pay'), 900);
+  slBurst(26, i === '🪙' ? ['🪙'] : [i, '✨']);
+  slRender();
+  slTile();
+}
+function slBurst(n, ic) {
+  if (REDUCED) return;
+  const r = slReel.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  for (let i = 0; i < n; i++) {
+    const s = mk('span', 'sl-fx', ic[i % ic.length]), a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 170;
+    s.style.left = `${x}px`; s.style.top = `${y}px`;
+    slEl.append(s);
+    const an = s.animate([{ transform: 'translate(-50%, -50%) scale(.3)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d - 40}px)) scale(1)`, opacity: 1, offset: 0.6 },
+      { transform: `translate(calc(-50% + ${Math.cos(a) * d * 1.15}px), calc(-50% + ${Math.sin(a) * d + 70}px)) scale(.7)`, opacity: 0 }], { duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.2, .7, .3, 1)' });
+    an.onfinish = an.oncancel = () => s.remove();
+  }
+}
+let slMsgT = 0;
+function slFlash(t) { const m = $('slMsg'); m.textContent = t; m.classList.add('on'); clearTimeout(slMsgT); slMsgT = setTimeout(() => m.classList.remove('on'), 2600); }
+const slBtn = (label, cls, fn) => { const b = mk('button', `pill${cls ? ` ${cls}` : ''}`, label); b.type = 'button'; b.addEventListener('click', fn); return b; };
+/** Unter der Maschine: was gerade gilt. */
+function slRender() {
+  const s = slGet(), has = !!s.d && !SLT.spin, g = slPool(), any = g.m.length + g.l.length + g.t.length;
+  slEl.classList.toggle('has', has);
+  slEl.classList.toggle('done', has && !!s.ok);
+  slLever.disabled = SLT.spin || !!s.d;
+  $('slReset').hidden = !SLOT_TEST;
+  const kids = [];
+  if (SLT.spin) kids.push(mk('p', 'sl-hint', 'Es dreht sich …'));
+  else if (!s.d) {
+    kids.push(mk('p', 'sl-hint', any ? 'Zieh am Hebel. Du kannst einmal am Tag drehen.' : 'Die Walze ist noch leer.'));
+    if (!g.l.length && !g.t.length) kids.push(slBtn('Texte und Links hinzufügen', '', slEdit));
+  } else {
+    if (s.t === 't') kids.push(mk('p', 'sl-what', s.v));
+    else {
+      kids.push(mk('p', 'sl-what', s.t === 'l' ? s.n || slHost(s.v) : shortName(s.n || nameOfKey(s.v), 60)));
+      if (s.t === 'l') { const a = mk('a', 'pill', 'Link öffnen'); a.href = s.v; a.target = '_blank'; a.rel = 'noopener noreferrer'; kids.push(a); } else kids.push(slBtn('Ansehen', '', () => slView(s.v)));
+    }
+    if (s.ok) {
+      const w = mk('div', 'sl-rw');
+      w.append(mk('b', 'sl-check', '✓'), mk('div', '', ''));
+      w.lastChild.append(mk('b', '', 'Gemacht'), mk('span', '', s.r), ...(SLOT_TEST ? [mk('small', '', 'Test: wird nicht gutgeschrieben')] : []));
+      kids.push(w, mk('p', 'sl-hint', 'Morgen kannst du wieder drehen.'));
+    } else kids.push(slBtn('✓ Gemacht', 'primary sl-do', slDone));
+  }
+  slInfo.replaceChildren(...kids);
+}
+/** Medium groß ansehen. */
+async function slView(k) {
+  const it = slItem(k), box = $('slView');
+  if (!it) { slFlash('Dieses Medium ist auf diesem Gerät gerade nicht geladen.'); return; }
+  try {
+    const u = await mediaUrl(it, true), el = mk(it.kind === 'video' ? 'video' : 'img');
+    if (it.kind === 'video') { el.controls = true; el.playsInline = true; el.loop = true; el.volume = settings.volume * settings.volume; } else el.alt = it.name;
+    el.src = u;
+    box.replaceChildren(el, slBtn('Schließen', '', slViewClose));
+    box.hidden = false;
+    if (it.kind === 'video') el.play().catch(() => {});
+  } catch (err) { slFlash(err && err.lazy === 'root' ? 'Der USB-Stick ist gerade nicht erreichbar.' : 'Das Medium lässt sich gerade nicht öffnen.'); }
+}
+function slViewClose() { const b = $('slView'), v = b.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } b.hidden = true; b.replaceChildren(); }
+/* ── Inhalt der Walze ── */
+function slEdit() { if (SLT.spin) return; $('slPanel').hidden = false; slEditRender(); }
+function slEditClose() { $('slPanel').hidden = true; if (!slGet().d) { SLT.strip = slStrip(40, -1); SLT.p = 20; } slPaint(); slRender(); slTile(); }
+function slStore(id, e) { const x = ShuffleSync.xGet(); x.sle[id] = [e, Math.max(Date.now(), x.sle[id] ? x.sle[id][1] + 1 : 0)]; ShuffleSync.xSet(x); }
+const slId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), b => (b % 36).toString(36)).join('');
+function slAdd() {
+  const v = $('slV').value.trim(), n = $('slN').value.replace(/\s+/g, ' ').trim().slice(0, 80);
+  if (!v) { $('slV').focus(); return; }
+  if (SLT.add === 't') slStore(slId(), { t: 't', v: v.slice(0, 400), n: '' });
+  else {
+    let u = null;
+    try { u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(v) ? v : `https://${v}`); } catch (_) { u = null; }
+    if (!u || !/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) { slFlash('Das ist kein gültiger Link.'); return; }
+    slStore(slId(), { t: 'l', v: u.href.slice(0, 1500), n });
+  }
+  $('slV').value = ''; $('slN').value = '';
+  slEditRender();
+  $('slV').focus();
+}
+function slEditRender() {
+  const own = slOwn(), m = slMode(), T = SLT.add;
+  for (const b of $('slSrc').children) b.setAttribute('aria-pressed', String(b.dataset.v === m));
+  for (const b of $('slKind').children) b.setAttribute('aria-pressed', String(b.dataset.v === T));
+  const v = $('slV');
+  v.placeholder = T === 't' ? 'z. B. 20 Liegestütze' : T === 'l' ? 'https://…' : 'Medium suchen';
+  v.rows = T === 't' ? 2 : 1;
+  $('slN').hidden = T !== 'l';
+  $('slAdd').hidden = T === 'm';
+  slFind();
+  $('slListN').textContent = own.length ? `${own.length} ${own.length === 1 ? 'Eintrag' : 'Einträge'}` : 'Noch keine eigenen Einträge';
+  $('slList').replaceChildren(...own.map(e => {
+    const li = mk('li'), t = mk('span', '', e.t === 't' ? e.v : e.t === 'l' ? e.n || slHost(e.v) : shortName(e.n || nameOfKey(e.v), 50)), x = mk('button', 'ib sm');
+    x.type = 'button'; x.setAttribute('aria-label', 'Eintrag löschen'); x.append(useIcon('i-close'));
+    x.addEventListener('click', () => { slStore(e.id, null); slEditRender(); });
+    li.append(mk('i', '', SL_IC[e.t]), t, x);
+    return li;
+  }));
+}
+function slFind() {
+  const box = $('slFound');
+  box.hidden = SLT.add !== 'm';
+  if (box.hidden) { box.replaceChildren(); return; }
+  const q = $('slV').value.trim().toLowerCase(), have = new Set(slOwn().filter(e => e.t === 'm').map(e => e.v));
+  const hits = library.filter(i => usable(i) && !have.has(i.key) && (!q || i.name.toLowerCase().includes(q))).slice(0, 24);
+  box.replaceChildren(...(hits.length ? hits.map(it => {
+    const b = mk('button', 'sl-hit'), im = mk('i'), tk = it.key;
+    b.type = 'button'; b.append(im, mk('span', '', it.name));
+    if (!SF.isLazy(it.file) || SF.can(it.file) || SF.pvHas(tk)) thumbFor(it).then(c => { im.style.backgroundImage = `url("${c.toDataURL('image/jpeg', 0.7)}")`; }).catch(() => {});
+    b.addEventListener('click', () => { slStore(slId(), { t: 'm', v: it.key, n: it.name.slice(0, 80) }); slEditRender(); slFlash('Hinzugefügt.'); });
+    return b;
+  }) : [mk('p', 'sl-hint', 'Nichts gefunden.')]));
+}
+/* ── Öffnen und schließen ── */
+function slShow() {
+  if (state.started || SLT.open) return;
+  if (!slOpenNow()) { toast('🔒 Die Slotmaschine geht auf, sobald du dein Tagesziel geschafft hast.', 3400); return; }
+  if (ShuffleSync.on() && ShuffleSync.isBlocked()) { ShuffleSync.reopen(); return; }
+  closePanel(); closeSheet();
+  SLT.open = true; SLT.spin = false;
+  slEl.hidden = false;
+  document.body.classList.add('slot-open');
+  const s = slGet();
+  if (!SLT.rows.length) { SLT.rows = Array.from({ length: 9 }, () => mk('div', 'sl-row')); slReel.append(...SLT.rows); }
+  SLT.strip = slStrip(40, 20, s.d ? { t: s.t, k: s.k, n: s.n, v: s.v } : null);
+  SLT.p = 20;
+  $('slPanel').hidden = true;
+  slPaint(); slRender(); slPull(0);
+  try { history.pushState({ slot: 1 }, ''); SLT.hist = true; } catch (_) { SLT.hist = false; }
+  if (ShuffleSync.on()) ShuffleSync.check();
+}
+function slHide(fromPop) {
+  if (!SLT.open) return;
+  SLT.open = false;
+  cancelAnimationFrame(SLT.raf);
+  SLT.spin = false;
+  slEl.classList.remove('spin');
+  slViewClose();
+  slEl.hidden = true;
+  document.body.classList.remove('slot-open');
+  if (SLT.hist && !fromPop) { SLT.hist = false; try { history.back(); } catch (_) { /* egal */ } }
+  SLT.hist = false;
+  renderCoins(); slTile(); mgRender(); flushBadges();
+}
+/** Einen Schritt zurück: erst das Offene darüber, dann die Maschine. true = noch offen. */
+function slBack() {
+  if (!$('slView').hidden) { slViewClose(); return true; }
+  if (!$('slPanel').hidden) { slEditClose(); return true; }
+  return false;
+}
+window.addEventListener('popstate', () => { if (!SLT.open) return; SLT.hist = false; if (slBack()) { try { history.pushState({ slot: 1 }, ''); SLT.hist = true; } catch (_) { /* egal */ } } else slHide(true); });
+window.addEventListener('keydown', e => {
+  if (!SLT.open) return;
+  if (e.key === 'Escape') { e.preventDefault(); if (!slBack()) slHide(); }
+  e.stopPropagation();
+}, true);
+/** Kachel auf dem Start. */
+function slTile() {
+  const b = $('btnSlot');
+  if (!b) return;
+  const s = slGet(), open = slOpenNow();
+  b.classList.toggle('locked', !open);
+  $('slSub').textContent = !open ? '🔒 nach dem Tagesziel' : !s.d ? 'Einmal drehen' : s.ok ? 'Heute gemacht ✓' : 'Wartet auf dich';
+}
+/* ── Hebel: ziehen oder antippen. a = 0 (oben) … 1 (unten) ── */
+const slBall = $('slBall'), slArm = $('slArm');
+function slPull(a) {
+  const w = a * 2.25, c = Math.cos(w), L = slLever.clientHeight - 62;
+  slArm.style.height = `${L}px`;
+  slArm.style.transform = `scaleY(${c.toFixed(3)})`;
+  slBall.style.transform = `translate(-50%, ${(-L * c).toFixed(1)}px) scale(${(1 + 0.16 * Math.sin(w)).toFixed(3)})`;
+  SLT.a = a;
+}
+function slSpring(from) {
+  const t0 = performance.now(), f = now => { const t = (now - t0) / 1000, v = from * Math.exp(-7 * t) * Math.cos(17 * t); slPull(REDUCED || t > 0.9 ? 0 : Math.max(-0.12, v)); if (!REDUCED && t <= 0.9 && SLT.open) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+let slDrag = null;
+slLever.addEventListener('pointerdown', e => { if (slLever.disabled) return; slDrag = { y: e.clientY, id: e.pointerId, m: 0, hit: false }; try { slLever.setPointerCapture(e.pointerId); } catch (_) { /* egal */ } });
+slLever.addEventListener('pointermove', e => {
+  if (!slDrag || e.pointerId !== slDrag.id) return;
+  const a = clamp((e.clientY - slDrag.y) / (slLever.clientHeight * 0.85), 0, 1);
+  slDrag.m = Math.max(slDrag.m, a);
+  slPull(a);
+  if (a > 0.97 && !slDrag.hit) { slDrag.hit = true; vibrate(16); }
+});
+const slDrop = e => {
+  if (!slDrag || e.pointerId !== slDrag.id) return;
+  const d = slDrag, a = SLT.a;
+  slDrag = null;
+  if (e.type === 'pointercancel') { slSpring(a); return; }
+  if (d.m < 0.05) { slAuto(); return; }                      // nur getippt: Hebel geht von allein
+  slSpring(a);
+  if (d.m > 0.6) slSpin(); else slFlash('Weiter nach unten ziehen');
+};
+slLever.addEventListener('pointerup', slDrop);
+slLever.addEventListener('pointercancel', slDrop);
+slLever.addEventListener('click', e => { if (e.detail === 0 && !slLever.disabled) slAuto(); });      // Tastatur
+function slAuto() {
+  const t0 = performance.now(), f = now => { const q = Math.min(1, (now - t0) / 260); slPull(q * q); if (q < 1) requestAnimationFrame(f); else { slSpring(1); slSpin(); } };
+  requestAnimationFrame(f);
+}
+$('btnSlot').addEventListener('click', slShow);
+$('slX').addEventListener('click', () => slHide());
+$('slEditB').addEventListener('click', slEdit);
+$('slEditX').addEventListener('click', slEditClose);
+$('slAdd').addEventListener('click', slAdd);
+$('slV').addEventListener('keydown', e => { if (e.key === 'Enter' && SLT.add === 'l') { e.preventDefault(); slAdd(); } });
+$('slV').addEventListener('input', () => { if (SLT.add === 'm') slFind(); });
+$('slKind').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { SLT.add = b.dataset.v; $('slV').value = ''; slEditRender(); } });
+$('slSrc').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const x = ShuffleSync.xGet(); x.slo = [b.dataset.v, Date.now()]; ShuffleSync.xSet(x); slEditRender(); });
+$('slReset').addEventListener('click', () => { if (!SLOT_TEST || SLT.spin) return; const s = slGet(); lsSet(SL_KEY, JSON.stringify({ ...SL_NONE, h: s.h })); slRender(); slTile(); slPull(0); slFlash('Zurückgesetzt, du kannst wieder drehen.'); });
+window.addEventListener('resize', () => { if (SLT.open) { slPaint(); slPull(0); } });
+ShuffleSync.xOn(() => { slTile(); if (SLT.open && !SLT.spin && $('slPanel').hidden) slRender(); });
+if (TEST.expose) window.__slot = SLT;
+slTile();
 MG_READY = true;
 ShuffleSync.xOn(() => { sharedPresets(); });
 setTimeout(mgRender, 0);
@@ -20102,7 +20624,7 @@ function tourMaybe() {
   let seen = '1';
   try { seen = localStorage.getItem(TOUR_KEY) || ''; } catch (_) { seen = '1'; }
   if (seen || TR.on || (TEST.plain && !TEST.tour)) return;
-  const free = app.classList.contains('is-intro') && !state.started && !openName && !sheetOpen && !modalOpen && $('buyVeil').hidden && !SV.open && !FD.open;
+  const free = app.classList.contains('is-intro') && !state.started && !openName && !sheetOpen && !modalOpen && $('buyVeil').hidden && !SV.open && !FD.open && $('slot').hidden;
   if (free && tourVisible($('hubDay'))) { tourOpen(); return; }
   if (++TR.tries < 40) setTimeout(tourMaybe, 3000);
 }
@@ -22244,7 +22766,7 @@ ShuffleSync.bind({
     else if (n.kind === 'adopt') toast(`☁ Stand ${fromName(n.from)} übernommen${n.at ? ` (${syncWhen(n.at)})` : ''}.`, 5000);
   },
   reload: info => {
-    if (document.body.classList.contains('sv-open') || document.body.classList.contains('fd-open')) return;   // Überleben/Feed offen: danach (beim Schließen)
+    if (document.body.classList.contains('sv-open') || document.body.classList.contains('slot-open') || document.body.classList.contains('fd-open')) return;   // Überleben/Feed offen: danach (beim Schließen)
     if (!state.started && !library.length && !modalOpen && !rankOpen()) { location.reload(); return; }
     if (rankOpen() && window.ShuffleRank.ask) {        // das Ranking liegt über allem: dort fragen
       const t = reloadText(info);
