@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="93">
+<meta name="shuffle-version" content="94">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -20662,16 +20662,11 @@ const SV_THEMES = [{ id: 'lvl', n: 'Stufenfarben' }, { id: 'glut', n: 'Glut' }, 
 const SVO_KEY = 'shuffle-player/sv-opt';
 const SV_BASE = Number.isFinite(TEST.svBase) ? TEST.svBase : 10, SV_INC = Number.isFinite(TEST.svInc) ? TEST.svInc : 5;
 const svDur = l => Math.min(SV_MAXDUR, SV_BASE + SV_INC * (l - 1));
-/** Ab der Stufe, in der ein Medium die vollen 30 Sekunden läuft, werden statt der Dauer die Zahlen größer: je Stufe eine halbe
-    Schwierigkeitsstufe (über „Unmöglich“ hinaus). */
+/** Ab der Stufe, in der ein Medium die vollen 30 Sekunden läuft, werden statt der Dauer die Zahlen größer: je Stufe um
+    6 % vom Tempo dieser Stufe (gleichmäßig, nicht aufeinander gerechnet – sonst ist es ab Stufe 10 nicht mehr zu schaffen). */
 const svCap = () => 1 + Math.ceil((SV_MAXDUR - SV_BASE) / Math.max(0.001, SV_INC));
-const svHard = l => Math.max(0, l - svCap()) * 0.5;
-function svFactor(l) {
-  const s = svHard(l);
-  if (!s) return 1;
-  const D = svDur(l), a = rangeFor(D, currentLevel(), false), b = rangeFor(D, currentLevel() + s, false);
-  return b.mid / Math.max(0.001, a.mid);
-}
+const SV_FASTER = 0.06;
+const svFactor = l => 1 + SV_FASTER * Math.max(0, l - svCap());
 function svOpt() {
   let o = null;
   try { o = JSON.parse(localStorage.getItem(SVO_KEY) || 'null'); } catch (_) { o = null; }
@@ -21180,7 +21175,7 @@ function svNext() {
   if (!it) { svOver('empty'); return; }
   Object.assign(SV, { item: it, D: rz ? rz.d[rz.pos] : svDur(SV.level), acc: 0, t0: 0, ready: false });
   if (rz) SV.n = rz.n[rz.pos];
-  else { const r = rangeFor(SV.D, currentLevel() + svHard(SV.level), false); SV.n = weightedInt(r.lo, r.hi, settings.peak, kOf(settings.weight)); }   // Zahl wie im Spiel: aus Dauer und Schwierigkeit (ab der vollen Minute größer)
+  else { const r = rangeFor(SV.D, currentLevel(), false), f = svFactor(SV.level); SV.n = weightedInt(r.lo * f, r.hi * f, settings.peak, kOf(settings.weight)); }   // Zahl wie im Spiel: aus Dauer und Schwierigkeit (ab der vollen Minute größer)
   SV.ck = 1;
   SV.bflip = SV.bpos > 0.5;                         // steht der Slider oben, geht es nach unten weiter
   cancelClicks();
@@ -21295,7 +21290,7 @@ function svHud() {
   svHearts.setAttribute('aria-label', `${SV.lives} von ${SV.max} Leben`);
   svLvl.textContent = `Stufe ${SV.level}${SV.hc ? ' ☠️' : ''}`;
   const f = svFactor(SV.level);
-  svStepEl.textContent = `Medium ${SV.step + 1} von ${SV_STEP} · ${svSec(svDur(SV.level))} s${f > 1.01 ? ` · Zahlen ×${svSec(Math.round(f * 10) / 10)}` : ''}`;
+  svStepEl.textContent = `Medium ${SV.step + 1} von ${SV_STEP} · ${svSec(svDur(SV.level))} s${f > 1.01 ? ` · Zahlen +${Math.round((f - 1) * 100)} %` : ''}`;
   svEl.classList.toggle('last', SV.run && SV.lives === 1);
   svJokerBtn.disabled = !SV.joker && !SV.jx;
   svSnd.replaceChildren(useIcon(SV.muted ? 'i-mute' : 'i-vol'));
@@ -21327,7 +21322,7 @@ function svDone() {
     SV.step = 0;
     const f = svFactor(SV.level);
     SV.pzLeft = svPauseMax(SV.level);                                    // neue Stufe: neue Pausenzeit
-    lines.push(`Stufe ${SV.level} · ${svSec(svDur(SV.level))} s je Medium${f > 1.01 ? ` · Zahlen ×${svSec(Math.round(f * 10) / 10)}` : ''} · Pause ${svClock(SV.pzLeft)}`);
+    lines.push(`Stufe ${SV.level} · ${svSec(svDur(SV.level))} s je Medium${f > 1.01 ? ` · Zahlen +${Math.round((f - 1) * 100)} %` : ''} · Pause ${svClock(SV.pzLeft)}`);
     if ((SV.level - 1) % SV_SAVE === 0) lines.push(SV.lives < SV.max ? (SV.lives++, 'Rettungspunkt: ein Leben zurück ❤') : 'Rettungspunkt (Leben schon voll)');
     if (meta.up.fell && SV.fell >= FELL_N[meta.up.fell] && SV.lives < SV.max) { SV.lives++; SV.fell = 0; lines.push('🛡️ Dickes Fell: ein Leben zurück ❤'); }
     svEl.style.setProperty('--sv-h', String(svHue(SV.level)));
