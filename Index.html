@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="98">
+<meta name="shuffle-version" content="100">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -3471,10 +3471,15 @@ body.slot-open { overflow: hidden; }
 .sl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .sl-list li { display: flex; align-items: center; gap: 11px; min-height: 48px; padding: 6px 6px 6px 14px; border-radius: 14px; background: rgba(255, 255, 255, .06); }
 .sl-list li i { font-style: normal; } .sl-list li span { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 14.5px; line-height: 1.35; }
-.sl-found { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.sl-mf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sl-mf b { width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.sl-mf button { min-height: 34px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 99px; background: none; color: rgba(255, 255, 255, .8); font: 600 13px/1 var(--font); cursor: pointer; }
+.sl-mf button[aria-pressed="true"] { background: #fff; border-color: #fff; color: #0b0b0f; }
+.sl-end { grid-column: 1 / -1; height: 1px; }
+.sl-found { max-height: 56vh; overflow-y: auto; overscroll-behavior: contain; border-radius: 13px; display: grid; grid-auto-rows: max-content; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
 .sl-found[hidden] { display: none; }
 .sl-hit { min-width: 0; padding: 0 0 7px; border: 0; border-radius: 13px; overflow: hidden; background: rgba(255, 255, 255, .07); color: #fff; font: 500 12px/1.2 var(--font); cursor: pointer; }
-.sl-hit i { display: block; aspect-ratio: 1; margin-bottom: 6px; background: rgba(255, 255, 255, .07) center / cover no-repeat; }
+.sl-hit i { display: grid; place-items: center; font-style: normal; color: rgba(255, 255, 255, .6); aspect-ratio: 1; margin-bottom: 6px; background: rgba(255, 255, 255, .07) center / cover no-repeat; }
 .sl-hit span { display: block; padding: 0 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (min-width: 900px) and (min-height: 560px) { .sl-body { width: 310px; } }
 @media (max-height: 700px) { .sl-info { margin-top: 12px; min-height: 120px; } }
@@ -4510,9 +4515,10 @@ body.slot-open { overflow: hidden; }
         <textarea id="slV" maxlength="1500" aria-label="Inhalt" autocapitalize="sentences"></textarea>
         <input type="text" id="slN" maxlength="80" placeholder="Name (kann leer bleiben)" aria-label="Name des Links" autocomplete="off" hidden>
         <button type="button" class="pill primary" id="slAdd">Hinzufügen</button>
+        <div class="sl-mf" id="slMF" hidden><b id="slMN"></b><button type="button" data-v="">Alle</button><button type="button" data-v="image">Bilder</button><button type="button" data-v="video">Videos</button><button type="button" data-v="fav">Favoriten</button></div>
         <div class="sl-found" id="slFound" hidden></div>
       </div>
-      <h3>Zufällige Medien aus deiner Liste</h3>
+      <h3>Zufällige gefundene Medien</h3>
       <div class="sl-seg" id="slSrc" role="group" aria-label="Zufällige Medien"><button type="button" data-v="all">Alle</button><button type="button" data-v="fav">Nur Favoriten</button><button type="button" data-v="off">Keine</button></div>
       <h3 id="slListN">Einträge</h3>
       <ul class="sl-list" id="slList"></ul>
@@ -19724,11 +19730,13 @@ function slItem(k) {
   const f = mediaIndex().get(k) || rootFile(k);
   return f ? { id: `sl|${k}`, key: k, name: f.name, file: f, kind: kindOf(f), url: '' } : null;
 }
+/** Gefundene Medien: alles, wovon es eine Karte im Album gibt. */
+const slGot = () => { try { return ShuffleSync.xGet().al; } catch (_) { return {}; } };
 /** Alles, was auf der Walze stehen kann, nach Art. */
 function slPool() {
-  const own = slOwn(), m = slMode(), g = { m: [], l: [], t: [] };
+  const own = slOwn(), m = slMode(), g = { m: [], l: [], t: [] }, al = m === 'off' ? {} : slGot();
   for (const e of own) g[e.t].push({ t: e.t, k: e.id, n: e.n, v: e.v });
-  if (m !== 'off') for (const it of library) if (usable(it) && (m === 'all' || favs.has(it.key))) g.m.push({ t: 'm', k: it.key, n: it.name, v: it.key });
+  if (m !== 'off') for (const it of library) if (usable(it) && al[it.key] && (m === 'all' || favs.has(it.key))) g.m.push({ t: 'm', k: it.key, n: it.name, v: it.key });
   return g;
 }
 /** Zufälliger Eintrag: erst die Art (jede gleich oft), dann der Eintrag; die letzten kommen nicht gleich wieder. */
@@ -19939,7 +19947,7 @@ function slAdd() {
   $('slV').focus();
 }
 function slEditRender() {
-  const own = slOwn(), m = slMode(), T = SLT.add;
+  const m = slMode(), T = SLT.add;
   for (const b of $('slSrc').children) b.setAttribute('aria-pressed', String(b.dataset.v === m));
   for (const b of $('slKind').children) b.setAttribute('aria-pressed', String(b.dataset.v === T));
   const v = $('slV');
@@ -19948,6 +19956,10 @@ function slEditRender() {
   $('slN').hidden = T !== 'l';
   $('slAdd').hidden = T === 'm';
   slFind();
+  slEditList();
+}
+function slEditList() {
+  const own = slOwn();
   $('slListN').textContent = own.length ? `${own.length} ${own.length === 1 ? 'Eintrag' : 'Einträge'}` : 'Noch keine eigenen Einträge';
   $('slList').replaceChildren(...own.map(e => {
     const li = mk('li'), t = mk('span', '', e.t === 't' ? e.v : e.t === 'l' ? e.n || slHost(e.v) : shortName(e.n || nameOfKey(e.v), 50)), x = mk('button', 'ib sm');
@@ -19957,20 +19969,71 @@ function slEditRender() {
     return li;
   }));
 }
-function slFind() {
-  const box = $('slFound');
-  box.hidden = SLT.add !== 'm';
-  if (box.hidden) { box.replaceChildren(); return; }
-  const q = $('slV').value.trim().toLowerCase(), have = new Set(slOwn().filter(e => e.t === 'm').map(e => e.v));
-  const hits = library.filter(i => usable(i) && !have.has(i.key) && (!q || i.name.toLowerCase().includes(q))).slice(0, 24);
-  box.replaceChildren(...(hits.length ? hits.map(it => {
-    const b = mk('button', 'sl-hit'), im = mk('i'), tk = it.key;
-    b.type = 'button'; b.append(im, mk('span', '', it.name));
-    if (!SF.isLazy(it.file) || SF.can(it.file) || SF.pvHas(tk)) thumbFor(it).then(c => { im.style.backgroundImage = `url("${c.toDataURL('image/jpeg', 0.7)}")`; }).catch(() => {});
-    b.addEventListener('click', () => { slStore(slId(), { t: 'm', v: it.key, n: it.name.slice(0, 80) }); slEditRender(); slFlash('Hinzugefügt.'); });
-    return b;
-  }) : [mk('p', 'sl-hint', 'Nichts gefunden.')]));
+/* Medien zum Auswählen: alle aus der Liste, je 60 Kacheln, beim Scrollen kommen die nächsten. Ein Vorschaubild wird erst gelesen,
+   wenn seine Kachel zu sehen ist, und immer nur zwei auf einmal (langsamer USB-Stick). */
+const SLF = { hits: [], n: 0, io: null, end: null, q: [], run: 0, gen: 0, kind: '' };
+const slFill1 = b => { const u = SLT.th.get(b.dataset.k); if (u) b.firstChild.style.backgroundImage = `url("${u}")`; return !!u; };
+async function slThumbs() {
+  while (SLF.run < 2 && SLF.q.length) {
+    const b = SLF.q.pop();                                    // zuletzt Sichtbares zuerst
+    if (!b.isConnected || !b._vis || slFill1(b)) continue;
+    const it = library.find(y => y.key === b.dataset.k);
+    if (!it || (SF.isLazy(it.file) && !SF.can(it.file) && !SF.pvHas(it.key))) continue;
+    SLF.run++;
+    thumbFor(it).then(c => { SLT.th.set(it.key, c.toDataURL('image/jpeg', 0.75)); slFill1(b); }).catch(() => {}).finally(() => { SLF.run--; slThumbs(); });
+  }
 }
+function slMore() {
+  const box = $('slFound'), part = SLF.hits.slice(SLF.n, SLF.n + 60);
+  SLF.n += part.length;
+  for (const it of part) {
+    const b = mk('button', 'sl-hit');
+    b.type = 'button'; b.dataset.k = it.key; b.title = it.name;
+    b.append(mk('i', '', it.kind === 'video' ? '▶' : ''), mk('span', '', it.name));
+    box.insertBefore(b, SLF.end);
+    SLF.io.observe(b);
+  }
+  if (SLF.n >= SLF.hits.length) SLF.end.remove();
+}
+function slFind() {
+  const box = $('slFound'), on = SLT.add === 'm';
+  box.hidden = $('slMF').hidden = !on;
+  if (SLF.io) SLF.io.disconnect();
+  SLF.q = [];
+  if (!on) { box.replaceChildren(); return; }
+  if (!SLF.io) SLF.io = new IntersectionObserver(es => {
+    for (const e of es) {
+      if (e.target === SLF.end) { if (e.isIntersecting) { slMore(); SLF.io.unobserve(SLF.end); if (SLF.end.isConnected) SLF.io.observe(SLF.end); } continue; }
+      e.target._vis = e.isIntersecting;
+      if (e.isIntersecting && !slFill1(e.target)) SLF.q.push(e.target);
+    }
+    slThumbs();
+  }, { root: $('slFound'), rootMargin: '300px 0px' });
+  for (const b of $('slMF').querySelectorAll('[data-v]')) b.setAttribute('aria-pressed', String(b.dataset.v === SLF.kind));
+  const q = $('slV').value.trim().toLowerCase(), have = new Set(slOwn().filter(e => e.t === 'm').map(e => e.v)), K = SLF.kind, al = slGot();
+  SLF.hits = library.filter(i => usable(i) && al[i.key] && !have.has(i.key) && (!K || (K === 'fav' ? favs.has(i.key) : i.kind === K)) && (!q || i.name.toLowerCase().includes(q)))
+    .sort((a, b) => a.name.localeCompare(b.name, 'de', { numeric: true }));
+  SLF.n = 0;
+  $('slMN').textContent = `${SLF.hits.length.toLocaleString('de-DE')} ${SLF.hits.length === 1 ? 'gefundenes Medium' : 'gefundene Medien'}`;
+  SLF.end = mk('div', 'sl-end');
+  box.replaceChildren(SLF.end);
+  if (!SLF.hits.length) { box.replaceChildren(mk('p', 'sl-hint', q || K ? 'Nichts gefunden.' : 'Hier stehen nur Medien, deren Karte du schon gefunden hast. Aus dem geladenen Preset ist noch keine dabei.')); return; }
+  slMore();
+  if (SLF.end.isConnected) SLF.io.observe(SLF.end);
+}
+$('slFound').addEventListener('click', e => {
+  const b = e.target.closest('.sl-hit');
+  if (!b) return;
+  const it = library.find(y => y.key === b.dataset.k);
+  if (!it) return;
+  slStore(slId(), { t: 'm', v: it.key, n: it.name.slice(0, 80) });
+  b.remove();                                                // Liste bleibt an ihrer Stelle
+  SLF.hits = SLF.hits.filter(y => y !== it); SLF.n--;
+  $('slMN').textContent = `${SLF.hits.length.toLocaleString('de-DE')} ${SLF.hits.length === 1 ? 'gefundenes Medium' : 'gefundene Medien'}`;
+  slEditList();
+  slFlash('Hinzugefügt.');
+});
+$('slMF').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { SLF.kind = b.dataset.v; slFind(); } });
 /* ── Öffnen und schließen ── */
 function slShow() {
   if (state.started || SLT.open) return;
@@ -20066,7 +20129,8 @@ $('slEditB').addEventListener('click', slEdit);
 $('slEditX').addEventListener('click', slEditClose);
 $('slAdd').addEventListener('click', slAdd);
 $('slV').addEventListener('keydown', e => { if (e.key === 'Enter' && SLT.add === 'l') { e.preventDefault(); slAdd(); } });
-$('slV').addEventListener('input', () => { if (SLT.add === 'm') slFind(); });
+let slQT = 0;
+$('slV').addEventListener('input', () => { if (SLT.add === 'm') { clearTimeout(slQT); slQT = setTimeout(slFind, 180); } });
 $('slKind').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { SLT.add = b.dataset.v; $('slV').value = ''; slEditRender(); } });
 $('slSrc').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const x = ShuffleSync.xGet(); x.slo = [b.dataset.v, Date.now()]; ShuffleSync.xSet(x); slEditRender(); });
 $('slReset').addEventListener('click', () => { if (!SLOT_TEST || SLT.spin) return; const s = slGet(); lsSet(SL_KEY, JSON.stringify({ ...SL_NONE, h: s.h })); slRender(); slTile(); slPull(0); slFlash('Zurückgesetzt, du kannst wieder drehen.'); });
