@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="94">
+<meta name="shuffle-version" content="97">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -788,6 +788,8 @@ html.less-glass .frame.far .fr-in { filter: brightness(.7) saturate(.85); }
 .fav-start { width: 100%; height: 46px; margin-top: 8px; }
 .fav-start svg { color: var(--heart); }
 .lib-prog { margin: 8px 2px 0; font-size: 13px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.lib-prog.ice { color: #c4ecff; line-height: 1.4; text-wrap: balance; }
+#setLeave.ice { opacity: .6; }
 .lib-prog.today { display: flex; align-items: center; gap: 7px; }
 .lib-prog.today svg.i { width: 16px; height: 16px; color: var(--gold); }
 /* Gemerkte Dateien vom letzten Mal */
@@ -828,6 +830,31 @@ html.less-glass .frame.far .fr-in { filter: brightness(.7) saturate(.85); }
   background: rgba(255, 255, 255, .07); color: var(--fg); font: 16px var(--font); outline: none;
 }
 .preset-dlg input[type="text"]:focus { border-color: rgba(255, 255, 255, .45); }
+/* Hauptordner und Ordnerbaum */
+.ps-root { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; padding: 10px 10px 10px 14px; border-radius: 16px; background: rgba(255, 255, 255, .05); }
+.ps-root[hidden] { display: none; }
+.ps-root.none { background: rgba(var(--tint), .13); }
+.pr-t { flex: 1; min-width: 0; }
+.pr-t b { display: block; font-size: 14px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-t small { display: block; font-size: 12.5px; line-height: 1.4; color: var(--fg-3); }
+.ps-tree { list-style: none; margin: 8px 0 0; padding: 0; max-height: min(42vh, 380px); overflow-y: auto; overscroll-behavior: contain; border-radius: 14px; background: rgba(255, 255, 255, .045); }
+.ps-tree li { display: flex; align-items: center; padding-left: calc(var(--d, 0) * 18px); }
+.ps-tree li.empty { padding: 14px; font-size: 13.5px; color: var(--fg-3); }
+.pt-x { flex: none; display: grid; place-items: center; width: 34px; height: 44px; padding: 0; border: 0; background: none; color: var(--fg-2); }
+button.pt-x { cursor: pointer; }
+.pt-x svg { width: 15px; height: 15px; transition: transform .18s ease; }
+.pt-x.open svg { transform: rotate(90deg); }
+.pt-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 12px 4px 0; border: 0; background: none; color: var(--fg); font: 500 14.5px/1.25 var(--font); text-align: left; cursor: pointer; }
+.pt-main span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pt-main small { flex: none; font-size: 12.5px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.pt-main:disabled { opacity: .6; cursor: default; }
+.pt-box { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; box-shadow: inset 0 0 0 1.6px rgba(255, 255, 255, .38); font: 800 14px/1 var(--font); font-style: normal; color: #0b0b0f; }
+.ps-tree li.on .pt-box { background: rgb(var(--tint)); box-shadow: none; }
+.ps-tree li.in .pt-box { background: rgba(var(--tint), .5); box-shadow: none; }
+.ps-tree li.part .pt-box { color: var(--fg); }
+.pt-sum { margin: 8px 2px 14px; font-size: 13px; color: var(--fg-2); }
+#psTreeQ { height: 40px; margin-top: 8px; }
+.preset-dlg h3 small { font-weight: 400; color: var(--fg-3); }
 .ps-srcs { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
 .ps-srcs li { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 4px 4px 4px 12px; border-radius: 12px; background: rgba(255, 255, 255, .06); font-size: 14px; }
 .ps-srcs li > svg { flex: none; width: 18px; height: 18px; color: var(--fg-2); }
@@ -2654,6 +2681,27 @@ body.rk-open #app { visibility: hidden; }
 .al-acts:empty { display: none; }
 .al-acts .pill { width: 100%; height: 46px; }
 .al-acts .pill svg { color: var(--rk-acc); }
+/* Album: Suche, Filter */
+.af-bar { display: flex; gap: 8px; margin: 14px 0 0; }
+.af-bar[hidden] { display: none; }
+.af-btn { flex: none; height: 40px; }
+.af-btn small { display: grid; place-items: center; min-width: 20px; height: 20px; margin-left: 2px; padding: 0 5px; border-radius: 99px; background: #0b0b0f; color: #fff; font: 700 12px/1 var(--font); }
+.af-btn small:empty { display: none; }
+.af-btn.on { background: var(--fg); color: #0b0b0f; }
+.af-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 10px 0 0; }
+.af-acts[hidden] { display: none; }
+.af-n { margin-right: 3px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.af-act { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 9px 0 12px; border-radius: 99px; border: 1px solid var(--rk-line); background: var(--rk-s2); color: var(--fg); font: 600 13px/1.1 var(--font); cursor: pointer; }
+.af-act svg { width: 13px; height: 13px; color: var(--fg-3); }
+.af-act.all { padding: 0 8px; border-color: transparent; background: none; color: var(--fg-2); text-decoration: underline; text-underline-offset: 3px; }
+.af-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, .16); background: transparent; color: var(--fg); font: 550 14.5px/1.1 var(--font); cursor: pointer; }
+.af-chip i { flex: none; width: 9px; height: 9px; border-radius: 50%; }
+.af-chip.on { background: #fff; border-color: #fff; color: #0b0b0f; font-weight: 650; }
+.af-hint { margin: -2px 2px 8px; font-size: 12.5px; color: var(--fg-3); }
+.af-done { flex: none; width: 100%; height: 46px; margin-top: 10px; }
+.al-acts .pill.al-fuse { display: grid; grid-template-columns: auto auto; justify-content: center; align-content: center; gap: 2px 7px; height: auto; min-height: 54px; padding: 8px 14px; }
+.al-acts .pill.al-fuse small { grid-column: 1 / -1; margin: 0; justify-self: center; }
+.al-card .al-no.lab { font-size: 11px; }
 .al-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 14px -16px 2px; padding: 0 16px 6px; scrollbar-width: none; }
 .al-tabs::-webkit-scrollbar { display: none; }
 @media (min-width: 920px) { .al-tabs { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; flex-wrap: wrap; } }
@@ -3889,6 +3937,7 @@ body.rk-open #app { visibility: hidden; }
         <div class="go">
           <button type="button" class="pill primary start" id="btnStart" hidden><svg class="i"><use href="#i-play"/></svg><span id="startLabel">Wiedergabe starten</span></button>
           <button type="button" class="pill fav-start" id="btnFavStart" hidden><svg class="i"><use href="#i-heart-fill"/></svg><span id="favStartLabel">Nur Favoriten abspielen</span></button>
+          <p class="lib-prog ice" id="introIce" hidden>🧊 Eiszeit: Wenn du startest, musst du bis zum Tagesziel durchziehen.</p>
           <p class="lib-prog" id="introProg" hidden></p>
           <p class="lib-prog today" id="introToday" hidden></p>
         </div>
@@ -3911,6 +3960,7 @@ body.rk-open #app { visibility: hidden; }
         <section class="media-blk" id="mediaBlk" aria-label="Deine Medien">
         <div class="presets" id="presetBox" hidden>
           <div class="ps-head"><p class="resume-title" id="psTitle">Deine Presets</p><button type="button" class="link" id="psNew">＋ Neues Preset</button></div>
+          <div class="ps-root" id="psRoot" hidden></div>
           <div class="ps-list" id="psList"></div>
           <p class="ps-lock" id="psLock" hidden></p>
         </div>
@@ -4241,6 +4291,12 @@ body.rk-open #app { visibility: hidden; }
     <h2 id="psDlgTitle">Preset bearbeiten</h2>
     <label class="ps-name"><span>Name</span><input type="text" id="psName" maxlength="40" placeholder="z. B. Urlaub" autocomplete="off" enterkeyhint="done"></label>
     <h3>Inhalt</h3>
+    <div id="psTreeWrap">
+      <button type="button" class="pill" id="psRootPick"><svg class="i"><use href="#i-folder"/></svg>Hauptordner wählen (ganzer Stick)</button>
+      <input type="text" id="psTreeQ" placeholder="Ordner suchen" autocomplete="off" spellcheck="false" aria-label="Ordner suchen" hidden>
+      <ul class="ps-tree" id="psTree"></ul>
+      <p class="pt-sum" id="psTreeSum"></p>
+    </div>
     <ul class="ps-srcs" id="psSrcs"></ul>
     <div class="row-btns">
       <button type="button" class="pill sm" id="psAddDir"><svg class="i"><use href="#i-folder"/></svg>Ordner</button>
@@ -4560,6 +4616,14 @@ body.rk-open #app { visibility: hidden; }
     </div>
   </div>
 
+  <div class="rk-sheet" id="rkAFilt" hidden>
+    <div class="rk-sheet-in" role="dialog" aria-modal="true" aria-labelledby="rkAFTitle">
+      <div class="rk-grab" aria-hidden="true"></div>
+      <div class="rk-pk-head"><div class="rk-pk-ttl"><b id="rkAFTitle">Filtern und sortieren</b></div><button type="button" class="pill sm" id="rkAFReset">Zurücksetzen</button></div>
+      <div class="rk-pk-body" id="rkAFBody"></div>
+      <button type="button" class="pill primary af-done" id="rkAFDone">Fertig</button>
+    </div>
+  </div>
   <section class="rk-view" id="rkAlbum" aria-labelledby="rkATitle">
     <header class="rk-head">
       <button type="button" class="ib sm" data-back aria-label="Zurück" title="Zurück (Esc)"><svg class="i"><use href="#i-back"/></svg></button>
@@ -4569,6 +4633,15 @@ body.rk-open #app { visibility: hidden; }
     <div class="rk-scroll" id="rkAScroll">
       <div class="al-sum" id="rkASum"></div>
       <div class="al-acts" id="rkAActs"></div>
+      <div class="af-bar" id="rkABar">
+        <div class="rk-search">
+          <svg class="i"><use href="#i-search"/></svg>
+          <input type="search" id="rkAQ" placeholder="Karte suchen" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Karte nach Namen suchen">
+          <button type="button" class="rk-clear" id="rkAQClear" aria-label="Suche leeren" hidden><svg class="i"><use href="#i-close"/></svg></button>
+        </div>
+        <button type="button" class="pill af-btn" id="rkAFiltBtn" title="Filtern und sortieren"><svg class="i"><use href="#i-sort"/></svg>Filtern<small id="rkAFiltN"></small></button>
+      </div>
+      <div class="af-acts" id="rkAAct" hidden></div>
       <div class="al-tabs" id="rkATabs" role="tablist" aria-label="Kapitel"></div>
       <div class="al-book" id="rkABook">
         <button type="button" class="al-nav prev" id="rkAPrev" aria-label="Zurückblättern" title="Zurückblättern (←)"><svg class="i"><use href="#i-back"/></svg></button>
@@ -4944,6 +5017,7 @@ function rkNext(lrk, r, B) {
    Alles darin wächst nur (Karten, Rekorde, Zähler für heute); beim Feed-Profil gilt je Eintrag der neuere. Deshalb wird es immer
    zusammengeführt: Karten von beiden Seiten, bei Rekorden das Höhere, bei Zählern der Zuwachs von beiden (seit dem gemeinsamen Stand). Ältere App-Versionen kennen x nicht; fehlt es
    in der Cloud, bleibt das hiesige. Karte = [Seltenheit 0–4, erster Tag, wie oft ganz gesehen, davon eingetauscht]. */
+function plStr(v, n) { return typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : ''; }
 let xMemo = null;
 const xHooks = [];
 const xDay = d => (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : '');
@@ -5018,6 +5092,13 @@ function xObj(raw) {
   const acb = rkArr(ac0.b), acw = rkArr(ac0.w);
   const at = { n: nums(at0.n), x: nums(at0.x), k: atk, s: xDay(at0.s),
                c: { d: xDay(ac0.d), m: acm, w: [0, 1, 2, 3, 4, 5, 6].map(i => [xInt(rkArr(acw[i])[0]), xInt(rkArr(acw[i])[1])]), b: [xDay(acb[0]), xInt(acb[1])], l: xInt(ac0.l) } };
+  // Gemeinsame Presets: { Kennung: [{ n Name, d Unterordner } oder null = gelöscht, Zeitpunkt] }
+  const prs0 = ob(o.prs), prs = {};
+  for (const k of Object.keys(prs0).sort()) {
+    const e = prs0[k], v = Array.isArray(e) ? e[0] : undefined;
+    if (!/^[a-z0-9]{6,16}$/.test(k) || v === undefined || Object.keys(prs).length >= 300) continue;
+    prs[k] = [v && typeof v === 'object' ? { n: plStr(v.n, 40) || 'Preset', d: [...new Set(rkArr(v.d).filter(s => typeof s === 'string' && s.length <= 400))].slice(0, 400).sort() } : null, xInt(e[1])];
+  }
   // Höher oder tiefer: Rekord gesamt, Rekord je Ordner (uid), Spiele heute
   const hl0 = o.hl && typeof o.hl === 'object' ? o.hl : {}, hbs = hl0.bf && typeof hl0.bf === 'object' ? hl0.bf : {}, hbf = {};
   for (const k of Object.keys(hbs).sort()) if (/^[\w-]{1,80}$/.test(k) && xInt(hbs[k]) > 0) hbf[k] = xInt(hbs[k]);
@@ -5036,7 +5117,7 @@ function xObj(raw) {
                         kc: typeof dp0.kc === 'string' && /^[a-z]{3}$/.test(dp0.kc) ? dp0.kc : '' },
                       Object.fromEntries(DP_N.map(f => [f, xInt(dp0[f])])), Object.fromEntries(DP_F.map(f => [f, dp0[f] ? 1 : 0]))),
     dkx: [...new Set(rkArr(o.dkx).filter(s => typeof s === 'string' && /^[a-z]{3}$/.test(s)))].sort(),
-    cx: [...new Set(rkArr(o.cx).filter(s => typeof s === 'string' && /^[a-z]{3}$/.test(s)))].sort(), fkb: xInt(o.fkb), at,
+    cx: [...new Set(rkArr(o.cx).filter(s => typeof s === 'string' && /^[a-z]{3}$/.test(s)))].sort(), fkb: xInt(o.fkb), at, prs,
     wk: { id: wkId(wk0.id), p: xInt(wk0.p), ok: wk0.ok ? 1 : 0 },
     ss: { id: xInt(ss0.id), p: xInt(ss0.p), got: Math.min(10, xInt(ss0.got)), fr: [...new Set(rkArr(ss0.fr).map(xInt))].sort((a, b) => a - b) },
     hu: { d: xDay(hu0.d), k: keyOk(hu0.k) ? hu0.k : '', ok: hu0.ok ? 1 : 0, no: hu0.no ? 1 : 0 },
@@ -5131,6 +5212,7 @@ function xMerge(at, bt, ct) {
     dp: a.dp.d === b.dp.d ? Object.assign({ d: a.dp.d, it: a.dp.it.length && (!b.dp.it.length || a.dp.it.join() <= b.dp.it.join()) ? a.dp.it : b.dp.it, kc: a.dp.kc || b.dp.kc },
       Object.fromEntries(DP_N.map(f => [f, ['hs', 'sl', 'st'].includes(f) ? Math.max(a.dp[f], b.dp[f]) : xAdd(a.dp[f], b.dp[f], cv('dp', 'd', f))])), Object.fromEntries(DP_F.map(f => [f, a.dp[f] || b.dp[f]]))) : a.dp.d > b.dp.d ? a.dp : b.dp,
     dkx: [...a.dkx, ...b.dkx],                                         // entdeckte geheime Kombos: alle
+    prs: newer(a.prs, b.prs),                                         // Presets: je Preset die neuere Änderung
     cx: [...a.cx, ...b.cx], fkb: xAdd(a.fkb, b.fkb, c0 && c0.fkb),
     at: { n: addM(a.at.n, b.at.n, c0 && c0.at.n), x: hlM(a.at.x, b.at.x), k: addM(a.at.k, b.at.k, c0 && c0.at.k), s: a.at.s && b.at.s ? (a.at.s < b.at.s ? a.at.s : b.at.s) : a.at.s || b.at.s,
           c: a.at.c.d >= b.at.c.d ? a.at.c : b.at.c },                 // Alltime: Zähler zusammen, alte Tage vom weiteren Stand
@@ -5164,7 +5246,6 @@ const xJoin = (lx, rx) => (typeof rx !== 'string' ? lx : xMerge(lx, rx));
    lassen sie in Ruhe. h = null: Preset ist am PC noch nicht geladen worden, seine Dateien sind noch unbekannt. */
 let plMemo = null;
 const plHooks = [];
-const plStr = (v, n) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '');
 function plObj(raw) {
   const o = raw && typeof raw === 'object' && raw.d && typeof raw.d === 'object' ? raw.d : {};
   const d = {};
@@ -6008,14 +6089,17 @@ window.ShuffleFiles = (() => {
   }
   /** Geöffnete Datei wieder loslassen (z. B. nach einem Lesefehler: beim nächsten Mal neu öffnen). */
   const close = f => { if (isLazy(f)) { f.f = null; f.h = null; } };
-  function forget(f) { if (isLazy(f) && f.src.files && f.src.files.delete(f.path)) save(f.src); }
+  function forget(f) { if (isLazy(f) && f.src.files && f.src.files.delete(f.path)) { f.src.ver = (f.src.ver || 0) + 1; save(f.src); } }
 
   /* ── Durchsehen ── */
+  const SYS = new Set(['System Volume Information', '$RECYCLE.BIN', 'LOST.DIR', 'RECYCLER']);
   async function walk(dir, pre, out, depth) {
     for await (const h of dir.values()) {
-      if (!h.name || h.name.startsWith('.')) continue;
+      if (!h.name || h.name.startsWith('.') || SYS.has(h.name)) continue;
       if (h.kind === 'file') { if (isMedia(h.name)) out.push({ p: pre + h.name, h }); }
-      else if (h.kind === 'directory' && depth < 12) await walk(h, `${pre}${h.name}/`, out, depth + 1);
+      else if (h.kind === 'directory' && depth < 12) {               // ein gesperrter Unterordner hält den Rest nicht auf
+        try { await walk(h, `${pre}${h.name}/`, out, depth + 1); } catch (_) { (out.bad = out.bad || []).push(`${pre}${h.name}/`); }
+      }
     }
     return out;
   }
@@ -6028,17 +6112,81 @@ window.ShuffleFiles = (() => {
     }
     return m;
   }
-  /** Quellen durchsehen. o: { onBatch(files), onProg(done, total), stale(), pri:Set, lanes, slow }. Gibt { added, gone, err:Map } zurück. */
+  /* ── Unterordner eines Hauptordners: verhalten sich wie eine eigene Quelle, gelesen und gemerkt wird nur der Hauptordner.
+     Pfad: '' = alles, 'a/b' = Ordner samt Unterordnern, 'a/b/.' (oder '.') = nur, was direkt darin liegt ── */
+  const inSub = (d, p) => d === '' || (d === '.' ? !p.includes('/') : d.endsWith('/.') ? p.startsWith(d.slice(0, -1)) && !p.slice(d.length - 1).includes('/') : p.startsWith(`${d}/`));
+  class Sub {
+    constructor(key, root, path) { this.key = key; this.root = root; this.path = path; this.type = 'dir'; this.sig = ''; this.map = null; }
+    get name() { return this.path || this.root.name; }
+    get handle() { return this.root.handle; }
+    get perm() { return this.root.perm; } set perm(v) { this.root.perm = v; }
+    get bad() { return this.root.bad; } set bad(v) { this.root.bad = v; }
+    get done() { return this.root.done; }
+    get files() {
+      const r = this.root, sig = `${r.ver || 0}|${r.files.size}`;
+      if (!this.map || this.sig !== sig) { this.map = new Map([...r.files].filter(([p]) => inSub(this.path, p))); this.sig = sig; }
+      return this.map;
+    }
+  }
+  function sub(key, root, path) {
+    const s = S.get(key);
+    if (s && s.root === root && s.path === path) return s;
+    const n = new Sub(key, root, path);
+    S.set(key, n);
+    return n;
+  }
+  const roots = srcs => [...new Set(srcs.map(s => s.root || s))];
+  /** Hauptordner lesen: Es läuft immer nur ein Durchgang, alle Wartenden hängen sich daran. near(Pfad): zuerst lesen; ist davon alles da,
+      kommt das Ergebnis schon, der Rest läuft weiter. */
+  function scanJoin(root, o, near) {
+    let run = root.run;
+    if (!run) {
+      const ls = new Set(), ctl = {};
+      run = root.run = { ls, ctl, walked: false, left: new Set(), gone: [] };
+      const all = (f, ...a) => { for (const l of [...ls]) if (l[f]) l[f](...a); };
+      run.p = scan0([root], { pri: o.pri, lanes: o.lanes, slow: o.slow, ctl, onBatch: b => all('batch', b), onProg: (d, t) => all('prog', d, t),
+        onWalk: (todo, gone) => { run.walked = true; run.left = new Set(todo.map(e => e.p)); run.gone = gone; for (const l of ls) if (l.near) ctl.front(l.near); all('walk'); }, onDone: p => { run.left.delete(p); all('done', p); } })
+        .finally(() => { root.run = null; });
+    } else if (near && run.walked) run.ctl.front(near);
+    return new Promise((resolve, reject) => {
+      let n = 0, over = false;
+      const end = r => { if (over) return; over = true; run.ls.delete(l); resolve(r); };
+      const count = () => { n = 0; for (const p of run.left) if (near(p)) n++; if (!n) end({ added: [], gone: run.gone, err: new Map() }); };
+      const l = { near, batch: o.onBatch, prog: o.onProg, walk: () => { if (near) count(); }, done: p => { if ((near && near(p) && --n <= 0) || (o.stale && o.stale())) end({ added: [], gone: run.gone, err: new Map() }); } };
+      run.ls.add(l);
+      run.p.then(end, reject);
+      if (near && run.walked) count();
+    });
+  }
+  /** Quellen durchsehen (auch Unterordner). o: { onBatch(files), onProg(done, total), stale(), pri:Set, lanes, slow }. Gibt { added, gone, err:Map } zurück. */
   async function scan(srcs, o = {}) {
+    await ready();
+    const subs = srcs.filter(s => s.root), plain = srcs.filter(s => !s.root && !s.isRoot), whole = srcs.filter(s => s.isRoot);
+    if (!subs.length && !whole.length) return scan0(srcs, o);
+    const res = plain.length ? await scan0(plain, o) : { added: [], gone: [], err: new Map() };
+    for (const root of roots([...subs, ...whole])) {
+      const mine = subs.filter(s => s.root === root), full = whole.includes(root), near = full ? null : p => mine.some(s => inSub(s.path, p));
+      const fit = f => full || near(f.path), hand = b => { const x = b.filter(fit); if (x.length && o.onBatch && !(o.stale && o.stale())) o.onBatch(x); };
+      if (!full) for (const s of mine) hand(list(s));                    // schon bekannt
+      const r = await scanJoin(root, { ...o, onBatch: hand }, near);
+      const err = r.err.get(root);
+      if (err) for (const s of full ? [root, ...mine] : mine) res.err.set(s, err);
+      else if (!full) for (const s of mine) hand(list(s));
+      res.added.push(...r.added.filter(fit)); res.gone.push(...r.gone.filter(fit));
+    }
+    return res;
+  }
+  async function scan0(srcs, o = {}) {
     await ready();
     const res = { added: [], gone: [], err: new Map() }, todo = [], fresh = new Map(), known = knownSizes(new Set(srcs.map(s => s.key)));
     let batch = [], last = performance.now(), sent = 0;
     const hand = () => { if (batch.length && o.onBatch && !(o.stale && o.stale())) o.onBatch(batch); sent += batch.length; batch = []; last = performance.now(); };
-    const put = (s, f) => { s.files.set(f.path, f); fresh.get(s).push(f); res.added.push(f); batch.push(f); };
+    const put = (s, f) => { s.files.set(f.path, f); s.ver = (s.ver || 0) + 1; fresh.get(s).push(f); res.added.push(f); batch.push(f); };
     for (const s of srcs) {
       let ents = [];
       try {
         if (s.type === 'dir') await walk(s.handle, '', ents, 0); else { await s.handle.getFile(); ents.push({ p: s.name, h: s.handle }); }
+        if (ents.bad && !(await probe(s))) throw Object.assign(new Error('weg'), { name: 'NotFoundError' });
         if (!ents.length && s.files.size) throw Object.assign(new Error('leer'), { name: 'NotFoundError' });      // Stick spinnt: Liste behalten
       } catch (err) { res.err.set(s, err); s.bad = !(err && err.name === 'NotAllowedError'); continue; }
       if (o.stale && o.stale()) return res;
@@ -6052,12 +6200,15 @@ window.ShuffleFiles = (() => {
         const g = known.get(tail(s.name, p));
         if (g) { const z = new Lazy(s, p, g.slice(1)); z.h = h; put(s, z); } else todo.push({ s, p, h });
       }
-      for (const [p, f] of [...s.files]) if (!live.has(p)) { s.files.delete(p); res.gone.push(f); }
+      const bad = ents.bad || [];
+      for (const [p, f] of [...s.files]) if (!live.has(p) && !bad.some(b => p.startsWith(b))) { s.files.delete(p); s.ver = (s.ver || 0) + 1; res.gone.push(f); }
     }
     hand();
     for (let i = todo.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [todo[i], todo[j]] = [todo[j], todo[i]]; }
     if (o.pri) { const nm = e => e.p.slice(e.p.lastIndexOf('/') + 1); todo.sort((a, b) => (o.pri.has(nm(b)) ? 1 : 0) - (o.pri.has(nm(a)) ? 1 : 0)); }
     let done = 0, i = 0, lastSave = 0, broke = false;
+    if (o.ctl) o.ctl.front = near => { const rest = todo.splice(i), a = [], b = []; for (const e of rest) (near(e.p) ? a : b).push(e); for (const e of a) todo.push(e); for (const e of b) todo.push(e); };
+    if (o.onWalk) o.onWalk(todo, res.gone);
     if (o.onProg) o.onProg(0, todo.length);
     const lane = async () => {
       while (i < todo.length && !broke) {
@@ -6069,6 +6220,7 @@ window.ShuffleFiles = (() => {
           put(e.s, f);
         } catch (err) { if (done % 25 === 0 && !(await probe(e.s))) { res.err.set(e.s, err); broke = true; } }
         done++;
+        if (o.onDone) o.onDone(e.p);
         if (o.onProg) o.onProg(done, todo.length);
         if (batch.length >= (sent < 150 ? 40 : 250) || (batch.length && performance.now() - last > 600)) hand();
         if (done - lastSave >= 400) { lastSave = done; for (const s of fresh.keys()) save(s); }     // Zwischenstand: beim Abbruch geht es hier weiter
@@ -6098,7 +6250,7 @@ window.ShuffleFiles = (() => {
     run('pv', 'readwrite', st => { st.put(blob, k); for (const x of old) st.delete(x); return null; }).catch(() => {});
   }
   const pvGet = k => (PV.has(k) ? run('pv', 'readonly', st => st.get(k)).catch(() => null) : Promise.resolve(null));
-  return { ready, src, list, get: k => S.get(k), drop, ask, query, trouble, can, open, close, forget, probe, scan, isLazy, pvPut, pvGet, pvHas: k => PV.has(k),
+  return { sub, inSub, ready, src, list, get: k => S.get(k), drop, ask, query, trouble, can, open, close, forget, probe, scan, isLazy, pvPut, pvGet, pvHas: k => PV.has(k),
     onPerm: f => subs.push(f), setMedia: f => { isMedia = f; }, setAlt: f => { alt = f; }, has: k => { const r = IDX.get(k); return !!r && r.e.length > 0; }, _idx: IDX };
 })();
 
@@ -6954,6 +7106,7 @@ function unloadLibrary() {
 }
 
 function clearLibrary() {
+  if (leaveBlock()) return;
   if (lockBlock(clearLibrary)) return;
   if (phoneMode() && filterOn()) {
     unloadLibrary();
@@ -6963,6 +7116,20 @@ function clearLibrary() {
     resetDeck();
     renderPresets();
     toast('Liste geleert. Dein Fortschritt bleibt gespeichert.');
+    return;
+  }
+  if (canRemember() && sources.some(s => s.id < 0)) {          // Preset aus dem Hauptordner: nur aus der Liste nehmen, das Preset bleibt
+    stashProgress();
+    unloadLibrary();
+    sources.length = 0;
+    P.active = 0;
+    resetProgress();
+    saveProgress(true);
+    savePresets();
+    updateLibraryUI();
+    resetDeck();
+    updateMemoryUI();
+    toast('Liste geleert. Dein Preset mit seinem Fortschritt bleibt.');
     return;
   }
   pool.length = 0; poolH.length = 0; poolKeys.clear();
@@ -7331,9 +7498,9 @@ const DIR_CLASSIC = 'webkitdirectory' in dirInput && !COARSE;
 const dirAvailable = () => canRemember() || DIR_CLASSIC;
 
 const SF = window.ShuffleFiles;
-const srcOfRec = r => SF.src(`m${r.id}`, r);
+const srcOfRec = r => (r.id < 0 ? SF.sub(`m${r.id}`, rootSrc(), r.sub) : SF.src(`m${r.id}`, r));
 SF.setMedia(n => IMG_EXT.test(n) || VID_EXT.test(n));
-SF.setAlt(k => mediaIndex().get(k));
+SF.setAlt(k => mediaIndex().get(k) || rootFile(k));
 /** Adresse eines Mediums; eine gemerkte Datei wird dabei erst geöffnet. may: darf (bei einem Tipp) um Erlaubnis bitten. */
 async function mediaUrl(it, may) {
   if (it.url) return it.url;
@@ -7393,7 +7560,8 @@ const allSrc = [];
     const id = n(x && x.id);
     if (!id || P.list.some(y => y.id === id)) continue;
     P.list.push({ id, n: typeof x.n === 'string' && x.n.trim() ? x.n.trim().slice(0, 40) : `Preset ${id}`, c: n(x.c), u: n(x.u),
-      prog: x.prog && typeof x.prog === 'object' ? x.prog : null });
+      prog: x.prog && typeof x.prog === 'object' ? x.prog : null, dirs: Array.isArray(x.dirs) ? x.dirs.filter(d => typeof d === 'string') : [],
+      sid: typeof x.sid === 'string' && /^[a-z0-9]{6,16}$/.test(x.sid) ? x.sid : '', st: n(x.st) });
   }
   P.seq = Math.max(1, n(d.seq), ...P.list.map(x => x.id + 1));
   P.active = P.list.some(x => x.id === n(d.active)) ? n(d.active) : 0;
@@ -7410,7 +7578,7 @@ function nextPresetName() {
   for (let i = 2; ; i++) if (!P.list.some(p => p.n === `${base} ${i}`)) return `${base} ${i}`;
 }
 function newPreset(name) {
-  const p = { id: P.seq++, n: String(name || '').replace(/\s+/g, ' ').trim().slice(0, 40) || nextPresetName(), c: Date.now(), u: 0, prog: null };
+  const p = { id: P.seq++, n: String(name || '').replace(/\s+/g, ' ').trim().slice(0, 40) || nextPresetName(), c: Date.now(), u: 0, prog: null, dirs: [], sid: '', st: 0 };
   P.list.push(p);
   savePresets();
   return p;
@@ -7570,6 +7738,7 @@ function publishSoon() {
 /** Eigene Presets mit ihren Listen in den Abgleich schreiben (nur bei Änderung). */
 function publishPresets() {
   if (!canRemember() || !memReady || typeof ShuffleSync === 'undefined' || !ShuffleSync.plOwn) return;
+  if (ROOT.rec && !(rootSrc() || {}).done) return;         // Hauptordner wird noch gelesen: Listen erst danach
   const live = new Set(allSrc.map(r => String(r.id)));
   let gone = false;
   for (const k of Object.keys(srcH)) if (!live.has(k)) { delete srcH[k]; gone = true; }
@@ -7617,6 +7786,7 @@ async function preloadAll(byClick) {
   try {
     for (const r of allSrc.slice()) {
       if (srcFiles.has(r.id) || !allSrc.includes(r)) continue;
+      if (r.id < 0 && !srcOfRec(r).done) continue;                          // wartet auf den Hauptordner
       if (r.p === P.active && sources.some(s => s.id === r.id)) continue;   // das aktive Preset liest „Weitermachen“
       { const z = srcOfRec(r); if (z.done) { const list = SF.list(z); cacheSrc(r.id, list); noteSrcFiles(r.id, list); got++; continue; } }   // steht in der Merkliste
       let p = 'prompt';
@@ -7632,12 +7802,336 @@ async function preloadAll(byClick) {
         got++;
       } catch (_) { /* fehlt gerade: wird beim Wechsel neu versucht */ }
     }
+    { const z = rootSrc(); if (z && !z.done && !z.bad && await SF.query(z) === 'granted') scanRoot(); }   // Einlesen war unterbrochen: weiter
   } finally {
     preloading = false;
     if (got) { renderPresets(); updateMemoryUI(); updateModeRow(); }
   }
 }
 const fillPresetLists = () => preloadAll(false);
+
+/* ═══════════ Hauptordner und gemeinsame Presets ═══════════
+   Einmal wählst du den Hauptordner (zum Beispiel den ganzen USB-Stick). Die App liest ihn einmal ein und merkt sich Namen und Größen.
+   Ein Preset merkt sich dann nur noch Unterordner (p.dirs, Pfade ab dem Hauptordner). Sie stehen als „virtuelle“ Einträge mit
+   negativer Nummer in allSrc und verhalten sich dort wie jeder andere Ordner (SF.sub).
+   Name und Ordner gehen über den Abgleich (x.prs) an alle Geräte; der Rundenfortschritt bleibt je Gerät. */
+const ROOT = { rec: null, no: new Set(), prog: null, tree: null, sig: '', last: 0 };
+const rootSrc = () => { if (!ROOT.rec) return null; const s = SF.src(`m${ROOT.rec.id}`, ROOT.rec); s.isRoot = true; return s; };
+const virtId = (pid, path) => -1 - fh32(`${pid}|${path}`);
+const dirLabel = d => (d === '' ? 'Alles' : d === '.' ? 'Ganz oben' : d.endsWith('/.') ? `${d.slice(0, -2)} (nur direkt darin)` : d);
+const sameDirs = (a, b) => [...(a || [])].sort().join('\n') === [...(b || [])].sort().join('\n');
+const dirIn = (d, p) => d === '' || d === p || (!d.endsWith('.') && p.startsWith(`${d}/`));       // Ordner d enthält p schon
+/** Überflüssiges weg: Unterordner, deren Ordner schon dabei ist. */
+const cleanDirs = a => { const u = [...new Set(a)].sort((x, y) => x.length - y.length), out = []; for (const d of u) if (!out.some(o => dirIn(o, d))) out.push(d); return out.sort((x, y) => x.localeCompare(y, 'de', { numeric: true })); };
+/** Virtuelle Einträge an die Presets anpassen. */
+function syncVirt() {
+  const want = new Map();
+  if (ROOT.rec) for (const p of P.list) for (const d of p.dirs || []) want.set(virtId(p.id, d), { id: virtId(p.id, d), type: 'dir', name: d === '' ? ROOT.rec.name || 'Hauptordner' : dirLabel(d), sub: d, p: p.id });
+  for (let i = allSrc.length - 1; i >= 0; i--) if (allSrc[i].id < 0 && !want.has(allSrc[i].id)) { const r = allSrc[i]; allSrc.splice(i, 1); SF.drop(`m${r.id}`); dropSrc(r.id); }
+  const have = new Set(allSrc.map(r => r.id));
+  for (const [id, r] of want) if (!have.has(id)) allSrc.push(r);
+  cacheVirt();
+}
+/** Dateien der Unterordner in den Vorrat (sobald der Hauptordner ganz gelesen ist). */
+function cacheVirt() {
+  const z = rootSrc();
+  if (!z || !z.done) return;
+  for (const r of allSrc) if (r.id < 0) { const l = SF.list(srcOfRec(r)); cacheSrc(r.id, l); noteSrcFiles(r.id, l); }
+}
+const ROOTX = { sig: '', m: null };
+/** Datei im Hauptordner nach Schlüssel (auch wenn sie in keinem Preset ist). */
+function rootFile(k) {
+  const z = rootSrc();
+  if (!z) return null;
+  const sig = `${z.ver || 0}|${z.files.size}`;
+  if (!ROOTX.m || ROOTX.sig !== sig) { ROOTX.m = new Map(); for (const f of z.files.values()) { const q = `${f.name}|${f.size}`; if (!ROOTX.m.has(q)) ROOTX.m.set(q, f); } ROOTX.sig = sig; }
+  return ROOTX.m.get(k) || null;
+}
+/** Hauptordner im Hintergrund fertig lesen bzw. nachsehen. */
+let rootBusy = null;
+function scanRoot() {
+  if (!ROOT.rec) return Promise.resolve(false);
+  return rootBusy || (rootBusy = scanRoot0().catch(e => { console.error(e); return false; }).finally(() => { rootBusy = null; ROOT.prog = null; renderPresets(); updateMemoryUI(); }));
+}
+async function scanRoot0() {
+  const z = rootSrc(), rec = ROOT.rec;
+  if (z.perm !== 'granted' && await SF.query(z) !== 'granted') return false;
+  ROOT.prog = [0, 0];
+  renderRoot();
+  const rs = await SF.scan([z], { pri: priorityNames(), lanes: state.started ? 3 : 6, slow: state.started, onProg: (d, t) => { ROOT.prog = [d, t]; if (performance.now() - ROOT.last > 400) { ROOT.last = performance.now(); renderRoot(); } } });
+  if (rs.err.size || ROOT.rec !== rec) return false;
+  rescanned.add(rec.id);
+  cacheVirt();
+  await migrateToRoot();
+  return true;
+}
+/** Hauptordner wählen (oder neu wählen, wenn der Stick eine neue Adresse hat). */
+async function pickRoot() {
+  if (!canRemember()) { toast('Dieser Browser kann sich keine Ordner merken. Am Handy geht es mit Chrome ab Version 132.', 5000); return; }
+  if (state.started) return;
+  let h;
+  try { h = await window.showDirectoryPicker({ id: 'shuffle-root', mode: 'read' }); } catch (err) { if (!err || err.name !== 'AbortError') toast('Dieser Ordner lässt sich hier nicht öffnen.', 3600); return; }
+  await setRoot(h);
+}
+async function setRoot(h) {
+  await SF.ready();
+  let same = false;
+  try { same = !!ROOT.rec && await ROOT.rec.handle.isSameEntry(h); } catch (_) { same = false; }
+  if (!same) {
+    const old = ROOT.rec, rec = { type: 'dir', name: h.name, handle: h, added: Date.now(), root: 1 };
+    try { rec.id = await idbAdd(rec); } catch (_) { toast('Der Hauptordner lässt sich hier nicht merken.', 3600); return; }
+    ROOT.rec = null;
+    syncVirt();                                              // alte Unterordner-Einträge lösen
+    if (old) await idbDelete(old.id);
+    ROOT.rec = rec;
+  }
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (_) { /* egal */ }
+  const z = rootSrc();
+  z.bad = false; z.perm = 'granted';
+  syncVirt();
+  if (!P.list.length) { const p = newPreset('Alles'); p.dirs = ['']; savePresets(); sharePreset(p); syncVirt(); }
+  const p = presetById(P.active) || (P.list.length === 1 && (P.list[0].dirs || []).length ? P.list[0] : null);
+  updateMemoryUI();
+  toast(`Hauptordner „${h.name || 'Stick'}“ wird eingelesen. Das dauert nur beim ersten Mal etwas.`, 4200);
+  const done = scanRoot();
+  if (p && (p.dirs || []).length) { stashProgress(); P.active = p.id; p.u = p.u || Date.now(); savePresets(); await loadPreset(p, false); }
+  done.then(ok => { if (ok && ROOT.rec) toast(`Hauptordner fertig: ${rootSrc().files.size.toLocaleString('de-DE')} Medien. Presets kannst du jetzt aus seinen Ordnern zusammenstellen.`, 4600); });
+}
+/** Liste eines Presets laden (Fortschritt des bisherigen wurde schon gesichert). */
+async function loadPreset(p, byClick) {
+  const ready = presetReady(p);
+  unloadLibrary();
+  sources.length = 0;
+  for (const r of allSrc) if (r.p === p.id) sources.push({ ...r, state: ready ? 'loaded' : 'stored', count: ready ? srcFiles.get(r.id).length : 0 });
+  unstashProgress(p);
+  if (ready) addFiles(sources.flatMap(s => srcFiles.get(s.id) || []), { quiet: true });
+  updateLibraryUI();
+  resetDeck();
+  updateMemoryUI();
+  if (!ready && sources.length) await restoreSources(byClick);
+}
+async function reloadActive(byClick) {
+  const p = presetById(P.active);
+  if (!p || state.started) return;
+  if (restoring && restoreP) { libGen++; await restoreP; }
+  stashProgress();
+  await loadPreset(p, byClick);
+}
+/** Wo liegt ein bisher einzeln gemerkter Ordner im Hauptordner? null = nirgends. */
+async function pathInRoot(r) {
+  try { const a = await ROOT.rec.handle.resolve(r.handle); if (Array.isArray(a)) return a.join('/'); } catch (_) { /* dann über den Inhalt */ }
+  const mine = SF.list(srcOfRec(r)).slice(0, 400), z = rootSrc();
+  if (!mine.length) return null;
+  let best = null;
+  for (const d of ['', ...rootTree().all.keys()]) {
+    if (d !== '' && d.slice(d.lastIndexOf('/') + 1) !== r.name) continue;
+    const n = mine.filter(f => { const g = z.files.get(d ? `${d}/${f.path}` : f.path); return g && g.size === f.size; }).length;
+    if (n >= mine.length * 0.8 && (!best || n > best.n)) best = { d, n };
+  }
+  return best ? best.d : null;
+}
+/** Bisher einzeln gewählte Ordner werden zu Unterordnern des Hauptordners. Was nicht darin liegt, bleibt, wie es ist. */
+async function migrateToRoot() {
+  const z = rootSrc();
+  if (!z || !z.done || state.started || restoring) return;
+  let n = 0, act = false;
+  for (const p of P.list) {
+    const add = [];
+    for (const r of allSrc.filter(y => y.p === p.id && y.id > 0 && y.type === 'dir' && !ROOT.no.has(y.id))) {
+      const d = await pathInRoot(r);
+      if (d === null) { ROOT.no.add(r.id); continue; }
+      add.push(d);
+      await idbDelete(r.id);
+      const i = allSrc.indexOf(r);
+      if (i >= 0) allSrc.splice(i, 1);
+      dropSrc(r.id);
+    }
+    if (!add.length) continue;
+    p.dirs = cleanDirs([...(p.dirs || []), ...add]);
+    n++;
+    if (p.id === P.active) act = true;
+    sharePreset(p);
+  }
+  if (!n) return;
+  savePresets();
+  syncVirt();
+  sharedPresets();
+  if (act) {                                                   // dieselben Medien, nur woanders gemerkt: Liste und Runde bleiben, wie sie sind
+    sources.length = 0;
+    for (const r of allSrc) if (r.p === P.active) sources.push({ ...r, state: 'loaded', count: (srcFiles.get(r.id) || []).length });
+    for (const it of library) if (SF.isLazy(it.file)) { const f = rootFile(it.key); if (f) it.file = f; }
+    fileIdx = null;
+    addFiles(sources.flatMap(s => srcFiles.get(s.id) || []), { quiet: true });
+    updateLibraryUI();
+    updateMemoryUI();
+  }
+  toast(`${n === 1 ? 'Ein Preset nutzt' : `${n} Presets nutzen`} jetzt die Ordner aus deinem Hauptordner. Dein Fortschritt ist geblieben.`, 4600);
+}
+/* ── Presets über alle Geräte ── */
+const newSid = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), b => (b % 36).toString(36)).join('');
+/** Name und Ordner eines Presets in den Abgleich schreiben (nur bei Änderung). del = gelöscht. */
+function sharePreset(p, del) {
+  if (!p || (!p.sid && !(p.dirs || []).length)) return;
+  if (!p.sid) p.sid = newSid();
+  const x = ShuffleSync.xGet(), o = x.prs[p.sid];
+  if (!del && o && o[0] && o[0].n === p.n && sameDirs(o[0].d, p.dirs)) return;
+  if (del && (!o || !o[0])) return;
+  p.st = Math.max(Date.now(), (o ? o[1] : 0) + 1);
+  x.prs[p.sid] = [del ? null : { n: p.n, d: [...(p.dirs || [])] }, p.st];
+  ShuffleSync.xSet(x);
+  savePresets();
+}
+/** Preset nur auf diesem Gerät entfernen. */
+async function removeLocal(p) {
+  for (const r of allSrc.filter(y => y.p === p.id && y.id > 0)) { try { await idbDelete(r.id); } catch (_) { /* egal */ } allSrc.splice(allSrc.indexOf(r), 1); dropSrc(r.id); }
+  P.list = P.list.filter(y => y !== p);
+  if (P.active === p.id) {
+    unloadLibrary();
+    sources.length = 0;
+    P.active = 0;
+    resetProgress();
+    saveProgress(true);
+    updateLibraryUI();
+    resetDeck();
+  }
+  syncVirt();
+}
+let sharing = false;
+/** Was andere Geräte geändert haben, hier übernehmen. */
+async function sharedPresets() {
+  if (sharing || !canRemember() || !memReady) return;
+  sharing = true;
+  try {
+    const x = ShuffleSync.xGet(), lock = presetLock(), busy = p => (lock && lock.pr === p.id) || (state.started && P.active === p.id);
+    let ch = false, act = false;
+    // auf zwei Geräten dasselbe Preset angelegt (gleicher Name, gleiche Ordner): eins behalten
+    const seen = new Map();
+    let dup = false;
+    for (const sid of Object.keys(x.prs).sort()) {
+      const v = x.prs[sid][0];
+      if (!v || !v.d.length) continue;
+      const k = `${v.n.toLowerCase()}\n${[...v.d].sort().join('\n')}`, first = seen.get(k);
+      if (!first) { seen.set(k, sid); continue; }
+      const L = P.list.find(p => p.sid === sid), W = P.list.find(p => p.sid === first);
+      if (L && W && (busy(L) || P.active === L.id || (L.u > W.u && P.active !== W.id))) { if (busy(W)) continue; L.sid = first; L.st = W.st; await removeLocal(W); }
+      else if (L && W) await removeLocal(L);
+      else if (L) { L.sid = first; L.st = x.prs[first][1]; }
+      x.prs[sid] = [null, Math.max(Date.now(), x.prs[sid][1] + 1)];
+      dup = ch = true;
+    }
+    if (dup) ShuffleSync.xSet(x);
+    for (const [sid, [v, t]] of Object.entries(x.prs)) {
+      let p = P.list.find(y => y.sid === sid);
+      if (!v) { if (p && !busy(p)) { await removeLocal(p); ch = true; } continue; }
+      if (!p) {
+        p = P.list.find(y => !y.sid && y.n === v.n && sameDirs(y.dirs, v.d)) || newPreset(v.n);
+        p.sid = sid; p.st = 0;
+      }
+      if (!(t > (p.st || 0))) continue;
+      if (p.n !== v.n) { p.n = v.n; ch = true; }
+      if (!sameDirs(p.dirs, v.d)) {
+        if (busy(p)) { ch = true; continue; }                  // gilt heute oder läuft gerade: später
+        p.dirs = [...v.d];
+        if (p.id === P.active) act = true;
+      }
+      p.st = t;
+      ch = true;
+    }
+    if (ch) { savePresets(); syncVirt(); renderPresets(); updateMemoryUI(); if (act) await reloadActive(false); }
+  } catch (e) { console.error(e); } finally { sharing = false; }
+}
+/* ── Ordnerbaum ── */
+function rootTree() {
+  const z = rootSrc(), sig = z ? `${ROOT.rec.id}|${z.ver || 0}|${z.files.size}` : '';
+  if (ROOT.tree && ROOT.sig === sig) return ROOT.tree;
+  const all = new Map(), top = { n: 0, own: 0, kids: new Set() };
+  const node = d => { if (!d) return top; let o = all.get(d); if (!o) { o = { n: 0, own: 0, kids: new Set() }; all.set(d, o); const i = d.lastIndexOf('/'); node(i < 0 ? '' : d.slice(0, i)).kids.add(d); } return o; };
+  if (z) for (const p of z.files.keys()) {
+    const i = p.lastIndexOf('/');
+    let d = i < 0 ? '' : p.slice(0, i);
+    node(d).own++;
+    for (;;) { node(d).n++; if (!d) break; const j = d.lastIndexOf('/'); d = j < 0 ? '' : d.slice(0, j); }
+  }
+  ROOT.tree = { all, top };
+  ROOT.sig = sig;
+  return ROOT.tree;
+}
+const azDir = (a, b) => a.localeCompare(b, 'de', { numeric: true });
+/** An- oder abwählen. Liegt der Ordner in einem schon gewählten, wird der aufgeteilt: alles daraus bleibt, nur dieser nicht. */
+function dirToggle(set, d) {
+  if (set.has(d)) { set.delete(d); return; }
+  const up = [...set].find(o => dirIn(o, d));
+  if (up === undefined) { for (const o of [...set]) if (dirIn(d, o) || o === `${d}/.`) set.delete(o); set.add(d); return; }
+  const T = rootTree(), node = x => (x ? T.all.get(x) : T.top);
+  set.delete(up);
+  let at = up;
+  while (at !== d) {
+    const o = node(at), own = at ? `${at}/.` : '.';
+    if (!o) break;
+    if (o.own && own !== d) set.add(own);
+    const next = [...o.kids].find(k => dirIn(k, d));
+    for (const k of o.kids) if (k !== next) set.add(k);
+    if (next === undefined) break;
+    at = next;
+  }
+}
+function renderTree() {
+  const box = $('psTree'), z = rootSrc(), wrap = $('psTreeWrap');
+  wrap.hidden = !canRemember();
+  $('psRootPick').hidden = !!z;
+  $('psTreeQ').hidden = true;
+  if (!z) { box.replaceChildren(); return; }
+  const T = rootTree(), here = PD.here, q = $('psTreeQ').value.trim().toLowerCase();
+  $('psTreeQ').hidden = T.all.size < 12 && !q;
+  const rows = [], nf = x => x.toLocaleString('de-DE');
+  const row = (d, name, n, depth, kids) => {
+    const on = PD.dirs.has(d), inn = !on && [...PD.dirs].some(o => dirIn(o, d)), part = !on && !inn && d !== '' && !d.endsWith('.') && [...PD.dirs].some(o => dirIn(d, o) || o === `${d}/.`), open = PD.open.has(d);
+    const li = mk('li', `${on ? 'on' : inn ? 'in' : part ? 'part' : ''}`), b = mk('button', 'pt-main'), i = mk('i', 'pt-box', on || inn ? '✓' : part ? '–' : '');
+    li.style.setProperty('--d', String(depth));
+    if (kids) { const x = mk('button', `pt-x${open ? ' open' : ''}`); x.type = 'button'; x.dataset.x = d; x.setAttribute('aria-label', `${name} ${open ? 'zuklappen' : 'aufklappen'}`); x.append(useIcon('i-chev-r')); li.append(x); } else li.append(mk('span', 'pt-x'));
+    b.type = 'button'; b.dataset.d = d; b.disabled = here;
+    b.setAttribute('role', 'checkbox'); b.setAttribute('aria-checked', String(on || inn ? 'true' : part ? 'mixed' : 'false'));
+    b.append(i, mk('span', '', name), mk('small', '', nf(n)));
+    li.append(b);
+    rows.push(li);
+  };
+  const walk = (d, depth) => {
+    const o = d ? T.all.get(d) : T.top;
+    for (const k of [...o.kids].sort(azDir)) { const c = T.all.get(k); row(k, k.slice(k.lastIndexOf('/') + 1), c.n, depth, c.kids.size > 0); if (c.kids.size && PD.open.has(k)) walk(k, depth + 1); }
+    if (o.own && o.kids.size) row(d ? `${d}/.` : '.', d ? 'Nur Dateien direkt darin' : 'Dateien ganz oben', o.own, depth, false);
+  };
+  if (q) for (const k of [...T.all.keys()].filter(k => k.toLowerCase().includes(q)).sort(azDir).slice(0, 80)) row(k, k, T.all.get(k).n, 0, false);
+  else { row('', `Alles aus „${ROOT.rec.name || 'Hauptordner'}“`, T.top.n, 0, false); walk('', 0); }
+  const gone = [...PD.dirs].filter(d => d && !d.endsWith('.') && !T.all.has(d));      // auf diesem Gerät (noch) nicht da
+  if (!q) for (const d of gone) { row(d, z.done ? `${d} (hier nicht da)` : `${d} (noch nicht eingelesen)`, 0, 0, false); }
+  const top = box.scrollTop;
+  box.replaceChildren(...(rows.length ? rows : [mk('li', 'empty', ROOT.prog ? 'Ordner werden gerade eingelesen …' : 'Kein Ordner gefunden.')]));
+  box.scrollTop = top;
+  let n = 0;
+  if (PD.dirs.size) for (const p of z.files.keys()) if ([...PD.dirs].some(d => SF.inSub(d, p))) n++;
+  $('psTreeSum').textContent = PD.dirs.size ? `${nf(n)} ${n === 1 ? 'Medium' : 'Medien'} aus ${PD.dirs.size === 1 ? 'einem Ordner' : `${PD.dirs.size} Ordnern`}${z.done ? '' : ' (wird noch eingelesen)'}` : 'Hake die Ordner an, die zu diesem Preset gehören.';
+}
+/** Zeile zum Hauptordner über den Presets. */
+function renderRoot() {
+  const box = $('psRoot'), z = rootSrc();
+  box.hidden = !canRemember();
+  if (box.hidden) return;
+  const tx = mk('div', 'pr-t'), b = mk('button', 'pill sm'), nf = x => x.toLocaleString('de-DE');
+  b.type = 'button';
+  box.classList.toggle('none', !z);
+  if (!z) {
+    const need = P.list.some(p => (p.dirs || []).length);
+    tx.append(mk('b', '', need ? 'Hauptordner fehlt auf diesem Gerät' : 'Hauptordner'), mk('small', '', need ? 'Wähle einmal den USB-Stick, dann gehen deine Presets auch hier.' : 'Wähle einmal den ganzen USB-Stick. Presets sind dann nur noch Ordner daraus, am PC und am Handy gleich.'));
+    b.textContent = 'Wählen';
+  } else {
+    const pr = ROOT.prog;
+    tx.append(mk('b', '', `📁 ${ROOT.rec.name || 'Hauptordner'}`), mk('small', '', z.bad ? 'Gerade nicht erreichbar. Steckt der Stick?' : pr && pr[1] ? `Wird eingelesen: ${nf(pr[0])} von ${nf(pr[1])}` : pr && !z.done ? 'Ordner werden durchgesehen …' : `${nf(z.files.size)} Medien in ${nf(rootTree().all.size)} Ordnern${z.done ? '' : ' · noch nicht fertig eingelesen'}`));
+    b.textContent = z.bad ? 'Neu wählen' : 'Ändern';
+  }
+  b.id = 'psRootBtn';
+  b.addEventListener('click', () => pickRoot());
+  box.replaceChildren(tx, b);
+}
 
 /* Handy: Auswahl und Filter */
 const FSEL_KEY = 'shuffle-player/fsel-v1', FPROG_KEY = 'shuffle-player/fprog-v1', FLOCK_KEY = 'shuffle-player/flock';
@@ -7777,6 +8271,7 @@ function renderFilters() {
   presetBox.hidden = false;
   psTitle.textContent = 'Deine Presets vom PC';
   psNew.hidden = true;
+  $('psRoot').hidden = true;
   const cards = [...list, { k: '*', n: 'Alle', c: pool.length, set: true, dn: '' }];
   psList.replaceChildren(...cards.map(fp => {
     const act = fp.k === fcur, locked = !!lk && fp.k !== lk.k;
@@ -7831,6 +8326,21 @@ async function rememberHandle(handle, pid) {
   if (!pr) return null;
   const active = pr.id === P.active;
   const type = handle.kind === 'directory' ? 'dir' : 'file';
+  if (type === 'dir' && ROOT.rec) {                          // liegt im Hauptordner: nur den Unterordner merken
+    let a = null;
+    try { a = await ROOT.rec.handle.resolve(handle); } catch (_) { a = null; }
+    if (Array.isArray(a)) {
+      const d = a.join('/');
+      pr.dirs = cleanDirs([...(pr.dirs || []), d]);
+      savePresets(); sharePreset(pr); syncVirt();
+      const rec = allSrc.find(r => r.p === pr.id && r.id < 0 && dirIn(r.sub, d));
+      if (!active) return rec;
+      for (let i = sources.length - 1; i >= 0; i--) if (sources[i].id < 0 && !allSrc.some(r => r.id === sources[i].id)) sources.splice(i, 1);
+      let s = sources.find(x => x.id === rec.id);
+      if (!s) { s = { ...rec, state: 'loaded', count: 0 }; sources.push(s); }
+      return s;
+    }
+  }
   for (const r of allSrc) {
     if (r.p !== pr.id || r.type !== type || r.name !== handle.name) continue;
     try {
@@ -7899,6 +8409,7 @@ async function pickFiles(dir) {
   const lost = sources.filter(s => s.state === 'missing' || (SF.get(`m${s.id}`) || {}).bad);      // Stick unter neuer Adresse: denselben Ordner darf man immer neu wählen
   if (!lost.length && lockBlock(() => pickFiles(dir))) return;           // heute bleibt die Auswahl, bis das Ziel geschafft ist (oder 50 Münzen)
   if (!canRemember()) { (dir ? dirInput : fileInput).click(); return; }
+  if (lost.some(s => s.id < 0)) { await pickRoot(); return; }                // der Hauptordner ist weg: den neu wählen
   let handles;
   try {
     handles = dir
@@ -7922,6 +8433,8 @@ async function initMemory() {
   let recs;
   try { recs = await idbAll(); } catch (_) { return; }
   recs = recs.filter(r => r && r.handle && (r.type === 'dir' || r.type === 'file'));
+  const roots = recs.filter(r => r.root);
+  recs = recs.filter(r => !r.root);
   const loose = recs.filter(r => !presetById(r.p));          // vor den Presets gemerkt: wird das erste Preset
   if (loose.length) {
     const pr = presetById(P.active) || newPreset(nextPresetName());
@@ -7936,10 +8449,15 @@ async function initMemory() {
   const lk = presetLock();
   if (lk && presetById(lk.pr) && P.active !== lk.pr) { P.active = lk.pr; savePresets(); }   // heute gilt das Preset des Tages
   await SF.ready();
-  for (const r of recs) if (r.p === P.active) sources.push({ ...r, state: 'stored', count: 0 });
+  ROOT.rec = roots.pop() || null;
+  for (const r of roots) idbDelete(r.id).catch(() => {});
+  syncVirt();
+  await sharedPresets();                                       // Presets von den anderen Geräten
+  sources.length = 0;
+  for (const r of allSrc) if (r.p === P.active) sources.push({ ...r, state: 'stored', count: 0 });
   fromIndex();
   renderPresets();
-  if (!sources.length) { updateMemoryUI(); return; }
+  if (!sources.length) { updateMemoryUI(); if (ROOT.rec) SF.query(rootSrc()); return; }
   const perms = await Promise.all(sources.map(s => SF.query(srcOfRec(s))));
   if (perms.every(p => p === 'granted')) await restoreSources(false);
   else updateMemoryUI();
@@ -7966,7 +8484,24 @@ function rescanSoon(ms = 4000) { clearTimeout(rescanT); rescanT = setTimeout(res
 async function rescan() {
   if (!canRemember() || !memReady) return;
   if (restoring || preloading || bgLoad) { rescanSoon(3000); return; }
+  { const z = rootSrc(), rec = ROOT.rec;                       // Hauptordner: einmal für alle Presets
+    if (z && z.done && z.perm === 'granted' && !z.bad && !rescanned.has(rec.id)) {
+      rescanned.add(rec.id);
+      const rs = await SF.scan([z], { slow: true, lanes: 2 });
+      if (!rs.err.size && ROOT.rec === rec && (rs.added.length || rs.gone.length)) {
+        cacheVirt();
+        const mine = sources.filter(s => s.id < 0), gone = new Set(rs.gone);
+        for (const it of library.filter(x => gone.has(x.file) && !(state.current && state.current.item === x) && state.loadingItem !== x)) dropItem(it);
+        const a = addFiles(rs.added.filter(f => mine.some(s => SF.inSub(s.sub, f.path))), { quiet: true });
+        for (const s of mine) s.count = SF.list(srcOfRec(s)).length;
+        updateLibraryUI(); updateMemoryUI();
+        if (a.added && !state.started) toast(`${a.added.toLocaleString('de-DE')} neue ${a.added === 1 ? 'Datei' : 'Dateien'} gefunden.`, 3200);
+      }
+    }
+    if (z && z.done) migrateToRoot();
+  }
   for (const r of allSrc.slice()) {
+    if (r.id < 0) continue;
     const z = SF.get(`m${r.id}`);
     if (!z || !z.done || z.perm !== 'granted' || z.bad || rescanned.has(r.id) || !allSrc.includes(r)) continue;
     rescanned.add(r.id);
@@ -8037,14 +8572,16 @@ async function restoreRun(byClick) {
     bgLoad = null;
     updateMemoryUI();
     updateLibraryUI();
+    if (todo.some(s => s.id < 0) && rootSrc() && !rootSrc().done && rootSrc().perm === 'granted' && !rootSrc().bad) scanRoot();                // der Rest des Hauptordners im Hintergrund
     setTimeout(() => { preloadAll(false); }, 300);   // danach die anderen Presets im Hintergrund
     rescanSoon();
   }
 }
 
 /** Gemerkte Dateien vergessen (alle oder nur die nicht gefundenen). */
-async function forgetSources(onlyMissing) {             // nur im aktiven Preset
-  const drop = onlyMissing ? sources.filter(s => s.state === 'missing') : sources.slice();
+async function forgetSources(onlyMissing) {             // nur im aktiven Preset (Unterordner des Hauptordners bleiben im Preset)
+  if (!onlyMissing && sources.some(s => s.id < 0)) { stashProgress(); sources.length = 0; P.active = 0; savePresets(); updateMemoryUI(); return; }
+  const drop = onlyMissing ? sources.filter(s => s.state === 'missing' && s.id > 0) : sources.slice();
   for (const s of drop) {
     try { await idbDelete(s.id); } catch (_) {}
     const i = allSrc.findIndex(r => r.id === s.id);
@@ -8084,7 +8621,7 @@ function updateMemoryUI() {
       + (withSrc.length > 1 ? ` ${ready === withSrc.length ? `Alle ${withSrc.length} Presets sind geladen` : `${ready} von ${withSrc.length} Presets sind geladen`}, zwischen geladenen wechselst du sofort.` : '');
   }
   memoMissing.hidden = !missing.length;
-  memoMissing.replaceChildren(...missing.map(s => {
+  memoMissing.replaceChildren(...[...missing.filter(s => s.id > 0), ...missing.filter(s => s.id < 0).slice(0, 1).map(() => ({ type: 'dir', name: `Hauptordner „${(ROOT.rec || {}).name || ''}“` }))].map(s => {
     const li = document.createElement('li');
     const b = document.createElement('b');
     b.textContent = s.name;
@@ -8095,7 +8632,7 @@ function updateMemoryUI() {
     li.append(b, span);
     return li;
   }));
-  memoForgetMissing.hidden = !missing.length;
+  memoForgetMissing.hidden = !missing.some(s => s.id > 0);
   memoBtns.hidden = !sources.length || !canRemember();
   btnPickDir.hidden = setAddDir.hidden = !dirAvailable();
   renderPresets();
@@ -9063,7 +9600,7 @@ const EVENTS = {
   gesperrt:  { icon: '🔒', name: 'Ausgesperrt', good: -2, text: 'Joker, Schirme, Pausenkarten und Serienschutz sind heute gesperrt.' },
   keinzurueck: { icon: '🚷', name: 'Kein Zurück', good: -2, text: 'Bis dein Ziel geschafft ist, kannst du nicht überspringen, auch nicht mit Joker. Entfernen geht, kostet aber wie immer.' },
   sudden:    { icon: '🧨', name: 'Sudden Death', good: -2, text: 'Beim ersten Überspringen (auch mit Joker, durch Abbrechen oder Entfernen) wächst dein Tagesziel um die Hälfte.' },
-  eiszeit:   { icon: '🧊', name: 'Eiszeit', good: -2, text: 'Bis dein Ziel geschafft ist, ist der Pauseknopf gesperrt, und die geplanten Pausen fallen weg.' },
+  eiszeit:   { icon: '🧊', name: 'Eiszeit', good: -2, text: 'Wer startet, muss durchziehen: Bis dein Ziel geschafft ist, gibt es keine Pause und keinen Weg zurück zum Startbildschirm. Die geplanten Pausen fallen weg.' },
   deadline:  { icon: '⏰', name: 'Deadline', good: -2, text: 'Schaffe dein Ziel bis 22 Uhr (startest du später, bis 3 Stunden nach deinem ersten Start). Sonst zählt der Tag als verpasst, und morgen kommen die ganzen Schulden statt der Hälfte.' },
   steuer:    { icon: '🧾', name: 'Steuerprüfung', good: -2, text: 'Die Steuer nimmt dir sofort 25 % deiner Münzen ab.' },
   invasion:  { icon: '👹', name: 'Invasion', good: -2, text: 'Heute kommen drei Bosse nacheinander. Jeder haut schon beim ersten Überspringen ab und klaut dir dabei Münzen.' },
@@ -9972,6 +10509,17 @@ function penaltiesOn() {
 }
 const skipLocked = () => hasEv('keinzurueck') && penaltiesOn();
 const pauseLocked = () => hasEv('eiszeit') && penaltiesOn();
+/** Eiszeit: kein Weg zurück zum Startbildschirm, bis das Ziel geschafft ist (Aufwärmen und verpasste Deadline: frei). */
+function leaveLocked() {
+  const d = todayRec(false);
+  return state.started && hasEv('eiszeit') && !warming && !!d && d.gl && !d.hit && !d.dlf;
+}
+function leaveBlock() {
+  if (!leaveLocked()) return false;
+  toast('🧊 Eiszeit: Bis dein Ziel geschafft ist, kommst du hier nicht raus.', 3200, null, true);
+  vibrate([30, 40, 30]);
+  return true;
+}
 function deadlineMs() {
   const ld = logicalDate(), at22 = new Date(ld.getFullYear(), ld.getMonth(), ld.getDate(), 22, 0, 0).getTime();
   return Math.min(dayEndMs() - 60000, Math.max(at22, Date.now() + 3 * 3600000));
@@ -11770,7 +12318,7 @@ function backToIntro() {
 }
 
 /* Gemerkte Datei ließ sich nicht öffnen: Erlaubnis fehlt, Stick weg, Datei gelöscht oder geändert. true = mit dem nächsten weiter. */
-const stickMsg = s => `„${s.name}“ ist gerade nicht erreichbar. Steckt der USB-Stick? Dann starte noch einmal. Klappt es nicht, wähle den Ordner neu, das geht schnell.`;
+const stickMsg = s => `„${(s.root || s).name || 'Der Hauptordner'}“ ist gerade nicht erreichbar. Steckt der USB-Stick? Dann starte noch einmal. Klappt es nicht, wähle den Ordner neu, das geht schnell.`;
 const repick = () => ({ label: 'Ordner wählen', fn: () => pickFiles(true) });
 function dropItem(it) {
   const i = library.indexOf(it);
@@ -11785,8 +12333,7 @@ function lazyFail(item, err) {
     return false;
   }
   if (err.lazy === 'root') {
-    const s = sources.find(x => `m${x.id}` === err.src.key);
-    if (s) s.state = 'missing';
+    for (const x of sources) { const z = SF.get(`m${x.id}`); if (z && (z === err.src || z.root === err.src)) x.state = 'missing'; }
     const rest = library.some(it => usable(it) && !(SF.isLazy(it.file) && it.file.src.bad));
     updateMemoryUI();
     toast(stickMsg(err.src), 12000, repick(), true);
@@ -12782,9 +13329,12 @@ function leaveCost() {
 function renderLeave() {
   clearTimeout(leaveArmT);
   delete setLeave.dataset.armed;
-  setLeaveL.textContent = 'Zum Startbildschirm';
+  const ice = leaveLocked();
+  setLeaveL.textContent = ice ? '🧊 Zum Startbildschirm gesperrt' : 'Zum Startbildschirm';
+  setLeave.classList.toggle('ice', ice);
   leaveBox.hidden = !state.started;
   if (!state.started) return;
+  if (ice) { leaveNote.textContent = 'Heute ist Eiszeit: Erst wenn dein Tagesziel geschafft ist, geht es wieder zum Startbildschirm.'; return; }
   const c = leaveCost();
   leaveNote.textContent = (c === 'skip' ? 'Das laufende Medium zählt dann wie Überspringen, genau wie wenn du die App verlässt.'
     : c === 'pause' ? 'Deine Pause läuft dabei weiter, bis du wieder startest, genau wie beim Schließen der App.'
@@ -12793,6 +13343,7 @@ function renderLeave() {
 function leaveToIntro() {
   if (!state.started) return;
   if (staleDay()) { freshDay(); return; }          // seit gestern pausiert: zählt für gestern, dann frisch
+  if (leaveBlock()) return;
   const keep = meta.pr;
   chainBreak();                                    // „am Stück“ endet mit dem Verlassen
   if (curItem()) finishCurrent(state.playing ? 'abort' : 'abandon');
@@ -13162,6 +13713,7 @@ let introTodayShown = '';
 function renderIntroToday(gs, n) {
   const show = library.length > 0 || Object.keys(days).length > 0;
   introToday.hidden = !show;
+  { const d = todayRec(false); $('introIce').hidden = !(library.length && hasEv('eiszeit') && !gs.hit && !(d && d.dlf)); }
   renderHubDay(gs, n, show);
   if (!show) return;
   const parts = [gs.hit ? `Tagesziel heute geschafft (Summe ${fmtInt(gs.value)})`
@@ -16450,7 +17002,8 @@ btnResume.addEventListener('click', () => restoreSources(true));
 /* ── Presets: Übersicht auf dem Startbildschirm ── */
 function presetInfo(p) {
   const list = allSrc.filter(r => r.p === p.id), dirs = list.filter(r => r.type === 'dir');
-  const what = !list.length ? 'noch leer' : dirs.length === 1 && list.length === 1 ? `Ordner „${dirs[0].name}“` : srcCount(list);
+  const vd = list.filter(r => r.id < 0);
+  const what = !list.length ? ((p.dirs || []).length ? 'Hauptordner fehlt hier' : 'noch leer') : vd.length && vd.length === list.length ? (vd.length === 1 ? (vd[0].sub === '' ? 'alles aus dem Hauptordner' : `Ordner „${vd[0].name}“`) : `${vd.length} Ordner`) : dirs.length === 1 && list.length === 1 ? `Ordner „${dirs[0].name}“` : srcCount(list);
   let when = 'noch nicht benutzt';
   if (p.u) {
     const ago = Math.round((keyUTC(dayKey()) - keyUTC(calKey(logicalDate(p.u)))) / 86400000);
@@ -16467,9 +17020,10 @@ function renderPresets() {
   }
   psTitle.textContent = 'Deine Presets';
   psNew.hidden = false;
-  const on = canRemember() && P.list.length > 0;
+  const on = canRemember();
   presetBox.hidden = !on;
   if (!on) return;
+  renderRoot();
   const lock = presetLock(), loaded = library.some(usable);
   const list = [...P.list].sort((a, b) => (b.id === P.active) - (a.id === P.active) || (b.u || b.c) - (a.u || a.c));
   psList.replaceChildren(...list.map(p => {
@@ -16506,30 +17060,23 @@ async function usePreset(id) {
   if (!p) return;
   if (id === P.active) {
     if (sources.some(s => s.state === 'stored' || s.state === 'denied')) await restoreSources(true);
+    else if (!sources.length && (p.dirs || []).length && !ROOT.rec) toast('Wähle zuerst deinen Hauptordner (den USB-Stick).', 6000, { label: 'Wählen', fn: () => pickRoot() });
     else if (!sources.length) toast(`„${p.n}“ ist noch leer. Füge über ⋯ einen Ordner oder Dateien hinzu.`, 3600);
     else toast(`„${p.n}“ ist schon geladen. Tippe auf „Wiedergabe starten“.`, 2800);
     return;
   }
+  if ((p.dirs || []).length && !ROOT.rec && !allSrc.some(r => r.p === p.id)) { toast('Wähle zuerst deinen Hauptordner (den USB-Stick).', 6000, { label: 'Wählen', fn: () => pickRoot() }); return; }
   const ready = presetReady(p);                      // alle Ordner schon im Vorrat: ohne neu zu lesen
   stashProgress();                                   // Rundenfortschritt des alten Presets aufheben
-  unloadLibrary();
   P.active = id;
-  sources.length = 0;
-  for (const r of allSrc) if (r.p === id) sources.push({ ...r, state: ready ? 'loaded' : 'stored', count: ready ? srcFiles.get(r.id).length : 0 });
-  unstashProgress(p);
   p.u = Date.now();
   savePresets();
-  if (ready) addFiles(sources.flatMap(s => srcFiles.get(s.id) || []), { quiet: true });
-  updateLibraryUI();
-  resetDeck();
-  updateMemoryUI();
+  await loadPreset(p, true);
   if (!sources.length) { toast(`„${p.n}“ ist noch leer. Füge über ⋯ einen Ordner oder Dateien hinzu.`, 3600); return; }
   if (ready) {
     const n = library.filter(usable).length;
     toast(`„${p.n}“ ist geladen: ${n.toLocaleString('de-DE')} ${n === 1 ? 'Datei' : 'Dateien'}.`, 2600);
-    return;
   }
-  await restoreSources(true);
 }
 psList.addEventListener('click', e => {
   const fu = e.target.closest('[data-fuse]');
@@ -16542,10 +17089,12 @@ psList.addEventListener('click', e => {
 psNew.addEventListener('click', () => openPresetDlg(0));
 
 /* ── Preset bearbeiten oder neu anlegen ── */
-const PD = { id: 0, isNew: false, removed: false, added: false };
+const PD = { id: 0, isNew: false, removed: false, added: false, dirs: new Set(), dirs0: [], open: new Set(), here: false };
 function openPresetDlg(id) {
   const p = id ? presetById(id) : null;
-  Object.assign(PD, { id: p ? p.id : 0, isNew: !p, removed: false, added: false });
+  Object.assign(PD, { id: p ? p.id : 0, isNew: !p, removed: false, added: false, dirs: new Set(p ? p.dirs || [] : []), dirs0: p ? [...(p.dirs || [])] : [], open: new Set() });
+  for (const d of PD.dirs) { let i = d.lastIndexOf('/'); while (i > 0) { PD.open.add(d.slice(0, i)); i = d.lastIndexOf('/', i - 1); } }   // Gewähltes ist aufgeklappt
+  $('psTreeQ').value = '';
   psDlgTitle.textContent = p ? 'Preset bearbeiten' : 'Neues Preset';
   psName.value = p ? p.n : '';
   renderPresetDlg();
@@ -16554,7 +17103,13 @@ function openPresetDlg(id) {
 }
 function renderPresetDlg() {
   const lock = presetLock(), here = !!lock && !!PD.id && lock.pr === PD.id;
-  const list = PD.id ? allSrc.filter(r => r.p === PD.id) : [];
+  const list = PD.id ? allSrc.filter(r => r.p === PD.id && r.id > 0) : [];
+  PD.here = here;
+  renderTree();
+  $('psTreeSum').hidden = !ROOT.rec;
+  psSrcs.hidden = !!ROOT.rec && !list.length;
+  psAddDir.lastChild.textContent = ROOT.rec ? 'Anderer Ordner' : 'Ordner';
+  psAddFiles.lastChild.textContent = ROOT.rec ? 'Einzelne Dateien' : 'Dateien';
   psSrcs.replaceChildren(...(list.length ? list.map(r => {
     const li = document.createElement('li');
     li.innerHTML = `<svg class="i"><use href="#${r.type === 'dir' ? 'i-folder' : 'i-plus'}"/></svg>`;
@@ -16601,11 +17156,20 @@ async function psAdd(dir) {
     }
   }
   PD.added = true;
+  { const p = presetById(PD.id); for (const d of p ? p.dirs || [] : []) PD.dirs.add(d); PD.dirs0 = p ? [...(p.dirs || [])] : []; }
   renderPresetDlg();
   renderPresets();
 }
 psAddDir.addEventListener('click', () => psAdd(true));
 psAddFiles.addEventListener('click', () => psAdd(false));
+$('psRootPick').addEventListener('click', async () => { await pickRoot(); renderPresetDlg(); });
+$('psTreeQ').addEventListener('input', renderTree);
+$('psTree').addEventListener('click', e => {
+  const x = e.target.closest('[data-x]');
+  if (x) { if (PD.open.has(x.dataset.x)) PD.open.delete(x.dataset.x); else PD.open.add(x.dataset.x); renderTree(); return; }
+  const b = e.target.closest('[data-d]');
+  if (b && !b.disabled) { dirToggle(PD.dirs, b.dataset.d); renderTree(); }
+});
 psSrcs.addEventListener('click', async e => {
   const x = e.target.closest('[data-rm]');
   if (!x) return;
@@ -16626,13 +17190,17 @@ psSave.addEventListener('click', () => closeModal());
 /** Fenster zu (Fertig, Esc, daneben getippt): Name übernehmen, neues Preset gleich laden. */
 async function psFinalize() {
   const name = psName.value.replace(/\s+/g, ' ').trim().slice(0, 40);
-  if (!PD.id && PD.isNew && name) PD.id = newPreset(name).id;            // leeres, aber benanntes Preset
+  const dirs = cleanDirs(PD.dirs), first = dirs[0] || '';
+  if (!PD.id && PD.isNew && (name || dirs.length)) PD.id = newPreset(name || (first && first !== '.' ? first.replace(/\/\.$/, '').split('/').pop() : '')).id;            // leeres, aber benanntes Preset
   const p = presetById(PD.id);
   const wasNew = PD.isNew;
   PD.isNew = false;
   if (!p) { renderPresets(); return; }
   if (name && name !== p.n) { p.n = name; savePresets(); }
-  const lock = presetLock();
+  const lock = presetLock(), moved = !PD.here && !sameDirs(dirs, PD.dirs0);
+  if (moved) { p.dirs = dirs; savePresets(); syncVirt(); }
+  sharePreset(p);
+  if (moved && p.id === P.active && !state.started) { PD.removed = PD.added = false; await reloadActive(true); renderPresets(); updateMemoryUI(); return; }
   if (p.id !== P.active) {
     if (lock) { if (wasNew || PD.added) toast(`„${p.n}“ ist gespeichert. Laden kannst du es, sobald dein Tagesziel geschafft ist, oder vorher für ${LOCK_PRICE} Münzen.`, 5200); }
     else if (wasNew && !state.started) await usePreset(p.id);          // neues Preset gleich laden
@@ -16665,11 +17233,13 @@ confirmButton(psDel, 'Wirklich löschen?', async () => {
     updateLibraryUI();
     resetDeck();
   }
+  sharePreset(p, true);
+  syncVirt();
   savePresets();
   PD.id = 0; PD.isNew = false;
   closeModal();
   updateMemoryUI();
-  toast(`Preset „${p.n}“ gelöscht. Die Dateien selbst bleiben, wo sie sind.`, 3600);
+  toast(`Preset „${p.n}“ gelöscht${p.sid ? ', auch auf deinen anderen Geräten' : ''}. Die Dateien selbst bleiben, wo sie sind.`, 3600);
 });
 memoForgetMissing.addEventListener('click', () => { forgetSources(true); toast('Nicht gefundene Dateien vergessen.'); });
 
@@ -16799,6 +17369,7 @@ function leaveShift() {
 }
 breakLeave.addEventListener('click', leaveShift);
 setLeave.addEventListener('click', () => {
+  if (!staleDay() && leaveBlock()) return;
   if (leaveCost() === 'skip' && !setLeave.dataset.armed) {          // kostet etwas: erst bestätigen
     setLeave.dataset.armed = '1';
     setLeaveL.textContent = 'Wirklich? Das Medium zählt wie Überspringen';
@@ -18982,6 +19553,7 @@ function openAll() {
 if (AT_ON) { setInterval(atTick, 5000); setTimeout(atInit, 2600); }
 if (TEST.at) window.__at = AT;
 MG_READY = true;
+ShuffleSync.xOn(() => { sharedPresets(); });
 setTimeout(mgRender, 0);
 setTimeout(() => { try { if ((ShuffleSync.xGet().dk.s || []).length) mgEdit((x, rw) => deckDaily(x, rw)); } catch (_) { /* egal */ } }, 2500);   // Frischlinge-Joker, Kombo des Tages
 /* Für den Ranking-Teil (Album, Rang-Raten): Münzen, Spieltag, geladene Dateien. */
@@ -19648,6 +20220,7 @@ window.ShuffleGame = {
   planTick: f => planTick(f),
   hiLog: (i, t) => hiLog(i, t),
   up: id => meta.up[id] || 0,
+  favKeys: () => [...favs],
   /** Funken samt Upgrade „Schmelzofen“ (nur für die Anzeige). */
   fkPlus: n => n + Math.floor((n * meta.up.ofen) / 10),
   at: (k, n) => atAdd(k, n),
@@ -19676,7 +20249,7 @@ window.ShuffleGame = {
   dayKey: () => dayKey(),
   /** Video im Hintergrund anlesen (Ranking: nächstes Duell). */
   warmVideo: (url, alive) => warmVideo(url, () => 0, alive || (() => true)).catch(() => {}),
-  fileOf(k) { const f = mediaIndex().get(k); return f ? { file: f, video: kindOf(f) === 'video', name: f.name } : null; },
+  fileOf(k) { const f = mediaIndex().get(k) || rootFile(k); return f ? { file: f, video: kindOf(f) === 'video', name: f.name } : null; },
   /** Presets für den Filter im Tag-Bereich: [{ id, n, has(Schlüssel) }] (nur mit bekannter Dateiliste). */
   tagPresets() {
     if (canRemember()) {
@@ -25147,7 +25720,7 @@ function alCard(o, x, today) {
   if (u) { const img = mk('img', 'ok'); img.alt = ''; img.draggable = false; img.src = u; th.append(img); }
   else if (c) th.dataset.lazy = '1';
   if (c && !r) th.append(mk('b', 'al-q', '?'));
-  b.append(mk('span', 'al-no', `#${o.no}`), th);
+  b.append(mk('span', `al-no${o.lab ? ' lab' : ''}`, o.lab || `#${o.no}`), th);
   if (c) b.append(mk('span', 'al-gem'));
   const cap = mk('span', 'al-cap');
   cap.append(mk('span', 'al-n', c ? o.n : 'Fehlt noch'));
@@ -25205,6 +25778,124 @@ function alSheetEl(sh, x, today, gold) {
   el.append(head, grid);
   return el;
 }
+/* ── Album: filtern und sortieren ──
+   Ist etwas gewählt, gibt es statt der Kapitel ein gemeinsames Album mit allen Treffern (AL.sheets), die Karten bleiben dieselben.
+   Innerhalb einer Gruppe reicht ein Treffer (episch oder legendär), zwischen den Gruppen muss alles passen. Gemerkt, solange die App offen ist. */
+const AF0 = () => ({ q: '', sort: '', dir: 0, have: '', kind: '', r: new Set(), lv: new Set(), fl: new Set(), tag: new Set(), fold: new Set() });
+let AF = AF0(), afQT = 0;
+const afDay = d => { const [, m, t] = d.split('-'); return `${+t}.${+m}.`; };
+// [Kennung, Name, Richtung am Anfang (−1 = Großes zuerst), Wert (null = ganz hinten), Beschriftung auf der Karte, Namen der Richtungen]
+const AF_SORT = [
+  ['rar', 'Seltenheit', -1, o => o.r || null, null, ['häufige zuerst', 'seltene zuerst']],
+  ['lv', 'Kartenstufe', -1, o => (o.c ? o.lv : null), null, ['niedrige zuerst', 'hohe zuerst']],
+  ['xp', 'Kartenpunkte', -1, o => (o.c ? o.xp : null), v => `${fmt(v)} P`, ['wenige zuerst', 'viele zuerst']],
+  ['neu', 'Gefunden am', -1, o => (o.c && o.c[1] ? Date.parse(o.c[1]) : null), (v, o) => afDay(o.c[1]), ['älteste zuerst', 'neueste zuerst']],
+  ['alt', 'Zuletzt gesehen', -1, o => (o.c ? o.days : null), v => (v ? `vor ${fmt(v)} T.` : 'heute'), ['gerade gesehene zuerst', 'lange nicht gesehene zuerst']],
+  ['oft', 'Oft geschafft', -1, o => (o.c ? o.c[2] : null), v => `${fmt(v)}-mal`, ['seltene zuerst', 'häufige zuerst']],
+  ['dup', 'Doppelte', -1, o => (o.c ? o.dup : null), v => (v ? `${fmt(v)} dopp.` : ''), ['wenige zuerst', 'viele zuerst']],
+  ['pl', 'Platz im Ranking', 1, o => (o.ro && o.ro.pl ? o.ro.pl : null), v => `Platz ${fmt(v)}`, ['beste zuerst', 'schlechteste zuerst']],
+  ['du', 'Gewonnene Duelle', -1, o => (o.c ? o.ck[5] || 0 : null), v => `${fmt(v)} ${v === 1 ? 'Sieg' : 'Siege'}`, ['wenige zuerst', 'viele zuerst']],
+  ['num', 'Deine Zahl', -1, o => o.num, v => fmt(v), ['kleine zuerst', 'große zuerst']],
+  ['name', 'Name', 1, o => o.n, null, ['A bis Z', 'Z bis A']],
+];
+const AF_HAVE = [['got', 'Gesammelt'], ['miss', 'Fehlt noch'], ['fa', 'Fehlt, mit Spur']];
+const AF_FL = [['glz', '✦ Glanz'], ['dust', 'Staubig'], ['dup', 'Hat Doppelte'], ['neu', 'Neu (7 Tage)'], ['deck', '🗂️ Im Deck'], ['fav', '❤️ Favorit'], ['thm', 'Wochenthema']];
+const afSort = () => AF_SORT.find(s => s[0] === AF.sort) || null;
+const afDir = () => { const s = afSort(); return s ? AF.dir || s[2] : 1; };
+const afCount = () => (AF.sort ? 1 : 0) + (AF.have ? 1 : 0) + (AF.kind ? 1 : 0) + AF.r.size + AF.lv.size + AF.fl.size + AF.tag.size + AF.fold.size;
+const afOn = () => afCount() > 0 || !!AF.q.trim();
+/** Alle Karten mit dem, was Filter und Sortierung brauchen (jede Datei einmal). */
+function afItems(x, chaps, today) {
+  const C = CARD(), rr = rarities(), g = GAME(), favK = new Set(g && g.favKeys ? g.favKeys() : []), m = new Map();
+  for (const ch of chaps) for (const it of ch.items) {
+    const had = m.get(it.k);
+    if (had) { had.ch.push(ch.id); continue; }
+    const c = x.al[it.k] || null, ro = rr.get(it.k) || null, az = (x.alz || {})[it.k];
+    m.set(it.k, { k: it.k, n: it.n, v: it.v, no: it.no, ch: [ch.id], c, ro, r: c ? c[0] : ro ? ro.r : 0, lv: c ? C.lv(C.xp(x, it.k)) : 0, xp: c ? C.xp(x, it.k) : 0,
+      days: c ? C.days(x, it.k, today) : 0, dup: c ? Math.max(0, c[2] - 1 - c[3]) : 0, ck: (x.ck || {})[it.k] || [], num: c && az && az[0] != null ? az[0] : null,
+      fa: c ? 0 : (x.fa || {})[it.k] || 0, glz: !!c && !!(x.gz || {})[it.k], dust: !!c && !!C.dust(x, it.k, today), deck: !!c && !!x.dk && x.dk.s.includes(it.k),
+      neu: !!c && !!c[1] && Date.parse(today) - Date.parse(c[1]) < 7 * 864e5, fav: favK.has(it.k), thm: !!AL.thm && AL.thm.keys.has(it.k) });
+  }
+  return [...m.values()];
+}
+function afApply(all) {
+  const q = norm(AF.q.trim());
+  const out = all.filter(o => (!q || norm(o.n).includes(q))
+    && (!AF.have || (AF.have === 'got' ? !!o.c : AF.have === 'miss' ? !o.c : !o.c && o.fa > 0))
+    && (!AF.kind || (AF.kind === 'v') === !!o.v)
+    && (!AF.r.size || AF.r.has(o.r)) && (!AF.lv.size || (o.c && AF.lv.has(o.lv)))
+    && [...AF.fl].every(f => (f === 'dup' ? o.dup > 0 : o[f]))
+    && (!AF.tag.size || (D.ft[o.k] || []).some(t => AF.tag.has(t)))
+    && (!AF.fold.size || o.ch.some(id => AF.fold.has(id))));
+  const s = afSort();
+  if (s) {
+    const d = afDir(), az = (a, b) => a.n.localeCompare(b.n, 'de', { numeric: true });
+    for (const o of out) { o.sv = s[3](o); if (o.sv != null && s[4]) o.lab = s[4](o.sv, o); }
+    out.sort((a, b) => (a.sv == null || b.sv == null ? (a.sv == null) - (b.sv == null) : s[0] === 'name' ? az(a, b) * d : (a.sv - b.sv) * d) || !a.c - !b.c || az(a, b));
+  }
+  return out;
+}
+function afReset() { AF = AF0(); $('rkAQ').value = ''; $('rkAQClear').hidden = true; AL.page = 0; }
+function afChange() { AL.page = 0; renderAlbum(); if (!$('rkAFilt').hidden) renderAfSheet(); }
+const afToggle = (set, v) => { if (set.has(v)) set.delete(v); else set.add(v); };
+/** Was gerade gilt: je ein Knopf zum Wegnehmen. */
+function renderAfBar(n) {
+  const cnt = afCount(), on = afOn(), chips = [];
+  $('rkAFiltN').textContent = cnt ? String(cnt) : '';
+  $('rkAFiltBtn').classList.toggle('on', cnt > 0);
+  const chip = (t, fn, cls) => { const b = mk('button', `af-act${cls ? ` ${cls}` : ''}`, t); b.type = 'button'; b.append(ico('i-close')); b.setAttribute('aria-label', `${t} entfernen`); b.addEventListener('click', () => { fn(); afChange(); }); chips.push(b); };
+  if (on) {
+    chips.push(mk('b', 'af-n', plural(n, 'Karte', 'Karten')));
+    const s = afSort();
+    if (s) chip(`${s[1]}: ${s[5][afDir() > 0 ? 0 : 1]}`, () => { AF.sort = ''; AF.dir = 0; }, 'sort');
+    if (AF.have) chip(AF_HAVE.find(e => e[0] === AF.have)[1], () => { AF.have = ''; });
+    if (AF.kind) chip(AF.kind === 'v' ? 'Videos' : 'Bilder', () => { AF.kind = ''; });
+    for (const r of [...AF.r].sort((a, b) => b - a)) chip(r ? RAR[r] : 'Ohne Seltenheit', () => AF.r.delete(r));
+    for (const l of [...AF.lv].sort()) chip(`Stufe ${l}`, () => AF.lv.delete(l));
+    for (const f of AF.fl) chip(AF_FL.find(e => e[0] === f)[1], () => AF.fl.delete(f));
+    for (const t of AF.tag) { const tg = D.tags.find(y => y.i === t); chip(tg ? tg.n : 'Tag', () => AF.tag.delete(t)); }
+    for (const f of AF.fold) { const ch = AL.chaps.find(y => y.id === f); chip(ch ? ch.name : 'Ordner', () => AF.fold.delete(f)); }
+    const z = mk('button', 'af-act all', 'Alles zurücksetzen'); z.type = 'button';
+    z.addEventListener('click', () => { afReset(); renderAlbum(); });
+    chips.push(z);
+  }
+  $('rkAAct').replaceChildren(...chips);
+  $('rkAAct').hidden = !on;
+}
+function renderAfSheet() {
+  const body = $('rkAFBody'), top = body.scrollTop, kids = [];
+  const sec = (t, list, hint) => { if (!list.length) return; const g = mk('div', 'rk-pk-grid'); g.append(...list); kids.push(mk('div', 'rk-pk-sec', t), ...(hint ? [mk('p', 'af-hint', hint)] : []), g); };
+  const chip = (t, on, fn, col) => { const b = mk('button', `af-chip${on ? ' on' : ''}`, t); b.type = 'button'; b.setAttribute('aria-pressed', String(on)); if (col) { const i = mk('i'); i.style.background = col; b.prepend(i); } b.addEventListener('click', () => { fn(); afChange(); }); return b; };
+  const one = (key, list) => list.map(([v, n]) => chip(n, AF[key] === v, () => { AF[key] = AF[key] === v ? '' : v; }));
+  const s0 = afSort();
+  sec('Sortieren', AF_SORT.map(s => chip(`${s[1]}${AF.sort === s[0] ? (afDir() > 0 ? ' ↑' : ' ↓') : ''}`, AF.sort === s[0], () => { if (AF.sort === s[0]) AF.dir = -afDir(); else { AF.sort = s[0]; AF.dir = s[2]; } })),
+    s0 ? `${s0[5][afDir() > 0 ? 0 : 1][0].toUpperCase()}${s0[5][afDir() > 0 ? 0 : 1].slice(1)}. Nochmal antippen dreht um.` : '');
+  sec('Sammlung', one('have', AF_HAVE));
+  sec('Seltenheit', [4, 3, 2, 1, 0].map(r => chip(r ? RAR[r] : 'Ohne Seltenheit', AF.r.has(r), () => afToggle(AF.r, r), r ? `var(--r${r})` : 'rgba(255, 255, 255, .3)')));
+  sec('Kartenstufe', [1, 2, 3, 4, 5].map(l => chip(`${l} ★`, AF.lv.has(l), () => afToggle(AF.lv, l))));
+  sec('Art', one('kind', [['i', 'Bilder'], ['v', 'Videos']]));
+  sec('Merkmale', AF_FL.filter(([f]) => f !== 'thm' || AL.thm).map(([f, n]) => chip(f === 'thm' ? `Wochenthema „${AL.thm.n}“` : n, AF.fl.has(f), () => afToggle(AF.fl, f))));
+  const used = new Set();
+  for (const ch of AL.chaps) for (const it of ch.items) for (const t of D.ft[it.k] || []) used.add(t);
+  sec('Tags', tagsAZ().filter(t => used.has(t.i)).map(t => chip(t.n, AF.tag.has(t.i), () => afToggle(AF.tag, t.i), `rgb(${PAL[t.c]})`)));
+  if (AL.chaps.length > 1) sec('Ordner', AL.chaps.map(ch => chip(ch.name, AF.fold.has(ch.id), () => afToggle(AF.fold, ch.id))));
+  body.replaceChildren(...kids);
+  body.scrollTop = top;
+  $('rkAFDone').textContent = afOn() ? `${plural(AL.hits || 0, 'Karte', 'Karten')} ansehen` : 'Fertig';
+  $('rkAFReset').disabled = !afOn();
+}
+$('rkAFiltBtn').addEventListener('click', () => {
+  $('rkAFilt').hidden = false;
+  $('rkAFBody').scrollTop = 0;
+  renderAfSheet();
+  pushLayer('afilt', () => { $('rkAFilt').hidden = true; });
+});
+$('rkAFDone').addEventListener('click', () => back());
+$('rkAFilt').addEventListener('click', e => { if (e.target === $('rkAFilt')) back(); });
+$('rkAFReset').addEventListener('click', () => { afReset(); afChange(); });
+$('rkAQ').addEventListener('input', () => { AF.q = $('rkAQ').value; $('rkAQClear').hidden = !AF.q; clearTimeout(afQT); afQT = setTimeout(afChange, 160); });
+$('rkAQ').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('rkAQ').blur(); } });
+$('rkAQClear').addEventListener('click', () => { AF.q = ''; $('rkAQ').value = ''; $('rkAQClear').hidden = true; afChange(); });
 function renderAlbum(dir) {
   const x = albumX(), today = alToday(), C = CARD();
   { const g = GAME(); AL.thm = g && g.themeNow ? g.themeNow() : null; }
@@ -25258,7 +25949,12 @@ function renderAlbum(dir) {
   }
   // Blätter
   AL.chaps = chaps;
-  AL.sheets = alSheets(chaps);
+  if (AL.goto && afOn()) afReset();                      // eine bestimmte Karte öffnen: normales Album
+  const flt = afOn(), hits = flt ? afApply(afItems(x, chaps, today)) : null;
+  AL.hits = hits ? hits.length : 0;
+  AL.sheets = flt ? (hits.length ? alSheets([{ id: 'flt', f: null, name: 'Gefilterte Karten', got: 0, items: hits }]) : []) : alSheets(chaps);
+  $('rkABar').hidden = !chaps.length;
+  renderAfBar(AL.hits);
   const per = alWide() ? 2 : 1, total = AL.sheets.length;
   if (AL.goto) { const i = AL.sheets.findIndex(s => s.slots.some(o => o.k === AL.goto)); if (i >= 0) AL.page = i; AL.goto = null; }
   AL.page = Math.min(Math.max(0, AL.page), Math.max(0, total - 1));
@@ -25278,17 +25974,18 @@ function renderAlbum(dir) {
     return b;
   });
   $('rkATabs').replaceChildren(...tabs);
-  $('rkATabs').hidden = !chaps.length;
+  $('rkATabs').hidden = !chaps.length || flt;
   // Doppelseite (PC) oder Seite (Handy)
   const spread = $('rkASpread');
   const els = [];
-  if (!total) els.push(mk('p', 'al-empty', 'Noch keine Karten. Lass im Spiel, im Überleben oder im Tagesrätsel ein Medium ganz durchlaufen, dann landet es hier.'));
+  if (!total && flt) els.push(mk('p', 'al-empty', 'Keine Karte passt zu allem, was du gewählt hast. Nimm oben etwas weg.'));
+  else if (!total) els.push(mk('p', 'al-empty', 'Noch keine Karten. Lass im Spiel, im Überleben oder im Tagesrätsel ein Medium ganz durchlaufen, dann landet es hier.'));
   else for (let p = AL.page; p < AL.page + per; p++) els.push(alSheetEl(AL.sheets[p] || null, x, today, !!AL.sheets[p] && mastered.has(AL.sheets[p].ch.id)));
   spread.replaceChildren(...els);
   spread.classList.toggle('two', per === 2);
   $('rkAPrev').disabled = AL.page <= 0;
   $('rkANext').disabled = AL.page + per >= total;
-  $('rkABook').hidden = !total && !n;
+  $('rkABook').hidden = !total && !n && !flt;
   const last = Math.min(total, AL.page + per);
   $('rkAPage').textContent = total ? `${per === 2 && last > AL.page + 1 ? `Seite ${AL.page + 1}–${last}` : `Seite ${AL.page + 1}`} von ${total}` : '';
   alLazy(spread);
@@ -25990,7 +26687,7 @@ window.ShuffleRank = {
   /** Seltenheit samt „vorläufig“ (Ranking läuft noch). */
   rarityInfo: k => { const o = rarities().get(k); return o ? { r: o.r, pre: !!o.pre } : null; },
   isOpen: () => isOpen,
-  _t: { D: () => D, eng, folderById, itemOf, ranksOf, eEstimate, estimateN, duelNow, VER: () => VER, flush, thumbUrl, GS: () => GS, hlBegin, hlSources, hlVal, openAlBig, AB, AL, alFlip, renderAlbum, openCard, rarities, loadedCount, openFolder, rt, libSync, VF, reloadFromSync, openViewer, SG: () => SG, FV, loadSuggestions,
+  _t: { D: () => D, eng, folderById, itemOf, ranksOf, eEstimate, estimateN, duelNow, VER: () => VER, flush, thumbUrl, GS: () => GS, hlBegin, hlSources, hlVal, openAlBig, AB, AL, alFlip, renderAlbum, AF: () => AF, afReset, openCard, rarities, loadedCount, openFolder, rt, libSync, VF, reloadFromSync, openViewer, SG: () => SG, FV, loadSuggestions,
        DU: () => DU, cards: () => CARDS.map(c => c.id), topView, openGuess, openDuel, startRanking, sugBack, NO: () => NO, DS },
 };
 })();
