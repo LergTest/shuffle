@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="102">
+<meta name="shuffle-version" content="105">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -3407,7 +3407,6 @@ body.slot-open { overflow: hidden; }
 .sl-in { isolation: isolate; min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; padding: calc(var(--sat) + 10px) 14px calc(var(--sab) + 18px); }
 .sl-top { width: min(560px, 100%); display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
 .sl-top h2 { flex: 1; margin: 0; font-size: 19px; font-weight: 750; letter-spacing: -.01em; }
-#slReset { height: 34px; padding: 0 12px; font-size: 13px; background: rgba(255, 207, 107, .16); color: #ffd98a; }
 .sl-mach { position: relative; display: flex; align-items: flex-end; margin: auto 0 0; padding-left: 20px; }
 /* Gehäuse */
 .sl-body { position: relative; width: min(290px, 66vw); padding: 13px; border-radius: 34px; background: linear-gradient(100deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .08) 24%, rgba(0, 0, 0, .18) 70%, rgba(255, 255, 255, .2)), rgb(var(--tint)); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8), inset 0 1px 1px rgba(255, 255, 255, .7), inset 0 -3px 8px rgba(0, 0, 0, .35); }
@@ -3450,7 +3449,7 @@ body.slot-open { overflow: hidden; }
 .sl-rw { display: flex; align-items: center; gap: 13px; padding: 12px 20px 12px 13px; border-radius: 20px; background: rgba(94, 224, 138, .13); text-align: left; }
 .sl-check { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #5ee08a; color: #06250f; font-size: 23px; animation: sl-chk .5s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes sl-chk { from { transform: scale(0) rotate(-40deg); } }
-.sl-rw div { display: grid; } .sl-rw div b { font-size: 16px; } .sl-rw div span { font-size: 14.5px; } .sl-rw div small { font-size: 12px; color: #ffd98a; }
+.sl-rw div { display: grid; } .sl-rw div b { font-size: 16px; } .sl-rw div span { font-size: 14.5px; } 
 .sl-fx { position: fixed; z-index: 5; font-size: 22px; pointer-events: none; }
 .sl-msg { position: fixed; z-index: 9; left: 50%; bottom: calc(var(--sab) + 26px); width: max-content; max-width: min(360px, 88vw); box-sizing: border-box; padding: 11px 18px; border-radius: 99px; background: rgba(20, 20, 26, .96); box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 12px 30px rgba(0, 0, 0, .5); font-size: 14px; text-align: center; opacity: 0; transform: translate(-50%, 14px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
 .sl-msg.on { opacity: 1; transform: translate(-50%, 0); }
@@ -3471,6 +3470,20 @@ body.slot-open { overflow: hidden; }
 .sl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .sl-list li { display: flex; align-items: center; gap: 11px; min-height: 48px; padding: 6px 6px 6px 14px; border-radius: 14px; background: rgba(255, 255, 255, .06); }
 .sl-list li i { font-style: normal; } .sl-list li span { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 14.5px; line-height: 1.35; }
+.sl-list li span, .sl-tap { flex: 1; min-width: 0; }
+.sl-tap { padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 14.5px; line-height: 1.35; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.rl-lt .sl-tap { font-size: 15px; }
+.sl-list li .ib, .rl-lt .ib { flex: none; }
+.sl-list li.off > i, .sl-list li.off .sl-tap, .sl-list li.off span, .rl-list li.off .sl-tap { opacity: .45; }
+.rl-list li.off .rl-pc { font-size: 13.5px; font-weight: 600; }
+.sl-ed { flex: 1; min-width: 0; display: grid; gap: 8px; padding: 6px 8px 6px 0; }
+.sl-ed textarea, .sl-ed input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 11px 13px; border: 1px solid rgba(255, 255, 255, .4); border-radius: 13px; background: rgba(0, 0, 0, .3); color: #fff; font: 16px/1.35 var(--font); outline: none; resize: none; }
+.sl-er { display: flex; justify-content: flex-end; gap: 8px; }
+.sl-er .pill { height: 42px; }
+#slEdHint { margin: 0 0 8px; }
+.sl-list + .sl-hint { margin-top: 12px; }
+.sl-info .sl-again { height: 40px; padding: 0 18px; font-size: 14.5px; }
+.sl-again.sure { background: rgba(255, 207, 107, .24); color: #ffe2a3; }
 .sl-mf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .sl-mf b { width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
 .sl-mf button { min-height: 34px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 99px; background: none; color: rgba(255, 255, 255, .8); font: 600 13px/1 var(--font); cursor: pointer; }
@@ -3504,7 +3517,6 @@ body.slot-open { overflow: hidden; }
   .sl-top { gap: 12px; }
   .sl-top h2 { font-size: 27px; }
   .sl-top .ib { width: 48px; height: 48px; }
-  .sl-top .pill, #slReset { height: 46px; padding: 0 20px; font-size: 17px; }
   .sl-mach { margin: 0; padding: 0; }
   .sl-body { width: clamp(330px, 32vw, 520px); padding: 18px; border-radius: 46px; }
   .sl-reel { border-radius: 30px; }
@@ -3526,7 +3538,7 @@ body.slot-open { overflow: hidden; }
   .sl-info .sl-do { min-width: 280px; height: 68px; font-size: 23px; }
   .sl-rw { padding: 20px 32px 20px 22px; gap: 20px; border-radius: 28px; }
   .sl-check { width: 66px; height: 66px; font-size: 34px; }
-  .sl-rw div b { font-size: 24px; } .sl-rw div span { font-size: 21px; } .sl-rw div small { font-size: 16px; }
+  .sl-rw div b { font-size: 24px; } .sl-rw div span { font-size: 21px; } 
   .sl-msg { max-width: 620px; padding: 16px 28px; font-size: 19px; }
   .sl-fx { font-size: 32px; }
   /* Inhalt: links hinzufügen, rechts die Einträge */
@@ -3617,7 +3629,7 @@ body.slot-open { overflow: hidden; }
 }
 /* PC: nebeneinander, Ergebnis jeweils darunter */
 @media (min-width: 900px) and (min-height: 520px) {
-  .slot { --sl-r: clamp(270px, calc(100vh - 392px), 620px); }
+  .slot { --sl-r: clamp(270px, calc(100vh - 412px), 620px); }
   .sl-in { grid-template-columns: auto auto; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; align-items: center; justify-content: center; gap: 0 clamp(40px, 7vw, 150px); }
   .sl-in > .sl-top { width: min(1240px, 100%); margin-bottom: 8px; }
   .sl-mach { grid-area: 2 / 1; }
@@ -3628,7 +3640,7 @@ body.slot-open { overflow: hidden; }
   .sl-ball { width: 60px; height: 60px; }
   .rl-box { --rl-d: min(calc(var(--sl-r) + 60px), 44vw); grid-area: 2 / 2; margin: 0; }
   #rlEditB, #slEditB { height: 42px; padding: 0 18px; font-size: 16px; }
-  .sl-info { grid-row: 3; grid-column: 1; width: clamp(390px, 36vw, 600px); min-height: 206px; margin: 22px 0 0; justify-items: center; align-content: start; gap: 12px; text-align: center; }
+  .sl-info { grid-row: 3; grid-column: 1; width: clamp(390px, 36vw, 600px); min-height: 226px; margin: 22px 0 0; justify-items: center; align-content: start; gap: 12px; text-align: center; }
   .rl-info { grid-column: 2; }
   .sl-hint { font-size: 18px; }
   .sl-what { font-size: clamp(24px, 2.1vw, 34px); }
@@ -3636,14 +3648,15 @@ body.slot-open { overflow: hidden; }
   .sl-info .sl-do { min-width: 230px; height: 54px; font-size: 20px; }
   .sl-rw { padding: 10px 24px 10px 12px; gap: 14px; border-radius: 22px; }
   .sl-check { width: 50px; height: 50px; font-size: 26px; }
-  .sl-rw div b { font-size: 19px; } .sl-rw div span { font-size: 17px; } .sl-rw div small { font-size: 14px; }
+  .sl-rw div b { font-size: 19px; } .sl-rw div span { font-size: 17px; } 
   .rl-pin { display: grid; grid-template-columns: minmax(0, 1fr) clamp(380px, 40vw, 640px); gap: 0 50px; }
   .rl-pin .sl-pc1 { overflow-y: auto; padding-right: 8px; }
   .rl-pin .rl-pv { align-self: center; justify-self: center; width: min(100%, calc(100vh - 150px)); }
   .rl-addr input, .rl-addr .pill { height: 56px; font-size: 19px; }
   .rl-lh button { font-size: 16px; }
   .rl-list li { padding: 12px 14px 14px 20px; }
-  .rl-lt span { font-size: 19px; } .rl-pc { font-size: 21px; }
+  .sl-list .sl-tap { font-size: 18px; } .rl-lt .sl-tap { font-size: 19px; } .rl-list li.off .rl-pc { font-size: 16px; } .sl-ed textarea, .sl-ed input { font-size: 18px; }
+  .sl-info .sl-again { height: 42px; font-size: 16px; } .rl-pc { font-size: 21px; }
   #rlNote { font-size: 16px; }
 }
 @media (min-width: 1180px) and (min-height: 520px) { .sl-mach { padding-left: 104px; } .sl-in { column-gap: clamp(20px, 4vw, 110px); } }
@@ -4660,7 +4673,6 @@ body.slot-open { overflow: hidden; }
     <div class="sl-top">
       <button type="button" class="ib sm" id="slX" aria-label="Zurück"><svg class="i"><use href="#i-back"/></svg></button>
       <h2 id="slTitle">Slot und Roulette</h2>
-      <button type="button" class="pill sm" id="slReset" title="Nur zum Testen">↺ Reset</button>
     </div>
     <div class="sl-mach">
       <div class="sl-body"><div class="sl-reel" id="slReel"><div class="sl-line" aria-hidden="true"></div></div></div>
@@ -4697,6 +4709,7 @@ body.slot-open { overflow: hidden; }
       <h3>Zufällige gefundene Medien</h3>
       <div class="sl-seg" id="slSrc" role="group" aria-label="Zufällige Medien"><button type="button" data-v="all">Alle</button><button type="button" data-v="fav">Nur Favoriten</button><button type="button" data-v="off">Keine</button></div>
       <h3 id="slListN">Einträge</h3>
+      <p class="sl-hint" id="slEdHint" hidden>Tipp auf einen Eintrag, um ihn zu ändern. Pausierte kommen nicht dran.</p>
       <ul class="sl-list" id="slList"></ul>
       <p class="sl-hint">Texte, Links und Medien kommen gleich oft dran, egal wie viele es jeweils sind.</p>
       </div>
@@ -5405,7 +5418,9 @@ function xObj(raw) {
   for (const k of Object.keys(ob(ac0.m)).sort()) if (moId(k) && Array.isArray(ac0.m[k])) acm[k] = [0, 1, 2, 3, 4].map(i => xInt(ac0.m[k][i]));
   for (const [k, v] of Object.entries(ob(at0.k)).filter(e => keyOk(e[0]) && xInt(e[1]) > 0).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 300).sort((a, b) => (a[0] < b[0] ? -1 : 1))) atk[k] = xInt(v);
   const acb = rkArr(ac0.b), acw = rkArr(ac0.w);
-  const at = { n: nums(at0.n), x: nums(at0.x), k: atk, s: xDay(at0.s),
+  const atz = {};                                                      // so oft kam was: s| Slotmaschine, r| Roulette
+  for (const [k, v] of Object.entries(ob(at0.z)).filter(e => /^[sr]\|/.test(e[0]) && e[0].length <= 320 && xInt(e[1]) > 0).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 300).sort((a, b) => (a[0] < b[0] ? -1 : 1))) atz[k] = xInt(v);
+  const at = { n: nums(at0.n), x: nums(at0.x), k: atk, z: atz, s: xDay(at0.s),
                c: { d: xDay(ac0.d), m: acm, w: [0, 1, 2, 3, 4, 5, 6].map(i => [xInt(rkArr(acw[i])[0]), xInt(rkArr(acw[i])[1])]), b: [xDay(acb[0]), xInt(acb[1])], l: xInt(ac0.l) } };
   // Gemeinsame Presets: { Kennung: [{ n Name, d Unterordner } oder null = gelöscht, Zeitpunkt] }
   const prs0 = ob(o.prs), prs = {};
@@ -5420,10 +5435,10 @@ function xObj(raw) {
   for (const k of Object.keys(sle0).sort()) {
     const e = sle0[k], v = Array.isArray(e) ? e[0] : undefined;
     if (!/^[a-z0-9]{6,16}$/.test(k) || v === undefined || Object.keys(sle).length >= 500) continue;
-    sle[k] = [v && typeof v === 'object' && slt(v.t) && str(v.v, 1500) && (v.t !== 'l' || web(v.v)) ? { t: v.t, v: str(v.v, 1500), n: str(v.n, 80) } : null, xInt(e[1])];
+    sle[k] = [v && typeof v === 'object' && slt(v.t) && str(v.v, 1500) && (v.t !== 'l' || web(v.v)) ? { t: v.t, v: str(v.v, 1500), n: str(v.n, 80), o: v.o ? 1 : 0, z: xInt(v.z) } : null, xInt(e[1])];   // o = pausiert, z = angelegt
   }
   const sld = xDay(sl0.d) && slt(sl0.t) && (sl0.t !== 'l' || web(str(sl0.v, 1500)));
-  const sl = { d: sld ? sl0.d : '', t: sld ? sl0.t : '', k: sld ? str(sl0.k, 300) : '', n: sld ? str(sl0.n, 120) : '', v: sld ? str(sl0.v, 1500) : '', ok: sld && sl0.ok ? 1 : 0, r: sld ? str(sl0.r, 120) : '', u: xInt(sl0.u),
+  const sl = { d: sld ? sl0.d : '', t: sld ? sl0.t : '', k: sld ? str(sl0.k, 300) : '', n: sld ? str(sl0.n, 120) : '', v: sld ? str(sl0.v, 1500) : '', ok: sld && sl0.ok ? 1 : 0, r: sld ? str(sl0.r, 120) : '', u: xInt(sl0.u), w: sld && sl0.w ? 1 : 0, sn: xDay(sl0.sd) ? xInt(sl0.sn) : 0, sd: xDay(sl0.sd) || '',   // w = neu gedreht, sn/sd = Serie und letzter gemachter Tag
                h: rkArr(sl0.h).filter(s => typeof s === 'string' && s.length <= 300).slice(0, 8) };
   const slo0 = rkArr(o.slo), slo = [['all', 'fav', 'off'].includes(slo0[0]) ? slo0[0] : 'all', xInt(slo0[1])];
   // Roulette: heutiges Ergebnis (rl), Texte mit fester Chance in % oder 0 = teilt sich den Rest (rle)
@@ -5431,9 +5446,9 @@ function xObj(raw) {
   for (const k of Object.keys(rle0).sort()) {
     const e = rle0[k], v = Array.isArray(e) ? e[0] : undefined;
     if (!/^[a-z0-9]{6,16}$/.test(k) || v === undefined || Object.keys(rle).length >= 500) continue;
-    rle[k] = [v && typeof v === 'object' && str(v.v, 120) ? { v: str(v.v, 120), p: Math.min(99, xInt(v.p)) } : null, xInt(e[1])];
+    rle[k] = [v && typeof v === 'object' && str(v.v, 120) ? { v: str(v.v, 120), p: Math.min(99, xInt(v.p)), o: v.o ? 1 : 0 } : null, xInt(e[1])];
   }
-  const rl = { d: rld ? rl0.d : '', k: rld ? str(rl0.k, 16) : '', v: rld ? str(rl0.v, 120) : '', u: xInt(rl0.u) };
+  const rl = { d: rld ? rl0.d : '', k: rld ? str(rl0.k, 16) : '', v: rld ? str(rl0.v, 120) : '', u: xInt(rl0.u), w: rld && rl0.w ? 1 : 0 };
   // Höher oder tiefer: Rekord gesamt, Rekord je Ordner (uid), Spiele heute
   const hl0 = o.hl && typeof o.hl === 'object' ? o.hl : {}, hbs = hl0.bf && typeof hl0.bf === 'object' ? hl0.bf : {}, hbf = {};
   for (const k of Object.keys(hbs).sort()) if (/^[\w-]{1,80}$/.test(k) && xInt(hbs[k]) > 0) hbf[k] = xInt(hbs[k]);
@@ -5548,12 +5563,13 @@ function xMerge(at, bt, ct) {
       Object.fromEntries(DP_N.map(f => [f, ['hs', 'sl', 'st'].includes(f) ? Math.max(a.dp[f], b.dp[f]) : xAdd(a.dp[f], b.dp[f], cv('dp', 'd', f))])), Object.fromEntries(DP_F.map(f => [f, a.dp[f] || b.dp[f]]))) : a.dp.d > b.dp.d ? a.dp : b.dp,
     dkx: [...a.dkx, ...b.dkx],                                         // entdeckte geheime Kombos: alle
     // Slot: der neuere Tag; am selben Tag gilt das Abgehakte, sonst die erste Drehung
-    sl: a.sl.d !== b.sl.d ? (a.sl.d > b.sl.d ? a.sl : b.sl) : a.sl.ok !== b.sl.ok ? (a.sl.ok ? a.sl : b.sl) : (a.sl.u !== b.sl.u ? a.sl.u < b.sl.u : rkJ(a.sl) <= rkJ(b.sl)) ? a.sl : b.sl,
-    rl: a.rl.d !== b.rl.d ? (a.rl.d > b.rl.d ? a.rl : b.rl) : (a.rl.u !== b.rl.u ? a.rl.u < b.rl.u : rkJ(a.rl) <= rkJ(b.rl)) ? a.rl : b.rl, rle: newer(a.rle, b.rle),   // Roulette: erste Drehung des Tages
+    sl: Object.assign({}, a.sl.d !== b.sl.d ? (a.sl.d > b.sl.d ? a.sl : b.sl) : a.sl.ok !== b.sl.ok ? (a.sl.ok ? a.sl : b.sl) : a.sl.w !== b.sl.w ? (a.sl.w ? a.sl : b.sl) : (a.sl.u !== b.sl.u ? a.sl.u < b.sl.u : rkJ(a.sl) <= rkJ(b.sl)) ? a.sl : b.sl,
+      (({ sn, sd }) => ({ sn, sd }))(a.sl.sd !== b.sl.sd ? (a.sl.sd > b.sl.sd ? a.sl : b.sl) : a.sl.sn >= b.sl.sn ? a.sl : b.sl)),
+    rl: a.rl.d !== b.rl.d ? (a.rl.d > b.rl.d ? a.rl : b.rl) : a.rl.w !== b.rl.w ? (a.rl.w ? a.rl : b.rl) : (a.rl.u !== b.rl.u ? a.rl.u < b.rl.u : rkJ(a.rl) <= rkJ(b.rl)) ? a.rl : b.rl, rle: newer(a.rle, b.rle),   // Roulette: erste Drehung des Tages
     sle: newer(a.sle, b.sle), slo: a.slo[1] !== b.slo[1] ? (a.slo[1] > b.slo[1] ? a.slo : b.slo) : a.slo[0] <= b.slo[0] ? a.slo : b.slo,
     prs: newer(a.prs, b.prs),                                         // Presets: je Preset die neuere Änderung
     cx: [...a.cx, ...b.cx], fkb: xAdd(a.fkb, b.fkb, c0 && c0.fkb),
-    at: { n: addM(a.at.n, b.at.n, c0 && c0.at.n), x: hlM(a.at.x, b.at.x), k: addM(a.at.k, b.at.k, c0 && c0.at.k), s: a.at.s && b.at.s ? (a.at.s < b.at.s ? a.at.s : b.at.s) : a.at.s || b.at.s,
+    at: { n: addM(a.at.n, b.at.n, c0 && c0.at.n), x: hlM(a.at.x, b.at.x), k: addM(a.at.k, b.at.k, c0 && c0.at.k), z: addM(a.at.z, b.at.z, c0 && c0.at.z), s: a.at.s && b.at.s ? (a.at.s < b.at.s ? a.at.s : b.at.s) : a.at.s || b.at.s,
           c: a.at.c.d >= b.at.c.d ? a.at.c : b.at.c },                 // Alltime: Zähler zusammen, alte Tage vom weiteren Stand
     wk: a.wk.id === b.wk.id ? { id: a.wk.id, p: xAdd(a.wk.p, b.wk.p, cv('wk', 'id', 'p')), ok: a.wk.ok || b.wk.ok } : a.wk.id > b.wk.id ? a.wk : b.wk,
     ss: a.ss.id === b.ss.id ? { id: a.ss.id, p: xAdd(a.ss.p, b.ss.p, cv('ss', 'id', 'p')), got: Math.max(a.ss.got, b.ss.got), fr: [...a.ss.fr, ...b.ss.fr] }
@@ -19637,11 +19653,12 @@ document.addEventListener('keydown', e => {
    n = Zähler (Sekunden je Spielart mg ms mf mr mk, je Uhrzeit h0…h23, Läufe, Tipps, Duelle …), x = Höchstwerte und
    Ausgangsstände („du0“ = Duelle vor dem Zählen), k = Überspringen je Medium, c = zusammengefasste alte Tage, s = seit wann.
    Alle paar Sekunden wird geschaut, was gerade läuft; geschrieben wird es zusammen mit den Karten (cardFlush). */
-const AT = { n: {}, x: {}, k: {}, sec: 0, t: 0, ses: 0, last: 0, touch: Date.now(), ready: false, bT: 0 };
+const AT = { n: {}, x: {}, k: {}, z: {}, sec: 0, t: 0, ses: 0, last: 0, touch: Date.now(), ready: false, bT: 0 };
 const AT_ON = !TEST.plain || !!TEST.at;
 const AT_MODES = [['g', 'Tagesziel', '🎯'], ['s', 'Überleben', '🛡️'], ['f', 'Für dich', '📱'], ['r', 'Tagesrätsel', '🧩'], ['k', 'Ranking', '⚔️']];
 const atAdd = (k, n = 1) => { if (AT_ON && n > 0) { AT.n[k] = (AT.n[k] || 0) + n; AT.sec += 0.001; } };
 const atMax = (k, v) => { if (AT_ON && v > (AT.x[k] || 0)) { AT.x[k] = v; AT.sec += 0.001; } };
+const atCount = k => { if (AT_ON && k) { AT.z[k] = (AT.z[k] || 0) + 1; AT.sec += 0.001; } };          // was kam wie oft (Slotmaschine, Roulette)
 const atSkip = k => { if (AT_ON && k) { AT.k[k] = (AT.k[k] || 0) + 1; AT.sec += 0.001; } };
 const atN = (x, k) => (x.at.n[k] || 0) + (x.at.x[`${k}0`] || 0);
 for (const e of ['pointerdown', 'keydown', 'wheel', 'touchmove']) document.addEventListener(e, () => { AT.touch = Date.now(); }, { capture: true, passive: true });
@@ -19677,7 +19694,8 @@ function atFlush(x) {
   }
   for (const [k, v] of Object.entries(AT.x)) x.at.x[k] = Math.max(x.at.x[k] || 0, v);
   for (const [k, v] of Object.entries(AT.k)) x.at.k[k] = (x.at.k[k] || 0) + v;
-  AT.x = {}; AT.k = {}; AT.sec = 0;
+  for (const [k, v] of Object.entries(AT.z)) x.at.z[k] = (x.at.z[k] || 0) + v;
+  AT.x = {}; AT.k = {}; AT.z = {}; AT.sec = 0;
 }
 /** Alte Tage, die gleich gelöscht werden, je Monat und Wochentag zusammenfassen. */
 function atCondense(keys) {
@@ -19765,7 +19783,37 @@ function atData() {
   o.rz = [atN(x, 'rs'), atN(x, 'rp'), Math.max(x.at.x.rb || 0, rzBestStreak())];
   o.hunt = atN(x, 'hu');
   o.typ = atTyp(o);
+  o.avg = atAvg(o);
   return o;
+}
+/** Durchschnittswerte aus den gespeicherten Tagen: Zeit bis zum Ziel gegen den Plan, Uhrzeit, Überspringen, letzte 30 Tage. */
+function atAvg() {
+  const today = dayKey(), r = { n: 0, need: 0, plan: 0, fast: null, act: 0, sk: 0, hrs: [], new: [0, 0], old: [0, 0] };
+  for (const [k, d] of Object.entries(days)) {
+    if (!(d.media > 0 || d.secs >= 30)) continue;
+    r.act++; r.sk += skipsOf(d);
+    const g = dayGap(k, today), b = k === today ? null : g <= 30 ? r.new : g <= 60 ? r.old : null;      // heute läuft noch
+    if (b) { b[0] += d.sum; b[1]++; }
+    if (!d.hit) continue;
+    if (d.hc) r.hrs.push(hitHour(d));
+    if (!(d.gm > 0 && d.ht > 0)) continue;
+    const p = plannedSecs(d);
+    if (!(p > 0)) continue;
+    r.n++; r.need += d.ht; r.plan += p;
+    if (!r.fast || d.ht / p < r.fast.q) r.fast = { k, q: d.ht / p };
+  }
+  r.hrs.sort((a, b) => a - b);
+  return r;
+}
+/** Was am häufigsten kam (und noch da ist): p = 's' Slotmaschine, 'r' Roulette. */
+function atTopEntry(x, p) {
+  let b = null;
+  for (const [k, v] of Object.entries(x.at.z)) {
+    if (k[0] !== p || (b && v <= b.v)) continue;
+    const id = k.slice(2), e = p === 'r' ? x.rle[id] : x.sle[id], n = e && e[0] ? (e[0].t === 'l' ? e[0].n || slHost(e[0].v) : e[0].v) : p === 's' && !e && id.includes('|') ? keyShort(id) : '';
+    if (n) b = { n: shortName(n, 60), v };
+  }
+  return b;
 }
 /** Shuffle-Typ: Was am deutlichsten heraussticht, gewinnt. */
 function atTyp(o) {
@@ -19828,6 +19876,20 @@ function atPages() {
     x.sv.best > 0 && atRow('Überleben', `Stufe ${x.sv.best}`),
     x.hl.best > 0 && atRow('Höher oder tiefer', `${fmtInt(x.hl.best)} in Folge`),
     o.rz[2] > 0 && atRow('Tagesrätsel', `${fmtInt(o.rz[2])} in Folge`))));
+  // Im Schnitt
+  if (o.act) {
+    const a = o.avg, ds = o.months.reduce((s, m) => s + m[1][0], 0), dh = o.months.reduce((s, m) => s + m[1][3], 0), q = a.n ? a.need / a.plan : 1, dq = Math.round(Math.abs(q - 1) * 100), hr = a.hrs.length ? a.hrs[Math.floor(a.hrs.length / 2)] % 24 : 0;
+    const tr = a.new[1] >= 5 && a.old[1] >= 5 && a.old[0] > 0 ? Math.round(((a.new[0] / a.new[1]) / (a.old[0] / a.old[1]) - 1) * 100) : null;
+    P.push(profSec('Im Schnitt', rows(
+      atRow('Pro Spieltag', fmtInt(ds / o.act), `Summe in ${atDur(o.secs / o.act)}`),
+      o.secs >= 60 && atRow('Pro Minute', fmtInt(ds / (o.secs / 60)), 'So viel Summe schaffst du in einer Minute'),
+      atRow('Tagesziel geschafft', atPct(dh, o.act), `an ${fmtInt(dh)} von ${fmtInt(o.act)} Spieltagen`),
+      a.n > 0 && atRow('Zeit bis zum Tagesziel', atDur(a.need / a.n), `geplant waren ${atDur(a.plan / a.n)}, ${dq < 3 ? 'das passt genau' : `du brauchst also ${dq} % ${q > 1 ? 'länger' : 'weniger'}`} (${a.n === 1 ? '1 Tag' : `${fmtInt(a.n)} Tage`})`),
+      a.n > 2 && a.fast.q < 0.97 && atRow('Schnellstes Tagesziel', `${Math.round((1 - a.fast.q) * 100)} % unter Plan`, atDe(a.fast.k, true)),
+      a.hrs.length > 2 && atRow('Tagesziel meistens geschafft', `gegen ${hr} Uhr`),
+      a.act > 0 && atRow('Übersprungen pro Tag', (Math.round((a.sk / a.act) * 10) / 10).toLocaleString('de-DE')),
+      tr !== null && atRow('Letzte 30 Tage', `${tr > 0 ? '+' : tr < 0 ? '−' : '±'}${Math.abs(tr)} %`, 'Summe pro Spieltag gegenüber den 30 Tagen davor'))));
+  }
   // Wann
   if (o.act) {
     const tw = [...o.wd].sort((a, b) => b.v - a.v)[0], WL = { Mo: 'Montag', Di: 'Dienstag', Mi: 'Mittwoch', Do: 'Donnerstag', Fr: 'Freitag', Sa: 'Samstag', So: 'Sonntag' };
@@ -19859,10 +19921,20 @@ function atPages() {
     atRow('Bosse besiegt', fmtInt(T.boss), T.fled ? `${fmtInt(T.fled)} entwischt` : ''), atRow('Aufgaben geschafft', fmtInt(T.tasks)))));
   P.push(profSec('Münzen und Glück', rows(atRow('Verdient', fmtInt(T.coins)), atRow('Ausgegeben', fmtInt(T.spent)), atRow('Truhen geöffnet', fmtInt(T.chests)), atRow('Am Glücksrad gedreht', fmtInt(T.spins)),
     atRow('Wetten gewonnen', `${fmtInt(T.betWin)} von ${fmtInt(T.bets)}`), T.betCoins > 0 && atRow('Mit Wetten gewonnen', `${fmtInt(T.betCoins)} Münzen`))));
+  if (n.zd || n.zr) {
+    const ts = atTopEntry(x, 's'), tr = atTopEntry(x, 'r'), sn = x.sl.sd && dayGap(x.sl.sd, dayKey()) <= 1 ? x.sl.sn : 0, kind = [['zt', 'Text'], ['zl', 'Link'], ['zm', 'Medium']].filter(([k]) => n[k]).map(([k, t]) => `${fmtInt(n[k])}-mal ${t}`), tage = v => `${fmtInt(v)} ${v === 1 ? 'Tag' : 'Tage'}`;
+    P.push(profSec('Slotmaschine und Roulette', rows(
+      atRow('Slotmaschine gedreht', tage(n.zd || 0), kind.length ? `Es kam ${kind.join(', ')}` : ''),
+      atRow('Davon gemacht', atPct(Math.min(n.so || 0, n.zd || 0), n.zd || 0), `an ${fmtInt(n.so || 0)} von ${fmtInt(n.zd || 0)} Tagen`),
+      x.at.x.zs > 0 && atRow('Längste Serie gemacht', tage(x.at.x.zs), sn ? `gerade ${fmtInt(sn)}` : ''),
+      ts && ts.v > 1 && atRow('Kam am häufigsten', `${fmtInt(ts.v)}-mal`, ts.n),
+      (n.zc || n.zk) && atRow('Dabei gewonnen', `${fmtInt(n.zc || 0)} Münzen`, n.zk ? `und ${fmtInt(n.zk)} ${n.zk === 1 ? 'Karte' : 'Karten'}` : ''),
+      n.zr && atRow('Roulette gedreht', tage(n.zr), tr && tr.v > 1 ? `am häufigsten „${tr.n}“ (${fmtInt(tr.v)}-mal)` : ''),
+      n.zw && atRow('Neu gedreht', `${fmtInt(n.zw)}-mal`, `für ${fmtInt(n.zw * SL_AGAIN)} Münzen`))));
+  } else P.push(profSec('Slotmaschine und Roulette', atWait('Wird ab deiner ersten Drehung gesammelt: wie oft du es gemacht hast, was am häufigsten kam und was du gewonnen hast.')));
   const ends = [['es', 'übersprungen'], ['ep', 'Pausenzeit vorbei'], ['eo', 'Medium entfernt'], ['eq', 'selbst beendet']].map(([k, t]) => [n[k] || 0, t]).sort((a, b) => b[0] - a[0]);
   P.push(profSec('Andere Spielarten', rows(
     atRow('Duelle im Ranking', fmtInt(o.duels)),
-    n.so ? atRow('Slotmaschine gemacht', `${fmtInt(n.so)}-mal`) : null,
     atRow('Tagesrätsel gelöst', fmtInt(o.rz[0]), o.rz[1] ? `${fmtInt(o.rz[1])}-mal perfekt` : ''),
     n.sr ? atRow('Läufe im Überleben', fmtInt(n.sr), ends[0][0] ? `endet meistens so: ${ends[0][1]} (${atPct(ends[0][0], n.sr)})` : '') : atRow('Läufe im Überleben', '–', 'wird ab jetzt gezählt'),
     n.sl && n.sr ? atRow('Überleben im Schnitt', `Stufe ${fmtInt(n.sl / n.sr)}`) : null,
@@ -19885,6 +19957,7 @@ function openAll() {
   if (T.boss + T.fled) S.push({ e: '🗡️', big: `${fmtInt(T.boss)} ${T.boss === 1 ? 'Boss' : 'Bosse'}`, small: `besiegt, ${fmtInt(T.fled)} entwischt. Dazu ${fmtInt(T.gold)} goldene Medien und ${fmtInt(T.rainbow)} Regenbogen`, h: 350 });
   S.push({ e: '🪙', big: fmtInt(T.coins), small: `Münzen verdient und ${fmtInt(T.spent)} wieder ausgegeben${T.chests ? `. ${fmtInt(T.chests)} Truhen geöffnet` : ''}`, h: 48 });
   if (o.msum >= 1800 && o.modes[1].v > 0) S.push({ e: o.modes[0].i, big: atPct(o.modes[0].v, o.msum), small: `deiner Zeit seit ${atDe(x.at.s, true)}: ${o.modes[0].n}. Danach kommt ${o.modes[1].n} mit ${atPct(o.modes[1].v, o.msum)}`, h: 165 });
+  if (n.zd >= 5) { const ts = atTopEntry(x, 's'); S.push({ e: '🎰', big: atPct(Math.min(n.so || 0, n.zd), n.zd), small: `deiner Aufgaben aus der Slotmaschine hast du gemacht${ts && ts.v > 1 ? `. Am häufigsten kam „${ts.n}“` : ''}`, h: 150 }); }
   if (n.hn >= 20) S.push({ e: '↕️', big: atPct(n.hi || 0, n.hn), small: 'Trefferquote bei Höher oder tiefer', h: 190 });
   S.push({ e: o.typ.i, big: o.typ.n, small: `Dein Shuffle-Typ. ${o.typ.t}`, h: 300 });
   S.push({ e: '✨', big: 'Weiter so!', small: 'Tippe zum Schließen', h: 330, end: true });
@@ -19900,27 +19973,26 @@ if (TEST.at) window.__at = AT;
    Einmal am Tag drehen (sobald das Tagesziel geschafft ist): Eine Walze mit eigenen Texten, Links und Medien bleibt auf einem Eintrag
    stehen. Der gilt bis zum nächsten Tag. „Gemacht“ hakt ihn ab und bringt eine zufällige Belohnung.
    x.sl = heutige Drehung, x.sle = eigene Einträge, x.slo = welche zufälligen Medien dabei sind (alles abgeglichen).
-   SLOT_TEST: Testversion – immer offen, Reset oben rechts. Drehungen liegen dann nur auf diesem Gerät, Belohnungen werden nur gezeigt. */
-const SLOT_TEST = !TEST.slotReal;
-const SL_KEY = 'shuffle-player/slot-test';
+   Beides ist gesperrt, bis das Tagesziel geschafft ist. Einmal am Tag darf für Münzen neu gedreht werden (eins von beiden). */
+const SL_AGAIN = 150;                                              // Münzen für „Neu drehen“
+try { for (const k of ['slot-test', 'roulette-test']) localStorage.removeItem(`shuffle-player/${k}`); } catch (_) { /* egal */ }
 const slEl = $('slot'), slReel = $('slReel'), slLever = $('slLever'), slInfo = $('slInfo');
 const SLT = { open: false, hist: false, spin: false, p: 0, strip: [], rows: [], th: new Map(), raf: 0, view: '', add: 't', url: '' };
-const SL_NONE = { d: '', t: '', k: '', n: '', v: '', ok: 0, r: '', u: 0, h: [] };
+const SL_NONE = { d: '', t: '', k: '', n: '', v: '', ok: 0, r: '', u: 0, h: [], w: 0, sn: 0, sd: '' };
 function slGet() {
   let s = null;
-  if (SLOT_TEST) { try { s = JSON.parse(localStorage.getItem(SL_KEY) || 'null'); } catch (_) { s = null; } } else { try { s = ShuffleSync.xGet().sl; } catch (_) { s = null; } }
+  try { s = ShuffleSync.xGet().sl; } catch (_) { s = null; }
   s = { ...SL_NONE, ...(s || {}) };
-  return s.d === dayKey() ? s : { ...SL_NONE, h: s.h || [] };
+  return s.d === dayKey() ? s : { ...SL_NONE, h: s.h || [], sn: s.sn, sd: s.sd };
 }
 function slSet(s) {
   s.u = Date.now();
-  if (SLOT_TEST) { lsSet(SL_KEY, JSON.stringify(s)); return; }
   const x = ShuffleSync.xGet();
   x.sl = s;
   ShuffleSync.xSet(x);
 }
-const slOpenNow = () => SLOT_TEST || goalState().hit;
-const slOwn = () => { try { return Object.entries(ShuffleSync.xGet().sle).filter(e => e[1][0]).map(([id, [e, u]]) => ({ id, ...e, u })).sort((a, b) => b.u - a.u); } catch (_) { return []; } };
+const slOpenNow = () => !!TEST.slotOpen || goalState().hit || !!slGet().d;
+const slOwn = () => { try { return Object.entries(ShuffleSync.xGet().sle).filter(e => e[1][0]).map(([id, [e, u]]) => ({ id, ...e, u })).sort((a, b) => (b.z || b.u) - (a.z || a.u)); } catch (_) { return []; } };
 const slMode = () => { try { return ShuffleSync.xGet().slo[0] || 'all'; } catch (_) { return 'all'; } };
 /** Medium zum Schlüssel: aus der Liste, sonst aus allem, was geladen ist. */
 function slItem(k) {
@@ -19934,26 +20006,50 @@ const slGot = () => { try { return ShuffleSync.xGet().al; } catch (_) { return {
 /** Alles, was auf der Walze stehen kann, nach Art. */
 function slPool() {
   const own = slOwn(), m = slMode(), g = { m: [], l: [], t: [] }, al = m === 'off' ? {} : slGot();
-  for (const e of own) g[e.t].push({ t: e.t, k: e.id, n: e.n, v: e.v });
-  if (m !== 'off') for (const it of library) if (usable(it) && al[it.key] && (m === 'all' || favs.has(it.key))) g.m.push({ t: 'm', k: it.key, n: it.name, v: it.key });
+  const off = new Set(own.filter(e => e.o && e.t === 'm').map(e => e.v));                  // pausiertes Medium: kommt auch nicht zufällig
+  for (const e of own) if (!e.o) g[e.t].push({ t: e.t, k: e.id, n: e.n, v: e.v });
+  if (m !== 'off') for (const it of library) if (usable(it) && al[it.key] && !off.has(it.key) && (m === 'all' || favs.has(it.key))) g.m.push({ t: 'm', k: it.key, n: it.name, v: it.key });
   return g;
 }
-/** Zufälliger Eintrag: erst die Art (jede gleich oft), dann der Eintrag; die letzten kommen nicht gleich wieder. */
+/** Woran derselbe Inhalt zu erkennen ist: ein Medium an der Datei, egal ob selbst hinzugefügt oder zufällig dabei. */
+const slSame = e => (e.t === 'm' ? e.v : e.k);
+/** Zufälliger Eintrag: erst die Art (jede gleich oft), dann der Eintrag. skip = zuletzt Gezogenes, das neueste zuerst: Das neueste kommt
+    nie gleich wieder (außer es gibt sonst gar nichts), die anderen nur, wenn ihre Art nichts anderes mehr hat. */
 function slDraw(g, skip) {
-  const ts = Object.keys(g).filter(t => g[t].length);
+  const pick = a => a[Math.floor(Math.random() * a.length)], free = {};
+  for (const t of Object.keys(g)) free[t] = g[t].filter(e => slSame(e) !== skip[0] && e.k !== skip[0]);
+  let ts = Object.keys(free).filter(t => free[t].length), src = free;
+  if (!ts.length) { ts = Object.keys(g).filter(t => g[t].length); src = g; }
   if (!ts.length) return null;
-  const l = g[ts[Math.floor(Math.random() * ts.length)]], ok = l.filter(e => !skip.includes(e.k)), a = ok.length ? ok : l;
-  return a[Math.floor(Math.random() * a.length)];
+  const l = src[pick(ts)], ok = l.filter(e => !skip.includes(slSame(e)));
+  return pick(ok.length ? ok : l);
 }
-/** Streifen für die Walze; Medien kommen aus einer kleinen Auswahl, damit nicht der halbe Stick gelesen wird. */
-function slStrip(n, at, win) {
-  const g = slPool();
-  if (g.m.length > 8) {
+/** Streifen für die Walze (nur Schau, das Ergebnis win liegt bei at). Sieben Felder sind zu sehen, darum liegen gleiche mindestens acht
+    auseinander; bei weniger Einträgen so weit wie möglich. pre = was schon auf der Walze steht. Medien kommen aus einer kleinen Auswahl,
+    damit nicht der halbe Stick gelesen wird. */
+const slLook = e => (e.t === 't' ? `t${e.v}` : e.t === 'l' ? `l${e.v}` : `m${e.v}`);
+function slStrip(n, at, win, pre = []) {
+  const g = slPool(), seen = new Set();
+  for (const t of Object.keys(g)) g[t] = shuffled(g[t]).filter(e => { const k = slLook(e); return !seen.has(k) && seen.add(k); });
+  if (g.m.length > 10) {
     const quick = g.m.filter(e => { const i = library.find(y => y.key === e.v); return i && (thumbCache.has(i.id) || SF.pvHas(i.key)); });
-    g.m = shuffled(quick.length >= 6 ? quick : g.m).slice(0, 8);
+    g.m = [...quick, ...g.m.filter(e => !quick.includes(e))].slice(0, 10);
   }
-  const out = [];
-  for (let i = 0; i < n; i++) out.push(i === at && win ? win : slDraw(g, out.slice(-3).map(e => (e ? e.k : ''))));
+  const all = [...g.t, ...g.l, ...g.m], out = [], last = new Map(), wk = win ? slLook(win) : '';
+  if (win) seen.add(wk);
+  const gap = Math.min(8, Math.max(1, new Set([...all.map(slLook), ...(win ? [wk] : [])]).size - 1));
+  for (let i = 0; i < n; i++) {
+    let e = i === at && win ? win : pre[i] || null;
+    if (!e && all.length) {
+      const far = y => { const k = slLook(y), d = last.has(k) ? i - last.get(k) : 99; return k === wk && i < at ? Math.min(d, at - i) : d; };
+      let ok = all.filter(y => far(y) >= gap);
+      if (!ok.length) { const m = Math.max(...all.map(far)); ok = all.filter(y => far(y) === m); }
+      const ts = [...new Set(ok.map(y => y.t))], t = ts[Math.floor(Math.random() * ts.length)], l = ok.filter(y => y.t === t);
+      e = l[Math.floor(Math.random() * l.length)];
+    }
+    out.push(e);
+    if (e) last.set(slLook(e), i);
+  }
   return out;
 }
 const SL_IC = { l: '🔗', t: '✏️', m: '🎬' };
@@ -19995,19 +20091,38 @@ function slTick(up, soft) {
   if (!settings.click || !clk.ctx || clk.ctx.state !== 'running') return;
   playClickWith('relais', clk.ctx.currentTime + 0.01, up, 0.09, Math.max(0.25, settings.clickVol * 0.7));
 }
-/** Hebel gezogen. */
-function slSpin() {
+/* Neu drehen: einmal am Tag, entweder die Slotmaschine (solange nicht abgehakt) oder das Roulette. Bezahlt wird erst in dem Moment, in dem
+   das neue Ergebnis gespeichert wird. */
+const slUsed = () => !!(slGet().w || rlGet().w);
+function slAgainBtn(go) {
+  let sure = false, t = 0;
+  const b = slBtn(`Neu drehen für ${SL_AGAIN} 🪙`, 'sl-again', () => {
+    if (SLT.spin || RL.spin || slUsed()) return;
+    if (meta.coins < SL_AGAIN) { slFlash(`Dafür fehlen dir noch ${fmtInt(SL_AGAIN - meta.coins)} Münzen.`); return; }
+    if (!sure) { sure = true; b.textContent = `Wirklich ${SL_AGAIN} 🪙 ausgeben?`; b.classList.add('sure'); t = setTimeout(() => { sure = false; b.textContent = `Neu drehen für ${SL_AGAIN} 🪙`; b.classList.remove('sure'); }, 4000); return; }
+    clearTimeout(t);
+    b.disabled = true;
+    go();
+  });
+  b.title = 'Einmal am Tag, für die Slotmaschine oder das Roulette';
+  return b;
+}
+/** Gibt es außer dem heutigen Ergebnis noch etwas zu ziehen? */
+const slMore1 = (g, s) => Object.values(g).some(l => l.some(e => slSame(e) !== s.h[0] && e.k !== s.k));
+/** Hebel gezogen (again = bezahlte zweite Drehung). */
+function slSpin(again) {
   const s = slGet();
-  if (SLT.spin || s.d || RL.spin) return;
+  if (SLT.spin || RL.spin || (again ? !s.d || s.ok || slUsed() : s.d)) return;
   if (!slOpenNow()) { slFlash('🔒 Erst das Tagesziel schaffen.'); return; }
   const win = slDraw(slPool(), s.h);
   if (!win) { slFlash('Die Walze ist noch leer. Füge erst etwas hinzu.'); slEdit(); return; }
   if (settings.click) audioReady();
   // Ergebnis steht sofort fest und ist gespeichert (auch wenn du mitten im Drehen zumachst)
-  slSet({ d: dayKey(), t: win.t, k: win.k, n: (win.n || '').slice(0, 120), v: win.v, ok: 0, r: '', h: [win.k, ...s.h].slice(0, 8) });
+  if (again && !spendCoins(SL_AGAIN)) { slFlash('Dafür reichen deine Münzen nicht.'); return; }
+  slSet({ ...s, d: dayKey(), t: win.t, k: win.k, n: (win.n || '').slice(0, 120), v: win.v, ok: 0, r: '', h: [slSame(win), ...s.h].slice(0, 8), w: again ? 1 : 0 });
+  atAdd(again ? 'zw' : 'zd'); atAdd(`z${win.t}`); atCount(`s|${slSame(win)}`);
   const N = 46, from = SLT.p - Math.round(SLT.p), old = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map(d => SLT.strip[Math.round(SLT.p) + d]);
-  const strip = slStrip(N + 10, N + 4, win);
-  for (let i = 0; i < 9; i++) if (old[i]) strip[i] = old[i];
+  const strip = slStrip(N + 10, N + 4, win, old);
   SLT.strip = strip; SLT.p = 4 + from; SLT.spin = true;
   slThumb(win);
   slEl.classList.add('spin'); slEl.classList.remove('done');
@@ -20042,27 +20157,30 @@ const SL_RW = [
 function slReward() {
   let r = pickW(SL_RW), n = r.k === 'coins' ? Math.round((r.lo + Math.random() * (r.hi - r.lo)) / 5) * 5 : 0;
   if ((r.k === 'gp' && meta.items.gp >= GP_MAX) || (r.k === 'sn' && meta.items.sn + 10 > SN_MAX) || (r.k === 'joker' && meta.jokers >= JOKER_MAX)) { r = { k: 'coins' }; n = 80; }   // Vorrat voll
-  const book = !SLOT_TEST;
-  if (r.k === 'coins') { if (book) n = addCoins(n, { quiet: true }); return ['🪙', `+${fmtInt(n)} Münzen`]; }
-  if (r.k === 'joker') { if (book) giveJoker(1); return ['🃏', 'Ein Joker']; }
-  if (r.k === 'sn') { if (book) { meta.items.sn += 10; saveMeta(); } return ['🐾', 'Spürnase: 10-mal doppelte Fundchance']; }
-  if (r.k === 'gp') { if (book) { meta.items.gp += 1; saveMeta(); } return ['✨', 'Eine Glanzpolitur']; }
-  if (r.k === 'spin') { if (book) { meta.items.spin += 1; saveMeta(); } return ['🎡', 'Ein Freidreh am Glücksrad']; }
+  if (r.k === 'coins') { n = addCoins(n, { quiet: true }); atAdd('zc', n); return ['🪙', `+${fmtInt(n)} Münzen`]; }
+  if (r.k === 'joker') { giveJoker(1); return ['🃏', 'Ein Joker']; }
+  if (r.k === 'sn') { meta.items.sn += 10; saveMeta(); return ['🐾', 'Spürnase: 10-mal doppelte Fundchance']; }
+  if (r.k === 'gp') { meta.items.gp += 1; saveMeta(); return ['✨', 'Eine Glanzpolitur']; }
+  if (r.k === 'spin') { meta.items.spin += 1; saveMeta(); return ['🎡', 'Ein Freidreh am Glücksrad']; }
   const miss = colMiss(), it = miss[Math.floor(Math.random() * miss.length)];
-  if (!it) { if (book) n = addCoins(100, { quiet: true }); return ['🪙', '+100 Münzen']; }
-  if (book) { const g = albumGot(it, 'p', { sure: true }); if (g && g.fx) setTimeout(() => cardFlip(it, g), 900); return ['🎴', `Neue Karte: ${shortName(it.name, 40)}`]; }
-  return ['🎴', 'Eine neue Karte'];
+  if (!it) { n = addCoins(100, { quiet: true }); atAdd('zc', n); return ['🪙', `+${fmtInt(n)} Münzen`]; }
+  const g = albumGot(it, 'p', { sure: true });
+  if (g && g.fx) setTimeout(() => cardFlip(it, g), 900);
+  atAdd('zk');
+  return ['🎴', `Neue Karte: ${shortName(it.name, 40)}`];
 }
 function slDone() {
   const s = slGet();
   if (!s.d || s.ok || SLT.spin) return;
   s.ok = 1;
   s.r = '…';
+  s.sn = s.sd && dayGap(s.sd, s.d) === 1 ? s.sn + 1 : 1; s.sd = s.d;            // Serie: Tage hintereinander gemacht
+  atMax('zs', s.sn);
   slSet({ ...s });                                          // erst abhaken, dann auszahlen: nie doppelt
   const [i, t] = slReward();
   s.r = `${i} ${t}`;
   slSet({ ...s });
-  if (!SLOT_TEST) { mgXp(20); hiLog('🎰', 'Slotmaschine: gemacht'); atAdd('so'); renderCoins(); checkBadges({ hold: true }); }
+  mgXp(20); hiLog('🎰', 'Slotmaschine: gemacht'); atAdd('so'); renderCoins(); checkBadges({ hold: true });
   vibrate([18, 40, 18, 40, 30]);
   slEl.classList.add('pay');
   setTimeout(() => slEl.classList.remove('pay'), 900);
@@ -20091,7 +20209,6 @@ function slRender() {
   slEl.classList.toggle('has', has);
   slEl.classList.toggle('done', has && !!s.ok);
   slLever.disabled = SLT.spin || !!s.d;
-  $('slReset').hidden = !SLOT_TEST;
   const kids = [];
   if (SLT.spin) kids.push(mk('p', 'sl-hint', 'Es dreht sich …'));
   else if (!s.d) {
@@ -20106,9 +20223,12 @@ function slRender() {
     if (s.ok) {
       const w = mk('div', 'sl-rw');
       w.append(mk('b', 'sl-check', '✓'), mk('div', '', ''));
-      w.lastChild.append(mk('b', '', 'Gemacht'), mk('span', '', s.r), ...(SLOT_TEST ? [mk('small', '', 'Test: wird nicht gutgeschrieben')] : []));
+      w.lastChild.append(mk('b', '', 'Gemacht'), mk('span', '', s.r));
       kids.push(w, mk('p', 'sl-hint', 'Morgen kannst du wieder drehen.'));
-    } else kids.push(slBtn('✓ Gemacht', 'primary sl-do', slDone));
+    } else {
+      kids.push(slBtn('✓ Gemacht', 'primary sl-do', slDone));
+      if (!slUsed() && slMore1(g, s)) kids.push(slAgainBtn(() => slAuto(true)));
+    }
   }
   slInfo.replaceChildren(...kids);
   rlRender();
@@ -20130,17 +20250,16 @@ function slViewClose() { const b = $('slView'), v = b.querySelector('video'); if
 /* ── Inhalt der Walze ── */
 function slEdit() { if (SLT.spin || RL.spin) return; $('slPanel').hidden = false; slEditRender(); }
 function slEditClose() { $('slPanel').hidden = true; if (!slGet().d) { SLT.strip = slStrip(40, -1); SLT.p = 20; } slPaint(); slRender(); slTile(); }
-function slStore(id, e) { const x = ShuffleSync.xGet(); x.sle[id] = [e, Math.max(Date.now(), x.sle[id] ? x.sle[id][1] + 1 : 0)]; ShuffleSync.xSet(x); }
+function slStore(id, e) { const x = ShuffleSync.xGet(), was = x.sle[id]; if (e && !e.z) e.z = was ? (was[0] && was[0].z) || was[1] : Date.now(); x.sle[id] = [e, Math.max(Date.now(), x.sle[id] ? x.sle[id][1] + 1 : 0)]; ShuffleSync.xSet(x); }
 const slId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), b => (b % 36).toString(36)).join('');
 function slAdd() {
   const v = $('slV').value.trim(), n = $('slN').value.replace(/\s+/g, ' ').trim().slice(0, 80);
   if (!v) { $('slV').focus(); return; }
   if (SLT.add === 't') slStore(slId(), { t: 't', v: v.slice(0, 400), n: '' });
   else {
-    let u = null;
-    try { u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(v) ? v : `https://${v}`); } catch (_) { u = null; }
-    if (!u || !/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) { slFlash('Das ist kein gültiger Link.'); return; }
-    slStore(slId(), { t: 'l', v: u.href.slice(0, 1500), n });
+    const u = slUrl(v);
+    if (!u) { slFlash('Das ist kein gültiger Link.'); return; }
+    slStore(slId(), { t: 'l', v: u, n });
   }
   $('slV').value = ''; $('slN').value = '';
   slEditRender();
@@ -20158,14 +20277,51 @@ function slEditRender() {
   slFind();
   slEditList();
 }
+/** Link prüfen und vervollständigen; null = ungültig. */
+function slUrl(v) {
+  let u = null;
+  try { u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(v) ? v : `https://${v}`); } catch (_) { u = null; }
+  return u && /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.href.slice(0, 1500) : null;
+}
+/** Knopf zum Pausieren und Weitermachen. */
+function slHold(o, name, fn) {
+  const b = mk('button', 'ib sm');
+  b.type = 'button'; b.setAttribute('aria-label', `„${name}“ ${o ? 'wieder mitspielen lassen' : 'pausieren'}`); b.title = o ? 'Spielt wieder mit' : 'Pausieren';
+  b.append(useIcon(o ? 'i-play' : 'i-pause'));
+  b.addEventListener('click', fn);
+  return b;
+}
+/** Eintrag an Ort und Stelle ändern. f = Felder [{ v, max, ph, area }], save(werte) gibt false zurück, wenn etwas nicht stimmt. */
+function slInline(li, f, save, close) {
+  const box = mk('div', 'sl-ed'), ins = f.map(d => { const i = document.createElement(d.area ? 'textarea' : 'input'); if (d.area) i.rows = 2; else i.type = 'text'; i.maxLength = d.max; i.value = d.v; i.placeholder = d.ph; i.setAttribute('aria-label', d.ph); return i; });
+  const row = mk('div', 'sl-er'), ok = () => { if (save(ins.map(i => i.value)) !== false) close(); };
+  row.append(slBtn('Abbrechen', '', close), slBtn('Speichern', 'primary', ok));
+  box.append(...ins, row);
+  box._ok = ok; box._no = close;
+  li.classList.add('ed');
+  li.replaceChildren(box);
+  ins[0].focus();
+  ins[0].setSelectionRange(ins[0].value.length, ins[0].value.length);
+}
+const slTap = (t, fn) => { const b = mk('button', 'sl-tap', t); b.type = 'button'; b.title = 'Antippen zum Ändern'; b.addEventListener('click', fn); return b; };
 function slEditList() {
   const own = slOwn();
   $('slListN').textContent = own.length ? `${own.length} ${own.length === 1 ? 'Eintrag' : 'Einträge'}` : 'Noch keine eigenen Einträge';
+  $('slEdHint').hidden = !own.some(e => e.t !== 'm');
   $('slList').replaceChildren(...own.map(e => {
-    const li = mk('li'), t = mk('span', '', e.t === 't' ? e.v : e.t === 'l' ? e.n || slHost(e.v) : shortName(e.n || nameOfKey(e.v), 50)), x = mk('button', 'ib sm');
+    const li = mk('li', e.o ? 'off' : ''), name = e.t === 't' ? e.v : e.t === 'l' ? e.n || slHost(e.v) : shortName(e.n || nameOfKey(e.v), 50), x = mk('button', 'ib sm'), put = c => slStore(e.id, { t: e.t, v: e.v, n: e.n, o: e.o, z: e.z, ...c });
+    const edit = () => slInline(li, e.t === 't' ? [{ v: e.v, max: 400, ph: 'Text', area: true }] : [{ v: e.v, max: 1500, ph: 'https://…' }, { v: e.n, max: 80, ph: 'Name (kann leer bleiben)' }], ([v, n]) => {
+      v = v.trim();
+      if (!v) { slFlash('Leer geht nicht. Zum Entfernen tipp auf das X.'); return false; }
+      if (e.t === 't') { put({ v }); return true; }
+      const u = slUrl(v);
+      if (!u) { slFlash('Das ist kein gültiger Link.'); return false; }
+      put({ v: u, n: n.replace(/\s+/g, ' ').trim() });
+      return true;
+    }, slEditList);
     x.type = 'button'; x.setAttribute('aria-label', 'Eintrag löschen'); x.append(useIcon('i-close'));
     x.addEventListener('click', () => { slStore(e.id, null); slEditRender(); });
-    li.append(mk('i', '', SL_IC[e.t]), t, x);
+    li.append(mk('i', '', SL_IC[e.t]), e.t === 'm' ? mk('span', '', name) : slTap(name, edit), slHold(e.o, name, () => { put({ o: e.o ? 0 : 1 }); slEditList(); }), x);
     return li;
   }));
 }
@@ -20280,19 +20436,17 @@ $('slMF').addEventListener('click', e => { const b = e.target.closest('[data-v]'
    Neben der Slotmaschine, nur eigene Texte. Einmal am Tag, sobald die Slotmaschine gedreht wurde. Jeder Text liegt auf mehreren Fächern
    im Kessel; zusammen sind sie genau so breit wie seine Chance.
    x.rl = heutiges Ergebnis, x.rle = Texte ({ id: [{ v Text, p feste Chance in % oder 0 = teilt sich den Rest }, Zeitpunkt] }). */
-const RL_KEY = 'shuffle-player/roulette-test';
 const RL = { spin: false, rot: -96, phi: 0, r: 0, ball: false, raf: 0, pk: [], win: '', size: 0, snd: null, sig: '' };
-const RL_NONE = { d: '', k: '', v: '', u: 0 }, RL_MAX = 40;
+const RL_NONE = { d: '', k: '', v: '', u: 0, w: 0 }, RL_MAX = 40;
 const rlEl = $('rlWheel'), rlRot = $('rlRot'), rlBall = $('rlBall'), rlHub = $('rlHub'), rlInfo = $('rlInfo');
 function rlGet() {
   let s = null;
-  if (SLOT_TEST) { try { s = JSON.parse(localStorage.getItem(RL_KEY) || 'null'); } catch (_) { s = null; } } else { try { s = ShuffleSync.xGet().rl; } catch (_) { s = null; } }
+  try { s = ShuffleSync.xGet().rl; } catch (_) { s = null; }
   s = { ...RL_NONE, ...(s || {}) };
   return s.d === dayKey() ? s : { ...RL_NONE };
 }
 function rlSet(s) {
   s.u = Date.now();
-  if (SLOT_TEST) { lsSet(RL_KEY, JSON.stringify(s)); return; }
   const x = ShuffleSync.xGet();
   x.rl = s;
   ShuffleSync.xSet(x);
@@ -20305,7 +20459,8 @@ function rlShare(l) {
   return l;
 }
 /** Texte in der Reihenfolge, in der sie eingetragen wurden (id beginnt mit der Zeit). */
-const rlOwn = () => { try { return rlShare(Object.entries(ShuffleSync.xGet().rle).filter(e => e[1][0]).map(([id, [e, u]]) => ({ id, v: e.v, p: e.p, u })).sort((a, b) => (a.id < b.id ? -1 : 1))); } catch (_) { return []; } };
+const rlAll = () => { try { return Object.entries(ShuffleSync.xGet().rle).filter(e => e[1][0]).map(([id, [e, u]]) => ({ id, v: e.v, p: e.p, o: e.o, c: 0, u })).sort((a, b) => (a.id < b.id ? -1 : 1)); } catch (_) { return []; } };
+const rlOwn = () => rlShare(rlAll().filter(e => !e.o));                                 // ohne pausierte
 const rlPct = c => (c < 0.95 ? '< 1 %' : `${(Math.abs(c - Math.round(c)) < 0.05 ? Math.round(c) : Math.round(c * 10) / 10).toLocaleString('de-DE')} %`);
 /** Fächer im Kessel: jeder Text auf mehrere Fächer verteilt, gleiche möglichst weit auseinander. */
 function rlPockets(l) {
@@ -20436,7 +20591,7 @@ function rlRender() {
   rlHub.replaceChildren(mk('span', '', { leer: 'Texte hinzu\u00adfügen', slot: '🔒', '': 'Drehen' }[why] || ''));
   rlHub.setAttribute('aria-label', { leer: 'Texte hinzufügen', slot: 'Roulette, noch gesperrt', '': 'Roulette drehen', spin: 'Roulette dreht sich', fertig: 'Roulette, heute schon gedreht' }[why]);
   if (why === 'spin') kids.push(mk('p', 'sl-hint', 'Die Kugel rollt …'));
-  else if (why === 'fertig' || s.d) kids.push(mk('p', 'sl-what', s.v), mk('p', 'sl-hint', 'Morgen kannst du wieder drehen.'));
+  else if (why === 'fertig' || s.d) { kids.push(mk('p', 'sl-what', s.v)); if (!slUsed() && !SLT.spin && rlOwn().some(e => e.id !== s.k)) kids.push(slAgainBtn(() => rlSpin(true))); kids.push(mk('p', 'sl-hint', 'Morgen kannst du wieder drehen.')); }
   else kids.push(mk('p', 'sl-hint', { leer: 'Trag mindestens zwei Texte für das Roulette ein.', slot: 'Geht auf, sobald du die Slotmaschine gedreht hast.', '': 'Tipp auf Drehen. Du kannst einmal am Tag drehen.' }[why]));
   rlInfo.replaceChildren(...kids);
 }
@@ -20456,20 +20611,24 @@ function rlClack(v) {
   if (!settings.click || !clk.ctx || clk.ctx.state !== 'running') return;
   playClickWith('relais', clk.ctx.currentTime + 0.005, v > 0.5, 0.09, Math.max(0.2, settings.clickVol * (0.45 + 0.5 * v)));
 }
-function rlSpin() {
-  const why = RL.spin ? 'spin' : rlWhy();
+function rlSpin(again) {
+  again = again === true;                                                              // bezahlte zweite Drehung, ohne den Text von eben
+  const was = rlGet().k, why = RL.spin ? 'spin' : again && rlGet().d && !slUsed() && !SLT.spin ? '' : rlWhy();
   if (why === 'leer') { rlEdit(); return; }
   if (why === 'slot') { slFlash(SLT.spin ? 'Warte, bis die Slotmaschine steht.' : '🔒 Erst die Slotmaschine drehen.'); return; }
   if (why) return;
-  const l = rlOwn();
-  let q = Math.random() * 100, e = l[l.length - 1];
+  const l = rlOwn().filter(y => !again || y.id !== was);
+  if (!l.length) return;
+  let q = Math.random() * l.reduce((a, y) => a + y.c, 0), e = l[l.length - 1];
   for (const y of l) { q -= y.c; if (q < 0) { e = y; break; } }
-  rlSet({ d: dayKey(), k: e.id, v: e.v });                                             // steht sofort fest und ist gespeichert
+  if (again && !spendCoins(SL_AGAIN)) { slFlash('Dafür reichen deine Münzen nicht.'); return; }
+  atAdd(again ? 'zw' : 'zr'); atCount(`r|${e.id}`);
+  rlSet({ d: dayKey(), k: e.id, v: e.v, w: again ? 1 : 0 });                                             // steht sofort fest und ist gespeichert
   RL.spin = true;
   rlPaint(true);
   const own = RL.pk.map((p, i) => i).filter(i => RL.pk[i].id === e.id), at = own[Math.floor(Math.random() * own.length)], w = RL.pk[at], goal = rlMid(w);
   RL.at = at; RL.ball = true;
-  rlRender(); slTile();
+  slRender(); slTile();
   slEl.classList.add('rl-go');
   if (slEl.scrollHeight > slEl.clientHeight + 4) $('rlBox').scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' });   // Handy: ganzer Kessel im Bild
   const fin = () => {
@@ -20477,7 +20636,7 @@ function rlSpin() {
     if (RL.snd) { RL.snd.end(); RL.snd = null; }
     slEl.classList.remove('rl-go');
     vibrate([22, 50, 22]);
-    rlPaint(true); rlRender(); slTile();
+    rlPaint(true); slRender(); slTile();
     slBurst(14, ['✨', '⭐'], rlEl);
   };
   // Der Kessel dreht rechtsherum aus; am Ende liegt das Fach rechts, dort ist der Text waagerecht zu lesen
@@ -20487,7 +20646,7 @@ function rlSpin() {
   // Die Kugel läuft links herum: Bahn, Fall über eine Raute, Hüpfer über die Stege, liegt. Alles im Kessel gerechnet und von hinten festgelegt.
   const T1 = 4.3, T2 = 0.62, v1 = 235, vf = 205, rnd = () => 0.8 + Math.random() * 0.45;
   const hops = [[0.4, 62 * rnd(), 0.2], [0.32, 34 * rnd(), 0.115], [0.24, 17 * rnd(), 0.06], [0.17, 8 * rnd() * (Math.random() < 0.4 ? -1 : 1), 0.028], [0.11, 3, 0.01]];
-  const hs = hops.reduce((a, h) => a + h[1], 0), p1 = goal + hs + vf * T2, p0 = -58 - r0;
+  const hs = hops.reduce((a, h) => a + h[1], 0), p1 = goal + hs + vf * T2, p0 = again && RL.ball && RL.r < 0.5 ? RL.phi : -58 - r0;
   const way = mod(p0 - p1) + 1440;                                                       // so weit rollt sie auf der Bahn
   const v0 = v1 + ((way - v1 * T1) * 2.7) / T1;
   const wob = Math.min(2.2, w.w * 0.22);
@@ -20535,7 +20694,7 @@ function rlStore(ch) { const x = ShuffleSync.xGet(); for (const [id, e] of ch) x
 function rlEdit() { if (RL.spin || SLT.spin) return; $('rlPanel').hidden = false; $('rlPanel').scrollTop = 0; rlEditRender(); }
 function rlEditClose() { $('rlPanel').hidden = true; RL.at = undefined; rlPaint(true); rlRender(); slTile(); }
 function rlAdd() {
-  const i = $('rlV'), v = i.value.replace(/\s+/g, ' ').trim().slice(0, 120), l = rlOwn();
+  const i = $('rlV'), v = i.value.replace(/\s+/g, ' ').trim().slice(0, 120), l = rlAll();
   if (!v) { i.focus(); return; }
   if (l.length >= RL_MAX) { slFlash(`Mehr als ${RL_MAX} Texte passen nicht in den Kessel.`); return; }
   const id = (Date.now().toString(36) + slId()).slice(0, 14);
@@ -20555,12 +20714,12 @@ function rlTune(l, id, p) {
   return ch;
 }
 function rlEditRender() {
-  const l = rlOwn();
-  $('rlListN').textContent = l.length ? `${l.length} ${l.length === 1 ? 'Text' : 'Texte'}` : 'Noch keine Texte';
+  const l = rlOwn(), all = rlAll().map(e => l.find(y => y.id === e.id) || e);
+  $('rlListN').textContent = all.length ? `${all.length} ${all.length === 1 ? 'Text' : 'Texte'}` : 'Noch keine Texte';
   $('rlEven').hidden = !l.some(e => e.p);
-  $('rlNote').textContent = l.length < 2 ? 'Du brauchst mindestens zwei Texte.' : 'Was du einstellst, bleibt so. Die übrigen Texte teilen sich den Rest gleich.';
-  $('rlList').replaceChildren(...l.map(e => {
-    const li = mk('li'), top = mk('div', 'rl-lt'), x = mk('button', 'ib sm'), row = mk('div', 'rl-lr'), r = document.createElement('input');
+  $('rlNote').textContent = l.length < 2 ? (all.length > 1 ? 'Mindestens zwei Texte müssen mitspielen.' : 'Du brauchst mindestens zwei Texte.') : 'Tipp auf einen Text, um ihn zu ändern. Was du einstellst, bleibt so. Die übrigen Texte teilen sich den Rest gleich.';
+  $('rlList').replaceChildren(...all.map(e => {
+    const li = mk('li', e.o ? 'off' : ''), top = mk('div', 'rl-lt'), x = mk('button', 'ib sm'), row = mk('div', 'rl-lr'), r = document.createElement('input');
     li.dataset.id = e.id;
     x.type = 'button'; x.setAttribute('aria-label', `„${e.v}“ löschen`); x.append(useIcon('i-close'));
     x.addEventListener('click', () => { rlStore([[e.id, null]]); rlEditRender(); });
@@ -20569,7 +20728,15 @@ function rlEditRender() {
     const save = p => { const n = rlOwn(); rlStore(rlTune(n, e.id, p).map(y => [y.id, { v: y.v, p: y.p }])); rlEditShow(rlOwn()); };
     r.addEventListener('input', () => rlEditShow(rlTuned(e.id, +r.value), e.id));
     r.addEventListener('change', () => save(+r.value));
-    top.append(mk('span', '', e.v), mk('b', 'rl-pc'), x);
+    const edit = () => slInline(li, [{ v: e.v, max: 120, ph: 'Text' }], ([v]) => {
+      v = v.replace(/\s+/g, ' ').trim();
+      if (!v) { slFlash('Leer geht nicht. Zum Entfernen tipp auf das X.'); return false; }
+      const y = rlAll().find(q => q.id === e.id);
+      if (y) rlStore([[e.id, { v, p: y.p, o: y.o }]]);
+      return true;
+    }, rlEditRender);
+    top.append(slTap(e.v, edit), mk('b', 'rl-pc', e.o ? 'pausiert' : ''), slHold(e.o, e.v, () => { const y = rlAll().find(q => q.id === e.id); if (y) rlStore([[e.id, { v: y.v, p: y.p, o: y.o ? 0 : 1 }]]); rlEditRender(); }), x);
+    if (e.o) { li.append(top); return li; }
     row.append(step('−', -1), r, step('+', 1));
     li.append(top, row);
     return li;
@@ -20582,9 +20749,10 @@ function rlEditShow(l, drag) {
   for (const li of $('rlList').children) {
     const e = l.find(y => y.id === li.dataset.id);
     if (!e) continue;
-    li.querySelector('.rl-pc').textContent = rlPct(e.c);
+    if (li.querySelector('.rl-pc')) li.querySelector('.rl-pc').textContent = rlPct(e.c);
     li.classList.toggle('fix', !!e.p);
-    if (e.id !== drag) li.querySelector('input').value = Math.round(e.c);
+    const r = li.querySelector('input[type="range"]');
+    if (r && e.id !== drag) r.value = Math.round(e.c);
   }
   $('rlEven').hidden = !l.some(e => e.p);
   const c = $('rlPre');
@@ -20594,7 +20762,7 @@ $('rlAdd').addEventListener('click', rlAdd);
 $('rlEven').addEventListener('click', () => { rlStore(rlOwn().filter(e => e.p).map(e => [e.id, { v: e.v, p: 0 }])); rlEditShow(rlOwn()); });
 $('rlEditB').addEventListener('click', rlEdit);
 $('rlEditX').addEventListener('click', rlEditClose);
-rlHub.addEventListener('click', rlSpin);
+rlHub.addEventListener('click', () => rlSpin());
 if (TEST.expose) window.__rl = RL;
 /* ── Öffnen und schließen ── */
 function slShow() {
@@ -20640,6 +20808,9 @@ function slBack() {
 window.addEventListener('popstate', () => { if (!SLT.open) return; SLT.hist = false; if (slBack()) { try { history.pushState({ slot: 1 }, ''); SLT.hist = true; } catch (_) { /* egal */ } } else slHide(true); });
 window.addEventListener('keydown', e => {
   if (!SLT.open) return;
+  const ed = e.target.closest && e.target.closest('.sl-ed');
+  if (ed && e.key === 'Escape') { e.preventDefault(); ed._no(); e.stopPropagation(); return; }
+  if (ed && e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); ed._ok(); }
   if (e.key === 'Escape') { e.preventDefault(); if (!slBack()) slHide(); }
   if (e.key === 'Enter' && e.target.id === 'rlV') { e.preventDefault(); rlAdd(); }
   if (e.key === 'Enter' && (e.target.id === 'slN' || (e.target.id === 'slV' && SLT.add === 'l'))) { e.preventDefault(); slAdd(); }
@@ -20687,8 +20858,8 @@ const slDrop = e => {
 slLever.addEventListener('pointerup', slDrop);
 slLever.addEventListener('pointercancel', slDrop);
 slLever.addEventListener('click', e => { if (e.detail === 0 && !slLever.disabled) slAuto(); });      // Tastatur
-function slAuto() {
-  const t0 = performance.now(), f = now => { const q = Math.min(1, (now - t0) / 260); slPull(q * q); if (q < 1) requestAnimationFrame(f); else { slSpring(1); slSpin(); } };
+function slAuto(again) {
+  const t0 = performance.now(), f = now => { const q = Math.min(1, (now - t0) / 260); slPull(q * q); if (q < 1) requestAnimationFrame(f); else { slSpring(1); slSpin(again === true); } };
   requestAnimationFrame(f);
 }
 $('btnSlot').addEventListener('click', slShow);
@@ -20700,7 +20871,6 @@ let slQT = 0;
 $('slV').addEventListener('input', () => { if (SLT.add === 'm') { clearTimeout(slQT); slQT = setTimeout(slFind, 180); } });
 $('slKind').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { SLT.add = b.dataset.v; $('slV').value = ''; slEditRender(); } });
 $('slSrc').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const x = ShuffleSync.xGet(); x.slo = [b.dataset.v, Date.now()]; ShuffleSync.xSet(x); slEditRender(); });
-$('slReset').addEventListener('click', () => { if (!SLOT_TEST || SLT.spin || RL.spin) return; const s = slGet(); lsSet(SL_KEY, JSON.stringify({ ...SL_NONE, h: s.h })); lsSet(RL_KEY, JSON.stringify(RL_NONE)); slRender(); rlPaint(); slTile(); slPull(0); slFlash('Zurückgesetzt, du kannst wieder drehen.'); });
 window.addEventListener('resize', () => { if (SLT.open) { slPaint(); slPull(0); if (RL.spin) { RL.size = rlEl.clientWidth; } else rlPaint(); if (!$('rlPanel').hidden) rlEditShow(rlOwn()); } });
 ShuffleSync.xOn(() => { slTile(); if (SLT.open && !SLT.spin && $('slPanel').hidden) { slRender(); if ($('rlPanel').hidden) rlPaint(); } });
 if (TEST.expose) window.__slot = SLT;
