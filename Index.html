@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="100">
+<meta name="shuffle-version" content="102">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -3401,7 +3401,7 @@ body.rk-open #app { visibility: hidden; }
 /* ═══════════ Slotmaschine ═══════════ */
 .mode.slot-entry svg { color: #6fe3b4; }
 .mode.slot-entry.locked { opacity: .6; }
-.slot { position: fixed; inset: 0; z-index: 61; overflow: hidden auto; overscroll-behavior: contain; color: #fff; font: 15px/1.45 var(--font); background: radial-gradient(70% 46% at 44% 38%, rgba(var(--tint), .34), transparent 75%), linear-gradient(#15141b, #09090d); -webkit-user-select: none; user-select: none; }
+.slot { --sl-r: clamp(300px, 50vh, 460px); position: fixed; inset: 0; z-index: 61; overflow: hidden auto; overscroll-behavior: contain; color: #fff; font: 15px/1.45 var(--font); background: radial-gradient(70% 46% at 44% 38%, rgba(var(--tint), .34), transparent 75%), linear-gradient(#15141b, #09090d); -webkit-user-select: none; user-select: none; }
 .slot[hidden] { display: none; }
 body.slot-open { overflow: hidden; }
 .sl-in { isolation: isolate; min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; padding: calc(var(--sat) + 10px) 14px calc(var(--sab) + 18px); }
@@ -3411,9 +3411,9 @@ body.slot-open { overflow: hidden; }
 .sl-mach { position: relative; display: flex; align-items: flex-end; margin: auto 0 0; padding-left: 20px; }
 /* Gehäuse */
 .sl-body { position: relative; width: min(290px, 66vw); padding: 13px; border-radius: 34px; background: linear-gradient(100deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .08) 24%, rgba(0, 0, 0, .18) 70%, rgba(255, 255, 255, .2)), rgb(var(--tint)); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8), inset 0 1px 1px rgba(255, 255, 255, .7), inset 0 -3px 8px rgba(0, 0, 0, .35); }
-.sl-reel { position: relative; height: clamp(300px, 50vh, 460px); overflow: hidden; border-radius: 23px; background: #050507; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .7); }
+.sl-reel { position: relative; height: var(--sl-r); overflow: hidden; border-radius: 23px; background: #050507; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .7); }
 .sl-reel::after { content: ""; position: absolute; inset: 0; z-index: 20; border-radius: inherit; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, .85), transparent 26%, transparent 74%, rgba(0, 0, 0, .85)); box-shadow: inset 0 0 26px rgba(0, 0, 0, .9); }
-.sl-row { position: absolute; left: 7px; right: 7px; top: calc(50% - var(--sl-h) / 2); height: var(--sl-h); --sl-h: calc(clamp(300px, 50vh, 460px) * .198); box-sizing: border-box; display: grid; place-content: center; justify-items: center; gap: 2px; padding: 6px 12px; overflow: hidden; border-radius: 17px; text-align: center; will-change: transform; background: #26252e center / cover no-repeat; }
+.sl-row { position: absolute; left: 7px; right: 7px; top: calc(50% - var(--sl-h) / 2); height: var(--sl-h); --sl-h: calc(var(--sl-r) * .198); box-sizing: border-box; display: grid; place-content: center; justify-items: center; gap: 2px; padding: 6px 12px; overflow: hidden; border-radius: 17px; text-align: center; will-change: transform; background: #26252e center / cover no-repeat; }
 .sl-row .sl-tx { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 100%; overflow-wrap: anywhere; font-size: 16px; font-weight: 700; line-height: 1.22; }
 .sl-row i { font-style: normal; font-size: 17px; line-height: 1.1; }
 .sl-row small { font-size: 11.5px; opacity: .75; }
@@ -3425,7 +3425,7 @@ body.slot-open { overflow: hidden; }
 .sl-row.img .sl-tx { padding: 2px 9px; border-radius: 99px; background: rgba(0, 0, 0, .58); font-size: 11.5px; font-weight: 600; }
 .slot.spin .sl-row { filter: none; }
 /* Gewinnlinie */
-.sl-line { position: absolute; z-index: 21; left: 5px; right: 5px; top: 50%; height: calc(clamp(300px, 50vh, 460px) * .212); transform: translateY(-50%); border-radius: 20px; pointer-events: none; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .28); transition: box-shadow .3s ease; }
+.sl-line { position: absolute; z-index: 21; left: 5px; right: 5px; top: 50%; height: calc(var(--sl-r) * .212); transform: translateY(-50%); border-radius: 20px; pointer-events: none; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .28); transition: box-shadow .3s ease; }
 .slot.has .sl-line { box-shadow: inset 0 0 0 3px #fff, 0 0 26px rgba(var(--tint), .9); }
 .slot.done .sl-line { box-shadow: inset 0 0 0 3px #5ee08a, 0 0 26px rgba(94, 224, 138, .7); }
 .slot.has .sl-reel::after { background: linear-gradient(rgba(0, 0, 0, .9), rgba(0, 0, 0, .5) 38%, transparent 40%, transparent 60%, rgba(0, 0, 0, .5) 62%, rgba(0, 0, 0, .9)); }
@@ -3481,9 +3481,173 @@ body.slot-open { overflow: hidden; }
 .sl-hit { min-width: 0; padding: 0 0 7px; border: 0; border-radius: 13px; overflow: hidden; background: rgba(255, 255, 255, .07); color: #fff; font: 500 12px/1.2 var(--font); cursor: pointer; }
 .sl-hit i { display: grid; place-items: center; font-style: normal; color: rgba(255, 255, 255, .6); aspect-ratio: 1; margin-bottom: 6px; background: rgba(255, 255, 255, .07) center / cover no-repeat; }
 .sl-hit span { display: block; padding: 0 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (min-width: 900px) and (min-height: 560px) { .sl-body { width: 310px; } }
 @media (max-height: 700px) { .sl-info { margin-top: 12px; min-height: 120px; } }
 @media (prefers-reduced-motion: reduce) { .slot.pay .sl-body, .sl-check { animation: none; } }
+/* Auswahl-Filter */
+.sl-sel { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sl-sel label { min-width: 0; display: grid; gap: 4px; font-size: 12.5px; color: rgba(255, 255, 255, .65); }
+.sl-sel select { width: 100%; min-width: 0; height: 42px; padding: 0 34px 0 12px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 12px; -webkit-appearance: none; appearance: none; color: #fff; font: 600 14px/1 var(--font); text-overflow: ellipsis; cursor: pointer;
+  background: rgba(255, 255, 255, .06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 10px center / 15px no-repeat; }
+.sl-sel select.on { border-color: #fff; background-color: rgba(255, 255, 255, .16); }
+.sl-sel option { background: #1b1b22; color: #fff; }
+.sl-mh { display: flex; align-items: baseline; gap: 12px; }
+.sl-mh b { flex: 1; font-size: 14px; font-variant-numeric: tabular-nums; }
+.sl-mh button { padding: 6px 0; border: 0; background: none; color: #fff; font: 600 13.5px/1 var(--font); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.sl-mh button[hidden] { display: none; }
+.sl-hit i { position: relative; }
+.sl-hit i em { position: absolute; left: 7px; top: 7px; width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px rgba(0, 0, 0, .55); }
+/* Am PC: große Maschine, Ergebnis daneben */
+@media (min-width: 900px) and (min-height: 520px) {
+  .slot { --sl-r: clamp(360px, 72vh, 820px); font-size: 18px; }
+  .sl-in { display: grid; grid-template-columns: auto minmax(340px, 560px); grid-template-rows: auto minmax(0, 1fr); justify-content: center; align-items: center; gap: 0 clamp(30px, 5vw, 90px); padding: calc(var(--sat) + 18px) 30px 26px; }
+  .sl-in > .sl-top { grid-column: 1 / -1; width: 100%; }
+  .sl-top { gap: 12px; }
+  .sl-top h2 { font-size: 27px; }
+  .sl-top .ib { width: 48px; height: 48px; }
+  .sl-top .pill, #slReset { height: 46px; padding: 0 20px; font-size: 17px; }
+  .sl-mach { margin: 0; padding: 0; }
+  .sl-body { width: clamp(330px, 32vw, 520px); padding: 18px; border-radius: 46px; }
+  .sl-reel { border-radius: 30px; }
+  .sl-row { left: 10px; right: 10px; border-radius: 22px; padding: 8px 20px; }
+  .sl-row .sl-tx { font-size: clamp(20px, 2.9vh, 29px); }
+  .sl-row i { font-size: 26px; }
+  .sl-row small { font-size: 16px; }
+  .sl-row.t-m .sl-tx, .sl-row.img .sl-tx { font-size: 17px; }
+  .sl-line { border-radius: 26px; }
+  .sl-side { width: 118px; }
+  .sl-box { width: 78px; height: 72px; border-radius: 0 22px 22px 0; }
+  .sl-lever { left: -10px; width: 110px; height: 50%; bottom: calc(26% + 12px); }
+  .sl-arm { width: 14px; margin-left: -7px; bottom: 24px; }
+  .sl-ball { width: 70px; height: 70px; bottom: -11px; }
+  .sl-info { width: 100%; min-height: 0; margin: 0; justify-items: start; gap: 20px; text-align: left; }
+  .sl-hint { font-size: 20px; line-height: 1.45; }
+  .sl-what { font-size: clamp(30px, 3.2vw, 46px); line-height: 1.2; letter-spacing: -.015em; }
+  .sl-info .pill { height: 56px; padding: 0 28px; font-size: 19px; }
+  .sl-info .sl-do { min-width: 280px; height: 68px; font-size: 23px; }
+  .sl-rw { padding: 20px 32px 20px 22px; gap: 20px; border-radius: 28px; }
+  .sl-check { width: 66px; height: 66px; font-size: 34px; }
+  .sl-rw div b { font-size: 24px; } .sl-rw div span { font-size: 21px; } .sl-rw div small { font-size: 16px; }
+  .sl-msg { max-width: 620px; padding: 16px 28px; font-size: 19px; }
+  .sl-fx { font-size: 32px; }
+  /* Inhalt: links hinzufügen, rechts die Einträge */
+  .sl-pin { width: min(1560px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 440px); grid-template-rows: auto minmax(0, 1fr); gap: 0 34px; height: 100%; padding: calc(var(--sat) + 18px) 30px 22px; }
+  .sl-pin > .sl-top { grid-column: 1 / -1; width: 100%; }
+  .sl-pc1 { min-height: 0; display: flex; flex-direction: column; }
+  .sl-pc2 { min-height: 0; overflow-y: auto; }
+  .sl-pin h3 { margin-top: 10px; font-size: 20px; }
+  .sl-pc2 h3 ~ h3 { margin-top: 28px; }
+  .sl-seg button { min-height: 50px; font-size: 17px; }
+  .sl-form { gap: 12px; min-height: 0; grid-template-rows: auto; align-content: start; }
+  .sl-form.m { flex: 1; grid-template-rows: auto auto auto auto minmax(0, 1fr); }
+  .sl-form textarea, .sl-form input { min-height: 56px; padding: 15px 18px; font-size: 19px; }
+  .sl-form > .pill { height: 54px; font-size: 18px; }
+  .sl-sel { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .sl-sel label { font-size: 15px; }
+  .sl-sel select { height: 50px; font-size: 17px; }
+  .sl-mf { gap: 9px; }
+  .sl-mf button { min-height: 44px; padding: 0 20px; font-size: 16px; }
+  .sl-mh b { font-size: 18px; } .sl-mh button { font-size: 16px; }
+  .sl-found { max-height: none; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 13px; }
+  .sl-hit { padding-bottom: 11px; border-radius: 17px; font-size: 15.5px; }
+  .sl-hit i { font-size: 30px; margin-bottom: 9px; } .sl-hit i em { width: 15px; height: 15px; left: 10px; top: 10px; }
+  .sl-hit span { padding: 0 11px; }
+  .sl-hit:hover { background: rgba(255, 255, 255, .17); }
+  .sl-list li { min-height: 60px; font-size: 18px; } .sl-list li span { font-size: 18px; } .sl-list li i { font-size: 21px; }
+  .sl-pc2 .sl-hint { margin-top: 14px; font-size: 16px; }
+}
+/* ═══════════ Roulette ═══════════ */
+.rl-box { --rl-d: min(390px, 92vw); position: relative; flex: none; width: var(--rl-d); margin-top: 26px; }
+.rl-wheel { position: relative; overflow: hidden; width: var(--rl-d); height: var(--rl-d); border-radius: 50%; background: linear-gradient(125deg, rgba(255, 255, 255, .4), rgba(255, 255, 255, .06) 32%, rgba(0, 0, 0, .3) 72%, rgba(255, 255, 255, .22)), rgb(var(--tint)); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .85), inset 0 1px 1px rgba(255, 255, 255, .7), inset 0 -3px 8px rgba(0, 0, 0, .35); transition: filter .5s ease; }
+/* Kugelbahn mit Rauten */
+.rl-wheel::before { content: ""; position: absolute; inset: 4%; border-radius: 50%; background: radial-gradient(closest-side, #000 82%, #23212b 88%, #37343f 93%, #17161c 99%); box-shadow: inset 0 3px 14px rgba(0, 0, 0, .9); }
+.rl-dia { position: absolute; left: 50%; top: 50%; width: 1.5%; height: 3.6%; margin: -1.8% 0 0 -.75%; background: linear-gradient(135deg, #fff3cf, #a97d36); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.rl-rot { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+.rl-wheel::after { content: ""; position: absolute; inset: 4%; border-radius: 50%; pointer-events: none; background: radial-gradient(60% 42% at 34% 18%, rgba(255, 255, 255, .13), transparent 70%); }
+.rl-ball { position: absolute; z-index: 2; left: 0; top: 0; width: 6.4%; height: 6.4%; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff 18%, #dcdce4 52%, #8f8f9c); box-shadow: 0 4px 9px rgba(0, 0, 0, .6); pointer-events: none; will-change: transform; }
+.rl-ball[hidden] { display: none; }
+.rl-hub { position: absolute; z-index: 3; left: 50%; top: 50%; width: 27%; height: 27%; margin: -13.5% 0 0 -13.5%; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; color: #17161b; font: 750 clamp(15px, calc(var(--rl-d) * .044), 24px)/1.1 var(--font); background: conic-gradient(from 20deg, #f7e6b8, #b48a41 18%, #fff2cc 34%, #a67b33 52%, #f7e6b8 68%, #b48a41 84%, #f7e6b8); box-shadow: 0 8px 20px rgba(0, 0, 0, .6), inset 0 0 0 2px rgba(255, 255, 255, .35); cursor: pointer; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); -webkit-tap-highlight-color: transparent; }
+.rl-hub span { padding: 0 6px; text-align: center; }
+.rl-hub:active:not(:disabled) { transform: scale(.93); }
+.rl-hub:disabled { cursor: default; }
+.rl-hub:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.rl-box[data-st="leer"] .rl-hub { font-size: clamp(12.5px, calc(var(--rl-d) * .034), 18px); }
+.rl-box[data-st="slot"] .rl-wheel { filter: brightness(.62) saturate(.7); }
+.rl-box[data-st="slot"] .rl-hub { background: #24232b; font-size: clamp(30px, calc(var(--rl-d) * .09), 52px); }
+.rl-box[data-st="auf"] .rl-hub { animation: rl-auf .7s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes rl-auf { from { transform: scale(.6); } }
+#rlEditB, #slEditB { height: 34px; padding: 0 13px; font-size: 13px; }
+#rlEditB { position: absolute; z-index: 4; right: 0; top: 0; }
+#slEditB { position: absolute; z-index: 2; right: 0; top: 2px; }
+.rl-info { min-height: 84px; }
+.slot.spin #slEditB, .slot.rl-go #slEditB, .slot.spin #rlEditB, .slot.rl-go #rlEditB { opacity: .35; pointer-events: none; }
+/* Texte und Chancen */
+.rl-pin { display: flex; flex-direction: column; }
+.rl-pin .rl-pv { order: 1; align-self: center; width: min(270px, 70vw); }
+.rl-pin .sl-pc1 { order: 2; }
+.rl-pin .sl-top { width: 100%; }
+#rlPre { display: block; width: 100%; aspect-ratio: 1; }
+.rl-addr { display: flex; gap: 8px; }
+.rl-addr input { flex: 1; min-width: 0; box-sizing: border-box; height: 48px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 14px; background: rgba(255, 255, 255, .06); color: #fff; font: 16px/1.3 var(--font); outline: none; }
+.rl-addr input:focus { border-color: rgba(255, 255, 255, .5); }
+.rl-addr .pill { flex: none; height: 48px; }
+.rl-lh { display: flex; align-items: baseline; gap: 12px; }
+.rl-lh h3 { flex: 1; }
+.rl-lh button { padding: 6px 0; border: 0; background: none; color: #fff; font: 600 13.5px/1 var(--font); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.rl-lh button[hidden] { display: none; }
+.rl-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.rl-list li { padding: 8px 8px 10px 14px; border-radius: 16px; background: rgba(255, 255, 255, .06); }
+.rl-lt { display: flex; align-items: center; gap: 10px; }
+.rl-lt span { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 15px; line-height: 1.35; }
+.rl-pc { font-size: 16px; font-weight: 750; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .6); white-space: nowrap; }
+.rl-list li.fix .rl-pc { color: #fff; }
+.rl-lr { display: flex; align-items: center; gap: 12px; padding-right: 6px; }
+.rl-lr input { flex: 1; min-width: 0; }
+.rl-pm { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; font: 600 20px/1 var(--font); cursor: pointer; }
+.rl-pm:disabled, .rl-lr input:disabled { opacity: .35; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .rl-box[data-st="auf"] .rl-hub { animation: none; } }
+/* Handy: Slotmaschine kleiner, Roulette darunter */
+@media not all and (min-width: 900px) and (min-height: 520px) {
+  .slot { --sl-r: clamp(200px, 29vh, 290px); }
+  .sl-mach { margin-top: 0; }
+  .sl-row .sl-tx { font-size: 14.5px; line-height: 1.18; -webkit-line-clamp: 2; }
+  .sl-row { padding: 4px 10px; border-radius: 13px; }
+  .sl-line { border-radius: 16px; }
+  .sl-info { min-height: 44px; margin: 14px 0 0; }
+  .rl-info { min-height: 84px; }
+}
+/* PC: nebeneinander, Ergebnis jeweils darunter */
+@media (min-width: 900px) and (min-height: 520px) {
+  .slot { --sl-r: clamp(270px, calc(100vh - 392px), 620px); }
+  .sl-in { grid-template-columns: auto auto; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; align-items: center; justify-content: center; gap: 0 clamp(40px, 7vw, 150px); }
+  .sl-in > .sl-top { width: min(1240px, 100%); margin-bottom: 8px; }
+  .sl-mach { grid-area: 2 / 1; }
+  .sl-body { width: clamp(270px, 23vw, 400px); padding: 15px; border-radius: 40px; }
+  .sl-row { padding: 6px 16px; border-radius: 18px; }
+  .sl-row .sl-tx { font-size: clamp(16px, 2.3vh, 24px); line-height: 1.18; -webkit-line-clamp: 2; }
+  .sl-side { width: 104px; }
+  .sl-ball { width: 60px; height: 60px; }
+  .rl-box { --rl-d: min(calc(var(--sl-r) + 60px), 44vw); grid-area: 2 / 2; margin: 0; }
+  #rlEditB, #slEditB { height: 42px; padding: 0 18px; font-size: 16px; }
+  .sl-info { grid-row: 3; grid-column: 1; width: clamp(390px, 36vw, 600px); min-height: 206px; margin: 22px 0 0; justify-items: center; align-content: start; gap: 12px; text-align: center; }
+  .rl-info { grid-column: 2; }
+  .sl-hint { font-size: 18px; }
+  .sl-what { font-size: clamp(24px, 2.1vw, 34px); }
+  .sl-info .pill { height: 46px; padding: 0 24px; font-size: 17px; }
+  .sl-info .sl-do { min-width: 230px; height: 54px; font-size: 20px; }
+  .sl-rw { padding: 10px 24px 10px 12px; gap: 14px; border-radius: 22px; }
+  .sl-check { width: 50px; height: 50px; font-size: 26px; }
+  .sl-rw div b { font-size: 19px; } .sl-rw div span { font-size: 17px; } .sl-rw div small { font-size: 14px; }
+  .rl-pin { display: grid; grid-template-columns: minmax(0, 1fr) clamp(380px, 40vw, 640px); gap: 0 50px; }
+  .rl-pin .sl-pc1 { overflow-y: auto; padding-right: 8px; }
+  .rl-pin .rl-pv { align-self: center; justify-self: center; width: min(100%, calc(100vh - 150px)); }
+  .rl-addr input, .rl-addr .pill { height: 56px; font-size: 19px; }
+  .rl-lh button { font-size: 16px; }
+  .rl-list li { padding: 12px 14px 14px 20px; }
+  .rl-lt span { font-size: 19px; } .rl-pc { font-size: 21px; }
+  #rlNote { font-size: 16px; }
+}
+@media (min-width: 1180px) and (min-height: 520px) { .sl-mach { padding-left: 104px; } .sl-in { column-gap: clamp(20px, 4vw, 110px); } }
+@media (min-width: 900px) and (min-height: 520px) and (max-height: 1060px) { .sl-rw + .sl-hint { display: none; } }
 #sv { position: fixed; inset: 0; z-index: 60; background: #000; color: #fff; overflow: hidden; font: 15px/1.45 var(--font); -webkit-user-select: none; user-select: none;
   --sv-h: 340; transition: --sv-h 1.4s ease; }
 @property --sv-h { syntax: '<number>'; inherits: true; initial-value: 340; }
@@ -4495,34 +4659,60 @@ body.slot-open { overflow: hidden; }
   <div class="sl-in">
     <div class="sl-top">
       <button type="button" class="ib sm" id="slX" aria-label="Zurück"><svg class="i"><use href="#i-back"/></svg></button>
-      <h2 id="slTitle">Slotmaschine</h2>
+      <h2 id="slTitle">Slot und Roulette</h2>
       <button type="button" class="pill sm" id="slReset" title="Nur zum Testen">↺ Reset</button>
-      <button type="button" class="pill sm" id="slEditB">Inhalt</button>
     </div>
     <div class="sl-mach">
       <div class="sl-body"><div class="sl-reel" id="slReel"><div class="sl-line" aria-hidden="true"></div></div></div>
-      <div class="sl-side"><div class="sl-box" aria-hidden="true"></div>
+      <div class="sl-side"><button type="button" class="pill sm" id="slEditB" aria-label="Inhalt der Slotmaschine">Inhalt</button><div class="sl-box" aria-hidden="true"></div>
         <button type="button" class="sl-lever" id="slLever" aria-label="Hebel ziehen und drehen"><span class="sl-arm" id="slArm"></span><span class="sl-ball" id="slBall"></span></button></div>
     </div>
     <div class="sl-info" id="slInfo" aria-live="polite"></div>
+    <div class="rl-box" id="rlBox"><div class="rl-wheel" id="rlWheel"><i class="rl-dia" style="transform: rotate(22deg) translateX(calc(var(--rl-d) * .43)) rotate(90deg)"></i><i class="rl-dia" style="transform: rotate(67deg) translateX(calc(var(--rl-d) * .43)) rotate(0deg)"></i><i class="rl-dia" style="transform: rotate(112deg) translateX(calc(var(--rl-d) * .43)) rotate(90deg)"></i><i class="rl-dia" style="transform: rotate(157deg) translateX(calc(var(--rl-d) * .43)) rotate(0deg)"></i><i class="rl-dia" style="transform: rotate(202deg) translateX(calc(var(--rl-d) * .43)) rotate(90deg)"></i><i class="rl-dia" style="transform: rotate(247deg) translateX(calc(var(--rl-d) * .43)) rotate(0deg)"></i><i class="rl-dia" style="transform: rotate(292deg) translateX(calc(var(--rl-d) * .43)) rotate(90deg)"></i><i class="rl-dia" style="transform: rotate(337deg) translateX(calc(var(--rl-d) * .43)) rotate(0deg)"></i><canvas class="rl-rot" id="rlRot" aria-hidden="true"></canvas><span class="rl-ball" id="rlBall" hidden></span><button type="button" class="rl-hub" id="rlHub"></button></div>
+      <button type="button" class="pill sm" id="rlEditB" aria-label="Inhalt des Roulettes">Inhalt</button></div>
+    <div class="sl-info rl-info" id="rlInfo" aria-live="polite"></div>
   </div>
   <div class="sl-panel" id="slPanel" hidden>
     <div class="sl-pin">
       <div class="sl-top"><button type="button" class="ib sm" id="slEditX" aria-label="Zurück zur Maschine"><svg class="i"><use href="#i-back"/></svg></button><h2>Inhalt der Walze</h2></div>
+      <div class="sl-pc1">
       <h3>Hinzufügen</h3>
       <div class="sl-seg" id="slKind" role="group" aria-label="Art"><button type="button" data-v="t">✏️ Text</button><button type="button" data-v="l">🔗 Link</button><button type="button" data-v="m">🎬 Medium</button></div>
-      <div class="sl-form">
+      <div class="sl-form" id="slForm">
         <textarea id="slV" maxlength="1500" aria-label="Inhalt" autocapitalize="sentences"></textarea>
         <input type="text" id="slN" maxlength="80" placeholder="Name (kann leer bleiben)" aria-label="Name des Links" autocomplete="off" hidden>
         <button type="button" class="pill primary" id="slAdd">Hinzufügen</button>
-        <div class="sl-mf" id="slMF" hidden><b id="slMN"></b><button type="button" data-v="">Alle</button><button type="button" data-v="image">Bilder</button><button type="button" data-v="video">Videos</button><button type="button" data-v="fav">Favoriten</button></div>
+        <div class="sl-mf" id="slMF" hidden><button type="button" data-v="">Alle</button><button type="button" data-v="image">Bilder</button><button type="button" data-v="video">Videos</button><button type="button" data-v="fav">❤️ Favoriten</button><button type="button" data-v="glz">✦ Glanz</button><button type="button" data-v="neu">Neu gefunden</button></div>
+        <div class="sl-sel" id="slSel" hidden>
+          <label>Sortieren<select id="slSort"><option value="name">Name</option><option value="neu">Zuletzt gefunden</option><option value="rar">Seltenste zuerst</option><option value="lv">Höchste Stufe</option><option value="oft">Am öftesten geschafft</option><option value="selten">Am seltensten geschafft</option><option value="du">Meiste Duellsiege</option></select></label>
+          <label>Seltenheit<select id="slRar"><option value="">Alle</option><option value="4">Legendär</option><option value="3">Episch</option><option value="2">Selten</option><option value="1">Normal</option><option value="0">Ohne Seltenheit</option></select></label>
+          <label>Tag<select id="slTag"></select></label>
+          <label>Ordner<select id="slDir"></select></label>
+        </div>
+        <div class="sl-mh" id="slMH" hidden><b id="slMN"></b><button type="button" id="slMR">Filter zurücksetzen</button></div>
         <div class="sl-found" id="slFound" hidden></div>
       </div>
+      </div>
+      <div class="sl-pc2">
       <h3>Zufällige gefundene Medien</h3>
       <div class="sl-seg" id="slSrc" role="group" aria-label="Zufällige Medien"><button type="button" data-v="all">Alle</button><button type="button" data-v="fav">Nur Favoriten</button><button type="button" data-v="off">Keine</button></div>
       <h3 id="slListN">Einträge</h3>
       <ul class="sl-list" id="slList"></ul>
       <p class="sl-hint">Texte, Links und Medien kommen gleich oft dran, egal wie viele es jeweils sind.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sl-panel" id="rlPanel" hidden>
+    <div class="sl-pin rl-pin">
+      <div class="sl-top"><button type="button" class="ib sm" id="rlEditX" aria-label="Zurück zum Roulette"><svg class="i"><use href="#i-back"/></svg></button><h2>Inhalt des Roulettes</h2></div>
+      <div class="sl-pc1">
+        <h3>Text hinzufügen</h3>
+        <div class="rl-addr"><input type="text" id="rlV" maxlength="120" placeholder="z. B. 10 Minuten" aria-label="Text für das Roulette" autocomplete="off" enterkeyhint="done"><button type="button" class="pill primary" id="rlAdd">Hinzufügen</button></div>
+        <div class="rl-lh"><h3 id="rlListN">Texte</h3><button type="button" id="rlEven">Alle gleich</button></div>
+        <p class="sl-hint" id="rlNote"></p>
+        <ul class="rl-list" id="rlList"></ul>
+      </div>
+      <div class="rl-pv"><canvas id="rlPre" aria-hidden="true"></canvas></div>
     </div>
   </div>
   <div class="sl-view" id="slView" hidden></div>
@@ -5236,6 +5426,14 @@ function xObj(raw) {
   const sl = { d: sld ? sl0.d : '', t: sld ? sl0.t : '', k: sld ? str(sl0.k, 300) : '', n: sld ? str(sl0.n, 120) : '', v: sld ? str(sl0.v, 1500) : '', ok: sld && sl0.ok ? 1 : 0, r: sld ? str(sl0.r, 120) : '', u: xInt(sl0.u),
                h: rkArr(sl0.h).filter(s => typeof s === 'string' && s.length <= 300).slice(0, 8) };
   const slo0 = rkArr(o.slo), slo = [['all', 'fav', 'off'].includes(slo0[0]) ? slo0[0] : 'all', xInt(slo0[1])];
+  // Roulette: heutiges Ergebnis (rl), Texte mit fester Chance in % oder 0 = teilt sich den Rest (rle)
+  const rl0 = ob(o.rl), rle0 = ob(o.rle), rle = {}, rld = xDay(rl0.d) && str(rl0.v, 120);
+  for (const k of Object.keys(rle0).sort()) {
+    const e = rle0[k], v = Array.isArray(e) ? e[0] : undefined;
+    if (!/^[a-z0-9]{6,16}$/.test(k) || v === undefined || Object.keys(rle).length >= 500) continue;
+    rle[k] = [v && typeof v === 'object' && str(v.v, 120) ? { v: str(v.v, 120), p: Math.min(99, xInt(v.p)) } : null, xInt(e[1])];
+  }
+  const rl = { d: rld ? rl0.d : '', k: rld ? str(rl0.k, 16) : '', v: rld ? str(rl0.v, 120) : '', u: xInt(rl0.u) };
   // Höher oder tiefer: Rekord gesamt, Rekord je Ordner (uid), Spiele heute
   const hl0 = o.hl && typeof o.hl === 'object' ? o.hl : {}, hbs = hl0.bf && typeof hl0.bf === 'object' ? hl0.bf : {}, hbf = {};
   for (const k of Object.keys(hbs).sort()) if (/^[\w-]{1,80}$/.test(k) && xInt(hbs[k]) > 0) hbf[k] = xInt(hbs[k]);
@@ -5254,7 +5452,7 @@ function xObj(raw) {
                         kc: typeof dp0.kc === 'string' && /^[a-z]{3}$/.test(dp0.kc) ? dp0.kc : '' },
                       Object.fromEntries(DP_N.map(f => [f, xInt(dp0[f])])), Object.fromEntries(DP_F.map(f => [f, dp0[f] ? 1 : 0]))),
     dkx: [...new Set(rkArr(o.dkx).filter(s => typeof s === 'string' && /^[a-z]{3}$/.test(s)))].sort(),
-    cx: [...new Set(rkArr(o.cx).filter(s => typeof s === 'string' && /^[a-z]{3}$/.test(s)))].sort(), fkb: xInt(o.fkb), at, prs, sl, sle, slo,
+    cx: [...new Set(rkArr(o.cx).filter(s => typeof s === 'string' && /^[a-z]{3}$/.test(s)))].sort(), fkb: xInt(o.fkb), at, prs, sl, sle, slo, rl, rle,
     wk: { id: wkId(wk0.id), p: xInt(wk0.p), ok: wk0.ok ? 1 : 0 },
     ss: { id: xInt(ss0.id), p: xInt(ss0.p), got: Math.min(10, xInt(ss0.got)), fr: [...new Set(rkArr(ss0.fr).map(xInt))].sort((a, b) => a - b) },
     hu: { d: xDay(hu0.d), k: keyOk(hu0.k) ? hu0.k : '', ok: hu0.ok ? 1 : 0, no: hu0.no ? 1 : 0 },
@@ -5351,6 +5549,7 @@ function xMerge(at, bt, ct) {
     dkx: [...a.dkx, ...b.dkx],                                         // entdeckte geheime Kombos: alle
     // Slot: der neuere Tag; am selben Tag gilt das Abgehakte, sonst die erste Drehung
     sl: a.sl.d !== b.sl.d ? (a.sl.d > b.sl.d ? a.sl : b.sl) : a.sl.ok !== b.sl.ok ? (a.sl.ok ? a.sl : b.sl) : (a.sl.u !== b.sl.u ? a.sl.u < b.sl.u : rkJ(a.sl) <= rkJ(b.sl)) ? a.sl : b.sl,
+    rl: a.rl.d !== b.rl.d ? (a.rl.d > b.rl.d ? a.rl : b.rl) : (a.rl.u !== b.rl.u ? a.rl.u < b.rl.u : rkJ(a.rl) <= rkJ(b.rl)) ? a.rl : b.rl, rle: newer(a.rle, b.rle),   // Roulette: erste Drehung des Tages
     sle: newer(a.sle, b.sle), slo: a.slo[1] !== b.slo[1] ? (a.slo[1] > b.slo[1] ? a.slo : b.slo) : a.slo[0] <= b.slo[0] ? a.slo : b.slo,
     prs: newer(a.prs, b.prs),                                         // Presets: je Preset die neuere Änderung
     cx: [...a.cx, ...b.cx], fkb: xAdd(a.fkb, b.fkb, c0 && c0.fkb),
@@ -19799,7 +19998,7 @@ function slTick(up, soft) {
 /** Hebel gezogen. */
 function slSpin() {
   const s = slGet();
-  if (SLT.spin || s.d) return;
+  if (SLT.spin || s.d || RL.spin) return;
   if (!slOpenNow()) { slFlash('🔒 Erst das Tagesziel schaffen.'); return; }
   const win = slDraw(slPool(), s.h);
   if (!win) { slFlash('Die Walze ist noch leer. Füge erst etwas hinzu.'); slEdit(); return; }
@@ -19871,11 +20070,11 @@ function slDone() {
   slRender();
   slTile();
 }
-function slBurst(n, ic) {
+function slBurst(n, ic, el) {
   if (REDUCED) return;
-  const r = slReel.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const r = (el || slReel).getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
   for (let i = 0; i < n; i++) {
-    const s = mk('span', 'sl-fx', ic[i % ic.length]), a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 170;
+    const s = mk('span', 'sl-fx', ic[i % ic.length]), a = Math.random() * Math.PI * 2, d = (90 + Math.random() * 170) * Math.max(1, r.height / 420);
     s.style.left = `${x}px`; s.style.top = `${y}px`;
     slEl.append(s);
     const an = s.animate([{ transform: 'translate(-50%, -50%) scale(.3)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d - 40}px)) scale(1)`, opacity: 1, offset: 0.6 },
@@ -19912,6 +20111,7 @@ function slRender() {
     } else kids.push(slBtn('✓ Gemacht', 'primary sl-do', slDone));
   }
   slInfo.replaceChildren(...kids);
+  rlRender();
 }
 /** Medium groß ansehen. */
 async function slView(k) {
@@ -19928,7 +20128,7 @@ async function slView(k) {
 }
 function slViewClose() { const b = $('slView'), v = b.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } b.hidden = true; b.replaceChildren(); }
 /* ── Inhalt der Walze ── */
-function slEdit() { if (SLT.spin) return; $('slPanel').hidden = false; slEditRender(); }
+function slEdit() { if (SLT.spin || RL.spin) return; $('slPanel').hidden = false; slEditRender(); }
 function slEditClose() { $('slPanel').hidden = true; if (!slGet().d) { SLT.strip = slStrip(40, -1); SLT.p = 20; } slPaint(); slRender(); slTile(); }
 function slStore(id, e) { const x = ShuffleSync.xGet(); x.sle[id] = [e, Math.max(Date.now(), x.sle[id] ? x.sle[id][1] + 1 : 0)]; ShuffleSync.xSet(x); }
 const slId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), b => (b % 36).toString(36)).join('');
@@ -19983,13 +20183,44 @@ async function slThumbs() {
     thumbFor(it).then(c => { SLT.th.set(it.key, c.toDataURL('image/jpeg', 0.75)); slFill1(b); }).catch(() => {}).finally(() => { SLF.run--; slThumbs(); });
   }
 }
+/** Ordner eines Mediums ab dem Hauptordner (bzw. dem gewählten Ordner). */
+const slDirOf = i => { const p = i.file && i.file.path ? i.file.path : ''; const k = p.lastIndexOf('/'); return k < 0 ? '' : p.slice(0, k); };
+/** Auswahlfelder füllen (nur, was bei gefundenen Medien vorkommt) und ihren Stand liefern. */
+function slSelects(al) {
+  let tags = [], ft = {};
+  try { const r = window.ShuffleRank.fileTags(); tags = r.tags; ft = r.ft; } catch (_) { /* ohne Tags */ }
+  const tn = new Map(), dn = new Map();
+  for (const i of library) {
+    if (!usable(i) || !al[i.key]) continue;
+    for (const t of ft[i.key] || []) tn.set(t, (tn.get(t) || 0) + 1);
+    let d = slDirOf(i);
+    while (d) { dn.set(d, (dn.get(d) || 0) + 1); const k = d.lastIndexOf('/'); d = k < 0 ? '' : d.slice(0, k); }
+  }
+  const fill = (el, list, none) => {
+    const sig = JSON.stringify(list), was = el.value;
+    if (el._sig !== sig) { el._sig = sig; el.replaceChildren(...[['', list.length ? 'Alle' : none], ...list].map(([v, n]) => { const o = document.createElement('option'); o.value = v; o.textContent = n; return o; })); el.value = list.some(e => e[0] === was) ? was : ''; }
+    el.disabled = !list.length;
+  };
+  fill($('slTag'), tags.filter(t => tn.has(t.uid)).map(t => [t.uid, `${t.n} (${tn.get(t.uid)})`]).sort((a, b) => a[1].localeCompare(b[1], 'de')), 'Keine Tags');
+  fill($('slDir'), [...dn].sort((a, b) => a[0].localeCompare(b[0], 'de', { numeric: true })).map(([d, n]) => [d, `${d} (${n})`]), 'Keine Unterordner');
+  const F = { sort: $('slSort').value, rar: $('slRar').value, tag: $('slTag').value, dir: $('slDir').value, ft };
+  $('slSort').classList.toggle('on', F.sort !== 'name');
+  for (const [id, v] of [['slRar', F.rar], ['slTag', F.tag], ['slDir', F.dir]]) $(id).classList.toggle('on', v !== '');
+  $('slMR').hidden = !(F.sort !== 'name' || F.rar !== '' || F.tag || F.dir || SLF.kind || $('slV').value.trim());
+  return F;
+}
+for (const id of ['slSort', 'slRar', 'slTag', 'slDir']) $(id).addEventListener('change', () => slFind());
+$('slMR').addEventListener('click', () => { $('slSort').value = 'name'; for (const id of ['slRar', 'slTag', 'slDir']) $(id).value = ''; SLF.kind = ''; $('slV').value = ''; slFind(); });
+const SL_RC = ['', '#b8c0c8', '#4dabf7', '#b197fc', '#ffcf6b'];
 function slMore() {
   const box = $('slFound'), part = SLF.hits.slice(SLF.n, SLF.n + 60);
   SLF.n += part.length;
   for (const it of part) {
     const b = mk('button', 'sl-hit');
     b.type = 'button'; b.dataset.k = it.key; b.title = it.name;
-    b.append(mk('i', '', it.kind === 'video' ? '▶' : ''), mk('span', '', it.name));
+    const im = mk('i', '', it.kind === 'video' ? '▶' : ''), r = ((SLF.al || {})[it.key] || [0])[0];
+    if (r) { const e = mk('em'); e.style.setProperty('--c', SL_RC[r]); im.append(e); }
+    b.append(im, mk('span', '', it.name));
     box.insertBefore(b, SLF.end);
     SLF.io.observe(b);
   }
@@ -19997,7 +20228,8 @@ function slMore() {
 }
 function slFind() {
   const box = $('slFound'), on = SLT.add === 'm';
-  box.hidden = $('slMF').hidden = !on;
+  box.hidden = $('slMF').hidden = $('slSel').hidden = $('slMH').hidden = !on;
+  $('slForm').classList.toggle('m', on);
   if (SLF.io) SLF.io.disconnect();
   SLF.q = [];
   if (!on) { box.replaceChildren(); return; }
@@ -20010,9 +20242,19 @@ function slFind() {
     slThumbs();
   }, { root: $('slFound'), rootMargin: '300px 0px' });
   for (const b of $('slMF').querySelectorAll('[data-v]')) b.setAttribute('aria-pressed', String(b.dataset.v === SLF.kind));
-  const q = $('slV').value.trim().toLowerCase(), have = new Set(slOwn().filter(e => e.t === 'm').map(e => e.v)), K = SLF.kind, al = slGot();
-  SLF.hits = library.filter(i => usable(i) && al[i.key] && !have.has(i.key) && (!K || (K === 'fav' ? favs.has(i.key) : i.kind === K)) && (!q || i.name.toLowerCase().includes(q)))
-    .sort((a, b) => a.name.localeCompare(b.name, 'de', { numeric: true }));
+  const x = ShuffleSync.xGet(), C = ShuffleSync.card, al = x.al, q = $('slV').value.trim().toLowerCase(), have = new Set(slOwn().filter(e => e.t === 'm').map(e => e.v)), K = SLF.kind, today = dayKey();
+  const F = slSelects(al), week = k => !!al[k][1] && dayGap(al[k][1], today) < 7;
+  const words = q.split(/\s+/).filter(Boolean);
+  const inDir = i => { const d = slDirOf(i); return d === F.dir || d.startsWith(`${F.dir}/`); };
+  SLF.hits = library.filter(i => usable(i) && al[i.key] && !have.has(i.key)
+    && (!K || (K === 'fav' ? favs.has(i.key) : K === 'glz' ? !!x.gz[i.key] : K === 'neu' ? week(i.key) : i.kind === K))
+    && (F.rar === '' || al[i.key][0] === +F.rar) && (!F.tag || (F.ft[i.key] || []).includes(F.tag)) && (!F.dir || inDir(i))
+    && words.every(w => i.name.toLowerCase().includes(w)));
+  const az = (a, b) => a.name.localeCompare(b.name, 'de', { numeric: true });
+  const val = { neu: i => (al[i.key][1] ? keyUTC(al[i.key][1]) : 0), rar: i => al[i.key][0], lv: i => C.xp(x, i.key), oft: i => al[i.key][2], selten: i => -al[i.key][2], du: i => (x.ck[i.key] || [])[5] || 0 }[F.sort];
+  const vs = val ? new Map(SLF.hits.map(i => [i, val(i)])) : null;
+  SLF.hits.sort((a, b) => (vs ? vs.get(b) - vs.get(a) : 0) || az(a, b));
+  SLF.al = al;
   SLF.n = 0;
   $('slMN').textContent = `${SLF.hits.length.toLocaleString('de-DE')} ${SLF.hits.length === 1 ? 'gefundenes Medium' : 'gefundene Medien'}`;
   SLF.end = mk('div', 'sl-end');
@@ -20034,6 +20276,326 @@ $('slFound').addEventListener('click', e => {
   slFlash('Hinzugefügt.');
 });
 $('slMF').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { SLF.kind = b.dataset.v; slFind(); } });
+/* ═══════════ Roulette ═══════════
+   Neben der Slotmaschine, nur eigene Texte. Einmal am Tag, sobald die Slotmaschine gedreht wurde. Jeder Text liegt auf mehreren Fächern
+   im Kessel; zusammen sind sie genau so breit wie seine Chance.
+   x.rl = heutiges Ergebnis, x.rle = Texte ({ id: [{ v Text, p feste Chance in % oder 0 = teilt sich den Rest }, Zeitpunkt] }). */
+const RL_KEY = 'shuffle-player/roulette-test';
+const RL = { spin: false, rot: -96, phi: 0, r: 0, ball: false, raf: 0, pk: [], win: '', size: 0, snd: null, sig: '' };
+const RL_NONE = { d: '', k: '', v: '', u: 0 }, RL_MAX = 40;
+const rlEl = $('rlWheel'), rlRot = $('rlRot'), rlBall = $('rlBall'), rlHub = $('rlHub'), rlInfo = $('rlInfo');
+function rlGet() {
+  let s = null;
+  if (SLOT_TEST) { try { s = JSON.parse(localStorage.getItem(RL_KEY) || 'null'); } catch (_) { s = null; } } else { try { s = ShuffleSync.xGet().rl; } catch (_) { s = null; } }
+  s = { ...RL_NONE, ...(s || {}) };
+  return s.d === dayKey() ? s : { ...RL_NONE };
+}
+function rlSet(s) {
+  s.u = Date.now();
+  if (SLOT_TEST) { lsSet(RL_KEY, JSON.stringify(s)); return; }
+  const x = ShuffleSync.xGet();
+  x.rl = s;
+  ShuffleSync.xSet(x);
+}
+/** Chancen in %: Eingestellte bleiben fest, die übrigen teilen sich den Rest gleich. Summe immer 100. */
+function rlShare(l) {
+  const auto = l.filter(e => !e.p).length, F = l.reduce((a, e) => a + e.p, 0), top = 100 - auto;
+  const f = F && (F > top || !auto) ? top / F : 1, rest = auto ? (100 - F * f) / auto : 0;
+  for (const e of l) e.c = e.p ? e.p * f : rest;
+  return l;
+}
+/** Texte in der Reihenfolge, in der sie eingetragen wurden (id beginnt mit der Zeit). */
+const rlOwn = () => { try { return rlShare(Object.entries(ShuffleSync.xGet().rle).filter(e => e[1][0]).map(([id, [e, u]]) => ({ id, v: e.v, p: e.p, u })).sort((a, b) => (a.id < b.id ? -1 : 1))); } catch (_) { return []; } };
+const rlPct = c => (c < 0.95 ? '< 1 %' : `${(Math.abs(c - Math.round(c)) < 0.05 ? Math.round(c) : Math.round(c * 10) / 10).toLocaleString('de-DE')} %`);
+/** Fächer im Kessel: jeder Text auf mehrere Fächer verteilt, gleiche möglichst weit auseinander. */
+function rlPockets(l) {
+  const out = [], per = Math.max(24, l.length);
+  l.forEach((e, i) => { const k = Math.max(1, Math.round((e.c / 100) * per)); for (let j = 0; j < k; j++) out.push({ id: e.id, v: e.v, w: (e.c * 3.6) / k, o: (j + 0.5) / k + i * 1e-4 }); });
+  out.sort((a, b) => a.o - b.o);
+  // Nachbarn mit demselben Text auseinanderziehen, wenn es geht
+  const n = out.length;
+  for (let i = 0; i < n; i++) {
+    if (out[i].id !== out[(i + 1) % n].id) continue;
+    for (let d = 2; d < n; d++) {
+      const a = (i + 1) % n, b = (i + d) % n, at = q => out[(q + n) % n].id;
+      if (out[b].id === out[a].id || at(b - 1) === out[a].id || at(b + 1) === out[a].id || at(a + 1) === out[b].id) continue;
+      [out[a], out[b]] = [out[b], out[a]];
+      break;
+    }
+  }
+  let a = 0;
+  out.forEach((p, i) => { p.a = a; a += p.w; p.f = n % 2 && !i ? 2 : i % 2; });       // rot und schwarz im Wechsel, bei ungerader Zahl eins grün
+  return out;
+}
+const rlMid = p => p.a + p.w / 2;
+const RL_C = [['#a81c2a', '#8c1220'], ['#1d1c22', '#131217'], ['#12784b', '#0c5c38']];
+/** Text in Zeilen brechen; ganze = false, wenn ein Wort nicht hineinpasst. */
+function rlWrap(g, t, L, hard) {
+  const out = [];
+  let cur = '';
+  for (let w of t.split(/\s+/).filter(Boolean)) {
+    const next = cur ? `${cur} ${w}` : w;
+    if (g.measureText(next).width <= L) { cur = next; continue; }
+    if (cur) out.push(cur);
+    cur = '';
+    if (g.measureText(w).width > L) {
+      if (!hard) return null;
+      while (w && g.measureText(w).width > L) { let n = w.length - 1; while (n > 1 && g.measureText(w.slice(0, n)).width > L) n--; out.push(w.slice(0, n)); w = w.slice(n); }
+    }
+    cur = w;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+function rlDraw(cv, pk, size, win) {
+  const dpr = Math.min(2.5, Math.max(1, window.devicePixelRatio || 1)), px = Math.round(size * dpr), g = cv.getContext('2d');
+  if (cv.width !== px) { cv.width = px; cv.height = px; }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, size, size);
+  const R = size / 2, R1 = R * 0.83, R2 = R * 0.415, R3 = R * 0.3, rad = Math.PI / 180;
+  g.translate(R, R);
+  const ring = (a, b, r1, r2) => { g.beginPath(); g.arc(0, 0, r1, a * rad, b * rad); g.arc(0, 0, r2, b * rad, a * rad, true); g.closePath(); };
+  const list = pk.length ? pk : Array.from({ length: 24 }, (_, i) => ({ a: i * 15, w: 15, f: i % 2, v: '', id: '' }));
+  const grd = RL_C.map(([a, b]) => { const s = g.createRadialGradient(0, 0, R2, 0, 0, R1); s.addColorStop(0, b); s.addColorStop(1, a); return s; });
+  for (const p of list) {
+    ring(p.a, p.a + p.w, R1, R2); g.fillStyle = grd[p.f]; g.fill();
+    ring(p.a, p.a + p.w, R2, R3); g.fillStyle = RL_C[p.f][1]; g.fill();
+  }
+  const sh = g.createRadialGradient(0, 0, R3, 0, 0, R2);                               // Fächer liegen tiefer
+  sh.addColorStop(0, 'rgba(0,0,0,.6)'); sh.addColorStop(0.75, 'rgba(0,0,0,.25)'); sh.addColorStop(1, 'rgba(0,0,0,.55)');
+  ring(0, 359.99, R2, R3); g.fillStyle = sh; g.fill();
+  // Texte: vom Rand nach innen lesbar, so groß wie es das Fach hergibt
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  const L = (R1 - R2) * 0.88, rm = (R1 + R2) / 2, fam = getComputedStyle(document.body).fontFamily, max = clamp(size * 0.031, 11, 19), min = Math.min(max, 7.5);
+  for (const p of list) {
+    if (!p.v) continue;
+    const H = Math.min(p.w, 90) * rad * (R2 + (R1 - R2) * 0.4) * 0.96;
+    let fs = max, lines = null;
+    for (; fs >= min; fs -= 0.5) { g.font = `700 ${fs}px ${fam}`; lines = rlWrap(g, p.v, L, false); if (lines && lines.length * fs * 1.13 <= H) break; lines = null; }
+    if (!lines) {                                                                       // passt nicht ganz: klein und mit …
+      fs = Math.min(min, Math.max(4.5, H * 0.86)); g.font = `700 ${fs}px ${fam}`;
+      const n = Math.max(1, Math.floor(H / (fs * 1.13)));
+      lines = rlWrap(g, p.v, L, true);
+      if (lines.length > n) { lines = lines.slice(0, n); let t = lines[n - 1]; while (t.length > 1 && g.measureText(`${t}…`).width > L) t = t.slice(0, -1); lines[n - 1] = `${t.trimEnd()}…`; }
+    }
+    g.save();
+    g.rotate(rlMid(p) * rad);
+    g.translate(rm, 0);
+    g.fillStyle = '#fff';
+    lines.forEach((t, i) => g.fillText(t, 0, (i - (lines.length - 1) / 2) * fs * 1.13 + fs * 0.04));
+    g.restore();
+  }
+  if (win) for (const p of list) if (p !== win) { ring(p.a, p.a + p.w, R1, R3); g.fillStyle = 'rgba(6,6,9,.62)'; g.fill(); }
+  // Stege und Ringe
+  const gold = g.createLinearGradient(-R, -R, R, R);
+  gold.addColorStop(0, '#f6e3b0'); gold.addColorStop(0.5, '#b98c3f'); gold.addColorStop(1, '#f1d899');
+  g.strokeStyle = gold;
+  g.lineWidth = Math.max(0.8, size * 0.0026);
+  for (const p of list) { const c = Math.cos(p.a * rad), s = Math.sin(p.a * rad); g.beginPath(); g.moveTo(c * R3, s * R3); g.lineTo(c * R1, s * R1); g.stroke(); }
+  g.lineWidth = Math.max(1.4, size * 0.006);
+  for (const r of [R1, R2, R3]) { g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); }
+  if (win) { ring(win.a, win.a + win.w, R1, R3); g.strokeStyle = '#fff'; g.lineWidth = Math.max(2, size * 0.007); g.stroke(); }
+}
+/** Kessel und Kugel an ihre Stelle setzen. Winkel in Grad ab rechts, im Uhrzeigersinn; phi zählt im Kessel. */
+function rlPlace() {
+  rlRot.style.transform = `rotate(${RL.rot.toFixed(3)}deg)`;
+  rlBall.hidden = !RL.ball;
+  if (!RL.ball) return;
+  const a = ((RL.rot + RL.phi) * Math.PI) / 180, R = RL.size / 2;
+  rlBall.style.transform = `translate(${(R + Math.cos(a) * RL.r * R).toFixed(2)}px, ${(R + Math.sin(a) * RL.r * R).toFixed(2)}px) translate(-50%, -50%) scale(${(1 + (RL.h || 0) * 1.6).toFixed(3)})`;
+}
+const RL_IN = 0.357, RL_OUT = 0.893;
+function rlPaint(force) {
+  if (!SLT.open) return;
+  const l = rlOwn(), s = rlGet(), size = rlEl.clientWidth, sig = JSON.stringify([size, window.devicePixelRatio, l.map(e => [e.id, e.v, e.c]), RL.spin ? '' : s.k]);
+  if (RL.spin && !force) return;
+  if (sig !== RL.sig || force) {
+    RL.sig = sig; RL.size = size; RL.pk = rlPockets(l);
+    let w = null;
+    if (!RL.spin && s.d) {
+      w = RL.pk.find((p, i) => p.id === s.k && i === RL.at) || RL.pk.find(p => p.id === s.k) || null;
+      if (w && RL.at === undefined) RL.rot = -rlMid(w);
+      RL.at = w ? RL.pk.indexOf(w) : undefined;
+      RL.ball = !!w; if (w) { RL.phi = rlMid(w); RL.r = RL_IN; RL.h = 0; }
+    } else if (!RL.spin) { RL.at = undefined; RL.ball = l.length > 1; RL.phi = -58 - RL.rot; RL.r = RL_OUT; RL.h = 0; }
+    rlDraw(rlRot, RL.pk, size, w);
+  }
+  rlPlace();
+}
+/** Darf jetzt gedreht werden? Leer = ja, sonst der Grund. */
+function rlWhy() {
+  const s = slGet();
+  if (rlOwn().length < 2) return 'leer';
+  if (rlGet().d) return 'fertig';
+  return !s.d || SLT.spin ? 'slot' : '';
+}
+function rlRender() {
+  const why = RL.spin ? 'spin' : rlWhy(), s = rlGet(), kids = [];
+  $('rlBox').dataset.st = why || 'auf';
+  rlHub.disabled = why === 'spin' || why === 'fertig';
+  rlHub.replaceChildren(mk('span', '', { leer: 'Texte hinzu\u00adfügen', slot: '🔒', '': 'Drehen' }[why] || ''));
+  rlHub.setAttribute('aria-label', { leer: 'Texte hinzufügen', slot: 'Roulette, noch gesperrt', '': 'Roulette drehen', spin: 'Roulette dreht sich', fertig: 'Roulette, heute schon gedreht' }[why]);
+  if (why === 'spin') kids.push(mk('p', 'sl-hint', 'Die Kugel rollt …'));
+  else if (why === 'fertig' || s.d) kids.push(mk('p', 'sl-what', s.v), mk('p', 'sl-hint', 'Morgen kannst du wieder drehen.'));
+  else kids.push(mk('p', 'sl-hint', { leer: 'Trag mindestens zwei Texte für das Roulette ein.', slot: 'Geht auf, sobald du die Slotmaschine gedreht hast.', '': 'Tipp auf Drehen. Du kannst einmal am Tag drehen.' }[why]));
+  rlInfo.replaceChildren(...kids);
+}
+/* Rollgeräusch: gefiltertes Rauschen, wird mit der Kugel langsamer und leiser */
+function rlSound() {
+  if (!settings.click || !audioReady() || !clk.ctx) return null;
+  try {
+    const c = clk.ctx, b = c.createBuffer(1, c.sampleRate, c.sampleRate), d = b.getChannelData(0), src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (0.75 + 0.25 * Math.sin((i / d.length) * Math.PI * 2 * 9));
+    src.buffer = b; src.loop = true; f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 1.1; g.gain.value = 0;
+    src.connect(f); f.connect(g); g.connect(c.destination); src.start();
+    return { set(v) { const t = c.currentTime; g.gain.setTargetAtTime(0.11 * settings.clickVol * settings.clickVol * v, t, 0.04); f.frequency.setTargetAtTime(650 + 1300 * v, t, 0.05); }, end() { try { g.gain.setTargetAtTime(0, c.currentTime, 0.03); src.stop(c.currentTime + 0.25); } catch (_) { /* egal */ } } };
+  } catch (_) { return null; }
+}
+function rlClack(v) {
+  vibrate(Math.round(4 + 14 * v));
+  if (!settings.click || !clk.ctx || clk.ctx.state !== 'running') return;
+  playClickWith('relais', clk.ctx.currentTime + 0.005, v > 0.5, 0.09, Math.max(0.2, settings.clickVol * (0.45 + 0.5 * v)));
+}
+function rlSpin() {
+  const why = RL.spin ? 'spin' : rlWhy();
+  if (why === 'leer') { rlEdit(); return; }
+  if (why === 'slot') { slFlash(SLT.spin ? 'Warte, bis die Slotmaschine steht.' : '🔒 Erst die Slotmaschine drehen.'); return; }
+  if (why) return;
+  const l = rlOwn();
+  let q = Math.random() * 100, e = l[l.length - 1];
+  for (const y of l) { q -= y.c; if (q < 0) { e = y; break; } }
+  rlSet({ d: dayKey(), k: e.id, v: e.v });                                             // steht sofort fest und ist gespeichert
+  RL.spin = true;
+  rlPaint(true);
+  const own = RL.pk.map((p, i) => i).filter(i => RL.pk[i].id === e.id), at = own[Math.floor(Math.random() * own.length)], w = RL.pk[at], goal = rlMid(w);
+  RL.at = at; RL.ball = true;
+  rlRender(); slTile();
+  slEl.classList.add('rl-go');
+  if (slEl.scrollHeight > slEl.clientHeight + 4) $('rlBox').scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' });   // Handy: ganzer Kessel im Bild
+  const fin = () => {
+    RL.spin = false; RL.h = 0; RL.phi = goal; RL.r = RL_IN;
+    if (RL.snd) { RL.snd.end(); RL.snd = null; }
+    slEl.classList.remove('rl-go');
+    vibrate([22, 50, 22]);
+    rlPaint(true); rlRender(); slTile();
+    slBurst(14, ['✨', '⭐'], rlEl);
+  };
+  // Der Kessel dreht rechtsherum aus; am Ende liegt das Fach rechts, dort ist der Text waagerecht zu lesen
+  const mod = a => ((a % 360) + 360) % 360, r0 = RL.rot, dR = 720 + mod((Math.random() * 30 - 15) - goal - r0), TR = 8.2;
+  if (REDUCED) { RL.rot = r0 + dR; fin(); return; }
+  const ramp = 0.35, te = t => t - ramp * (1 - Math.exp(-t / ramp)), rot = t => r0 + dR * (1 - Math.pow(1 - Math.min(1, te(t) / te(TR)), 2.15));
+  // Die Kugel läuft links herum: Bahn, Fall über eine Raute, Hüpfer über die Stege, liegt. Alles im Kessel gerechnet und von hinten festgelegt.
+  const T1 = 4.3, T2 = 0.62, v1 = 235, vf = 205, rnd = () => 0.8 + Math.random() * 0.45;
+  const hops = [[0.4, 62 * rnd(), 0.2], [0.32, 34 * rnd(), 0.115], [0.24, 17 * rnd(), 0.06], [0.17, 8 * rnd() * (Math.random() < 0.4 ? -1 : 1), 0.028], [0.11, 3, 0.01]];
+  const hs = hops.reduce((a, h) => a + h[1], 0), p1 = goal + hs + vf * T2, p0 = -58 - r0;
+  const way = mod(p0 - p1) + 1440;                                                       // so weit rollt sie auf der Bahn
+  const v0 = v1 + ((way - v1 * T1) * 2.7) / T1;
+  const wob = Math.min(2.2, w.w * 0.22);
+  let hopT = 0;
+  const marks = [T1 + T2 * 0.42, T1 + T2, ...hops.map(h => (hopT += h[0], T1 + T2 + hopT))];
+  RL.snd = rlSound();
+  const t0 = performance.now();
+  let mk1 = 0;
+  const run = now => {
+    const t = (now - t0) / 1000;
+    if (!SLT.open) { if (RL.snd) { RL.snd.end(); RL.snd = null; } return; }
+    RL.rot = rot(Math.min(t, TR)); RL.h = 0;
+    let v = 0;
+    if (t < T1) {
+      const q = t / T1;
+      RL.phi = p0 - (v1 * t + ((v0 - v1) * T1) / 2.7 * (1 - Math.pow(1 - q, 2.7)));
+      RL.r = RL_OUT - 0.018 * Math.pow(q, 6);
+      v = 0.25 + 0.75 * Math.pow(1 - q, 1.7);
+    } else if (t < T1 + T2) {
+      const q = (t - T1) / T2, d = RL_OUT - 0.018;
+      RL.phi = p1 + vf * T2 * (1 - q);
+      RL.r = q < 0.42 ? d - 0.05 * (q / 0.42) * (q / 0.42) : (d - 0.05) + 0.42 * (q - 0.42) - (d - 0.05 + 0.42 * 0.58 - RL_IN) * Math.pow((q - 0.42) / 0.58, 2);
+      v = 0.16;
+    } else {
+      let u = t - T1 - T2, a = goal + hs, i = 0;
+      while (i < hops.length && u >= hops[i][0]) { u -= hops[i][0]; a -= hops[i][1]; i++; }
+      if (i < hops.length) { const q = u / hops[i][0]; RL.phi = a - hops[i][1] * q; RL.h = hops[i][2] * 4 * q * (1 - q); RL.r = RL_IN + RL.h; }
+      else { RL.phi = goal + wob * Math.exp(-7 * u) * Math.sin(26 * u); RL.r = RL_IN; }
+    }
+    if (RL.snd) RL.snd.set(v);
+    while (mk1 < marks.length && t >= marks[mk1]) { rlClack([0.7, 1, 0.8, 0.55, 0.35, 0.22, 0.15][mk1]); mk1++; }
+    rlPlace();
+    if (t < TR) RL.raf = requestAnimationFrame(run); else fin();
+  };
+  RL.raf = requestAnimationFrame(run);
+}
+function rlStop() {
+  cancelAnimationFrame(RL.raf);
+  if (RL.snd) { RL.snd.end(); RL.snd = null; }
+  RL.spin = false; RL.sig = ''; RL.at = undefined;
+  slEl.classList.remove('rl-go');
+}
+/* ── Texte und Chancen ── */
+function rlStore(ch) { const x = ShuffleSync.xGet(); for (const [id, e] of ch) x.rle[id] = [e, Math.max(Date.now(), x.rle[id] ? x.rle[id][1] + 1 : 0)]; ShuffleSync.xSet(x); }
+function rlEdit() { if (RL.spin || SLT.spin) return; $('rlPanel').hidden = false; $('rlPanel').scrollTop = 0; rlEditRender(); }
+function rlEditClose() { $('rlPanel').hidden = true; RL.at = undefined; rlPaint(true); rlRender(); slTile(); }
+function rlAdd() {
+  const i = $('rlV'), v = i.value.replace(/\s+/g, ' ').trim().slice(0, 120), l = rlOwn();
+  if (!v) { i.focus(); return; }
+  if (l.length >= RL_MAX) { slFlash(`Mehr als ${RL_MAX} Texte passen nicht in den Kessel.`); return; }
+  const id = (Date.now().toString(36) + slId()).slice(0, 14);
+  rlStore([[id, { v, p: 0 }]]);
+  i.value = '';
+  rlEditRender();
+  i.focus();
+}
+/** Chance einstellen. Sind danach alle fest, wird die am längsten eingestellte wieder frei und nimmt den Rest. */
+function rlTune(l, id, p) {
+  const e = l.find(y => y.id === id), rest = l.filter(y => y !== e), ch = [e];
+  if (!rest.length) return ch;
+  if (rest.every(y => y.p)) { const o = rest.reduce((a, b) => (b.u < a.u ? b : a)); o.p = 0; ch.push(o); }
+  const fix = rest.reduce((a, y) => a + y.p, 0), max = Math.max(1, Math.floor(100 - fix - rest.filter(y => !y.p).length));
+  e.p = clamp(Math.round(p), 1, max);
+  rlShare(l);
+  return ch;
+}
+function rlEditRender() {
+  const l = rlOwn();
+  $('rlListN').textContent = l.length ? `${l.length} ${l.length === 1 ? 'Text' : 'Texte'}` : 'Noch keine Texte';
+  $('rlEven').hidden = !l.some(e => e.p);
+  $('rlNote').textContent = l.length < 2 ? 'Du brauchst mindestens zwei Texte.' : 'Was du einstellst, bleibt so. Die übrigen Texte teilen sich den Rest gleich.';
+  $('rlList').replaceChildren(...l.map(e => {
+    const li = mk('li'), top = mk('div', 'rl-lt'), x = mk('button', 'ib sm'), row = mk('div', 'rl-lr'), r = document.createElement('input');
+    li.dataset.id = e.id;
+    x.type = 'button'; x.setAttribute('aria-label', `„${e.v}“ löschen`); x.append(useIcon('i-close'));
+    x.addEventListener('click', () => { rlStore([[e.id, null]]); rlEditRender(); });
+    r.type = 'range'; r.min = 1; r.max = 99; r.step = 1; r.disabled = l.length < 2; r.setAttribute('aria-label', `Chance für „${e.v}“`);
+    const step = (t, d) => { const b = mk('button', 'rl-pm', t); b.type = 'button'; b.disabled = l.length < 2; b.setAttribute('aria-label', d > 0 ? 'Chance höher' : 'Chance niedriger'); b.addEventListener('click', () => save(Math.round(rlOwn().find(y => y.id === e.id).c) + d)); return b; };
+    const save = p => { const n = rlOwn(); rlStore(rlTune(n, e.id, p).map(y => [y.id, { v: y.v, p: y.p }])); rlEditShow(rlOwn()); };
+    r.addEventListener('input', () => rlEditShow(rlTuned(e.id, +r.value), e.id));
+    r.addEventListener('change', () => save(+r.value));
+    top.append(mk('span', '', e.v), mk('b', 'rl-pc'), x);
+    row.append(step('−', -1), r, step('+', 1));
+    li.append(top, row);
+    return li;
+  }));
+  rlEditShow(l);
+}
+const rlTuned = (id, p) => { const l = rlOwn(); rlTune(l, id, p); return l; };
+/** Zahlen, Regler und Vorschau zeigen (live beim Ziehen). */
+function rlEditShow(l, drag) {
+  for (const li of $('rlList').children) {
+    const e = l.find(y => y.id === li.dataset.id);
+    if (!e) continue;
+    li.querySelector('.rl-pc').textContent = rlPct(e.c);
+    li.classList.toggle('fix', !!e.p);
+    if (e.id !== drag) li.querySelector('input').value = Math.round(e.c);
+  }
+  $('rlEven').hidden = !l.some(e => e.p);
+  const c = $('rlPre');
+  if (c.clientWidth) rlDraw(c, rlPockets(l), c.clientWidth, null);
+}
+$('rlAdd').addEventListener('click', rlAdd);
+$('rlEven').addEventListener('click', () => { rlStore(rlOwn().filter(e => e.p).map(e => [e.id, { v: e.v, p: 0 }])); rlEditShow(rlOwn()); });
+$('rlEditB').addEventListener('click', rlEdit);
+$('rlEditX').addEventListener('click', rlEditClose);
+rlHub.addEventListener('click', rlSpin);
+if (TEST.expose) window.__rl = RL;
 /* ── Öffnen und schließen ── */
 function slShow() {
   if (state.started || SLT.open) return;
@@ -20047,8 +20609,10 @@ function slShow() {
   if (!SLT.rows.length) { SLT.rows = Array.from({ length: 9 }, () => mk('div', 'sl-row')); slReel.append(...SLT.rows); }
   SLT.strip = slStrip(40, 20, s.d ? { t: s.t, k: s.k, n: s.n, v: s.v } : null);
   SLT.p = 20;
-  $('slPanel').hidden = true;
-  slPaint(); slRender(); slPull(0);
+  $('slPanel').hidden = $('rlPanel').hidden = true;
+  slEl.scrollTop = 0;
+  RL.sig = ''; RL.at = undefined; RL.spin = false;
+  slPaint(); slRender(); slPull(0); rlPaint();
   try { history.pushState({ slot: 1 }, ''); SLT.hist = true; } catch (_) { SLT.hist = false; }
   if (ShuffleSync.on()) ShuffleSync.check();
 }
@@ -20058,6 +20622,7 @@ function slHide(fromPop) {
   cancelAnimationFrame(SLT.raf);
   SLT.spin = false;
   slEl.classList.remove('spin');
+  rlStop();
   slViewClose();
   slEl.hidden = true;
   document.body.classList.remove('slot-open');
@@ -20069,12 +20634,15 @@ function slHide(fromPop) {
 function slBack() {
   if (!$('slView').hidden) { slViewClose(); return true; }
   if (!$('slPanel').hidden) { slEditClose(); return true; }
+  if (!$('rlPanel').hidden) { rlEditClose(); return true; }
   return false;
 }
 window.addEventListener('popstate', () => { if (!SLT.open) return; SLT.hist = false; if (slBack()) { try { history.pushState({ slot: 1 }, ''); SLT.hist = true; } catch (_) { /* egal */ } } else slHide(true); });
 window.addEventListener('keydown', e => {
   if (!SLT.open) return;
   if (e.key === 'Escape') { e.preventDefault(); if (!slBack()) slHide(); }
+  if (e.key === 'Enter' && e.target.id === 'rlV') { e.preventDefault(); rlAdd(); }
+  if (e.key === 'Enter' && (e.target.id === 'slN' || (e.target.id === 'slV' && SLT.add === 'l'))) { e.preventDefault(); slAdd(); }
   e.stopPropagation();
 }, true);
 /** Kachel auf dem Start. */
@@ -20083,12 +20651,12 @@ function slTile() {
   if (!b) return;
   const s = slGet(), open = slOpenNow();
   b.classList.toggle('locked', !open);
-  $('slSub').textContent = !open ? '🔒 nach dem Tagesziel' : !s.d ? 'Einmal drehen' : s.ok ? 'Heute gemacht ✓' : 'Wartet auf dich';
+  $('slSub').textContent = !open ? '🔒 nach dem Tagesziel' : !s.d ? 'Einmal drehen' : !s.ok ? 'Wartet auf dich' : rlWhy() ? 'Heute gemacht ✓' : 'Roulette ist noch offen';
 }
 /* ── Hebel: ziehen oder antippen. a = 0 (oben) … 1 (unten) ── */
 const slBall = $('slBall'), slArm = $('slArm');
 function slPull(a) {
-  const w = a * 2.25, c = Math.cos(w), L = slLever.clientHeight - 62;
+  const w = a * 2.25, c = Math.cos(w), L = slLever.clientHeight - slBall.offsetHeight * 1.4;
   slArm.style.height = `${L}px`;
   slArm.style.transform = `scaleY(${c.toFixed(3)})`;
   slBall.style.transform = `translate(-50%, ${(-L * c).toFixed(1)}px) scale(${(1 + 0.16 * Math.sin(w)).toFixed(3)})`;
@@ -20128,14 +20696,13 @@ $('slX').addEventListener('click', () => slHide());
 $('slEditB').addEventListener('click', slEdit);
 $('slEditX').addEventListener('click', slEditClose);
 $('slAdd').addEventListener('click', slAdd);
-$('slV').addEventListener('keydown', e => { if (e.key === 'Enter' && SLT.add === 'l') { e.preventDefault(); slAdd(); } });
 let slQT = 0;
 $('slV').addEventListener('input', () => { if (SLT.add === 'm') { clearTimeout(slQT); slQT = setTimeout(slFind, 180); } });
 $('slKind').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { SLT.add = b.dataset.v; $('slV').value = ''; slEditRender(); } });
 $('slSrc').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const x = ShuffleSync.xGet(); x.slo = [b.dataset.v, Date.now()]; ShuffleSync.xSet(x); slEditRender(); });
-$('slReset').addEventListener('click', () => { if (!SLOT_TEST || SLT.spin) return; const s = slGet(); lsSet(SL_KEY, JSON.stringify({ ...SL_NONE, h: s.h })); slRender(); slTile(); slPull(0); slFlash('Zurückgesetzt, du kannst wieder drehen.'); });
-window.addEventListener('resize', () => { if (SLT.open) { slPaint(); slPull(0); } });
-ShuffleSync.xOn(() => { slTile(); if (SLT.open && !SLT.spin && $('slPanel').hidden) slRender(); });
+$('slReset').addEventListener('click', () => { if (!SLOT_TEST || SLT.spin || RL.spin) return; const s = slGet(); lsSet(SL_KEY, JSON.stringify({ ...SL_NONE, h: s.h })); lsSet(RL_KEY, JSON.stringify(RL_NONE)); slRender(); rlPaint(); slTile(); slPull(0); slFlash('Zurückgesetzt, du kannst wieder drehen.'); });
+window.addEventListener('resize', () => { if (SLT.open) { slPaint(); slPull(0); if (RL.spin) { RL.size = rlEl.clientWidth; } else rlPaint(); if (!$('rlPanel').hidden) rlEditShow(rlOwn()); } });
+ShuffleSync.xOn(() => { slTile(); if (SLT.open && !SLT.spin && $('slPanel').hidden) { slRender(); if ($('rlPanel').hidden) rlPaint(); } });
 if (TEST.expose) window.__slot = SLT;
 slTile();
 MG_READY = true;
