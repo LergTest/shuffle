@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="92">
+<meta name="shuffle-version" content="93">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -2028,6 +2028,81 @@ svg.i.coin { width: 16px; height: 16px; display: inline-block; vertical-align: -
 .up-lv i.on { background: var(--gold); }
 .si-next { margin: 0; font-size: 12px; line-height: 1.35; color: var(--fg-3); }
 .si-next b { color: var(--fg-2); font-weight: 600; }
+/* Upgrades nach Spielart */
+#shopUps .up-h { margin: 12px 2px 0; font: 700 13px/1.2 var(--font); color: var(--fg-2); }
+#shopUps .up-h:first-child { margin-top: 0; }
+/* Aussehen: Auswahl, Symbole, Knopf-Formen, Leuchtspur */
+.look-nav { margin: 10px 0 12px; }
+.look-nav button[aria-pressed="true"] { color: #fff; background: rgba(255, 255, 255, .17); border-color: rgba(255, 255, 255, .34); }
+.look-sec .shop-sub { margin-top: 0; }
+.lk-ico { flex: none; display: grid; place-items: center; width: 34px; height: 34px; font-size: 21px; }
+.lk-ico.g-b { width: 28px; height: 40px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .28); }
+.lk-ico.g-k i { position: relative; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, rgba(255, 255, 255, .86) 60%, rgba(var(--tint), .9)); }
+.shop-theme.lock .th-btn { opacity: .62; }
+.shop-theme.lock .th-text small { display: block; }
+.kn { --kn: rgba(var(--pv, var(--tint)), .95); border-radius: 0 !important; background: none !important; box-shadow: none !important; filter: drop-shadow(0 0 4px rgba(var(--pv, var(--tint)), .95)); }
+.kn::before { content: ''; position: absolute; inset: -2px; background: radial-gradient(circle at 42% 34%, #fff 38%, var(--kn)); }
+.kn.k_stern::before { clip-path: polygon(50% 0, 62% 35%, 98% 36%, 69% 58%, 80% 93%, 50% 72%, 20% 93%, 31% 58%, 2% 36%, 38% 35%); inset: -3px; }
+.kn.k_herz::before { clip-path: polygon(50% 94%, 8% 52%, 2% 32%, 8% 14%, 24% 5%, 40% 10%, 50% 24%, 60% 10%, 76% 5%, 92% 14%, 98% 32%, 92% 52%); }
+.kn.k_blitz::before { clip-path: polygon(62% 0, 14% 56%, 44% 56%, 34% 100%, 86% 40%, 55% 40%); inset: -3px; }
+.kn.k_dia::before { clip-path: polygon(50% 0, 96% 50%, 50% 100%, 4% 50%); background: linear-gradient(115deg, #fff 32%, var(--kn) 34% 52%, #fff 54% 68%, var(--kn) 70%); }
+.bt-tr { position: absolute; left: 3px; right: 3px; bottom: 3px; aspect-ratio: 1; border-radius: 50%; opacity: 0; background: rgba(var(--pv, var(--tint)), .95); will-change: transform; pointer-events: none; }
+.bt-tr.t_funken { background: #fff6cf; box-shadow: 0 0 8px 3px rgba(255, 214, 110, .9); }
+.bt-tr.t_regen.n0 { background: #ff6b6b; } .bt-tr.t_regen.n1 { background: #ffd65c; } .bt-tr.t_regen.n2 { background: #6bff8f; } .bt-tr.t_regen.n3 { background: #6bb8ff; }
+.thp-beat .bt-tr { left: 2px; right: 2px; bottom: 2px; animation: thpthumb 1.1s ease-in-out infinite alternate; }
+.thp-beat .bt-tr.t_funken { scale: .4; }
+.thp-card { display: none; position: absolute; inset: 0 9px; border-radius: 8px; background: var(--bk); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .3), 0 6px 16px rgba(0, 0, 0, .5); }
+.th-preview.card .thp-card { display: block; }
+.th-preview.card .thp-lens svg, .th-preview.card .thp-lens span { visibility: hidden; }
+.shop-theme small .coin { flex: none; }
+/* Starkstrom */
+#app[data-theme="strom"] .beat-fill { background: linear-gradient(to top, rgba(255, 225, 77, .75), rgba(84, 160, 255, .25)); }
+#bolt { position: absolute; z-index: 19; top: calc(var(--sat) + 4px); right: calc(var(--sar) + var(--lens) - 10px); width: 150px; height: 170px; opacity: 0; overflow: visible; pointer-events: none; }
+#bolt path { fill: none; stroke: #fff9d6; stroke-width: 1.8; stroke-linejoin: round; }
+#bolt path.g { stroke: #ffe14d; stroke-width: 7; opacity: .32; }
+/* Deck: Name nicht zusammendrücken */
+.pf-slot small { min-height: 14px; line-height: 14px; }
+/* Titel */
+.pf-lv b, .pf-lv span { white-space: nowrap; }
+.pf-title { display: block; margin: 0 0 10px; padding: 7px 13px; border: 0; border-radius: 99px; background: rgba(255, 207, 107, .16); color: #ffd98a; font: 700 13px/1.1 var(--font); cursor: pointer; }
+.pf-title.none { background: rgba(255, 255, 255, .08); color: var(--fg-2); font-weight: 600; }
+/* Alltime */
+.at-typ { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.at-typ-i { font-size: 44px; line-height: 1; }
+.at-typ div { display: grid; gap: 2px; min-width: 0; }
+.at-typ b { font-size: 24px; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+.at-typ small { font-size: 12.5px; line-height: 1.35; color: var(--fg-3); }
+.at-big { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin-bottom: 14px; }
+.at-big b { display: block; font-size: 21px; font-weight: 750; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.at-big small { font-size: 12.5px; color: var(--fg-3); }
+#atGo { width: 100%; }
+.at-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, .07); font-size: 14px; }
+.at-row:first-child { border-top: 0; padding-top: 0; }
+.at-row span { color: var(--fg-2); }
+.at-row b { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.at-row small { grid-column: 1 / -1; font-size: 12px; color: var(--fg-3); }
+.at-bars { display: flex; align-items: flex-end; gap: 6px; height: 96px; }
+.at-bars.thin { gap: 2px; }
+.at-bar { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; gap: 5px; }
+.at-tr { flex: 1; min-height: 0; display: flex; align-items: flex-end; }
+.at-tr i { display: block; width: 100%; border-radius: 5px 5px 2px 2px; background: rgba(255, 255, 255, .2); }
+.at-bar.top i { background: rgb(var(--tint)); }
+.at-bar small { height: 13px; font-size: 11px; line-height: 13px; text-align: center; color: var(--fg-3); white-space: nowrap; }
+.at-bar.top small { color: var(--fg); font-weight: 700; }
+.at-bars.story { width: min(78vw, 360px); height: 130px; margin-top: 10px; }
+.at-bars.story .at-tr i { background: rgba(255, 255, 255, .32); }
+.at-bars.story .at-bar.top i { background: #fff; }
+.at-bars.story small { color: rgba(255, 255, 255, .75); }
+.at-modes { display: grid; gap: 9px; }
+.at-mode { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; font-size: 14px; }
+.at-mode span { color: var(--fg-2); } .at-mode b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.at-mt { grid-column: 1 / -1; height: 6px; border-radius: 99px; overflow: hidden; background: rgba(255, 255, 255, .09); }
+.at-mt i { display: block; height: 100%; border-radius: 99px; background: rgb(var(--tint)); }
+.at-meds { display: grid; gap: 10px; }
+.at-med { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.at-med div { display: grid; gap: 1px; min-width: 0; }
+.at-med b { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.at-med small { font-size: 12px; color: var(--fg-3); }
 /* Design-Vorschau */
 .th-preview {
   --pv: 255, 255, 255; position: sticky; bottom: 10px; z-index: 3; display: grid; grid-template-columns: 58px 16px minmax(0, 1fr); gap: 12px; align-items: center;
@@ -2350,7 +2425,7 @@ body.fd-open { overflow: hidden; }
 .cf-k { padding: 3px 10px; border-radius: 999px; background: rgba(10, 10, 14, .78); color: #fff; font: 750 12px/1.3 var(--font); }
 .cf-in { position: relative; width: 88px; height: 124px; transform-style: preserve-3d; }
 .cf-face { position: absolute; inset: 0; border-radius: 11px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.cf-back { display: grid; place-items: center; color: rgba(255, 255, 255, .55); background: repeating-linear-gradient(45deg, #262631 0 6px, #1c1c25 6px 12px);
+.cf-back { display: grid; place-items: center; color: rgba(255, 255, 255, .55); background: var(--bk, repeating-linear-gradient(45deg, #262631 0 6px, #1c1c25 6px 12px));
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .18), 0 12px 30px rgba(0, 0, 0, .55); }
 .cf-back svg { width: 30px; height: 30px; }
 .cf-front { transform: rotateY(180deg); display: grid; grid-template-rows: 1fr auto; overflow: hidden; background: #15151b;
@@ -2363,7 +2438,7 @@ body.fd-open { overflow: hidden; }
 /* Profil: Reiter, am PC zweispaltig */
 .pf-page { display: flex; flex-direction: column; }
 .pf-col { display: contents; }
-.pf-tabs { position: sticky; top: -16px; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: -4px 0 14px; padding: 4px; border-radius: 14px;
+.pf-tabs { position: sticky; top: -16px; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: -4px 0 14px; padding: 4px; border-radius: 14px;
   background: rgba(20, 20, 26, .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
 .pf-tabs button { padding: 8px 6px; border: 0; border-radius: 10px; background: transparent; color: var(--fg-2); font: 650 13.5px/1.1 var(--font); cursor: pointer; }
 .pf-tabs button.on { background: rgba(255, 255, 255, .14); color: #fff; }
@@ -2673,6 +2748,7 @@ body.rk-open #app { visibility: hidden; }
 .al-x { position: absolute; right: 6px; bottom: 28px; z-index: 4; padding: 1px 6px; border-radius: 999px; background: rgba(0, 0, 0, .72); font: 700 10.5px/1.35 var(--font); font-variant-numeric: tabular-nums; }
 .al-card.off { background: transparent; box-shadow: none; outline: 1.5px dashed rgba(255, 255, 255, .14); outline-offset: -1.5px; cursor: pointer; }
 .al-card.off .al-th { background: transparent; opacity: .45; }
+:root[data-back]:not([data-back="std"]) .al-card.off .al-th { background: var(--bk); opacity: .5; }
 .al-card.off .al-n { color: var(--fg-3); }
 .al-card.off .al-no { color: var(--fg-3); text-shadow: none; }
 /* Holo ab selten: Regenbogen-Glanz, der Maus bzw. Neigung folgt */
@@ -3693,17 +3769,23 @@ body.rk-open #app { visibility: hidden; }
     </div>
     </div>
     <div class="shop-sec" data-sec="look" hidden>
-    <h3 class="shop-h">Designs <small>antippen: 10 s ansehen</small></h3>
+    <nav class="shop-nav look-nav" id="lookNav" aria-label="Aussehen"></nav>
+    <div class="look-sec" data-look="design">
+    <p class="shop-sub">Farbe von Ring, Takt-Slider und Konfetti. Antippen: 10 Sekunden anprobieren.</p>
     <ul class="shop-themes" id="shopThemes"></ul>
-    <h3 class="shop-h">Takt-Töne</h3>
+    </div>
+    <div class="look-sec" data-look="ton" hidden>
+    <p class="shop-sub">Der Klang am Takt-Slider. Mit ▶ anhören.</p>
     <ul class="shop-sounds" id="shopSounds"></ul>
+    </div>
+    <div class="look-sec" data-look="mehr" id="lookBox" hidden></div>
     </div>
     <details class="more-box">
       <summary>Wie bekomme ich Münzen?</summary>
       <p class="note">Münzen gibt es fürs Schauen (eine je 100 Summe), fürs Tagesziel und die Serie, für Tagesaufgaben, alle 5 Minuten am Stück, für Bosse, Rekorde, Abzeichen, die Truhe nach dem Ziel und den Wochenrückblick. Bei den Abzeichen kannst du mit Münzen Hinweise auf geheime Abzeichen kaufen. Auch der Tagesplan, die Kombo des Tages, Spieler-Stufen, die Saison und das Einschmelzen doppelter Karten bringen Münzen.</p>
     </details>
     <div class="th-preview" id="thPreview" hidden>
-      <div class="thp-lens" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44"/><circle class="bar" cx="50" cy="50" r="44"/></svg><span>42</span></div>
+      <div class="thp-lens" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44"/><circle class="bar" cx="50" cy="50" r="44"/></svg><span>42</span><em class="thp-card"></em></div>
       <div class="thp-beat" aria-hidden="true"><i></i><b></b></div>
       <div class="thp-text"><b id="thPrevName"></b><small id="thPrevLeft"></small>
         <div class="thp-acts"><button type="button" class="pill sm buy" id="thPrevBuy"></button><button type="button" class="pill sm" id="thPrevStop">Beenden</button></div></div>
@@ -4250,6 +4332,7 @@ body.rk-open #app { visibility: hidden; }
     </section>
   </div>
   <canvas id="confetti" aria-hidden="true"></canvas>
+  <svg id="bolt" viewBox="0 0 150 170" aria-hidden="true"></svg>
 
   <div id="toast" class="glass dense" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" class="toast-act" id="toastAct" hidden></button></div>
   <div id="badgePop" class="glass dense" role="status" aria-live="polite">
@@ -4927,6 +5010,14 @@ function xObj(raw) {
     const e = az0[k], v = Array.isArray(e) ? (e[0] === null ? null : Number(e[0])) : NaN;
     if (k.includes('|') && k.length <= 300 && (v === null || (Number.isInteger(v) && Math.abs(v) < 1e12))) alz[k] = [v, xInt(e[1])];
   }
+  // Alltime: Zähler (n), Höchstwerte und Ausgangsstände (x), Überspringen je Medium (k, die 300 häufigsten), alte Tage (c), seit (s)
+  const at0 = ob(o.at), ac0 = ob(at0.c), acm = {}, atk = {};
+  const nums = v => { const r = {}; for (const k of Object.keys(ob(v)).sort()) if (/^[a-z][a-z0-9]{0,5}$/.test(k) && xInt(v[k]) > 0) r[k] = xInt(v[k]); return r; };
+  for (const k of Object.keys(ob(ac0.m)).sort()) if (moId(k) && Array.isArray(ac0.m[k])) acm[k] = [0, 1, 2, 3, 4].map(i => xInt(ac0.m[k][i]));
+  for (const [k, v] of Object.entries(ob(at0.k)).filter(e => keyOk(e[0]) && xInt(e[1]) > 0).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 300).sort((a, b) => (a[0] < b[0] ? -1 : 1))) atk[k] = xInt(v);
+  const acb = rkArr(ac0.b), acw = rkArr(ac0.w);
+  const at = { n: nums(at0.n), x: nums(at0.x), k: atk, s: xDay(at0.s),
+               c: { d: xDay(ac0.d), m: acm, w: [0, 1, 2, 3, 4, 5, 6].map(i => [xInt(rkArr(acw[i])[0]), xInt(rkArr(acw[i])[1])]), b: [xDay(acb[0]), xInt(acb[1])], l: xInt(ac0.l) } };
   // Höher oder tiefer: Rekord gesamt, Rekord je Ordner (uid), Spiele heute
   const hl0 = o.hl && typeof o.hl === 'object' ? o.hl : {}, hbs = hl0.bf && typeof hl0.bf === 'object' ? hl0.bf : {}, hbf = {};
   for (const k of Object.keys(hbs).sort()) if (/^[\w-]{1,80}$/.test(k) && xInt(hbs[k]) > 0) hbf[k] = xInt(hbs[k]);
@@ -4945,6 +5036,7 @@ function xObj(raw) {
                         kc: typeof dp0.kc === 'string' && /^[a-z]{3}$/.test(dp0.kc) ? dp0.kc : '' },
                       Object.fromEntries(DP_N.map(f => [f, xInt(dp0[f])])), Object.fromEntries(DP_F.map(f => [f, dp0[f] ? 1 : 0]))),
     dkx: [...new Set(rkArr(o.dkx).filter(s => typeof s === 'string' && /^[a-z]{3}$/.test(s)))].sort(),
+    cx: [...new Set(rkArr(o.cx).filter(s => typeof s === 'string' && /^[a-z]{3}$/.test(s)))].sort(), fkb: xInt(o.fkb), at,
     wk: { id: wkId(wk0.id), p: xInt(wk0.p), ok: wk0.ok ? 1 : 0 },
     ss: { id: xInt(ss0.id), p: xInt(ss0.p), got: Math.min(10, xInt(ss0.got)), fr: [...new Set(rkArr(ss0.fr).map(xInt))].sort((a, b) => a - b) },
     hu: { d: xDay(hu0.d), k: keyOk(hu0.k) ? hu0.k : '', ok: hu0.ok ? 1 : 0, no: hu0.no ? 1 : 0 },
@@ -5020,6 +5112,7 @@ function xMerge(at, bt, ct) {
   }
   const today = (p, q, f, z) => (p.day === q.day ? xAdd(p[f], q[f], z) : p.day > q.day ? p[f] : q[f]);
   const later = (p, q) => (p.day > q.day ? p.day : q.day);
+  const addM = (p, q, z) => { const out = { ...p }; for (const [k, v] of Object.entries(q)) out[k] = xAdd(out[k] || 0, v, z ? z[k] || 0 : null); return out; };
   const newer = (p, q) => { const out = { ...p }; for (const [k, e] of Object.entries(q)) if (!out[k] || e[1] > out[k][1]) out[k] = e; return out; };
   // Überleben: Rekord ist ein Lauf: höhere Stufe, bei gleicher Stufe die größere Summe
   const aw = a.sv.best !== b.sv.best ? a.sv.best > b.sv.best : a.sv.bestS !== b.sv.bestS ? a.sv.bestS > b.sv.bestS : a.sv.bestN >= b.sv.bestN;
@@ -5038,6 +5131,9 @@ function xMerge(at, bt, ct) {
     dp: a.dp.d === b.dp.d ? Object.assign({ d: a.dp.d, it: a.dp.it.length && (!b.dp.it.length || a.dp.it.join() <= b.dp.it.join()) ? a.dp.it : b.dp.it, kc: a.dp.kc || b.dp.kc },
       Object.fromEntries(DP_N.map(f => [f, ['hs', 'sl', 'st'].includes(f) ? Math.max(a.dp[f], b.dp[f]) : xAdd(a.dp[f], b.dp[f], cv('dp', 'd', f))])), Object.fromEntries(DP_F.map(f => [f, a.dp[f] || b.dp[f]]))) : a.dp.d > b.dp.d ? a.dp : b.dp,
     dkx: [...a.dkx, ...b.dkx],                                         // entdeckte geheime Kombos: alle
+    cx: [...a.cx, ...b.cx], fkb: xAdd(a.fkb, b.fkb, c0 && c0.fkb),
+    at: { n: addM(a.at.n, b.at.n, c0 && c0.at.n), x: hlM(a.at.x, b.at.x), k: addM(a.at.k, b.at.k, c0 && c0.at.k), s: a.at.s && b.at.s ? (a.at.s < b.at.s ? a.at.s : b.at.s) : a.at.s || b.at.s,
+          c: a.at.c.d >= b.at.c.d ? a.at.c : b.at.c },                 // Alltime: Zähler zusammen, alte Tage vom weiteren Stand
     wk: a.wk.id === b.wk.id ? { id: a.wk.id, p: xAdd(a.wk.p, b.wk.p, cv('wk', 'id', 'p')), ok: a.wk.ok || b.wk.ok } : a.wk.id > b.wk.id ? a.wk : b.wk,
     ss: a.ss.id === b.ss.id ? { id: a.ss.id, p: xAdd(a.ss.p, b.ss.p, cv('ss', 'id', 'p')), got: Math.max(a.ss.got, b.ss.got), fr: [...a.ss.fr, ...b.ss.fr] }
       : { ...(a.ss.id > b.ss.id ? a.ss : b.ss), fr: [...a.ss.fr, ...b.ss.fr] },
@@ -5237,7 +5333,7 @@ function mergeMeta(w, o, b, wt, ot, hb, wLk) {
   const rf = [...(Array.isArray(w.rf) ? w.rf : []), ...(Array.isArray(o.rf) ? o.rf : []).filter(e => !(b && JSON.stringify(b.rf || []).includes(JSON.stringify(e))))];
   if (hb) {
     for (const k of Object.keys(o.up || {})) for (let l = n0((bm.up || {})[k]); l < Math.min(n0((w.up || {})[k]), n0(o.up[k])); l++) rf.push(['up', k, l]);
-    for (const g of ['themes', 'sounds', 'hints']) for (const k of Array.isArray(o[g]) ? o[g] : []) {
+    for (const g of ['themes', 'sounds', 'hints', 'looks']) for (const k of Array.isArray(o[g]) ? o[g] : []) {
       if (k !== 'std' && (w[g] || []).includes(k) && !(bm[g] || []).includes(k)) rf.push([g, k, 0]);
     }
   }
@@ -5259,7 +5355,7 @@ function mergeMeta(w, o, b, wt, ot, hb, wLk) {
     goldLeft: bal(hb, w.goldLeft, o.goldLeft, bm.goldLeft),
     coins: bal2('coins', fix.coins), jokers: bal2('jokers', fix.jokers), shields: bal2('shields', fix.shields),
     items: perKey(w.items, o.items, bm.items, bal),
-    themes: uni(w.themes, o.themes), sounds: uni(w.sounds, o.sounds), hints: uni(w.hints, o.hints),
+    themes: uni(w.themes, o.themes), sounds: uni(w.sounds, o.sounds), hints: uni(w.hints, o.hints), looks: uni(w.looks, o.looks),
     seen: uni(w.seen, o.seen), bossSeen: uni(w.bossSeen, o.bossSeen),
     bossKills: perKey(w.bossKills, o.bossKills, bm.bossKills, cnt), favCnt: perKey(w.favCnt, o.favCnt, bm.favCnt, cnt),
   });
@@ -6311,7 +6407,7 @@ const STORE_KEY = 'shuffle-player/v1';
 let wiping = false;          // „Alles zurücksetzen“ läuft: ab jetzt nichts mehr speichern
 const DEFAULTS = {
   min: 10, max: 30, mode: 'manual', difficulty: 0, peak: 0.5, weight: 0.5, fit: 'contain', ambient: true, beat: true, muted: false, volume: 1,
-  click: true, clickVol: 1, buzz: false, theme: 'std', sound: 'std', lessGlass: false, fx: true, fxKeep: false,
+  click: true, clickVol: 1, buzz: false, theme: 'std', sound: 'std', look: {}, lessGlass: false, fx: true, fxKeep: false,
 };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -6349,6 +6445,7 @@ function loadSettings() {
   s.fxKeep = s.fxKeep === true;
   s.theme = typeof s.theme === 'string' && /^[a-z]{2,12}$/.test(s.theme) ? s.theme : 'std';
   s.sound = typeof s.sound === 'string' && /^[a-z]{2,12}$/.test(s.sound) ? s.sound : 'std';
+  { const l = s.look && typeof s.look === 'object' ? s.look : {}; s.look = {}; for (const g of 'bcfktn') if (typeof l[g] === 'string' && /^[a-z]_[a-z]{2,10}$/.test(l[g])) s.look[g] = l[g]; }
   for (const k of ['goalType', 'goalSum', 'goalMedia', 'goalMinutes']) delete s[k];   // Tagesziel ist nicht mehr einstellbar
   return s;
 }
@@ -6806,7 +6903,7 @@ function pickNext() {
     if (pool.length) return take(pool[Math.floor(Math.random() * pool.length)]);
   }
   { const hk = huntNow();                                  // Jagd: die gesuchte Karte kommt öfter dran
-    if (hk && Math.random() < (Number.isFinite(TEST.huntP) ? TEST.huntP : 0.08)) { const it = library.find(i => i.key === hk && usable(i) && i.id !== lastId); if (it) return take(it); } }
+    if (hk && Math.random() < (Number.isFinite(TEST.huntP) ? TEST.huntP : 0.08 * ((deckNow() || {}).huntW || 1))) { const it = library.find(i => i.key === hk && usable(i) && i.id !== lastId); if (it) return take(it); } }
   const it = aheadTake(usable) || memPick(usable);         // Zufall mit Gedächtnis (meist schon vorgeladen)
   return it ? take(it) : null;
 }
@@ -8396,7 +8493,9 @@ function loadDays() {
 function saveDays() {
   if (wiping) return;
   const keys = Object.keys(days).sort();
-  for (const k of keys.slice(0, Math.max(0, keys.length - DAYS_KEEP))) delete days[k];
+  const old = keys.slice(0, Math.max(0, keys.length - (TEST.daysKeep || DAYS_KEEP)));
+  if (old.length) atCondense(old);                 // für den Alltime-Rückblick zusammenfassen
+  for (const k of old) delete days[k];
   try { localStorage.setItem(DAYS_KEY, JSON.stringify({ v: 1, days })); }
   catch (_) { toastOnce('days-save', 'Tagesziel und Verlauf lassen sich in diesem Browser nicht speichern.'); }
 }
@@ -8533,7 +8632,8 @@ function recordDay0(cur, how, secs) {
     meta.leadRun = cur.lead ? meta.leadRun + 1 : 0;
     if (meta.goldRun >= 2) d.g2 = true;
     // Münzen fürs Schauen: eine je 100 geschaffter Summe (mit Gold, Lotterie usw.); im Blindflug erst in den Topf
-    meta.coinFrac += gain * (deckNow() || { coinMul: 1 }).coinMul / COIN_PER;      // Deck: normale Karten +10 % je Karte
+    const dkN = deckNow() || { coinMul: 1 };
+    meta.coinFrac += gain * (dkN.coinMul + (cur.kind === 'video' ? dkN.vidCoin || 0 : 0) + (favs.has(cur.item.key) ? dkN.favCoin || 0 : 0)) / COIN_PER;      // Deck: normale Karten +10 % je Karte
     const whole = Math.floor(meta.coinFrac);
     if (whole > 0) {
       meta.coinFrac -= whole;
@@ -8552,7 +8652,7 @@ function recordDay0(cur, how, secs) {
   } else {
     if (cur.rainbow && ['skip', 'joker', 'abort', 'excluded'].includes(how)) toast('🌈 Schade, der Regenbogen ist verblasst.', 2800, null, true);
     if (!before && ['skip', 'joker', 'abort', 'excluded'].includes(how)) suddenDeath(d);
-    if (how === 'skip' || how === 'joker') d.sk += 1;
+    if (how === 'skip' || how === 'joker') { d.sk += 1; atSkip(cur.item.key); }
     if (how === 'joker') { d.jk += 1; meta.tot.jk += 1; }
     if (how === 'abort') d.ab += 1;
     if (how === 'excluded') d.ex += 1;
@@ -8671,7 +8771,7 @@ const fmtDay = k => { const t = new Date(keyUTC(k)); return `${WEEKDAYS[t.getUTC
 
 /** Tagesziel geschafft: Bilanz mit Konfetti (hält die Wiedergabe an, mit dem X geht es weiter). */
 function celebrate() {
-  cheer(() => openStats({ celebrate: true }), 0, true);
+  cheer(() => { if (settings.look.f) playFanfare(settings.look.f); openStats({ celebrate: true }); }, 0, true);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -9055,6 +9155,15 @@ const THEMES = [
   { id: 'sakura', name: 'Kirsch­blüte', price: 600, tint: [255, 172, 206], conf: ['#ffacce', '#ffd6e6', '#ff7aa8', '#ffffff', '#ffe4f0', '#f78fb3'] },
   { id: 'neon', name: 'Neon', price: 600, tint: [232, 96, 255], conf: ['#e860ff', '#39f3ff', '#ff3dbb', '#b6ff3d', '#ffffff', '#7a5cff'] },
   { id: 'rainbow', name: 'Regen­bogen', price: 1000, tint: 'rainbow', conf: ['#ff5c5c', '#ffb85c', '#ffef5c', '#6bff8f', '#5cc8ff', '#a77bff', '#ff7ae0'] },
+  { id: 'wald', name: 'Wald', price: 400, tint: [150, 214, 112], conf: ['#96d670', '#4f9e4a', '#d9f2a6', '#8a6a3c', '#ffffff', '#2f7a4d'] },
+  { id: 'eis', name: 'Eis', price: 400, tint: [196, 236, 255], conf: ['#c4ecff', '#ffffff', '#8fd0f5', '#e6fbff', '#6fb4e8', '#b8d4ff'] },
+  { id: 'abend', name: 'Sonnen­untergang', price: 600, tint: [255, 158, 92], duo: [[255, 158, 92], [226, 98, 168]], conf: ['#ff9e5c', '#ff6f61', '#e262a8', '#ffd08a', '#8a4fb8', '#fff0d6'] },
+  { id: 'mitter', name: 'Mitter­nacht', price: 500, tint: [128, 140, 255], conf: ['#808cff', '#3b44b8', '#c9ceff', '#ffffff', '#ffe9a8', '#5a3fc0'] },
+  { id: 'zucker', name: 'Zucker­watte', price: 600, tint: [255, 164, 222], duo: [[255, 164, 222], [150, 214, 255]], conf: ['#ffa4de', '#96d6ff', '#ffffff', '#ffd3f1', '#c7b3ff', '#c9efff'] },
+  { id: 'gold', name: 'Gold', price: 800, tint: [255, 208, 96], conf: ['#ffd060', '#fff1c2', '#c8952c', '#ffffff', '#ffe08f', '#a4791f'] },
+  { id: 'sw', name: 'Schwarz-Weiß', price: 300, tint: [236, 236, 236], conf: ['#ffffff', '#c8c8c8', '#8c8c8c', '#ffffff', '#4a4a4a', '#e6e6e6'] },
+  { id: 'strom', name: 'Stark­strom', price: 1000, tint: [84, 160, 255], bolt: 1, conf: ['#54a0ff', '#ffe14d', '#ffffff', '#2f6bff', '#fff3a6', '#ffd000'] },
+  { id: 'holo', name: 'Holo­gramm', price: 0, secret: 1, tint: [150, 240, 230], duo: [[150, 240, 230], [190, 170, 255], [255, 178, 220]], conf: ['#96f0e6', '#beaaff', '#ffb2dc', '#ffffff', '#c9fff0', '#e6d6ff'] },
 ];
 const THEME_BY_ID = new Map(THEMES.map(t => [t.id, t]));
 
@@ -9065,8 +9174,57 @@ const SOUNDS = [
   { id: 'glocke', name: 'Glöck­chen', price: 250, text: 'Hell und klingend.' },
   { id: 'tropfen', name: 'Tropfen', price: 250, text: 'Ein kleiner Wassertropfen, oben hoch, unten tief.' },
   { id: 'kalimba', name: 'Kalimba', price: 250, text: 'Rund und melodisch, wie ein Daumenklavier.' },
+  { id: 'schreib', name: 'Schreib­maschine', price: 250, text: 'Kurzer, heller Anschlag.' },
+  { id: 'herz', name: 'Herz­schlag', price: 300, text: 'Tief und ruhig, am besten mit Kopfhörern.' },
+  { id: 'trommel', name: 'Trommel', price: 300, text: 'Unten die große, oben die kleine.' },
+  { id: 'bit', name: '8-Bit', price: 250, text: 'Wie in alten Spielen.' },
+  { id: 'weltraum', name: 'Welt­raum', price: 300, text: 'Gleitet rauf und runter.' },
+  { id: 'blase', name: 'Seifen­blase', price: 250, text: 'Ein kleines Plopp.' },
+  { id: 'billard', name: 'Billard­kugel', price: 250, text: 'Hart, hell und sofort weg.' },
+  { id: 'relais', name: 'Relais', price: 350, text: 'Zieht an und fällt ab, wie im Schaltschrank.' },
 ];
 const SOUND_BY_ID = new Map(SOUNDS.map(s => [s.id, s]));
+
+/* ── Aussehen: Kartenrückseiten (b), Konfetti (c), Ziel-Fanfare (f), Slider-Knopf (k), Leuchtspur (t) ──
+   Gekauftes steht in meta.looks (Kennung mit Gruppe davor), die Auswahl je Gerät in settings.look. */
+const svgBg = (w, h, body) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'>${body}</svg>`)}")`;
+const BACKS = {
+  '': 'repeating-linear-gradient(45deg, #262631 0 6px, #1c1c25 6px 12px)',
+  b_sterne: `${svgBg(28, 28, "<path d='M7 2l1.2 3.3L11.5 6.5 8.2 7.7 7 11 5.8 7.7 2.5 6.5 5.8 5.3z' fill='#ffe9a8'/><circle cx='20' cy='9' r='1' fill='#fff'/><circle cx='14' cy='20' r='1.3' fill='#a9c4ff'/><circle cx='24' cy='23' r='.8' fill='#fff'/>")}, linear-gradient(160deg, #1b2350, #0d1026)`,
+  b_karo: 'repeating-linear-gradient(45deg, rgba(255, 255, 255, .13) 0 7px, transparent 7px 14px), repeating-linear-gradient(-45deg, rgba(255, 255, 255, .13) 0 7px, transparent 7px 14px), linear-gradient(#8f1f33, #5e1222)',
+  b_wellen: `${svgBg(28, 14, "<path d='M0 7q7-8 14 0t14 0' fill='none' stroke='#8fe3ff' stroke-width='1.6' opacity='.75'/>")}, linear-gradient(#0f4c6b, #0a2a44)`,
+  b_plan: `${svgBg(44, 44, "<g fill='none' stroke='#7fe0ff' stroke-width='1.2'><path d='M0 10h12M20 10h24M12 6v8h8V6zM10 10v34M10 26h12l7-6M30 26h14M34 10v4M30 14h8M31.5 17h5M33 20h2'/><circle cx='10' cy='26' r='1.5' fill='#7fe0ff'/></g>")}, linear-gradient(#0d2f55, #0a2140)`,
+  b_gold: `${svgBg(20, 20, "<path d='M10 1l9 9-9 9-9-9z' fill='none' stroke='#fff1c2' stroke-width='.9' opacity='.8'/><circle cx='10' cy='10' r='1.8' fill='#fff1c2'/>")}, linear-gradient(135deg, #c8952c, #7a5410 55%, #d9ad4a)`,
+};
+const LOOK_G = [
+  ['b', 'Karten', 'Rückseite deiner Karten: beim Aufdecken und bei fehlenden Karten im Album.'],
+  ['c', 'Konfetti', 'Was fliegt, wenn du etwas schaffst.'],
+  ['f', 'Fanfare', 'Spielt, wenn du das Tagesziel schaffst.'],
+  ['k', 'Knopf', 'Der Knopf am Takt-Slider, im Spiel und im Überleben.'],
+  ['t', 'Spur', 'Was der Knopf am Takt-Slider hinter sich herzieht.'],
+];
+const LOOKS = [
+  { id: 'b_sterne', g: 'b', n: 'Sternen­himmel', price: 300 }, { id: 'b_karo', g: 'b', n: 'Karo', price: 300 }, { id: 'b_wellen', g: 'b', n: 'Wellen', price: 300 },
+  { id: 'b_plan', g: 'b', n: 'Schalt­plan', price: 500 }, { id: 'b_gold', g: 'b', n: 'Gold', price: 800 },
+  { id: 'c_stern', g: 'c', n: 'Sterne', price: 200, i: '⭐' }, { id: 'c_herz', g: 'c', n: 'Herzen', price: 200, i: '❤️' },
+  { id: 'c_muenz', g: 'c', n: 'Münzen', price: 300, i: '🪙' }, { id: 'c_blitz', g: 'c', n: 'Blitze', price: 300, i: '⚡' },
+  { id: 'f_tromp', g: 'f', n: 'Trom­peten', price: 300, i: '🎺' }, { id: 'f_glocken', g: 'f', n: 'Glocken­spiel', price: 300, i: '🔔' },
+  { id: 'f_arcade', g: 'f', n: 'Spiel­halle', price: 300, i: '👾' }, { id: 'f_orgel', g: 'f', n: 'Großes Finale', price: 400, i: '🎆' },
+  { id: 'k_stern', g: 'k', n: 'Stern', price: 250 }, { id: 'k_herz', g: 'k', n: 'Herz', price: 250 },
+  { id: 'k_blitz', g: 'k', n: 'Blitz', price: 300 }, { id: 'k_dia', g: 'k', n: 'Diamant', price: 300 },
+  { id: 't_schweif', g: 't', n: 'Schweif', price: 400, i: '☄️' }, { id: 't_funken', g: 't', n: 'Funken', price: 400, i: '✨' }, { id: 't_regen', g: 't', n: 'Regen­bogen', price: 600, i: '🌈' },
+];
+const LOOK_BY_ID = new Map(LOOKS.map(l => [l.id, l]));
+const LOOK_STD = { b: 'Streifen', c: 'Schnipsel', f: 'Ohne Ton', k: 'Kugel', t: 'Ohne Spur' }, LOOK_STD_I = { c: '🎊', f: '🔇', t: '·' };
+/* Titel unter der Spieler-Stufe: kosten nichts, jeder gehört zu einem Abzeichen */
+const TITLES = [
+  { id: 'n_frueh', n: 'Frühaufsteher', b: 'frueh' }, { id: 'n_eule', n: 'Nachteule', b: 'eule' }, { id: 'n_boss', n: 'Bossjäger', b: 'boss10' }, { id: 'n_zock', n: 'Zocker', b: 'zocker' },
+  { id: 'n_alch', n: 'Alchemist', b: 'alchemist' }, { id: 'n_kenn', n: 'Kenner', b: 'hl10' }, { id: 'n_hell', n: 'Hellseher', b: 'hl25' }, { id: 'n_zaeh', n: 'Unverwüstlich', b: 'sv20' },
+  { id: 'n_samm', n: 'Sammler', b: 'alb50' }, { id: 'n_kart', n: 'Herr der Karten', b: 'alb200' }, { id: 'n_komb', n: 'Kombomeister', b: 'dkall' }, { id: 'n_raet', n: 'Rätselfuchs', b: 'rz25' },
+  { id: 'n_rich', n: 'Richter', b: 'du1k' }, { id: 'n_jaeg', n: 'Fährtenleser', b: 'jagd10' }, { id: 'n_eis', n: 'Eiserner Wille', b: 'serie30' }, { id: 'n_kroe', n: 'Krösus', b: 'muenz25k' },
+  { id: 'n_vet', n: 'Veteran', b: 'pl25' }, { id: 'n_leg', n: 'Legende', b: 'pl50' },
+];
+const TITLE_BY_ID = new Map(TITLES.map(t => [t.id, t]));
 
 /** Truhe nach dem Tagesziel (w = Chance in %). Münzen lassen sich verdoppeln – oder verlieren. */
 const CHEST = [
@@ -9179,13 +9337,14 @@ const meta = {
          ups: 0, swaps: 0, swapWin: 0, umbKeep: 0,
          // Katastrophen überstanden (davon zwei auf einmal), Alles oder nichts gewonnen, Deadline knapp geschafft
          kataWin: 0, kata2: 0, aonWin: 0, deadClose: 0 },
-  up: { joker: 0, gold: 0, chest: 0, chain: 0, umb: 0 },   // Stufen der Upgrades
+  up: { joker: 0, gold: 0, chest: 0, chain: 0, umb: 0, fell: 0, atem: 0, beute: 0, karte: 0, lupe: 0, spuer: 0, polit: 0, ofen: 0, lager: 0, klinge: 0 },   // Stufen der Upgrades
   coins: 0, coinFrac: 0,   // Münzen; Rest unter einer Münze aus der geschafften Summe
   items: { pcard: 0, umb: 0, spin: 0, pack: 0, sn: 0, gp: 0, dk: 0 },   // Pausenkarten, Schirme, Freidrehs; Sammeln: Kartenpäckchen,
                                                                          // Spürnase (Versuche mit doppelter Fundchance), Glanzpolitur, Deck-Plätze
   goldLeft: 0,          // Goldstunde: noch so viele Sekunden Abspielzeit
   chain: 0,             // Sekunden am Stück (ohne Überspringen, Pause, Abbrechen, Entfernen)
   themes: ['std'], sounds: ['std'],   // gekaufte Designs und Takt-Töne
+  looks: [],            // gekauft: Rückseiten, Konfetti, Fanfaren, Slider-Knöpfe, Spuren
   hints: [],            // gekaufte Hinweise auf geheime Abzeichen
   boss: null,           // laufender Bosskampf
   bossKills: {}, bossSeen: [], lastBoss: '',
@@ -9233,7 +9392,7 @@ function loadMeta() {
     for (const [k, max, c] of [['pcard', PCARD_MAX, 100], ['umb', UMB_MAX, 150], ['pack', PACK_MAX, 250], ['sn', SN_MAX, 15], ['gp', GP_MAX, 300], ['dk', DK_BUY.length, DK_BUY[0]]]) back += Math.max(0, int(q[k]) - max) * c; }
   for (const e of Array.isArray(m.rf) ? m.rf : []) {
     if (!Array.isArray(e)) continue;
-    const u = e[0] === 'up' && UP_BY_ID.get(e[1]), t = e[0] === 'themes' ? THEME_BY_ID.get(e[1]) : e[0] === 'sounds' ? SOUND_BY_ID.get(e[1]) : null;
+    const u = e[0] === 'up' && UP_BY_ID.get(e[1]), t = e[0] === 'themes' ? THEME_BY_ID.get(e[1]) : e[0] === 'sounds' ? SOUND_BY_ID.get(e[1]) : e[0] === 'looks' ? LOOK_BY_ID.get(e[1]) : null;
     back += u ? u.prices[int(e[2])] || 0 : t ? t.price || 0 : e[0] === 'hints' ? HINT_PRICE : 0;
   }
   meta.badges = {};
@@ -9265,6 +9424,7 @@ function loadMeta() {
   meta.chain = num(m.chain);
   meta.themes = ['std', ...new Set(Array.isArray(m.themes) ? m.themes.filter(x => x !== 'std' && THEME_BY_ID.has(x)) : [])];
   meta.sounds = ['std', ...new Set(Array.isArray(m.sounds) ? m.sounds.filter(x => x !== 'std' && SOUND_BY_ID.has(x)) : [])];
+  meta.looks = Array.isArray(m.looks) ? [...new Set(m.looks.filter(x => LOOK_BY_ID.has(x)))] : [];
   meta.hints = Array.isArray(m.hints) ? [...new Set(m.hints.filter(x => typeof x === 'string' && BADGE_BY_ID.has(x)))] : [];
   const bs = m.boss;
   meta.boss = bs && typeof bs === 'object' && BOSS_BY_ID.has(bs.id) && num(bs.max) > 0
@@ -9963,6 +10123,7 @@ function settleAway() {
 
 /* ── Upgrades: dauerhaft, jede Stufe teurer ── */
 const UP_GOLD = 0.1, UP_CHEST = 0.25, UP_CHAIN = 5, UP_UMB = 0.25;
+const FELL_N = [0, 10, 8, 6];                    // Dickes Fell: so viele Stufen ohne Verlust
 const UPGRADES = [
   { id: 'joker', icon: '🃏', name: 'Joker-Beutel', prices: [1500, 3000, 6000],
     now: l => `Platz für ${JOKER_BASE + l} Joker`, next: l => `Platz für ${JOKER_BASE + l + 1} Joker` },
@@ -9974,6 +10135,26 @@ const UPGRADES = [
     now: l => `${CHAIN_COINS + UP_CHAIN * l} Münzen alle 5 Minuten am Stück`, next: l => `${CHAIN_COINS + UP_CHAIN * (l + 1)} Münzen alle 5 Minuten am Stück` },
   { id: 'umb', icon: '☂️', name: 'Wetterfester Schirm', prices: [1000, 2000],
     now: l => (l ? `Ein Schirm hält mit ${l * 25} % Chance` : 'Ein Schirm hält einmal'), next: l => `Ein Schirm hält mit ${(l + 1) * 25} % Chance noch ein weiteres Mal` },
+  { id: 'fell', g: 'Überleben', icon: '🛡️', name: 'Dickes Fell', prices: [800, 1600, 3200],
+    now: l => (l ? `Nach ${FELL_N[l]} Stufen ohne Verlust ein Leben zurück` : 'Leben gibt es nur an Rettungspunkten zurück'), next: l => `Nach ${FELL_N[l + 1]} Stufen ohne Verlust ein Leben zurück` },
+  { id: 'atem', g: 'Überleben', icon: '🫁', name: 'Langer Atem', prices: [500, 1000, 2000],
+    now: l => (l ? `${l * 30} s mehr Pausenzeit je Stufe` : 'Pausenzeit wie immer'), next: l => `${(l + 1) * 30} s mehr Pausenzeit je Stufe` },
+  { id: 'beute', g: 'Überleben', icon: '💰', name: 'Beutezug', prices: [700, 1400, 2800],
+    now: l => (l ? `${l * 20} % mehr Münzen im Überleben` : 'Münzen im Überleben wie immer'), next: l => `${(l + 1) * 20} % mehr Münzen im Überleben` },
+  { id: 'karte', g: 'Höher oder tiefer', icon: '🎟️', name: 'Dauer­karte', prices: [500, 1000, 2000],
+    now: l => `${3 + l} Läufe am Tag mit Münzen`, next: l => `${4 + l} Läufe am Tag mit Münzen` },
+  { id: 'lupe', g: 'Tagesrätsel', icon: '🔍', name: 'Lupe', prices: [800, 2000],
+    now: l => (l ? `${l === 1 ? 'Ein Feld ist' : 'Zwei Felder sind'} schon offen` : 'Alle Felder sind am Anfang zu'), next: l => (l ? 'Zwei Felder sind schon offen' : 'Ein Feld ist schon offen') },
+  { id: 'spuer', g: 'Sammelalbum', icon: '🍀', name: 'Spürsinn', prices: [1000, 2000, 4000],
+    now: l => (l ? `Fundchance für neue Karten +${l * 3} %` : 'Fundchance wie immer'), next: l => `Fundchance für neue Karten +${(l + 1) * 3} %` },
+  { id: 'polit', g: 'Sammelalbum', icon: '✨', name: 'Politur', prices: [800, 1600, 3200],
+    now: l => `${4 + l} % Chance auf die Glanz-Version`, next: l => `${5 + l} % Chance auf die Glanz-Version` },
+  { id: 'ofen', g: 'Sammelalbum', icon: '⚡', name: 'Schmelz­ofen', prices: [600, 1200, 2400],
+    now: l => (l ? `${l * 10} % mehr Funken beim Einschmelzen` : 'Funken wie immer'), next: l => `${(l + 1) * 10} % mehr Funken beim Einschmelzen` },
+  { id: 'lager', g: 'Ranking', icon: '⚔️', name: 'Trainings­lager', prices: [500, 1000, 2000],
+    now: l => `Sieger im Duell bekommen ${3 + l} Kartenpunkte`, next: l => `Sieger im Duell bekommen ${4 + l} Kartenpunkte` },
+  { id: 'klinge', g: 'Bosse', icon: '🗡️', name: 'Scharfe Klinge', prices: [900, 1800, 3600],
+    now: l => (l ? `${l * 5} % mehr Schaden an Bossen` : 'Schaden an Bossen wie immer'), next: l => `${(l + 1) * 5} % mehr Schaden an Bossen` },
 ];
 const UP_BY_ID = new Map(UPGRADES.map(u => [u.id, u]));
 function parseUp(o) {
@@ -10619,6 +10800,7 @@ function bossOnMedium(cur, how, secs, gain) {
   if (how === 'done') {
     let dmg = gain;
     if (def.armor) dmg = cur.lead ? 0 : cur.gold ? Math.round(gain * 1.5) : gain;
+    if (meta.up.klinge) dmg = Math.round(dmg * (1 + 0.05 * meta.up.klinge));   // Upgrade „Scharfe Klinge“
     B.hits += 1;
     const headsBefore = B.head;
     let left = dmg;
@@ -10809,9 +10991,9 @@ const BADGES = [
   { id: 'kunde', g: 'Münzen und Shop', icon: '🛍️', name: 'Erster Einkauf', desc: 'Etwas im Shop gekauft', test: () => meta.tot.buys >= 1 },
   { id: 'stammkunde', g: 'Münzen und Shop', icon: '🛒', name: 'Stamm­kunde', desc: '25 Einkäufe im Shop', test: () => meta.tot.buys >= 25, prog: () => [meta.tot.buys, 25] },
   { id: 'grosskunde', g: 'Münzen und Shop', icon: '👑', name: 'Groß­kunde', desc: '100 Einkäufe im Shop', test: () => meta.tot.buys >= 100, prog: () => [meta.tot.buys, 100] },
-  { id: 'stil', g: 'Münzen und Shop', icon: '🎨', name: 'Stil­bewusst', desc: 'Ein Design gekauft', test: () => meta.themes.length > 1 },
-  { id: 'farbrausch', g: 'Münzen und Shop', icon: '🌈', name: 'Farben­rausch', desc: 'Alle Designs gekauft', test: () => THEMES.every(t => meta.themes.includes(t.id)),
-    prog: () => [meta.themes.length - 1, THEMES.length - 1] },
+  { id: 'stil', g: 'Münzen und Shop', icon: '🎨', name: 'Stil­bewusst', desc: 'Ein Design gekauft', test: () => meta.themes.some(t => t !== 'std' && t !== 'holo') },
+  { id: 'farbrausch', g: 'Münzen und Shop', icon: '🌈', name: 'Farben­rausch', desc: 'Alle Designs gekauft', test: () => THEMES.every(t => t.secret || meta.themes.includes(t.id)),
+    prog: () => [THEMES.filter(t => !t.secret && meta.themes.includes(t.id)).length - 1, THEMES.filter(t => !t.secret).length - 1] },
   { id: 'klang', g: 'Münzen und Shop', icon: '🎵', name: 'Klang­künstler', desc: 'Einen Takt-Ton gekauft', test: () => meta.sounds.length > 1 },
   { id: 'orchester', g: 'Münzen und Shop', icon: '🎼', name: 'Orchester', desc: 'Alle Takt-Töne gekauft', test: () => SOUNDS.every(s => meta.sounds.includes(s.id)),
     prog: () => [meta.sounds.length - 1, SOUNDS.length - 1] },
@@ -10864,6 +11046,32 @@ const BADGES = [
   { id: 'regen1', g: 'Glück', icon: '🦄', name: 'Regen­bogen', desc: 'Ein Regenbogen-Medium geschafft', test: () => meta.tot.rainbow >= 1 },
   { id: 'regen10', g: 'Glück', icon: '🌠', name: 'Regen­bogen­jäger', desc: '10 Regenbogen-Medien geschafft', test: () => meta.tot.rainbow >= 10,
     prog: () => [meta.tot.rainbow, 10] },
+  { id: 'alb10', g: 'Album', nb: 1, icon: '🎴', name: 'Erste Seite', desc: '10 Karten im Album', test: c => c.al() >= 10, prog: c => [c.al(), 10] },
+  { id: 'alb50', g: 'Album', nb: 1, icon: '📗', name: 'Sammelheft', desc: '50 Karten im Album', test: c => c.al() >= 50, prog: c => [c.al(), 50] },
+  { id: 'alb200', g: 'Album', nb: 1, icon: '📚', name: 'Dickes Album', desc: '200 Karten im Album', test: c => c.al() >= 200, prog: c => [c.al(), 200] },
+  { id: 'alb500', g: 'Album', nb: 1, icon: '🏰', name: 'Karten­archiv', desc: '500 Karten im Album', test: c => c.al() >= 500, prog: c => [c.al(), 500] },
+  { id: 'albleg', g: 'Album', nb: 1, icon: '💎', name: 'Fundstück', desc: 'Die erste legendäre Karte', test: c => Object.values(c.x().al).some(e => e[0] === 4) },
+  { id: 'albglz', g: 'Album', nb: 1, icon: '✨', name: 'Hochglanz', desc: '10 Glanz-Karten', test: c => Object.keys(c.x().gz).length >= 10, prog: c => [Object.keys(c.x().gz).length, 10] },
+  { id: 'albkap', g: 'Album', nb: 1, icon: '📖', name: 'Lückenlos', desc: 'Ein Kapitel komplett gesammelt', test: c => c.x().alr.length > 0 },
+  { id: 'albfk', g: 'Album', nb: 1, icon: '⚡', name: 'Selbst gemacht', desc: 'Eine Karte mit Funken hergestellt', test: c => Object.keys(c.x().fkc).length > 0 },
+  { id: 'dk1', g: 'Deck', nb: 1, icon: '🔗', name: 'Passt zusammen', desc: 'Die erste Kombo im Deck', test: c => c.x().cx.length > 0 },
+  { id: 'dk3', g: 'Deck', nb: 1, icon: '🖇️', name: 'Baumeister', desc: 'Drei Kombos gleichzeitig aktiv', test: c => (c.x().at.x.k3 || 0) >= 3, prog: c => [c.x().at.x.k3 || 0, 3] },
+  { id: 'dkall', g: 'Deck', nb: 1, icon: '🗂️', name: 'Kombo­meister', desc: 'Jede offene Kombo einmal gehabt', test: c => DK_COMBOS.every(k => k.secret || c.x().cx.includes(k.id)),
+    prog: c => [DK_COMBOS.filter(k => !k.secret && c.x().cx.includes(k.id)).length, DK_COMBOS.filter(k => !k.secret).length] },
+  { id: 'dk7', g: 'Deck', nb: 1, icon: '⭐', name: 'Kombo-Woche', desc: '7-mal die Kombo des Tages', test: c => atN(c.x(), 'kd') >= 7, prog: c => [atN(c.x(), 'kd'), 7] },
+  { id: 'rz1', g: 'Tagesrätsel', nb: 1, icon: '🧩', name: 'Durchblick', desc: 'Das erste Tagesrätsel gelöst', test: c => atN(c.x(), 'rs') >= 1 },
+  { id: 'rz25', g: 'Tagesrätsel', nb: 1, icon: '🔎', name: 'Rätselfuchs', desc: '25 Tagesrätsel gelöst', test: c => atN(c.x(), 'rs') >= 25, prog: c => [atN(c.x(), 'rs'), 25] },
+  { id: 'rzw', g: 'Tagesrätsel', nb: 1, icon: '🗓️', name: 'Rätselwoche', desc: '7 Tage in Folge gelöst', test: c => (c.x().at.x.rb || 0) >= 7, prog: c => [c.x().at.x.rb || 0, 7] },
+  { id: 'rzp', g: 'Tagesrätsel', nb: 1, icon: '🖼️', name: 'Ganzes Bild', desc: 'Ein Tagesrätsel perfekt gelöst', test: c => atN(c.x(), 'rp') >= 1 },
+  { id: 'du100', g: 'Ranking', nb: 1, icon: '⚔️', name: 'Entscheider', desc: '100 Duelle im Ranking', test: c => atN(c.x(), 'du') >= 100, prog: c => [atN(c.x(), 'du'), 100] },
+  { id: 'du1k', g: 'Ranking', nb: 1, icon: '⚖️', name: 'Richter', desc: '1.000 Duelle im Ranking', test: c => atN(c.x(), 'du') >= 1000, prog: c => [atN(c.x(), 'du'), 1000] },
+  { id: 'du5k', g: 'Ranking', nb: 1, icon: '🏛️', name: 'Oberstes Gericht', desc: '5.000 Duelle im Ranking', test: c => atN(c.x(), 'du') >= 5000, prog: c => [atN(c.x(), 'du'), 5000] },
+  { id: 'rk1', g: 'Ranking', nb: 1, icon: '🥇', name: 'Fertig sortiert', desc: 'Das erste Ranking fertig', test: () => window.ShuffleRank.stats().done > 0 },
+  { id: 'jagd10', g: 'Jagd und Saison', nb: 1, icon: '🎯', name: 'Volltreffer', desc: '10 gejagte Karten gefunden', test: c => atN(c.x(), 'hu') >= 10, prog: c => [atN(c.x(), 'hu'), 10] },
+  { id: 'saison1', g: 'Jagd und Saison', nb: 1, icon: '🏅', name: 'Saisonfinale', desc: 'Eine Saison bis Stufe 10 geschafft', test: c => c.x().ss.fr.length > 0, prog: c => [c.x().ss.fr.length ? 10 : c.x().ss.got, 10] },
+  { id: 'pl10', g: 'Spieler-Stufe', nb: 1, icon: '🔟', name: 'Zweistellig', desc: 'Spieler-Stufe 10', test: c => plLv(c.x().pl.xp) >= 10, prog: c => [plLv(c.x().pl.xp), 10] },
+  { id: 'pl25', g: 'Spieler-Stufe', nb: 1, icon: '🎖️', name: 'Veteran', desc: 'Spieler-Stufe 25', test: c => plLv(c.x().pl.xp) >= 25, prog: c => [plLv(c.x().pl.xp), 25] },
+  { id: 'pl50', g: 'Spieler-Stufe', nb: 1, icon: '👑', name: 'Legende', desc: 'Spieler-Stufe 50', test: c => plLv(c.x().pl.xp) >= 50, prog: c => [plLv(c.x().pl.xp), 50] },
   // geheim: erst nach dem Freischalten sichtbar
   { id: 'marathon', secret: true, icon: '🏃', name: 'Marathon', desc: '3 Stunden an einem Tag angeschaut', test: c => c.anyDay(d => d.secs >= 10800) },
   { id: 'ueberflieger', secret: true, icon: '🦅', name: 'Überflieger', desc: 'Das Doppelte deines Tagesziels an einem Tag', test: c => c.anyDay(d => d.gl && d.gv > 0 && d.sum >= 2 * goalAll(d)) },
@@ -10901,12 +11109,23 @@ const BADGES = [
   { id: 'grosswette', secret: true, icon: '🎩', name: 'Alles auf eine Karte', desc: '500 Münzen auf eine Tageswette gesetzt und gewonnen', test: () => meta.tot.betMax >= 500 },
   { id: 'weltuntergang', secret: true, icon: '🌪️', name: 'Welt­unter­gang', desc: 'Tagesziel an einem Tag mit zwei Katastrophen geschafft', test: () => meta.tot.kata2 >= 1 },
   { id: 'letztesekunde', secret: true, icon: '⏱️', name: 'In letzter Sekunde', desc: 'Eine Deadline mit weniger als 5 Minuten Rest geschafft', test: () => meta.tot.deadClose >= 1 },
-  { id: 'komplett', secret: true, icon: '🏅', name: 'Komplett', desc: 'Alle sichtbaren Abzeichen gesammelt', test: () => BADGES.every(b => b.secret || meta.badges[b.id]) },
+  { id: 'edelfunke', secret: true, nb: 1, icon: '🌋', name: 'Edelschmiede', desc: 'Eine legendäre Karte mit Funken hergestellt', test: c => Object.keys(c.x().fkc).some(k => (c.x().al[k] || [])[0] === 4) },
+  { id: 'dreiglanz', secret: true, nb: 1, icon: '💫', name: 'Glanztag', desc: 'Drei Glanz-Karten an einem Tag', test: c => { const n = {}; return Object.values(c.x().gz).some(d => (n[d] = (n[d] || 0) + 1) >= 3); } },
+  { id: 'bauch', secret: true, nb: 1, icon: '🫣', name: 'Bauchgefühl', desc: 'Ein Tagesrätsel mit höchstens drei offenen Feldern gelöst', test: c => Object.values(c.x().rz.h).some(e => e[1] && e[0] <= 3) },
+  { id: 'geist', secret: true, nb: 1, icon: '👻', name: 'Geisterstunde', desc: 'Nach Mitternacht im Überleben Stufe 5 erreicht', test: c => c.svLv >= 5 && c.hour < DAY_START_H },
+  { id: 'allesan', secret: true, nb: 1, icon: '🎪', name: 'Volles Programm', desc: 'An einem Tag Tagesziel, Tagesrätsel, Überleben, Höher oder tiefer, Ranking und „Für dich“',
+    test: c => { const x = c.x(), t = dayKey(), d = days[t], p = x.dp; return !!(d && d.hit && x.rz.h[t] && p.d === t && p.sl > 0 && p.hs > 0 && p.du > 0 && p.fd > 0); } },
+  { id: 'komplett', secret: true, icon: '🏅', name: 'Komplett', desc: 'Alle sichtbaren Abzeichen gesammelt', test: () => BADGES.every(b => b.secret || meta.badges[b.id] || (b.nb && !AT.ready)) && (AT.ready || !AT_ON) },
 ];
 const BADGE_BY_ID = new Map(BADGES.map(b => [b.id, b]));
 /** Hinweise auf geheime Abzeichen: verraten die Richtung, nicht die Lösung. */
 const HINT_PRICE = 100;
 const HINTS = {
+  edelfunke: 'Funken lassen sich auch für etwas sehr Seltenes ausgeben.',
+  dreiglanz: 'Ein Tag, an dem im Album besonders viel glänzt.',
+  bauch: 'Manchmal reicht im Tagesrätsel ein sehr kleiner Ausschnitt.',
+  geist: 'Überleben, wenn andere schon schlafen.',
+  allesan: 'Ein Tag, an dem du wirklich nichts auslässt.',
   marathon: 'Hat mit sehr viel Zeit an einem einzigen Tag zu tun.',
   ueberflieger: 'Ein Tag, an dem du weit über dein Tagesziel hinausschießt.',
   punkt: 'Dein Tagesziel, aber ganz genau.',
@@ -10969,8 +11188,10 @@ function dayRun(f) {
   return best;
 }
 function badgeCtx(extra) {
-  let longest = null;
+  let longest = null, bx = null;
   return Object.assign({
+    x: () => bx || (bx = ShuffleSync.xGet()),
+    al() { return Object.keys(this.x().al).length; },
     longest: () => (longest === null ? (longest = recordsInfo().longest) : longest),
     anyDay: f => Object.values(days).some(f),
     weekend: () => Object.keys(days).some(k => {
@@ -11018,7 +11239,7 @@ function badgeCtx(extra) {
 function checkBadges(extra = {}) {
   const c = badgeCtx(extra), got = [];
   for (const b of BADGES) {
-    if (meta.badges[b.id] || b.id === 'komplett') continue;
+    if (meta.badges[b.id] || b.id === 'komplett' || (b.nb && !AT.ready)) continue;
     let ok = false;
     try { ok = !!b.test(c); } catch (_) { ok = false; }
     if (ok) { meta.badges[b.id] = dayKey(); got.push(b.id); }
@@ -11707,6 +11928,55 @@ function noiseSrc(c, when, end) {
   src.stop(end);
   return src;
 }
+/** Bausteine für neue Klänge: Ton (gleitet von f0 nach f1) und gefiltertes Rauschen. */
+function sTone(c, bus, when, type, f0, f1, level, tau, sweep) {
+  const peak = when + 0.002, end = peak + (sweep || 0) + 9 * tau, osc = c.createOscillator(), g = envGain(c, when, peak, level, tau + (sweep || 0) / 3);
+  osc.type = type;
+  osc.frequency.setValueAtTime(f0, when);
+  if (sweep > 0 && f1 !== f0) osc.frequency.exponentialRampToValueAtTime(f1, when + sweep);
+  osc.connect(g).connect(bus);
+  osc.start(when);
+  osc.stop(end);
+  return { end, src: osc, out: g };
+}
+function sNoise(c, bus, when, type, freq, q, level, tau) {
+  const peak = when + 0.0008, end = peak + 10 * tau + 0.004, f = c.createBiquadFilter(), g = envGain(c, when, peak, level, tau), src = noiseSrc(c, when, end);
+  f.type = type;
+  f.frequency.value = freq;
+  f.Q.value = q;
+  src.connect(f).connect(g).connect(bus);
+  return { end, src, out: g };
+}
+const sMix = p => ({ end: Math.max(...p.map(e => e.end)), src: p.map(e => e.src), out: p.map(e => e.out) });
+/** Fanfare fürs Tagesziel (id aus LOOKS). */
+function playFanfare(id) {
+  const F = {
+    // [Zeit, Töne (Hz), Dauer, Lautstärke, Wellenform]
+    f_tromp: [[0, [392], 0.11, 0.3, 'sawtooth'], [0.14, [392], 0.11, 0.3, 'sawtooth'], [0.28, [392], 0.11, 0.3, 'sawtooth'], [0.42, [523.25, 659.25], 0.34, 0.24, 'sawtooth'], [0.8, [466.16, 587.33], 0.16, 0.22, 'sawtooth'], [1, [523.25, 659.25, 783.99], 0.85, 0.2, 'sawtooth']],
+    f_glocken: [[0, [1046.5], 0.5, 0.3, 'sine'], [0.13, [1318.5], 0.5, 0.3, 'sine'], [0.26, [1568], 0.5, 0.3, 'sine'], [0.39, [2093], 0.7, 0.28, 'sine'], [0.62, [1568], 0.5, 0.24, 'sine'], [0.76, [2093, 2637], 1.4, 0.2, 'sine']],
+    f_arcade: [[0, [523.25], 0.07, 0.2, 'square'], [0.08, [659.25], 0.07, 0.2, 'square'], [0.16, [783.99], 0.07, 0.2, 'square'], [0.24, [1046.5], 0.16, 0.2, 'square'], [0.42, [783.99], 0.07, 0.2, 'square'], [0.5, [1046.5], 0.5, 0.2, 'square']],
+    f_orgel: [[0, [130.8, 261.6, 329.6, 392], 0.42, 0.13, 'sawtooth'], [0.5, [174.6, 349.2, 440, 523.3], 0.42, 0.13, 'sawtooth'], [1, [196, 392, 493.9, 587.3], 0.42, 0.13, 'sawtooth'], [1.5, [130.8, 261.6, 523.3, 659.3, 784], 1.7, 0.12, 'sawtooth']],
+  }[id];
+  if (!F || !audioReady() || !clk.ctx) return false;
+  const c = clk.ctx, t0 = c.currentTime + 0.05, m = c.createGain(), lp = c.createBiquadFilter(), v = Math.max(0.3, settings.clickVol);
+  m.gain.value = 0.55 * v * v;
+  lp.type = 'lowpass';
+  lp.frequency.value = id === 'f_glocken' ? 9000 : id === 'f_arcade' ? 5200 : 2600;
+  lp.connect(m).connect(c.destination);
+  for (const [at, fs, d, lv, type] of F) for (const f of fs) {
+    const o = c.createOscillator(), g = c.createGain(), w = t0 + at;
+    o.type = type;
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0, w);
+    g.gain.linearRampToValueAtTime(lv, w + (id === 'f_orgel' ? 0.03 : 0.008));
+    if (id === 'f_glocken') g.gain.setTargetAtTime(0, w + 0.01, d / 4);
+    else { g.gain.setValueAtTime(lv * 0.85, w + d * 0.7); g.gain.linearRampToValueAtTime(0, w + d); }
+    o.connect(g).connect(lp);
+    o.start(w);
+    o.stop(w + d + 0.3);
+  }
+  return true;
+}
 const SOUND_FN = {
   std(c, when, up, iv, bus) {
     const P = CLICK_SOUND, tau = Math.min(P.tau, iv / 6), nTau = Math.min(P.noiseTau, iv / 12);
@@ -11774,6 +12044,40 @@ const SOUND_FN = {
     o2.connect(g2).connect(bus);
     for (const o of [o1, o2]) { o.start(when); o.stop(end); }
     return { end, src: [o1, o2], out: [g1, g2] };
+  },
+  schreib(c, when, up, iv, bus, raw) {                   // Schreibmaschine: heller Anschlag, dumpfer Wagen
+    return sMix([sNoise(c, raw, when, 'highpass', up ? 3200 : 2500, 0.7, 0.34, Math.min(0.006, iv / 12)), sNoise(c, bus, when + 0.004, 'bandpass', up ? 1500 : 1150, 2, 0.8, Math.min(0.010, iv / 10)),
+                 sTone(c, bus, when, 'triangle', up ? 260 : 200, up ? 180 : 140, 0.5, Math.min(0.014, iv / 8), 0.02)]);
+  },
+  herz(c, when, up, iv, bus) {                           // Herzschlag: zwei tiefe Schläge im Wechsel
+    const tau = Math.min(0.055, iv / 5);
+    return sMix([sTone(c, bus, when, 'sine', up ? 112 : 92, up ? 58 : 46, 1, tau, Math.min(0.06, iv / 4)), sTone(c, bus, when, 'triangle', up ? 220 : 180, up ? 110 : 90, 0.26, tau / 3, 0.03)]);
+  },
+  trommel(c, when, up, iv, bus) {                        // Trommel: unten die große, oben die kleine
+    if (!up) return sMix([sTone(c, bus, when, 'sine', 170, 52, 1, Math.min(0.07, iv / 5), Math.min(0.06, iv / 4)), sNoise(c, bus, when, 'lowpass', 900, 0.7, 0.35, 0.004)]);
+    return sMix([sNoise(c, bus, when, 'bandpass', 2100, 0.8, 0.8, Math.min(0.035, iv / 7)), sTone(c, bus, when, 'triangle', 230, 170, 0.5, Math.min(0.03, iv / 7), 0.03)]);
+  },
+  bit(c, when, up, iv, bus) {                            // 8-Bit: zwei schnelle Rechtecktöne
+    const s = Math.min(0.035, iv / 5), tau = Math.min(0.016, iv / 8), f = up ? 784 : 523.25;
+    return sMix([sTone(c, bus, when, 'square', f, f, 0.24, tau, 0), sTone(c, bus, when + s, 'square', f * (up ? 1.5 : 0.75), f * (up ? 1.5 : 0.75), 0.24, tau, 0)]);
+  },
+  weltraum(c, when, up, iv, bus) {                       // Weltraum: gleitender Ton mit leichter Schwebung
+    const sw = Math.min(0.12, iv / 3), tau = Math.min(0.06, iv / 5), a = up ? 420 : 1500, b = up ? 1500 : 420;
+    return sMix([sTone(c, bus, when, 'sine', a, b, 0.5, tau, sw), sTone(c, bus, when, 'sine', a * 1.014, b * 1.014, 0.4, tau, sw)]);
+  },
+  blase(c, when, up, iv, bus) {                          // Seifenblase: kurzer Ton nach oben, dann Plopp
+    const sw = Math.min(0.045, iv / 4), f = up ? 520 : 380;
+    return sMix([sTone(c, bus, when, 'sine', f, f * 2.7, 0.8, Math.min(0.018, iv / 7), sw)]);
+  },
+  billard(c, when, up, iv, bus, raw) {                   // Billardkugeln: hart, hell, sofort weg
+    const f = up ? 2350 : 1900, tau = Math.min(0.011, iv / 9);
+    return sMix([sTone(c, raw, when, 'sine', f, f, 0.5, tau, 0), sTone(c, raw, when, 'sine', f * 1.86, f * 1.86, 0.2, tau * 0.6, 0), sNoise(c, bus, when, 'bandpass', 3000, 1.5, 0.45, 0.002)]);
+  },
+  relais(c, when, up, iv, bus, raw) {                    // Relais: Anker zieht an (oben, prellt kurz) und fällt ab (unten)
+    const p = [sNoise(c, raw, when, 'bandpass', up ? 3400 : 2300, 2.2, 0.62, 0.0022), sTone(c, bus, when, 'triangle', up ? 420 : 300, up ? 300 : 210, 0.55, Math.min(0.009, iv / 9), 0.01)];
+    if (iv > 0.05) p.push(sNoise(c, raw, when + 0.009, 'bandpass', up ? 4100 : 2700, 2.5, 0.3, 0.0018));
+    if (up && iv > 0.09) p.push(sNoise(c, raw, when + 0.016, 'bandpass', 4600, 3, 0.14, 0.0015));
+    return sMix(p);
   },
 };
 /** Einen Klick zur Audio-Zeit when spielen; interval = Abstand zum nächsten (begrenzt den Nachklang). */
@@ -12143,6 +12447,7 @@ function updateBeat(now, cur, t) {
   const y = shown * beat.travel;
   beatThumb.style.transform = `translate3d(0, ${(-y).toFixed(2)}px, 0) scale(${(1 + 0.28 * glow).toFixed(3)})`;
   beatThumb.style.boxShadow = `0 0 ${(6 + 12 * glow).toFixed(1)}px rgba(var(--tint), ${(0.55 + 0.45 * glow).toFixed(2)}), 0 1px 3px rgba(0, 0, 0, .35)`;
+  trailDraw(beatEl, beatThumb, y, now);
   beatFill.style.transform = `scaleY(${beat.h ? ((beat.pad + beat.knob / 2 + y) / beat.h).toFixed(4) : 0})`;
 }
 window.addEventListener('resize', () => { if (state.started) measureBeat(); });
@@ -12197,7 +12502,7 @@ function tick(now) {
     renderGoalUI();
     checkTasks();                                   // z. B. „vor 16 Uhr“ ist irgendwann vorbei
   }
-  if (activeTheme() === 'rainbow' && now - lastRainbow > 150) { lastRainbow = now; const t = themeTint(now); if (t) setTint(t.join(',')); }
+  if (now - lastRainbow > 150 && (activeTheme() === 'rainbow' || (THEME_BY_ID.get(activeTheme()) || {}).duo)) { lastRainbow = now; const t = themeTint(now); if (t) setTint(t.join(',')); }
   // Aufwärmen: Ist die ausgeloste Zeit um, kommt der Countdown (solange läuft das Medium einfach weiter)
   if (cur.warm && warming && state.playing && !onBreak && !go.on && cur.warmBase - t <= 0) startGo();
   if (now - lastLiveRender > 400) {
@@ -12583,7 +12888,7 @@ function openPanel(name) {
 }
 function closePanel() {
   if (!openName) return;
-  if (openName === 'shop' && thPrev) stopPreview(true);
+  if (openName === 'shop') { if (thPrev) stopPreview(true); stopTry(true); }
   const p = PANELS[openName];
   if (p.el.contains(document.activeElement)) document.activeElement.blur();
   if (p.close) p.close();
@@ -13430,6 +13735,7 @@ function useJoker(withFlash, noFreeze) {
 function fixLook() {
   if (!meta.themes.includes(settings.theme)) settings.theme = 'std';
   if (!meta.sounds.includes(settings.sound)) settings.sound = 'std';
+  for (const g of 'bcfkt') if (settings.look[g] && !meta.looks.includes(settings.look[g])) delete settings.look[g];
 }
 
 /* ── Tageskarte: beim ersten Öffnen am Tag (Tagesereignis, großer Tag, Schulden, Serienschutz) ── */
@@ -14002,9 +14308,11 @@ function renderShop() {
   renderWheelBox();
   renderThemes();
   renderSounds();
+  renderLooks();
 }
 function renderUps() {
-  shopUps.replaceChildren(...UPGRADES.map(u => {
+  let ug = '';
+  shopUps.replaceChildren(...UPGRADES.flatMap(u => {
     const l = meta.up[u.id], max = u.prices.length, done = l >= max, price = upPrice(u);
     const li = mk('li', 'shop-item');
     const top = mk('div', 'si-top');
@@ -14020,7 +14328,9 @@ function renderUps() {
     else nx.textContent = 'Voll ausgebaut.';
     const why = done ? 'Voll ausgebaut' : meta.coins < price ? `Dir fehlen ${fmtInt(price - meta.coins)}` : '';
     li.append(top, now, nx, buyButton(`up:${u.id}`, price, 'Ausbauen', why));
-    return li;
+    const g = u.g || 'Tagesziel';
+    if (g !== ug) { ug = g; return [mk('li', 'up-h', g), li]; }
+    return [li];
   }));
 }
 /** Hinweis auf ein geheimes Abzeichen kaufen. */
@@ -14299,6 +14609,7 @@ function startPreview(id) {
   const t = THEME_BY_ID.get(id);
   if (!t) return;
   stopPreview(true);
+  stopTry(true);
   thPrev = { id, until: Date.now() + THEME_PREVIEW_MS, tint: app.style.getPropertyValue('--tint') };
   thPrev.timer = setTimeout(() => stopPreview(false), THEME_PREVIEW_MS);
   thPrev.iv = setInterval(renderPreview, 250);
@@ -14306,6 +14617,7 @@ function startPreview(id) {
   renderThemes();
   renderPreview();
   confetti(true);
+  if (t.bolt) setTimeout(boltFlash, 500);
 }
 function stopPreview(quiet) {
   if (!thPrev) return;
@@ -14328,7 +14640,10 @@ function renderPreview() {
   const t = THEME_BY_ID.get(thPrev.id), left = Math.max(0, Math.ceil((thPrev.until - Date.now()) / 1000)), price = priceOf(t.price);
   thPreview.hidden = false;
   thPreview.classList.toggle('rb', t.tint === 'rainbow');
-  const tint = t.tint === 'rainbow' ? [255, 92, 92] : t.tint || [255, 255, 255];
+  thPreview.classList.toggle('duo', !!t.duo);
+  previewKit();
+  thPrevBuy.hidden = false;
+  const tint = t.tint === 'rainbow' ? [255, 92, 92] : t.duo ? themeTint() : t.tint || [255, 255, 255];
   thPreview.style.setProperty('--pv', tint.join(','));
   thPrevName.textContent = `Vorschau: ${t.name.replace(/\u00AD/g, '')}`;
   thPrevLeft.textContent = `noch ${left} s · so sehen Ring, Takt-Slider und Konfetti aus`;
@@ -14339,6 +14654,10 @@ function themeTint(now) {
   const th = THEME_BY_ID.get(activeTheme());
   if (!th || !th.tint) return null;
   if (th.tint === 'rainbow') return hslToRgb(((now || performance.now()) / 14000) % 1, 0.9, 0.7);
+  if (th.duo && !REDUCED) {                 // gleitet langsam zwischen seinen Farben
+    const n = th.duo.length, p = (((now || performance.now()) / 7000) % n), i = Math.floor(p), k = (1 - Math.cos(Math.PI * (p - i))) / 2, a = th.duo[i], b = th.duo[(i + 1) % n];
+    return a.map((v, q) => Math.round(v + (b[q] - v) * k));
+  }
   return th.tint;
 }
 function applyTheme() {
@@ -14348,6 +14667,7 @@ function applyTheme() {
   app.dataset.theme = activeTheme();
 }
 const swatchBg = t => (t.tint === 'rainbow' ? 'conic-gradient(#ff5c5c, #ffd65c, #6bff8f, #5cc8ff, #a77bff, #ff7ae0, #ff5c5c)'
+  : t.bolt ? 'linear-gradient(135deg, #3f8cff 0 48%, #ffe14d 52%)' : t.duo ? `linear-gradient(135deg, ${t.duo.map(c => `rgb(${c.join(',')})`).join(', ')})`
   : t.tint ? `radial-gradient(circle at 35% 30%, #fff, rgb(${t.tint.join(',')}) 55%, rgba(${t.tint.join(',')}, .55))`
   : 'conic-gradient(from 210deg, #f2d7a6, #9fc4e8, #c9a7e8, #a8e0c4, #f2d7a6)');
 function renderThemes() {
@@ -14357,6 +14677,16 @@ function renderThemes() {
     const li = mk('li', `shop-theme${on ? ' on' : ''}${own ? ' own' : ''}${pv ? ' pv' : ''}`);
     const b = mk('button', 'th-btn');
     b.type = 'button';
+    if (t.secret && !own) {
+      const q = mk('span', 'th-dot', '?'), qt = mk('span', 'th-text');
+      q.style.cssText = 'display:grid;place-items:center;background:rgba(255,255,255,.08);font-weight:800';
+      qt.append(mk('b', '', 'Geheimes Design'), mk('small', '', '🔒 nicht zu kaufen'));
+      b.dataset.theme = '';
+      b.addEventListener('click', () => toast('🔒 Dieses Design kannst du nicht kaufen, nur freispielen. Dafür musst du in mehreren Spielarten etwas können.', 4600));
+      b.append(q, qt);
+      li.append(b);
+      return li;
+    }
     b.dataset.theme = t.id;
     const dot = mk('span', 'th-dot');
     dot.style.background = swatchBg(t);
@@ -14375,7 +14705,7 @@ function renderThemes() {
 }
 function pickTheme(id) {
   const t = THEME_BY_ID.get(id);
-  if (!t) return;
+  if (!t || (t.secret && !meta.themes.includes(id))) return;
   if (meta.themes.includes(id) && thPrev) stopPreview(true);
   if (!meta.themes.includes(id)) {
     if (!thPrev || thPrev.id !== id) { startPreview(id); return; }   // erst ansehen …
@@ -14426,6 +14756,7 @@ function pickSound(id) {
   if (!meta.sounds.includes(id)) {
     const price = priceOf(s.price);
     if (meta.coins < price) { toast(`${s.name}: Dir fehlen noch ${fmtInt(price - meta.coins)} Münzen.`, 2800); return; }
+    stopTry(true);
     if (!shopArm(`snd:${id}`, { icon: '🎵', name: `Takt-Ton „${s.name}“`, text: 'Wird nach dem Kauf gleich eingeschaltet.', price }, () => pickSound(id))) return;
     if (!spendCoins(price)) return;
     meta.sounds.push(id);
@@ -14439,12 +14770,212 @@ function pickSound(id) {
   renderShop();
   checkBadges({ bought: true });
 }
-/** Vier Klicks zum Anhören (hoch, tief, hoch, tief). */
-function previewSound(id) {
+/** Klicks zum Anhören (hoch, tief im Wechsel). */
+function previewSound(id, n = 4) {
   if (!audioReady() || !clk.ctx) return;
   const t0 = clk.ctx.currentTime + 0.06;
-  for (let i = 0; i < 4; i++) playClickWith(id, t0 + i * 0.32, i % 2 === 0, 0.32, Math.max(0.35, settings.clickVol));
+  for (let i = 0; i < n; i++) playClickWith(id, t0 + i * (n > 4 ? 0.55 : 0.32), i % 2 === 0, 0.32, Math.max(0.35, settings.clickVol));
 }
+
+/* ── Aussehen: Rückseiten, Konfetti, Fanfare, Knopf, Spur, Titel; Anprobe für alles, was es zu kaufen gibt ── */
+let lkTry = null;            // { g, id, until, timer, iv }  (g = 's': Takt-Ton)
+let lkTab = 'design';
+const lookOn = g => (lkTry && lkTry.g === g ? lkTry.id : (settings.look || {})[g] || '');
+const playerTitle = () => { const t = TITLE_BY_ID.get((settings.look || {}).n); return t && meta.badges[t.b] ? t.n : ''; };
+function applyLook() {
+  const k = lookOn('k');
+  beatThumb.className = `beat-thumb${k ? ` kn ${k}` : ''}`;
+  $('svBeatThumb').className = `sv-beat-thumb${k ? ` kn ${k}` : ''}`;
+  const b = lookOn('b'), r = document.documentElement;
+  r.style.setProperty('--bk', BACKS[b] || BACKS['']);
+  r.dataset.back = b || 'std';
+  if (!lookOn('t')) { trailClear(beatEl); trailClear($('svBeat')); }
+}
+/* Leuchtspur: vier Nachzügler hinter dem Knopf, jeder zeigt, wo der Knopf kurz vorher war */
+const TRAIL_MS = [34, 68, 106, 150];
+const trails = new WeakMap();
+function trailClear(host) { const t = trails.get(host); if (t) { for (const e of t.els) e.remove(); trails.delete(host); } }
+function trailDraw(host, thumb, y, now) {
+  const id = lookOn('t');
+  if (!id || REDUCED) { if (trails.has(host)) trailClear(host); return; }
+  let t = trails.get(host);
+  if (!t || t.id !== id) {
+    trailClear(host);
+    t = { id, h: [], els: TRAIL_MS.map((_, i) => { const e = mk('i', `bt-tr ${id} n${i}`); host.insertBefore(e, thumb); return e; }) };
+    trails.set(host, t);
+  }
+  t.h.push([now, y]);
+  while (t.h.length > 2 && now - t.h[0][0] > 260) t.h.shift();
+  for (let i = 0; i < 4; i++) {
+    const at = now - TRAIL_MS[i];
+    let p = t.h[0];
+    for (const e of t.h) { if (e[0] > at) break; p = e; }
+    const jx = id === 't_funken' ? Math.sin(p[1] * 0.9 + i * 2.1) * 4 : 0;
+    t.els[i].style.transform = `translate3d(${jx.toFixed(1)}px, ${(-p[1]).toFixed(2)}px, 0) scale(${id === 't_funken' ? (0.34 - i * 0.05).toFixed(2) : (0.86 - i * 0.15).toFixed(2)})`;
+    t.els[i].style.opacity = Math.abs(p[1] - y) < 1.2 ? '0' : (0.7 - i * 0.14).toFixed(2);
+  }
+}
+/** Anprobe: 10 Sekunden ansehen oder anhören, dann ist alles wieder wie vorher. */
+function startTry(g, id) {
+  stopPreview(true);
+  stopTry(true);
+  lkTry = { g, id, until: Date.now() + THEME_PREVIEW_MS };
+  lkTry.timer = setTimeout(() => stopTry(false), THEME_PREVIEW_MS);
+  lkTry.iv = setInterval(renderTry, 250);
+  if (g === 's') previewSound(id, 14);
+  else {
+    applyLook();
+    if (g === 'c') { confetti(true); lkTry.again = setTimeout(() => confetti(true), 2600); }
+    if (g === 'f') playFanfare(id);
+  }
+  renderLooks(); renderSounds();
+  renderTry();
+}
+function stopTry(quiet) {
+  if (!lkTry) return;
+  const old = lkTry;
+  clearTimeout(old.timer); clearInterval(old.iv); clearTimeout(old.again);
+  lkTry = null;
+  if (old.g === 's') cancelClicks();
+  applyLook();
+  thPreview.hidden = true;
+  renderLooks(); renderSounds();
+  if (!quiet && openName === 'shop') toast('Anprobe vorbei.', 1800);
+}
+function renderTry() {
+  if (!lkTry) return;
+  const { g, id } = lkTry, it = g === 's' ? SOUND_BY_ID.get(id) : LOOK_BY_ID.get(id), left = Math.max(0, Math.ceil((lkTry.until - Date.now()) / 1000)), price = priceOf(it.price);
+  const own = g === 's' ? meta.sounds.includes(id) : meta.looks.includes(id);
+  thPreview.hidden = false;
+  thPreview.classList.remove('rb');
+  const tint = app.style.getPropertyValue('--tint') || '255, 255, 255';
+  thPreview.style.setProperty('--pv', tint);
+  previewKit();
+  thPrevName.textContent = `Anprobe: ${(it.name || it.n).replace(/\u00AD/g, '')}`;
+  thPrevLeft.textContent = `noch ${left} s`;
+  thPrevBuy.hidden = own;
+  thPrevBuy.disabled = meta.coins < price;
+  thPrevBuy.replaceChildren(...(meta.coins < price ? [`Dir fehlen ${fmtInt(price - meta.coins)}`] : ['Kaufen ', coinIcon(), fmtInt(price)]));
+}
+/** Slider und Karte in der Vorschau: zeigen Knopf, Spur und Rückseite, wie sie gerade gelten. */
+function previewKit() {
+  const bt = thPreview.querySelector('.thp-beat'), k = lookOn('k'), t = lookOn('t'), sig = `${k}|${t}`;
+  thPreview.classList.toggle('card', !!lkTry && lkTry.g === 'b');
+  if (bt.dataset.sig === sig) return;
+  bt.dataset.sig = sig;
+  for (const e of bt.querySelectorAll('.bt-tr')) e.remove();
+  const b = bt.querySelector('b');
+  b.className = k ? `kn ${k}` : '';
+  if (t) for (let i = 0; i < 4; i++) { const e = mk('u', `bt-tr ${t} n${i}`); e.style.animationDelay = `${(i + 1) * 0.045 - 2.2}s`; e.style.opacity = (0.7 - i * 0.14).toFixed(2); bt.insertBefore(e, b); }
+  b.style.animationDelay = t ? '-2.2s' : '';
+}
+function pickLook(g, id) {
+  const l = id ? LOOK_BY_ID.get(id) : null;
+  if (id && !l) return;
+  if (id && !meta.looks.includes(id)) {
+    if (!lkTry || lkTry.id !== id) { startTry(g, id); return; }        // erst anprobieren …
+    const price = priceOf(l.price);
+    if (meta.coins < price) { toast(`${l.n.replace(/\u00AD/g, '')}: Dir fehlen noch ${fmtInt(price - meta.coins)} Münzen.`, 2800); return; }
+    if (!spendCoins(price)) return;                                     // … dann kaufen
+    meta.looks.push(id);
+    meta.tot.buys += 1;
+    saveMeta();
+    toast(`🎨 „${l.n.replace(/\u00AD/g, '')}“ gekauft und eingeschaltet.`, 3000);
+  }
+  stopTry(true);
+  settings.look = { ...(settings.look || {}), [g]: id };
+  saveSettings();
+  applyLook();
+  if (id && g === 'f') playFanfare(id); else if (id) confetti(true);
+  renderShop();
+  checkBadges({ bought: true });
+}
+function pickTitle(id) {
+  const t = TITLE_BY_ID.get(id);
+  if (id && (!t || !meta.badges[t.b])) { if (t) { const b = BADGE_BY_ID.get(t.b); toast(`🔒 „${t.n}“ bekommst du mit dem Abzeichen „${b.name.replace(/\u00AD/g, '')}“: ${b.desc}.`, 4200); } return; }
+  settings.look = { ...(settings.look || {}), n: id };
+  saveSettings();
+  renderLooks();
+  mgRender();
+}
+function lookIcon(g, id) {
+  const l = LOOK_BY_ID.get(id), s = mk('span', `lk-ico g-${g}`);
+  if (g === 'b') s.style.background = BACKS[id] || BACKS[''];
+  else if (g === 'k') s.append(mk('i', id ? `kn ${id}` : ''));
+  else s.textContent = l ? l.i : LOOK_STD_I[g];
+  return s;
+}
+function renderLooks() {
+  const box = $('lookBox');
+  if (!box || openName !== 'shop') return;
+  for (const b of $('lookNav').children) b.setAttribute('aria-pressed', String(b.dataset.look === lkTab));
+  for (const el of shopEl.querySelectorAll('.look-sec')) el.hidden = el.dataset.look !== (['design', 'ton'].includes(lkTab) ? lkTab : 'mehr');
+  const G = LOOK_G.find(e => e[0] === lkTab);
+  if (lkTab === 'titel') {
+    const cur = playerTitle(), ul = mk('ul', 'shop-themes');
+    const row = (id, n, sub, on, lock) => {
+      const li = mk('li', `shop-theme own${on ? ' on' : ''}${lock ? ' lock' : ''}`), b = mk('button', 'th-btn'), tx = mk('span', 'th-text');
+      b.type = 'button'; b.dataset.title = id;
+      tx.append(mk('b', '', n), mk('small', '', sub));
+      b.append(tx); li.append(b); ul.append(li);
+    };
+    row('', 'Ohne Titel', cur ? 'Auswählen' : 'Aktiv', !cur, false);
+    for (const t of [...TITLES].sort((a, b) => !!meta.badges[b.b] - !!meta.badges[a.b])) {
+      const has = !!meta.badges[t.b], bd = BADGE_BY_ID.get(t.b);
+      row(t.id, t.n, cur === t.n ? 'Aktiv' : has ? 'Auswählen' : `🔒 ${bd.icon} ${bd.name}`, cur === t.n, !has);
+    }
+    box.replaceChildren(mk('p', 'shop-sub', 'Steht im Profil bei deiner Spieler-Stufe. Kostet nichts: Jeder Titel gehört zu einem Abzeichen.'), ul);
+    return;
+  }
+  if (!G) { box.replaceChildren(); return; }
+  const g = G[0], sel = (settings.look || {})[g] || '', ul = mk('ul', 'shop-themes');
+  for (const l of [{ id: '', n: LOOK_STD[g], price: 0 }, ...LOOKS.filter(e => e.g === g)]) {
+    const own = !l.id || meta.looks.includes(l.id), on = sel === l.id, pv = !!lkTry && lkTry.id === l.id, price = priceOf(l.price);
+    const li = mk('li', `shop-theme${on ? ' on' : ''}${own ? ' own' : ''}${pv ? ' pv' : ''}`), b = mk('button', 'th-btn'), tx = mk('span', 'th-text'), st = mk('small', '');
+    b.type = 'button'; b.dataset.lookg = g; b.dataset.lookid = l.id;
+    if (on) st.textContent = 'Aktiv';
+    else if (own) st.textContent = 'Auswählen';
+    else if (pv) st.append('Kaufen? ', coinIcon(), fmtInt(price));
+    else st.append('👁 ', coinIcon(), fmtInt(price));
+    tx.append(mk('b', '', l.n), st);
+    b.append(lookIcon(g, l.id), tx);
+    li.append(b); ul.append(li);
+  }
+  box.replaceChildren(mk('p', 'shop-sub', G[2]), ul);
+}
+$('lookNav').append(...[['design', 'Designs'], ['ton', 'Takt-Töne'], ...LOOK_G.map(e => [e[0], e[1]]), ['titel', 'Titel']].map(([id, n]) => { const b = mk('button', '', n); b.type = 'button'; b.dataset.look = id; b.setAttribute('aria-pressed', String(id === lkTab)); return b; }));
+$('lookNav').addEventListener('click', e => { const b = e.target.closest('[data-look]'); if (!b) return; stopTry(true); lkTab = b.dataset.look; renderLooks(); $('shopScroll').scrollTop = 0; });
+$('lookBox').addEventListener('click', e => {
+  const t = e.target.closest('button[data-title]');
+  if (t) { pickTitle(t.dataset.title); return; }
+  const b = e.target.closest('button[data-lookid]');
+  if (b) pickLook(b.dataset.lookg, b.dataset.lookid);
+});
+/** Starkstrom: ab und zu zuckt ein kleiner Blitz oben neben der Zahl. */
+function boltFlash() {
+  if (REDUCED || document.hidden || activeTheme() !== 'strom' || settings.fx === false || !(state.started || thPrev)) return;
+  const el = $('bolt'), W = 150, H = 170, pts = [[W * (0.2 + Math.random() * 0.6), 0]];
+  while (pts[pts.length - 1][1] < H) { const p = pts[pts.length - 1]; pts.push([clamp(p[0] + (Math.random() - 0.5) * 58, 8, W - 8), p[1] + 14 + Math.random() * 22]); }
+  const i = 1 + Math.floor(Math.random() * (pts.length - 3)), s = pts[i], br = [s, [s[0] + (Math.random() < 0.5 ? -1 : 1) * 26, s[1] + 20], [s[0] + (Math.random() < 0.5 ? -1 : 1) * 40, s[1] + 46]];
+  const d = a => a.map((p, j) => `${j ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('');
+  el.innerHTML = `<path class="g" d="${d(pts)}"/><path class="g" d="${d(br)}"/><path d="${d(pts)}"/><path d="${d(br)}"/>`;
+  if (el.animate) el.animate([{ opacity: 0 }, { opacity: 1, offset: 0.08 }, { opacity: 0.25, offset: 0.2 }, { opacity: 0.95, offset: 0.3 }, { opacity: 0 }], { duration: 420 });
+}
+setInterval(() => { if (activeTheme() === 'strom' && Math.random() < 0.16) boltFlash(); }, 1000);
+/** Geheimes Design: gibt es nur durchs Spielen. */
+function secretTheme() {
+  if (meta.themes.includes('holo')) return;
+  let x;
+  try { x = ShuffleSync.xGet(); } catch (_) { return; }
+  if (!(x.sv.best >= 12 && x.hl.best >= 10 && Object.values(x.rz.h).some(e => e[2]))) return;
+  meta.themes.push('holo');
+  saveMeta();
+  hiLog('🎨', 'Geheimes Design freigeschaltet');
+  toast('🎨 Geheimes Design freigeschaltet! Du findest es im Shop unter Aussehen.', 5200, null, true);
+  confetti(true);
+  renderShop();
+}
+applyLook();
 
 /* ── Bosse: Anzeige, Auftritt, Sieg ── */
 function renderBossHud(fled) {
@@ -14745,8 +15276,8 @@ function bossAlbum() {
 const swLeftCost = $('swLeftCost'), swRightCost = $('swRightCost'), swLeftExtra = $('swLeftExtra'), swRightExtra = $('swRightExtra');
 const shopUps = $('shopUps'), thPreview = $('thPreview'), thPrevName = $('thPrevName'), thPrevLeft = $('thPrevLeft'), thPrevBuy = $('thPrevBuy'), thPrevStop = $('thPrevStop');
 shopUps.addEventListener('click', e => { const b = e.target.closest('button[data-buy]'); if (b && !b.disabled) buyUpgrade(b.dataset.buy.replace(/^up:/, '')); });
-thPrevBuy.addEventListener('click', () => { if (thPrev) pickTheme(thPrev.id); });
-thPrevStop.addEventListener('click', () => stopPreview(true));
+thPrevBuy.addEventListener('click', () => { if (lkTry) { if (lkTry.g === 's') pickSound(lkTry.id); else pickLook(lkTry.g, lkTry.id); } else if (thPrev) pickTheme(thPrev.id); });
+thPrevStop.addEventListener('click', () => { stopPreview(true); stopTry(true); });
 for (const box of [todayTasks, dayTasks]) box.addEventListener('click', e => { const b = e.target.closest('button[data-swap]'); if (b) swapTask(Number(b.dataset.swap)); });
 
 /* ── Tageswette: Fenster zum Abschließen ── */
@@ -14907,6 +15438,15 @@ function flyToGoal(text, cls, done) {
 const el_ok = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
 
 let confettiRun = 0;
+function confShape(ctx, id, r, col) {
+  ctx.beginPath();
+  if (id === 'c_stern') for (let i = 0; i < 10; i++) { const q = i % 2 ? r * 0.44 : r, a = (Math.PI * i) / 5 - Math.PI / 2; ctx.lineTo(Math.cos(a) * q, Math.sin(a) * q); }
+  else if (id === 'c_herz') { ctx.moveTo(0, r * 0.95); ctx.bezierCurveTo(-r * 1.5, -r * 0.1, -r * 0.8, -r * 1.15, 0, -r * 0.4); ctx.bezierCurveTo(r * 0.8, -r * 1.15, r * 1.5, -r * 0.1, 0, r * 0.95); }
+  else if (id === 'c_blitz') for (const [x, y] of [[0.25, -1.2], [-0.62, 0.18], [-0.06, 0.18], [-0.25, 1.2], [0.62, -0.22], [0.06, -0.22]]) ctx.lineTo(x * r, y * r);
+  else { ctx.arc(0, 0, r * 0.85, 0, Math.PI * 2); ctx.fillStyle = '#d9a13a'; ctx.fill(); ctx.beginPath(); ctx.arc(0, 0, r * 0.62, 0, Math.PI * 2); ctx.fillStyle = '#ffd97a'; }
+  ctx.closePath();
+  ctx.fill();
+}
 /** Konfetti; small = kleiner Schauer (Rekord) statt der großen Feier (Tagesziel). */
 function confetti(small) {
   if (REDUCED) return;
@@ -14920,6 +15460,7 @@ function confetti(small) {
   const th = THEME_BY_ID.get(activeTheme());
   const colors = th && th.conf ? th.conf : ['#ffcf6b', '#ff5c80', '#ffffff', `rgb(${tint})`, '#7fd3ff', '#b49bff', '#7ff0b0'];
   const bursts = small ? [[0.5, 0.3]] : [[0.18, 0.4], [0.82, 0.4], [0.5, 0.22]];
+  const shape = lookOn('c'), big = shape ? 1 : 0;
   const parts = [];
   for (let i = 0; i < (small ? 70 : 160); i++) {
     const [bx, by] = bursts[i % bursts.length];
@@ -14954,7 +15495,8 @@ function confetti(small) {
       ctx.rotate(p.r);
       ctx.scale(1, Math.cos(p.f + age * 9));
       ctx.fillStyle = p.c;
-      if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.h, 0, Math.PI * 2); ctx.fill(); }
+      if (big) confShape(ctx, shape, p.w * 0.95, p.c);
+      else if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.h, 0, Math.PI * 2); ctx.fill(); }
       else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
       ctx.restore();
     }
@@ -16333,7 +16875,7 @@ wheelSpin.addEventListener('click', spinWheel);
 shopThemes.addEventListener('click', e => { const b = e.target.closest('button[data-theme]'); if (b) pickTheme(b.dataset.theme); });
 shopSounds.addEventListener('click', e => {
   const pv = e.target.closest('button[data-preview]');
-  if (pv) { previewSound(pv.dataset.preview); return; }
+  if (pv) { if (meta.sounds.includes(pv.dataset.preview)) previewSound(pv.dataset.preview); else if (lkTry && lkTry.id === pv.dataset.preview) stopTry(true); else startTry('s', pv.dataset.preview); return; }
   const b = e.target.closest('button[data-sound]');
   if (b) pickSound(b.dataset.sound);
 });
@@ -17175,7 +17717,7 @@ function albumGot(item, src, opt) {
   if (!item || !item.key) return null;
   opt = opt || {};
   const C = ShuffleSync.card, k = item.key, today = dayKey();
-  if (!src || src === 'g') mgXp(PL_XP.med);
+  if (!src || src === 'g') mgXp(PL_XP.med + (item.kind === 'image' && Math.random() < PL_XP.med * ((deckNow() || {}).imgXp || 0) ? 1 : 0));   // Galerie: im Schnitt +15 %
   let r = 0;
   let pre = false;
   try {
@@ -17189,7 +17731,7 @@ function albumGot(item, src, opt) {
     const tr = x.fa[k] || 0;
     let p = Number.isFinite(TEST.drop) ? TEST.drop : C.DROP[r] != null ? C.DROP[r] : C.DROP[0];
     const pk = deckPerks(x);
-    if (!Number.isFinite(TEST.drop)) p = Math.min(1, p + pk.dropAdd);   // Deck: Stufe 5, Regenbogen
+    if (!Number.isFinite(TEST.drop)) p = Math.min(1, p + pk.dropAdd + 0.03 * meta.up.spuer);   // Deck: Stufe 5, Regenbogen; Upgrade „Spürsinn“
     if (src === 's' && opt.lv >= 10) p *= 2;                     // gute Läufe im Überleben: doppelte Chance
     if (!Number.isFinite(TEST.drop)) { try { const t = themeNow(); if (t && t.keys.has(k)) p = Math.min(1, p * 1.5); } catch (_) { /* egal */ } }   // Wochenthema
     if (meta.items.sn > 0 && !(opt.sure || hunt || tr >= C.FA)) { p *= 2; meta.items.sn -= 1; saveMeta(); }   // Spürnase: doppelte Chance
@@ -17211,7 +17753,7 @@ function albumGot(item, src, opt) {
     else if (rs === 'rev') msg = `🎴 Karte aufgedeckt: ${RAR_NAME[r]}`;
     else if (rs === 'down') msg = `🎴 Karte neu eingestuft: jetzt ${RAR_NAME[r]}`;
     if (!x.gz[k]) {
-      let q = (Number.isFinite(TEST.glz) ? TEST.glz : C.GZ) * deckPerks(x).gzMul;   // Glanzstück: dreimal so oft
+      let q = (Number.isFinite(TEST.glz) ? TEST.glz : C.GZ + 0.01 * meta.up.polit) * deckPerks(x).gzMul;   // Glanzstück: dreimal so oft
       if (hunt) q = Math.min(1, q * 5);                           // Jagd: Glanz viel wahrscheinlicher
       if (meta.items.gp > 0) { q = 1; meta.items.gp -= 1; saveMeta(); }   // Glanzpolitur: sicher
       if (Math.random() < q) { x.gz[k] = today; glz = true; }
@@ -17243,10 +17785,12 @@ function cardBump(k, field, xp) {
 const keyShort = k => shortName(k.slice(0, Math.max(0, k.lastIndexOf('|'))) || k);
 function cardFlush() {
   clearTimeout(ckT);
-  if (!ckPend.size && !MG.xp && !Object.keys(MG.pc).length && !Object.keys(MG.pm).length && !MG.hi.length && !MG.ev.length) return;
+  if (wiping) return;
+  if (!AT.sec && !ckPend.size && !MG.xp && !Object.keys(MG.pc).length && !Object.keys(MG.pm).length && !MG.hi.length && !MG.ev.length) return;
   const x = ShuffleSync.xGet(), C = ShuffleSync.card, today = dayKey(), notes = [], rw = mgRw();
   mgDay(x);
   if (!x.cks) x.cks = today;
+  atFlush(x);
   const perks = deckPerks(x), thm = themeNow();
   for (const [k, p] of ckPend) {
     const c = x.al[k], dusty = !!c && C.dust(x, k, today) > 0;
@@ -17255,6 +17799,7 @@ function cardFlush() {
     const lv0 = C.lv(e[0]);
     let mul = 1;
     if (x.dk.s.includes(k)) mul *= perks.cardMul;                    // Deck-Karten sammeln schneller
+    if (perks.weak === k) mul *= 2;                                   // Treppe: die schwächste doppelt
     if (thm && thm.keys.has(k)) mul *= 2;                             // Wochenthema: doppelte Punkte
     e[0] += Math.round(p.xp * mul) + (dusty ? CK_DUST_BONUS * perks.dustW : 0);
     for (const [f, n] of Object.entries(p.n)) e[CK_F[f]] += n;
@@ -17279,6 +17824,7 @@ function cardFlush() {
   ShuffleSync.xSet(x);
   rw.notes.unshift(...notes);
   mgPay(rw);
+  atBadges();
 }
 function cardNote(lines) {
   const msg = lines.length > 2 ? `${lines[0]}\n… und ${lines.length - 1} weitere` : lines.join('\n');
@@ -17323,6 +17869,7 @@ const mgSoon = () => { clearTimeout(ckT); ckT = setTimeout(cardFlush, 1200); };
 /** Erfahrung für die Spieler-Stufe (gesammelt). */
 function mgXp(n) { if (n > 0) { MG.xp += n; mgSoon(); } }
 function planTick(f, n = 1) {
+  if (f === 'du') atAdd('du');
   if (f === 'du') { try { n *= deckPerks(ShuffleSync.xGet()).duelMul; } catch (_) { /* egal */ } }   // Kampfgeist: Duelle zählen doppelt
   MG.pc[f] = (MG.pc[f] || 0) + n;
   mgSoon();
@@ -17400,6 +17947,7 @@ function weekAdd(x, rw, n, thm) {
 }
 function huntWin(x, rw, k, e) {
   x.hu.ok = 1;
+  x.at.n.hu = (x.at.n.hu || 0) + 1;
   const C = ShuffleSync.card, nx = C.next(e[0]);
   if (nx != null) e[0] = nx;                                    // eine Stufe höher
   plAdd(x, rw, PL_XP.hunt);
@@ -17449,11 +17997,22 @@ const DK_COMBOS = [
   { id: 'bit', i: '🎞️', n: 'Bild & Ton', of: 4, need: 'Mindestens zwei Bilder und zwei Videos', fx: 'Tagesrätsel: 50 % mehr Münzen' },
   { id: 'vet', i: '🎖️', n: 'Veteranen', of: 3, need: 'Drei Karten auf Stufe 5', fx: 'Im Überleben noch ein Leben mehr' },
   { id: 'woc', i: '📅', n: 'Wochenheld', of: 3, need: 'Drei Karten aus dem Wochenthema', fx: 'Die Wochenaufgabe zählt doppelt' },
+  { id: 'fil', i: '🎬', n: 'Filmrolle', of: 4, need: 'Vier Videos', fx: '15 % mehr Münzen bei Videos im Tagesziel' },
+  { id: 'gal', i: '🖼️', n: 'Galerie', of: 4, need: 'Vier Bilder', fx: '15 % mehr Erfahrung bei Bildern' },
+  { id: 'wel', i: '🌍', n: 'Weltreise', of: 3, need: 'Drei Karten aus drei verschiedenen Ordnern', fx: 'Die gejagte Karte kommt doppelt so oft dran' },
+  { id: 'lie', i: '❤️', n: 'Lieblinge', of: 3, need: 'Drei deiner Favoriten', fx: 'Favoriten bringen im Tagesziel 25 % mehr Münzen' },
+  { id: 'tre', i: '🪜', n: 'Treppe', of: 3, need: 'Drei Karten mit aufeinanderfolgenden Stufen, zum Beispiel 3, 4 und 5', fx: 'Die schwächste Deck-Karte sammelt doppelte Punkte' },
+  { id: 'hau', i: '🏠', n: 'Volles Haus', of: 5, need: 'Drei gleich seltene Karten und zwei andere gleich seltene', fx: '15 % mehr Münzen fürs Schauen und 15 % mehr Erfahrung' },
+  { id: 'rat', i: '🧩', n: 'Rätselfreunde', of: 3, need: 'Drei Karten, die schon im Tagesrätsel dran waren', fx: 'Im Tagesrätsel wird ein Fehler verziehen' },
+  { id: 'ueb', i: '⛺', n: 'Überlebenskünstler', of: 3, need: 'Drei Karten, die du im Überleben je 10-mal geschafft hast', fx: '60 s mehr Pausenzeit je Stufe' },
   { id: 'glz', i: '✦', n: 'Glanzstück', of: 2, secret: 1, hint: 'Zwei, die glänzen …', need: 'Zwei Glanz-Karten', fx: 'Glanz-Versionen kommen dreimal so oft' },
   { id: 'stb', i: '🕸️', n: 'Staubfänger', of: 3, secret: 1, hint: 'Alt, aber nicht vergessen …', need: 'Drei staubige Karten', fx: 'Staubige Deck-Karten kommen öfter dran, Entstauben gibt dreifach' },
   { id: 'fri', i: '🌱', n: 'Frischlinge', of: 3, secret: 1, hint: 'Ganz neu im Album …', need: 'Drei Karten, die du in den letzten 7 Tagen gefunden hast', fx: 'Jeden Tag ein Joker fürs Tagesziel' },
   { id: 'kmp', i: '⚔️', n: 'Kampfgeist', of: 3, secret: 1, hint: 'Im Ranking gestählt …', need: 'Drei Karten mit je mindestens 10 gewonnenen Duellen', fx: 'Duelle zählen doppelt: Erfahrung und Tagesplan' },
   { id: 'chm', i: '🏆', n: 'Champion', of: 2, secret: 1, hint: 'Die Besten ihres Ordners …', need: 'Zwei Karten, die in ihrem Ranking auf Platz 1 stehen', fx: 'Höher oder tiefer: Münzen schon ab der 3. richtigen in Folge' },
+  { id: 'alr', i: '🎭', n: 'Alleskönner', of: 2, secret: 1, hint: 'Überall schon dabei gewesen …', need: 'Zwei Karten, die in mindestens fünf Spielarten dran waren', fx: '10 % mehr Münzen fürs Schauen und 10 % mehr Erfahrung' },
+  { id: 'urg', i: '🪨', n: 'Urgestein', of: 3, secret: 1, hint: 'Gut Ding will Weile haben …', need: 'Drei Karten, die seit mindestens 30 Tagen im Album sind', fx: 'Karten herstellen kostet 20 % weniger Funken' },
+  { id: 'nac', i: '🌙', n: 'Nachtschicht', of: 3, secret: 1, hint: 'Nicht zu jeder Uhrzeit …', need: 'Drei Karten im Deck, zwischen Mitternacht und 4 Uhr', fx: 'Solange es Nacht ist, kommen Glanz-Versionen doppelt so oft' },
 ];
 const DK_RT = { 4: ['❤️', 'im Überleben +1 Leben'], 3: ['🔁', 'bei Höher oder tiefer die zweite Chance gratis'], 2: ['📈', '+10 % Erfahrung'], 1: ['🪙', '+10 % Münzen fürs Schauen im Tagesziel'] };
 /** Eigenschaften einer Karte im Deck: [[Symbol, Text], …]. */
@@ -17487,7 +18046,16 @@ function deckPerks(x) {
   const fresh = s.filter(k => x.al[k][1] && dayNo(today) - dayNo(x.al[k][1]) < 7).length;
   let thmN = 0;
   try { const t = themeNow(); if (t) thmN = s.filter(k => t.keys.has(k)).length; } catch (_) { thmN = 0; }
-  const have = { kap: info.chapMax || 0, tag: info.tagMax || 0, dri: Math.max(0, ...[1, 2, 3, 4].map(cnt)), reg: [1, 2, 3, 4].filter(r => cnt(r)).length,
+  const lvs = s.map(k => C.lv(C.xp(x, k))), xps = s.map(k => C.xp(x, k));
+  let tre = 0;
+  for (let l = 1; l <= 5; l++) { let n = 0; while (lvs.includes(l + n)) n++; tre = Math.max(tre, n); }
+  let hau = 0;
+  for (const a of [1, 2, 3, 4]) for (const b of [1, 2, 3, 4]) if (a !== b) hau = Math.max(hau, Math.min(3, cnt(a)) + Math.min(2, cnt(b)));
+  const ckN = k => (x.ck || {})[k] || [];
+  const have = { fil: vid, gal: img, wel: info.fold || 0, lie: s.filter(k => favs.has(k)).length, tre, hau, rat: s.filter(k => ckN(k)[3] > 0).length, ueb: s.filter(k => ckN(k)[2] >= 10).length,
+                 alr: s.filter(k => [1, 2, 3, 4, 5, 6].filter(i => ckN(k)[i] > 0).length >= 5).length, urg: s.filter(k => x.al[k][1] && dayNo(today) - dayNo(x.al[k][1]) >= 30).length,
+                 nac: new Date().getHours() < DAY_START_H ? s.length : 0,
+                 kap: info.chapMax || 0, tag: info.tagMax || 0, dri: Math.max(0, ...[1, 2, 3, 4].map(cnt)), reg: [1, 2, 3, 4].filter(r => cnt(r)).length,
                  str: info.street || 0, bit: Math.min(img, 2) + Math.min(vid, 2), vet: lv5, woc: thmN, glz,
                  stb: s.filter(k => C.dust(x, k, today) > 0).length, fri: fresh, kmp: s.filter(k => ((x.ck || {})[k] || [])[5] >= 10).length, chm: info.champ || 0 };
   const combo = {};
@@ -17496,15 +18064,23 @@ function deckPerks(x) {
   const p = { n: s.length, keys: s, combo, legN: cnt(4), selN: cnt(2), norN: cnt(1), lv5N: lv5, glzN: glz,
               leg: cnt(4) > 0, epi: cnt(3) > 0, sel: cnt(2) > 0, chap: on('kap'), tag: on('tag'), rar: on('dri'), chapN: info.chapN, tagN: info.tagN, strN: info.streetN };
   p.cardMul = on('kap') ? 2 : 1.5;
-  p.xpMul = 1 + 0.1 * cnt(2) + (on('dri') ? 0.25 : 0);
-  p.coinMul = 1 + 0.1 * cnt(1);
+  p.xpMul = 1 + 0.1 * cnt(2) + (on('dri') ? 0.25 : 0) + (on('hau') ? 0.15 : 0) + (on('alr') ? 0.1 : 0);
+  p.coinMul = 1 + 0.1 * cnt(1) + (on('hau') ? 0.15 : 0) + (on('alr') ? 0.1 : 0);
+  p.vidCoin = on('fil') ? 0.15 : 0;
+  p.imgXp = on('gal') ? 0.15 : 0;
+  p.huntW = on('wel') ? 2 : 1;
+  p.favCoin = on('lie') ? 0.25 : 0;
+  p.weak = on('tre') ? s[xps.indexOf(Math.min(...xps))] : '';
+  p.rzFree = on('rat');
+  p.svPause = on('ueb') ? 60 : 0;
+  p.fkOff = on('urg') ? 0.8 : 1;
   p.svLife = Math.min(2, cnt(4)) + (on('vet') ? 1 : 0);
   p.svJoker = on('tag') ? 1 : 0;
   p.hlFree = p.epi;
   p.hlFrom = on('chm') ? 3 : 5;
   p.dropAdd = 0.05 * lv5 + (on('reg') ? 0.1 : 0);
   p.faN = glz ? 2 : 1;
-  p.gzMul = on('glz') ? 3 : 1;
+  p.gzMul = (on('glz') ? 3 : 1) * (on('nac') ? 2 : 1);
   p.missW = on('str') ? 2 : 1;
   p.dustW = on('stb') ? 3 : 1;
   p.rzMul = on('bit') ? 1.5 : 1;
@@ -17517,7 +18093,7 @@ function deckPerks(x) {
 const deckNow = () => { try { return deckPerks(ShuffleSync.xGet()); } catch (_) { return null; } };
 /** Kombo des Tages: aus den bekannten Kombos (geheime erst, wenn entdeckt), fest für den ganzen Tag. */
 function kdPick(x, today) {
-  const list = DK_COMBOS.filter(c => !c.secret || x.dkx.includes(c.id));
+  const list = DK_COMBOS.filter(c => c.id !== 'nac' && (!c.secret || x.dkx.includes(c.id)));
   return list[Math.floor(rnd01(`kd|${today}`) * list.length)].id;
 }
 const kdToday = x => DK_COMBOS.find(c => c.id === (x.dp.d === dayKey() && x.dp.kc ? x.dp.kc : kdPick(x, dayKey())));
@@ -17533,10 +18109,13 @@ function deckDaily(x, rw) {
     hiAdd(x, '🔓', `Geheime Kombo „${c.n}“ entdeckt`);
     ch = true;
   }
+  for (const c of on) if (!x.cx.includes(c.id)) { x.cx.push(c.id); ch = true; }
+  if (on.length > (x.at.x.k3 || 0)) { x.at.x.k3 = on.length; ch = true; }
   if (on.length && !x.dp.ko) { x.dp.ko = 1; ch = true; }
   const kd = kdToday(x);
   if (kd && p.combo[kd.id].on && !x.dp.kd) {
     x.dp.kd = 1;
+    x.at.n.kd = (x.at.n.kd || 0) + 1;
     rw.coins += 20;
     plAdd(x, rw, 40);
     rw.notes.push(`⭐ Kombo des Tages „${kd.n}“ aktiv: +20 Münzen und 40 Erfahrung`);
@@ -17717,6 +18296,7 @@ function fkBal(x) {
   const C = ShuffleSync.card;
   let n = 0;
   for (const c of Object.values(x.al)) n += (c[3] || 0) * (C.FK_VAL[c[0]] || C.FK_VAL[0]);
+  n += Math.floor((x.fkb || 0) / 10);                                  // Upgrade „Schmelzofen“ (in Zehnteln gemerkt)
   for (const v of Object.values(x.fkc || {})) n -= v;
   return Math.max(0, n);
 }
@@ -17726,7 +18306,7 @@ function craftOffer(k) {
   let x;
   try { x = ShuffleSync.xGet(); } catch (_) { return null; }
   if (x.al[k]) return null;
-  const cost = fkCost(k), have = fkBal(x);
+  const cost = Math.round(fkCost(k) * (deckPerks(x).fkOff || 1)), have = fkBal(x);
   return { cost, have, why: have < cost ? `Dir fehlen ${fmtInt(cost - have)} Funken` : '' };
 }
 function craftCard(k) {
@@ -17783,6 +18363,7 @@ function cardFuse(k, n) {
   if (!x.cks) x.cks = dayKey();
   const e = x.ck[k] || (x.ck[k] = [C.xp(x, k), 0, 0, 0, 0, 0, 0, '', 0]), lv0 = C.lv(e[0]);
   c[3] += n;
+  if (meta.up.ofen) x.fkb = (x.fkb || 0) + n * (C.FK_VAL[c[0]] || C.FK_VAL[0]) * meta.up.ofen;
   e[0] += CK_FUSE * n;
   e[8] += n;
   ShuffleSync.xSet(x);
@@ -17854,7 +18435,7 @@ function mgRender() {
     lvEl.hidden = !HUB_SHOW;
     $('hubLvN').textContent = String(lv);
     $('hubLvRing').style.setProperty('--p', ((x.pl.xp - lo) / Math.max(1, hi - lo)).toFixed(3));
-    lvEl.title = `Spieler-Stufe ${lv} · ${fmtInt(x.pl.xp - lo)} von ${fmtInt(hi - lo)} Erfahrung`;
+    lvEl.title = `${playerTitle() ? `${playerTitle()} · ` : ''}Spieler-Stufe ${lv} · ${fmtInt(x.pl.xp - lo)} von ${fmtInt(hi - lo)} Erfahrung`;
   }
   const row = $('hubPlan');
   if (row) {
@@ -17896,12 +18477,14 @@ function renderProf() {
   const x = ShuffleSync.xGet();
   mgDay(x);
   const today = dayKey(), C = ShuffleSync.card, lv = plLv(x.pl.xp), lo = plNeed(lv), hi = plNeed(lv + 1);
-  const pages = { heute: [], deck: [], saison: [] };
+  const pages = { heute: [], deck: [], saison: [], alltime: PF.tab === 'alltime' ? atPages() : [] };
   // ── Heute ──
   const st = mk('div', 'pf-lv');
   st.append(mk('b', '', `Stufe ${lv}`), mk('span', '', `${fmtInt(x.pl.xp - lo)} / ${fmtInt(hi - lo)} Erfahrung`));
+  let titleEl = null;
+  { const t = playerTitle(), tb = mk('button', `pf-title${t ? '' : ' none'}`, t || 'Titel wählen'); tb.type = 'button'; tb.addEventListener('click', () => { lkTab = 'titel'; openPanel('shop'); shopSec('look'); renderLooks(); }); titleEl = tb; }
   const nextUnlock = lv < 5 ? `Ab Stufe 5: ${deckSlots(5)}. Deck-Platz` : lv < 10 ? `Ab Stufe 10: ${deckSlots(10)}. Deck-Platz` : 'Alle Deck-Plätze über Stufen frei';
-  pages.heute.push(profSec('Spieler-Stufe', st, profBar((x.pl.xp - lo) / Math.max(1, hi - lo)),
+  pages.heute.push(profSec('Spieler-Stufe', st, titleEl, profBar((x.pl.xp - lo) / Math.max(1, hi - lo)),
     mk('p', 'pf-note', `Nächste Stufe: +${fmtInt(20 + 10 * (lv + 1))} Münzen. ${nextUnlock}. Erfahrung gibt es für alles, was du spielst, und sie bringt dich auch in der Saison weiter.`)));
   const items = planItems(x), ndone = items.filter(it => it.p >= 1).length, ul = mk('ul', 'pf-plan');
   ul.append(...planRows(x, true));
@@ -17999,7 +18582,7 @@ function renderProf() {
   // Reiter
   const tabs = mk('div', 'pf-tabs');
   tabs.setAttribute('role', 'tablist');
-  for (const [id, label] of [['heute', 'Heute'], ['deck', 'Deck'], ['saison', 'Saison']]) {
+  for (const [id, label] of [['heute', 'Heute'], ['deck', 'Deck'], ['saison', 'Saison'], ['alltime', 'Alltime']]) {
     const b = mk('button', id === PF.tab ? 'on' : '', label);
     b.type = 'button'; b.dataset.pf = id; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(id === PF.tab));
     if (id === 'heute' && ndone < items.length) b.append(mk('small', '', ` ${ndone}/${items.length}`));
@@ -18008,7 +18591,7 @@ function renderProf() {
   }
   const page = mk('div', 'pf-page');
   // Am PC zwei feste Spalten: rechts der Tagesplan, die Kombos, Wochenthema und Rückblick; am Handy bleibt die Reihenfolge
-  const RIGHT = { heute: ['Tagesplan'], deck: ['🔗'], saison: ['Wochenthema', 'Rückblick'] }[PF.tab];
+  const RIGHT = { heute: ['Tagesplan'], deck: ['🔗'], saison: ['Wochenthema', 'Rückblick'], alltime: ['Wochentage', 'Monate', 'Uhrzeiten', 'Zeit je', 'Münzen und', 'Andere'] }[PF.tab];
   const ca = mk('div', 'pf-col'), cb = mk('div', 'pf-col');
   pages[PF.tab].forEach((s, i) => {
     const t = ((s.querySelector('h3') || {}).textContent || '').trim();
@@ -18117,6 +18700,7 @@ function rcDraw() {
   const kids = [mk('div', 'rc-e', s.e), mk('div', 'rc-big', s.big), mk('div', 'rc-small', s.small)];
   if (s.k) { const th = cardThumb(s.k, 'rc-card'); kids.splice(1, 0, th); }
   if (s.extra) kids.push(mk('div', 'rc-small', s.extra));
+  if (s.el) kids.push(s.el());
   el.replaceChildren(...kids);
   if (!REDUCED && el.animate) el.animate([{ opacity: 0, transform: 'translateY(14px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2, .9, .25, 1.1)' });
 }
@@ -18134,6 +18718,269 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); if (RC.i < RC.s.length - 1) { RC.i++; rcDraw(); } else rcClose(); }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); if (RC.i > 0) { RC.i--; rcDraw(); } }
 }, true);
+/* ═══════════ Alltime: alles seit dem ersten Tag ═══════════
+   Vieles steht schon in den Tagen, im Album und in den Zählern (meta.tot). Neu gesammelt wird in x.at:
+   n = Zähler (Sekunden je Spielart mg ms mf mr mk, je Uhrzeit h0…h23, Läufe, Tipps, Duelle …), x = Höchstwerte und
+   Ausgangsstände („du0“ = Duelle vor dem Zählen), k = Überspringen je Medium, c = zusammengefasste alte Tage, s = seit wann.
+   Alle paar Sekunden wird geschaut, was gerade läuft; geschrieben wird es zusammen mit den Karten (cardFlush). */
+const AT = { n: {}, x: {}, k: {}, sec: 0, t: 0, ses: 0, last: 0, touch: Date.now(), ready: false, bT: 0 };
+const AT_ON = !TEST.plain || !!TEST.at;
+const AT_MODES = [['g', 'Tagesziel', '🎯'], ['s', 'Überleben', '🛡️'], ['f', 'Für dich', '📱'], ['r', 'Tagesrätsel', '🧩'], ['k', 'Ranking', '⚔️']];
+const atAdd = (k, n = 1) => { if (AT_ON && n > 0) { AT.n[k] = (AT.n[k] || 0) + n; AT.sec += 0.001; } };
+const atMax = (k, v) => { if (AT_ON && v > (AT.x[k] || 0)) { AT.x[k] = v; AT.sec += 0.001; } };
+const atSkip = k => { if (AT_ON && k) { AT.k[k] = (AT.k[k] || 0) + 1; AT.sec += 0.001; } };
+const atN = (x, k) => (x.at.n[k] || 0) + (x.at.x[`${k}0`] || 0);
+for (const e of ['pointerdown', 'keydown', 'wheel', 'touchmove']) document.addEventListener(e, () => { AT.touch = Date.now(); }, { capture: true, passive: true });
+function atMode() {
+  const idle = Date.now() - AT.touch;
+  if (SV.open) return SV.run && !SV.paused ? (SV.mode === 'rz' ? 'r' : 's') : '';
+  if (FD.open) return idle < 300000 ? 'f' : '';
+  if (rkOpen()) return idle < 60000 ? 'k' : '';
+  return state.started && state.playing && !onBreak ? 'g' : '';
+}
+function atTick() {
+  const now = Date.now(), m = document.hidden ? '' : atMode(), dt = AT.t ? Math.min(10, (now - AT.t) / 1000) : 0;
+  AT.t = now;
+  if (!document.hidden && !SV.open && !FD.open && !rkOpen() && badgeQueue.length) flushBadges();
+  if (!m || !(dt > 0)) return;
+  if (now - AT.last > 600000) AT.ses = 0;                    // zehn Minuten nichts: neue Sitzung
+  AT.last = now;
+  AT.ses += dt;
+  atAdd(`m${m}`, dt);
+  atAdd(`h${new Date(now).getHours()}`, dt);
+  atMax('ls', Math.round(AT.ses));
+  AT.sec += dt;
+  if (AT.sec >= 300) cardFlush();
+}
+/** Gesammeltes in den abgeglichenen Speicher (aus cardFlush). */
+function atFlush(x) {
+  if (!AT.sec) return;
+  if (!x.at.s) x.at.s = dayKey();
+  for (const [k, v] of Object.entries(AT.n)) {
+    const w = Math.floor(v);
+    if (w > 0) x.at.n[k] = (x.at.n[k] || 0) + w;
+    if (v - w > 1e-6) AT.n[k] = v - w; else delete AT.n[k];
+  }
+  for (const [k, v] of Object.entries(AT.x)) x.at.x[k] = Math.max(x.at.x[k] || 0, v);
+  for (const [k, v] of Object.entries(AT.k)) x.at.k[k] = (x.at.k[k] || 0) + v;
+  AT.x = {}; AT.k = {}; AT.sec = 0;
+}
+/** Alte Tage, die gleich gelöscht werden, je Monat und Wochentag zusammenfassen. */
+function atCondense(keys) {
+  try {
+    const x = ShuffleSync.xGet(), c = x.at.c;
+    let ch = false, run = 0, prev = '';
+    for (const k of keys) {
+      const d = days[k];
+      if (!d || k <= c.d) continue;
+      const m = c.m[k.slice(0, 7)] || (c.m[k.slice(0, 7)] = [0, 0, 0, 0, 0]), w = c.w[new Date(keyUTC(k)).getUTCDay()], on = d.media > 0 || d.secs >= 30;
+      m[0] += Math.round(d.sum); m[1] += Math.round(d.secs); m[2] += d.media; m[3] += d.hit ? 1 : 0; m[4] += on ? 1 : 0;
+      w[0] += Math.round(d.sum); w[1] += on ? 1 : 0;
+      if (d.sum > c.b[1]) c.b = [k, Math.round(d.sum)];
+      run = d.hit ? (prev && dayGap(prev, k) === 1 ? run + 1 : 1) : d.sh ? run : 0;
+      prev = k;
+      c.l = Math.max(c.l, run, d.hit || d.sh ? recordsInfo().longest : 0);
+      c.d = k;
+      ch = true;
+    }
+    if (ch) ShuffleSync.xSet(x);
+  } catch (_) { /* dann fehlen sie im Rückblick */ }
+}
+/** Einmal je Spielstand: Ausgangsstände aus dem, was schon da ist; danach die neuen Abzeichen. */
+function atInit() {
+  if (!AT_ON) return;
+  AT.ready = true;
+  try {
+    const x = ShuffleSync.xGet();
+    if (!x.at.x.i) {
+      const R = window.ShuffleRank && window.ShuffleRank.stats ? window.ShuffleRank.stats() : { duels: 0 };
+      let won = 0;
+      for (const e of Object.values(x.ck)) won += e[5] || 0;
+      const h = Object.values(x.rz.h), X = x.at.x;
+      const put = (k, v) => { if (v > 0) X[k] = Math.max(X[k] || 0, v); };
+      put('du0', Math.max(R.duels, won)); put('rs0', h.filter(e => e[1]).length); put('rp0', h.filter(e => e[2]).length); put('rb', rzBestStreak());
+      put('hu0', x.hu.ok ? 1 : 0); put('kd0', x.dp.kd ? 1 : 0);
+      X.i = 1;
+      if (!x.at.s) x.at.s = dayKey();
+      ShuffleSync.xSet(x);
+    }
+    if ((x.dk.s || []).length) mgEdit((y, rw) => deckDaily(y, rw));
+  } catch (e) { console.error(e); }
+  atBadges();
+}
+function atBadges() {
+  if (!AT.ready) return;
+  clearTimeout(AT.bT);
+  AT.bT = setTimeout(() => { secretTheme(); checkBadges({ hold: SV.open || FD.open || rkOpen() || state.started }); }, 1200);
+}
+/** Alle Zahlen für die Alltime-Seite und den Rückblick. */
+function atData() {
+  cardFlush();
+  const x = ShuffleSync.xGet(), C = ShuffleSync.card, c = x.at.c, T = meta.tot, rec = recordsInfo();
+  const o = { x, T, sum: T.sum, media: T.media, hits: T.hits, secs: 0, act: 0, first: c.d ? `${Object.keys(c.m).sort()[0]}-01` : '', best: c.b[1] ? { day: c.b[0], sum: c.b[1] } : null, longest: Math.max(c.l, rec.longest), now: streakInfo().n };
+  const mo = {}, wd = c.w.map(a => [...a]);
+  for (const [k, m] of Object.entries(c.m)) { mo[k] = [...m]; o.secs += m[1]; o.act += m[4]; }
+  for (const k of Object.keys(days).sort()) {
+    const d = days[k];
+    if (c.d && k <= c.d) continue;
+    const on = d.media > 0 || d.secs >= 30, m = mo[k.slice(0, 7)] || (mo[k.slice(0, 7)] = [0, 0, 0, 0, 0]), w = wd[new Date(keyUTC(k)).getUTCDay()];
+    if (on && !o.first) o.first = k;
+    o.secs += d.secs; if (on) { o.act++; w[1]++; m[4]++; }
+    m[0] += d.sum; m[1] += d.secs; m[2] += d.media; if (d.hit) m[3]++;
+    w[0] += d.sum;
+    if (d.sum > 0 && (!o.best || d.sum > o.best.sum)) o.best = { day: k, sum: d.sum };
+  }
+  o.months = Object.entries(mo).sort((a, b) => (a[0] < b[0] ? -1 : 1)).filter(e => e[1][4] > 0);
+  o.wd = [1, 2, 3, 4, 5, 6, 0].map(i => ({ n: WEEKDAYS[i], v: wd[i][1] ? wd[i][0] / wd[i][1] : 0 }));
+  o.modes = AT_MODES.map(([k, n, i]) => ({ k, n, i, v: x.at.n[`m${k}`] || 0 })).sort((a, b) => b.v - a.v);
+  o.msum = o.modes.reduce((s, m) => s + m.v, 0);
+  o.extra = o.modes.reduce((s, m) => s + (['s', 'f', 'k'].includes(m.k) ? m.v : 0), 0);
+  o.hours = Array.from({ length: 24 }, (_, h) => x.at.n[`h${h}`] || 0);
+  o.hsum = o.hours.reduce((s, v) => s + v, 0);
+  const top = (list, f, min) => { let b = null; for (const [k, e] of list) { const v = f(e); if (v >= min && (!b || v > b.v)) b = { k, v }; } return b; };
+  o.seen = top(Object.entries(x.al), e => e[2], 2);
+  o.duel = top(Object.entries(x.ck), e => e[5], 1);
+  o.skip = top(Object.entries(x.at.k), e => e, 2);
+  o.strong = null;
+  for (const k of Object.keys(x.al)) { const xp = C.xp(x, k); if (!o.strong || xp > o.strong.xp) o.strong = { k, xp, lv: C.lv(xp) }; }
+  o.cards = Object.keys(x.al).length;
+  o.legend = Object.values(x.al).filter(e => e[0] === 4).length;
+  o.epic = Object.values(x.al).filter(e => e[0] === 3).length;
+  o.glz = Object.keys(x.gz).length;
+  o.duels = atN(x, 'du');
+  o.rz = [atN(x, 'rs'), atN(x, 'rp'), Math.max(x.at.x.rb || 0, rzBestStreak())];
+  o.hunt = atN(x, 'hu');
+  o.typ = atTyp(o);
+  return o;
+}
+/** Shuffle-Typ: Was am deutlichsten heraussticht, gewinnt. */
+function atTyp(o) {
+  const x = o.x, share = k => (o.msum ? (x.at.n[`m${k}`] || 0) / o.msum : 0), hs = (a, b) => { let s = 0; for (let h = a; h !== b; h = (h + 1) % 24) s += o.hours[h]; return o.hsum ? s / o.hsum : 0; };
+  const enough = o.hsum >= 1800, L = [];
+  const add = (score, i, n, t) => L.push({ score, i, n, t });
+  if (enough) {
+    add(hs(22, 4) / 0.4, '🦉', 'Nachteule', `${Math.round(hs(22, 4) * 100)} % deiner Zeit liegt zwischen 22 und 4 Uhr`);
+    add(hs(5, 9) / 0.3, '🌅', 'Frühaufsteher', `${Math.round(hs(5, 9) * 100)} % deiner Zeit liegt vor 9 Uhr`);
+    add(share('s') / 0.35, '🛡️', 'Dauerläufer', `${Math.round(share('s') * 100)} % deiner Zeit verbringst du im Überleben`);
+    add(share('f') / 0.45, '📱', 'Durchwischer', `${Math.round(share('f') * 100)} % deiner Zeit verbringst du in „Für dich“`);
+    add(share('k') / 0.4, '⚖️', 'Richter', `${Math.round(share('k') * 100)} % deiner Zeit verbringst du im Ranking`);
+  }
+  add((o.T.bets + o.T.dnWin + o.T.dnLose + o.T.dnBust) / Math.max(12, o.act * 1.2), '🎲', 'Zocker', `${fmtInt(o.T.bets)} Wetten und ${fmtInt(o.T.dnWin + o.T.dnLose + o.T.dnBust)}-mal „Doppelt oder nichts“`);
+  add(o.T.boss / Math.max(8, o.act * 0.6), '🗡️', 'Bossjäger', `${fmtInt(o.T.boss)} Bosse besiegt`);
+  add(o.cards / 250, '🎴', 'Sammler', `${fmtInt(o.cards)} Karten im Album`);
+  add(o.rz[0] / Math.max(10, o.act * 0.7), '🧩', 'Rätselfuchs', `${fmtInt(o.rz[0])} Tagesrätsel gelöst`);
+  add(o.act >= 5 ? (o.hits / o.act) * 0.95 : 0, '🎯', 'Zielstrebig', `An ${fmtInt(o.hits)} von ${fmtInt(o.act)} Tagen das Tagesziel geschafft`);
+  L.sort((a, b) => b.score - a.score);
+  return L[0] && L[0].score >= 0.45 ? L[0] : { score: 0, i: '🌀', n: 'Allrounder', t: 'Von allem ein bisschen' };
+}
+const atDe = (day, y) => new Date(`${day}T12:00:00Z`).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', ...(y ? { year: 'numeric' } : {}), timeZone: 'UTC' });
+const atMo = (m, long) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString('de-DE', long ? { month: 'long', year: 'numeric', timeZone: 'UTC' } : { month: 'short', timeZone: 'UTC' });
+/** Zeiten als „37 h 46 min“, kurze als „5 min“. */
+function atDur(s) { const m = Math.round(s / 60), h = Math.floor(m / 60); return m < 1 ? `${Math.round(s)} s` : h ? `${fmtInt(h)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`; }
+const atPct = (a, b) => (b > 0 ? `${Math.round((a / b) * 100)} %` : '–');
+/** Balken nebeneinander; der höchste ist hell und trägt seinen Wert. */
+function atBars(list, fmt, cls) {
+  const mx = Math.max(1, ...list.map(e => e.v)), ti = list.findIndex(e => e.v === mx), w = mk('div', `at-bars${cls ? ` ${cls}` : ''}`);
+  list.forEach((e, i) => {
+    const s = mk('div', `at-bar${i === ti ? ' top' : ''}`), b = mk('i');
+    b.style.height = `${Math.max(e.v > 0 ? 4 : 0, (e.v / mx) * 100).toFixed(1)}%`;
+    s.title = `${e.t || e.n}: ${fmt(e.v)}`;
+    const t = mk('div', 'at-tr'); t.append(b);
+    s.append(t, mk('small', '', e.n));
+    w.append(s);
+  });
+  return w;
+}
+const atRow = (l, v, sub) => { const r = mk('div', 'at-row'); r.append(mk('span', '', l), mk('b', '', v)); if (sub) r.append(mk('small', '', sub)); return r; };
+const atMed = (k, l, v) => { const r = mk('div', 'at-med'), t = mk('div'); t.append(mk('small', '', l), mk('b', '', keyShort(k)), mk('small', '', v)); r.append(cardThumb(k), t); return r; };
+const atWait = t => mk('p', 'pf-note', t);
+function atPages() {
+  const o = atData(), T = o.T, x = o.x, n = x.at.n, P = [], since = x.at.s ? atDe(x.at.s, true) : '';
+  const rows = (...r) => { const d = mk('div', 'at-rows'); d.append(...r.filter(Boolean)); return d; };
+  // Kopf
+  const typ = mk('div', 'at-typ'), tt = mk('div'), go = mk('button', 'pill primary', 'Als Rückblick ansehen');
+  tt.append(mk('small', '', 'Dein Shuffle-Typ'), mk('b', '', o.typ.n), mk('small', '', o.typ.t));
+  typ.append(mk('span', 'at-typ-i', o.typ.i), tt);
+  go.type = 'button'; go.id = 'atGo';
+  go.addEventListener('click', () => openAll());
+  const big = mk('div', 'at-big');
+  for (const [v, l] of [[fmtInt(o.media), 'Medien geschafft'], [atDur(o.secs), 'fürs Tagesziel angeschaut'], [fmtInt(o.sum), 'Summe'], [fmtInt(o.hits), 'Tagesziele geschafft']]) { const d = mk('div'); d.append(mk('b', '', v), mk('small', '', l)); big.append(d); }
+  P.push(profSec(o.first ? `Seit dem ${atDe(o.first, true)}` : 'Von Anfang an', typ, big, go));
+  P.push(profSec('Rekorde', rows(
+    o.best && atRow('Bester Tag', fmtInt(o.best.sum), atDe(o.best.day, true)),
+    atRow('Längste Serie', `${fmtInt(o.longest)} ${o.longest === 1 ? 'Tag' : 'Tage'}`, o.now ? `gerade ${fmtInt(o.now)}` : ''),
+    T.chainBest > 0 && atRow('Am längsten am Stück', atDur(T.chainBest)),
+    n && x.at.x.ls >= 60 && atRow('Längste Sitzung', atDur(x.at.x.ls), `seit ${since}`),
+    x.sv.best > 0 && atRow('Überleben', `Stufe ${x.sv.best}`),
+    x.hl.best > 0 && atRow('Höher oder tiefer', `${fmtInt(x.hl.best)} in Folge`),
+    o.rz[2] > 0 && atRow('Tagesrätsel', `${fmtInt(o.rz[2])} in Folge`))));
+  // Wann
+  if (o.act) {
+    const tw = [...o.wd].sort((a, b) => b.v - a.v)[0], WL = { Mo: 'Montag', Di: 'Dienstag', Mi: 'Mittwoch', Do: 'Donnerstag', Fr: 'Freitag', Sa: 'Samstag', So: 'Sonntag' };
+    P.push(profSec('Wochentage', atBars(o.wd.map(e => ({ ...e, t: WL[e.n] })), fmtInt), atWait(`Am stärksten bist du am ${WL[tw.n]}: im Schnitt ${fmtInt(tw.v)} Summe.`)));
+    if (o.months.length > 1) {
+      const ms = o.months.slice(-12).map(([k, m]) => ({ n: atMo(k), v: m[0], t: atMo(k, true) })), tm = [...o.months].sort((a, b) => b[1][0] - a[1][0])[0];
+      P.push(profSec('Monate', atBars(ms, fmtInt), atWait(`Bester Monat: ${atMo(tm[0], true)} mit ${fmtInt(tm[1][0])} Summe und ${fmtInt(tm[1][3])} geschafften Tageszielen.`)));
+    }
+  }
+  if (o.hsum >= 600) {
+    const th = o.hours.indexOf(Math.max(...o.hours));
+    P.push(profSec('Uhrzeiten', atBars(o.hours.map((v, h) => ({ n: h % 6 ? '' : String(h), v, t: `${h} bis ${h + 1} Uhr` })), atDur, 'thin'), atWait(`Am liebsten spielst du zwischen ${th} und ${(th + 1) % 24} Uhr (gezählt seit ${since}).`)));
+  } else P.push(profSec('Uhrzeiten', atWait(`Wird ab jetzt gesammelt. Nach etwa 10 Minuten Spielen steht hier deine liebste Uhrzeit.`)));
+  if (o.msum >= 60) {
+    const st = mk('div', 'at-modes');
+    for (const m of o.modes.filter(e => e.v > 0)) { const r = mk('div', 'at-mode'), f = mk('i'); f.style.width = `${((m.v / o.modes[0].v) * 100).toFixed(1)}%`; const tr = mk('div', 'at-mt'); tr.append(f); r.append(mk('span', '', `${m.i} ${m.n}`), mk('b', '', atDur(m.v)), tr); st.append(r); }
+    P.push(profSec('Zeit je Spielart', st, atWait(`Gezählt seit ${since}.`)));
+  } else P.push(profSec('Zeit je Spielart', atWait('Wird ab jetzt gesammelt: Tagesziel, Überleben, „Für dich“, Tagesrätsel und Ranking.')));
+  // Medien
+  const med = mk('div', 'at-meds');
+  if (o.seen) med.append(atMed(o.seen.k, 'Am häufigsten geschafft', `${fmtInt(o.seen.v)}-mal`));
+  if (o.duel) med.append(atMed(o.duel.k, 'Meiste Duelle gewonnen', fmtInt(o.duel.v)));
+  if (o.strong) med.append(atMed(o.strong.k, 'Stärkste Karte', `Stufe ${o.strong.lv} · ${fmtInt(o.strong.xp)} Punkte`));
+  if (o.skip) med.append(atMed(o.skip.k, 'Am häufigsten übersprungen', `${fmtInt(o.skip.v)}-mal`));
+  if (med.children.length) P.push(profSec('Deine Medien', med));
+  P.push(profSec('Sammelalbum', rows(atRow('Karten', fmtInt(o.cards)), atRow('Episch', fmtInt(o.epic)), atRow('Legendär', fmtInt(o.legend)), atRow('Glanz-Versionen', fmtInt(o.glz)),
+    atRow('Hergestellt mit Funken', fmtInt(Object.keys(x.fkc).length)), atRow('Gejagte Karten gefunden', fmtInt(o.hunt)))));
+  P.push(profSec('Im Tagesziel', rows(atRow('Goldene Medien', fmtInt(T.gold)), atRow('Bleierne Medien', fmtInt(T.lead)), atRow('Regenbogen-Medien', fmtInt(T.rainbow)), atRow('Joker benutzt', fmtInt(T.jk)),
+    atRow('Bosse besiegt', fmtInt(T.boss), T.fled ? `${fmtInt(T.fled)} entwischt` : ''), atRow('Aufgaben geschafft', fmtInt(T.tasks)))));
+  P.push(profSec('Münzen und Glück', rows(atRow('Verdient', fmtInt(T.coins)), atRow('Ausgegeben', fmtInt(T.spent)), atRow('Truhen geöffnet', fmtInt(T.chests)), atRow('Am Glücksrad gedreht', fmtInt(T.spins)),
+    atRow('Wetten gewonnen', `${fmtInt(T.betWin)} von ${fmtInt(T.bets)}`), T.betCoins > 0 && atRow('Mit Wetten gewonnen', `${fmtInt(T.betCoins)} Münzen`))));
+  const ends = [['es', 'übersprungen'], ['ep', 'Pausenzeit vorbei'], ['eo', 'Medium entfernt'], ['eq', 'selbst beendet']].map(([k, t]) => [n[k] || 0, t]).sort((a, b) => b[0] - a[0]);
+  P.push(profSec('Andere Spielarten', rows(
+    atRow('Duelle im Ranking', fmtInt(o.duels)),
+    atRow('Tagesrätsel gelöst', fmtInt(o.rz[0]), o.rz[1] ? `${fmtInt(o.rz[1])}-mal perfekt` : ''),
+    n.sr ? atRow('Läufe im Überleben', fmtInt(n.sr), ends[0][0] ? `endet meistens so: ${ends[0][1]} (${atPct(ends[0][0], n.sr)})` : '') : atRow('Läufe im Überleben', '–', 'wird ab jetzt gezählt'),
+    n.sl && n.sr ? atRow('Überleben im Schnitt', `Stufe ${fmtInt(n.sl / n.sr)}`) : null,
+    n.hn ? atRow('Höher oder tiefer: Trefferquote', atPct(n.hi || 0, n.hn), `${fmtInt(n.hi || 0)} von ${fmtInt(n.hn)} richtig`) : atRow('Höher oder tiefer: Trefferquote', '–', 'wird ab jetzt gezählt'))));
+  return P;
+}
+/** Alltime-Rückblick zum Durchtippen. */
+function openAll() {
+  const o = atData(), T = o.T, x = o.x, n = x.at.n, S = [];
+  const tw = [...o.wd].sort((a, b) => b.v - a.v)[0], WL = { Mo: 'Montag', Di: 'Dienstag', Mi: 'Mittwoch', Do: 'Donnerstag', Fr: 'Freitag', Sa: 'Samstag', So: 'Sonntag' };
+  S.push({ e: '🎞️', big: 'Alltime', small: o.first ? `Alles seit dem ${atDe(o.first, true)}` : 'Alles von Anfang an', h: 285 });
+  S.push({ e: '🎬', big: fmtInt(o.media), small: `Medien geschafft, zusammen ${atDur(o.secs)} angeschaut`, h: 200 });
+  S.push({ e: '➕', big: fmtInt(o.sum), small: `Summe insgesamt${o.best ? `. Dein bester Tag war der ${atDe(o.best.day, true)} mit ${fmtInt(o.best.sum)}` : ''}`, h: 262 });
+  S.push({ e: '🔥', big: `${fmtInt(o.longest)} ${o.longest === 1 ? 'Tag' : 'Tage'}`, small: `war deine längste Serie. ${fmtInt(o.hits)} Tagesziele hast du geschafft${o.now ? `, gerade steht die Serie bei ${fmtInt(o.now)}` : ''}`, h: 18 });
+  if (o.act > 2) S.push({ e: '📅', big: WL[tw.n], small: `ist dein stärkster Wochentag mit ${fmtInt(tw.v)} Summe im Schnitt`, h: 140, el: () => atBars(o.wd, fmtInt, 'story') });
+  if (o.hsum >= 1800) { const th = o.hours.indexOf(Math.max(...o.hours)); S.push({ e: th < 5 || th > 21 ? '🌙' : th < 11 ? '🌅' : '☀️', big: `${th} bis ${(th + 1) % 24} Uhr`, small: 'ist deine liebste Zeit zum Spielen', h: 230, el: () => atBars(o.hours.map((v, h) => ({ n: h % 6 ? '' : String(h), v })), atDur, 'story thin') }); }
+  if (o.seen) S.push({ e: '👀', big: `${fmtInt(o.seen.v)}-mal`, small: `hast du „${keyShort(o.seen.k)}“ geschafft, öfter als alles andere`, h: 320, k: o.seen.k });
+  if (o.duel && o.duel.v > 1) S.push({ e: '⚔️', big: `${fmtInt(o.duel.v)} Siege`, small: `im Ranking: „${keyShort(o.duel.k)}“ gewinnt die meisten Duelle. Entschieden hast du ${fmtInt(o.duels)}`, h: 0, k: o.duel.k });
+  S.push({ e: '🎴', big: fmtInt(o.cards), small: `Karten im Album, davon ${fmtInt(o.epic)} episch, ${fmtInt(o.legend)} legendär und ${fmtInt(o.glz)} mit Glanz`, h: 45, k: o.strong ? o.strong.k : null, extra: o.strong ? `Deine stärkste: ${keyShort(o.strong.k)}, Stufe ${o.strong.lv}` : '' });
+  if (T.boss + T.fled) S.push({ e: '🗡️', big: `${fmtInt(T.boss)} ${T.boss === 1 ? 'Boss' : 'Bosse'}`, small: `besiegt, ${fmtInt(T.fled)} entwischt. Dazu ${fmtInt(T.gold)} goldene Medien und ${fmtInt(T.rainbow)} Regenbogen`, h: 350 });
+  S.push({ e: '🪙', big: fmtInt(T.coins), small: `Münzen verdient und ${fmtInt(T.spent)} wieder ausgegeben${T.chests ? `. ${fmtInt(T.chests)} Truhen geöffnet` : ''}`, h: 48 });
+  if (o.msum >= 1800 && o.modes[1].v > 0) S.push({ e: o.modes[0].i, big: atPct(o.modes[0].v, o.msum), small: `deiner Zeit seit ${atDe(x.at.s, true)}: ${o.modes[0].n}. Danach kommt ${o.modes[1].n} mit ${atPct(o.modes[1].v, o.msum)}`, h: 165 });
+  if (n.hn >= 20) S.push({ e: '↕️', big: atPct(n.hi || 0, n.hn), small: 'Trefferquote bei Höher oder tiefer', h: 190 });
+  S.push({ e: o.typ.i, big: o.typ.n, small: `Dein Shuffle-Typ. ${o.typ.t}`, h: 300 });
+  S.push({ e: '✨', big: 'Weiter so!', small: 'Tippe zum Schließen', h: 330, end: true });
+  RC.kind = 'a';
+  RC.s = S;
+  RC.i = 0;
+  $('recap').hidden = false;
+  rcDraw();
+}
+if (AT_ON) { setInterval(atTick, 5000); setTimeout(atInit, 2600); }
+if (TEST.at) window.__at = AT;
 MG_READY = true;
 setTimeout(mgRender, 0);
 setTimeout(() => { try { if ((ShuffleSync.xGet().dk.s || []).length) mgEdit((x, rw) => deckDaily(x, rw)); } catch (_) { /* egal */ } }, 2500);   // Frischlinge-Joker, Kombo des Tages
@@ -18709,7 +19556,7 @@ function renderColl() {
   $$('ctBadgesN').textContent = `${fmtInt(nB)} von ${fmtInt(BADGES.length)}`;
   try {
     const x = ShuffleSync.xGet(), lv = plLv(x.pl.xp);
-    $$('ctProfN').textContent = `Stufe ${lv} · Deck ${x.dk.s.length}/${deckSlots(lv)} · Saison ${Math.min(SS_TIERS, x.ss.got)}/${SS_TIERS}`;
+    $$('ctProfN').textContent = `${playerTitle() ? `${playerTitle()} · ` : ''}Stufe ${lv} · Deck ${x.dk.s.length}/${deckSlots(lv)} · Saison ${Math.min(SS_TIERS, x.ss.got)}/${SS_TIERS}`;
   } catch (_) { /* egal */ }
   const pick = {};
   pick.introFavs = [...favs].reverse().map(k => byKey.get(k)).find(Boolean);
@@ -18800,6 +19647,10 @@ window.ShuffleGame = {
   mgXp: n => mgXp(n),
   planTick: f => planTick(f),
   hiLog: (i, t) => hiLog(i, t),
+  up: id => meta.up[id] || 0,
+  /** Funken samt Upgrade „Schmelzofen“ (nur für die Anzeige). */
+  fkPlus: n => n + Math.floor((n * meta.up.ofen) / 10),
+  at: (k, n) => atAdd(k, n),
   mgEv: ev => mgEv(ev),
   deckToggle: k => deckToggle(k),
   deckFav: k => deckFav(k),
@@ -19803,7 +20654,7 @@ $('introTags').addEventListener('click', () => {
 const SV_LIVES = 3, SV_STEP = 5, SV_MAXDUR = 30, SV_FREE = 3, SV_LVL_COINS = 5, SV_REC_COINS = 25, SV_SAVE = 5;
 /* Pausenzeit je Stufe (alle Pausen der Stufe zusammen, auch „Lauf beenden?“): Stufe 1 fünf Minuten, je Stufe 30 s weniger */
 const SV_PAUSE0 = 300, SV_PAUSE_STEP = 30, SV_PAUSE_MIN = 30;
-const svPauseMax = l => Math.max(SV_PAUSE_MIN, SV_PAUSE0 - SV_PAUSE_STEP * (l - 1));
+const svPauseMax = l => Math.max(SV_PAUSE_MIN, SV_PAUSE0 - SV_PAUSE_STEP * (l - 1)) + 30 * meta.up.atem + ((deckNow() || {}).svPause || 0);
 const svClock = s => { const v = Math.max(0, Math.ceil(s)); return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`; };
 /* Freischaltungen (ab Rekord-Stufe): Start ab Stufe 5 / 10, Hardcore (1 Leben, doppelte Münzen), Arena-Farben */
 const SV_UNLOCK = { s5: 10, s10: 15, hc: 10, th: 20 };
@@ -19922,13 +20773,13 @@ function rzBuild(daily) {
   const d = items.map((_, i) => Math.round(Math.min(hi, Math.max(lo, lo + (hi - lo) * (0.08 + (0.84 * i) / (RZ_N - 1)) * (0.88 + 0.24 * rnd())))));
   const n = d.map(D => { const r = rangeFor(D, currentLevel(), false); return Math.max(1, Math.round(r.lo + (r.hi - r.lo) * (0.3 + 0.4 * rnd()))); });
   return { daily, items: items.map(it => it.key), answer: answer.key, opts: opts.map(it => it.key), d, n,
-           st: Array(RZ_N).fill(''), pos: 0, pz: false, sum: 0, secs: 0, cnt: 0, guess: null, credit: null, url: '', done: false };
+           st: Array(RZ_N).fill(''), free: 0, fg: 0, pos: 0, pz: false, sum: 0, secs: 0, cnt: 0, guess: null, credit: null, url: '', done: false };
 }
 const rzCode = rz => rz.st.map(s => (s === 'ok' ? 'o' : s === 'skip' ? 's' : s === 'pause' ? 'p' : 'm')).join('');
 function rzSave(rz, ok, perfect) {
   if (!rz.daily) return;
   const x = ShuffleSync.xGet();
-  x.rz.h[dayKey()] = [rz.cnt, ok ? 1 : 0, perfect ? 1 : 0, rzCode(rz)];
+  x.rz.h[dayKey()] = [rz.cnt + rz.free, ok ? 1 : 0, perfect ? 1 : 0, rzCode(rz)];
   ShuffleSync.xSet(x);
 }
 /** Bild des Tages ins Mosaik (Video: Standbild). */
@@ -19997,6 +20848,9 @@ function rzStart(daily) {
   const rz = rzBuild(daily);
   if (!rz) { toast('Gerade sind zu wenige gefundene Medien geladen.', 3000); svClose(); return; }
   SV.rz = rz;
+  { const r = rzRnd(`lupe|${daily ? dayKey() : Date.now()}`);          // Upgrade „Lupe“: Felder, die schon offen sind
+    while (rz.free < meta.up.lupe) { const i = Math.floor(r() * RZ_N); if (!rz.st[i]) { rz.st[i] = 'ok'; rz.free++; } }
+    rz.fg = daily && (deckNow() || {}).rzFree ? 1 : 0; }               // Kombo „Rätselfreunde“: ein Fehler wird verziehen
   MG.run = [];
   if (daily) rzSave(rz, false, false);             // Versuch gilt ab jetzt (auch wenn du abbrichst)
   Object.assign(SV, { run: true, lives: 0, level: 1, step: 0, done: 0, joker: false, paused: false, secs: 0, bag: [], last: null, item: null, sum: 0, n: 0 });
@@ -20018,6 +20872,11 @@ function rzStep(how) {
     const c = svMos.children[rz.pos];
     if (c) { c.classList.add('on', 'pop'); }
     vibrate(14);
+  } else if (rz.fg) {
+    rz.fg = 0; rz.free++; rz.st[rz.pos] = 'ok';
+    const c = svMos.children[rz.pos];
+    if (c) c.classList.add('on', 'pop');
+    svFlash('🧩 Rätselfreunde: verziehen, das Feld geht auf', 2000);
   } else svFlash(how === 'pause' ? 'Pausiert: dieses Feld bleibt zu' : 'Übersprungen: dieses Feld bleibt zu', 1500);
   rz.pos++;
   rz.pz = false;
@@ -20048,7 +20907,7 @@ function rzGuess() {
   for (let i = 0; i < RZ_N; i++) if (!rz.st[i]) rz.st[i] = 'miss';
   if (rz.daily) rzSave(rz, false, false);
   const card = mk('div', 'sv-card rz-card');
-  card.append(mk('p', 'sv-kick', `${rz.daily ? 'Tagesrätsel' : 'Übung'} · ${rz.cnt} von ${RZ_N} Feldern offen`), mk('h2', '', 'Was steckt dahinter?'));
+  card.append(mk('p', 'sv-kick', `${rz.daily ? 'Tagesrätsel' : 'Übung'} · ${rz.cnt + rz.free} von ${RZ_N} Feldern offen`), mk('h2', '', 'Was steckt dahinter?'));
   const mos = mk('div', 'rz-mos big');
   rzMosaic(mos, rz);
   const grid = mk('div', 'rz-opts');
@@ -20069,9 +20928,16 @@ function rzGuess() {
 function rzPick(k, card) {
   const rz = SV.rz;
   if (!rz || rz.done) return;
+  if (k !== rz.answer && rz.fg) {
+    rz.fg = 0;
+    for (const b of card.querySelectorAll('.rz-opt')) if (b.dataset.k === k) { b.disabled = true; b.classList.add('bad'); }
+    card.querySelector('h2').textContent = '🧩 Verziehen, noch ein Versuch';
+    vibrate([30, 50, 30]);
+    return;
+  }
   rz.done = true;
   rz.guess = k;
-  const ok = k === rz.answer, perfect = ok && rz.cnt === RZ_N;
+  const ok = k === rz.answer, perfect = ok && rz.cnt + rz.free === RZ_N;
   for (const b of card.querySelectorAll('.rz-opt')) {
     b.disabled = true;
     b.classList.toggle('win', b.dataset.k === rz.answer);
@@ -20086,7 +20952,7 @@ function rzPick(k, card) {
     coins = want > 0 ? addCoins(want, { quiet: true }) : 0;
     if (ok) { const a = rzByKey(rz.answer); if (a) albumGot(a, 'r', { sure: true }); }   // erraten: die Lösung ist sicher
     rz.credit = { sum: rz.sum, secs: rz.secs, n: rz.cnt };          // fürs Tagesziel, sobald das Rätsel zu ist
-    if (ok) { mgXp(PL_XP.rz + (perfect ? PL_XP.rzp : 0)); hiLog('🧩', perfect ? 'Tagesrätsel perfekt gelöst' : 'Tagesrätsel gelöst'); }
+    if (ok) { atAdd('rs'); if (perfect) atAdd('rp'); atMax('rb', rzBestStreak()); mgXp(PL_XP.rz + (perfect ? PL_XP.rzp : 0)); hiLog('🧩', perfect ? 'Tagesrätsel perfekt gelöst' : 'Tagesrätsel gelöst'); }
     checkBadges({ hold: true });
   }
   const st = rz.daily ? rzStreak() : 0, ans = rzByKey(rz.answer);
@@ -20101,7 +20967,7 @@ function rzPick(k, card) {
   if (rz.daily) {
     const cp = svBtn('Ergebnis kopieren', '', () => {
       const [y, m, d] = dayKey().split('-');
-      const txt = `Shuffle-Tagesrätsel ${d}.${m}.${y}\n${rzLine(rzCode(rz))}\n🧩 ${ok ? 'erraten' : 'nicht erraten'} · ${rz.cnt}/${RZ_N}${st > 1 ? ` · 🔥 ${st}` : ''}`;
+      const txt = `Shuffle-Tagesrätsel ${d}.${m}.${y}\n${rzLine(rzCode(rz))}\n🧩 ${ok ? 'erraten' : 'nicht erraten'} · ${rz.cnt + rz.free}/${RZ_N}${st > 1 ? ` · 🔥 ${st}` : ''}`;
       const done = () => toast('Ergebnis kopiert.', 2000);
       try { navigator.clipboard.writeText(txt).then(done, () => toast(txt, 6000)); } catch (_) { toast(txt, 6000); }
     });
@@ -20210,7 +21076,7 @@ function svIntro() {
   for (const t of [`${SV_LIVES} Leben. Überspringen und „Nicht mehr zeigen“ kosten je eins.`,
                    `Jede Stufe: ${SV_STEP} Medien, jedes etwas länger (${svSec(svDur(1))} s bis ${svSec(SV_MAXDUR)} s), danach größere Zahlen.`,
                    `Pause kostet nichts, solange noch Pausenzeit übrig ist (Stufe 1: ${svClock(svPauseMax(1))} min).`]) ul.append(mk('li', '', t));
-  for (const t of [`Pausenzeit gilt für alle Pausen einer Stufe zusammen, jede Stufe ${SV_PAUSE_STEP} s weniger, mindestens ${SV_PAUSE_MIN} s. Ist sie aufgebraucht, kostet das ein Leben und es geht weiter.`,
+  for (const t of [`Pausenzeit gilt für alle Pausen einer Stufe zusammen, jede Stufe ${SV_PAUSE_STEP} s weniger, mindestens ${svClock(svPauseMax(99))} min. Ist sie aufgebraucht, kostet das ein Leben und es geht weiter.`,
                    `Ab Stufe ${svCap() + 1} bleibt die Zeit bei ${svSec(SV_MAXDUR)} s, dafür werden die Zahlen größer.`,
                    'Einmal je Lauf: Joker, überspringen ohne ein Leben zu verlieren.',
                    `Alle ${SV_SAVE} Stufen ein Rettungspunkt: ein Leben zurück.`,
@@ -20251,7 +21117,7 @@ function svStart() {
   const start = o.start >= 10 && best >= SV_UNLOCK.s10 ? 10 : o.start >= 5 && best >= SV_UNLOCK.s5 ? 5 : 1, hc = o.hc && best >= SV_UNLOCK.hc;
   const pk = deckPerks(x), extra = hc ? 0 : pk.svLife;              // Deck: legendär +1 Leben (bis +2), Veteranen +1, Tag-Kombo +1 Joker
   svPzStop();
-  Object.assign(SV, { pzLeft: svPauseMax(start), pzT: 0, run: true, lives: (hc ? 1 : SV_LIVES) + extra, max: (hc ? 1 : SV_LIVES) + extra, hc, start, th: o.th, level: start, step: 0, done: 0, joker: true, jx: pk.svJoker, paused: false, secs: 0,
+  Object.assign(SV, { fell: 0, pzLeft: svPauseMax(start), pzT: 0, run: true, lives: (hc ? 1 : SV_LIVES) + extra, max: (hc ? 1 : SV_LIVES) + extra, hc, start, th: o.th, level: start, step: 0, done: 0, joker: true, jx: pk.svJoker, paused: false, secs: 0,
                       bag: [], last: null, item: null, sum: 0, n: 0, lost: 0, lvLost: 0, log: [], clean: 0, cleanBest: 0, why: { skip: 0, pause: 0, out: 0 }, xp0: 0 });
   MG.run = [];
   svEl.style.setProperty('--sv-h', String(svHue(start)));
@@ -20266,7 +21132,7 @@ function svStart() {
 }
 function svPick() {
   const ok = it => usable(it) && !SV.bad.has(it.id);
-  { const hk = huntNow(); if (hk && Math.random() < 0.1) { const it = library.find(i => i.key === hk && ok(i) && i.id !== SV.last); if (it) { SV.last = it.id; return it; } } }
+  { const hk = huntNow(); if (hk && Math.random() < 0.1 * ((deckNow() || {}).huntW || 1)) { const it = library.find(i => i.key === hk && ok(i) && i.id !== SV.last); if (it) { SV.last = it.id; return it; } } }
   SV.bag = SV.bag.filter(id => { const it = byId.get(id); return it && ok(it); });
   if (!SV.bag.length) SV.bag = shuffled(library.filter(ok).map(it => it.id));
   if (!SV.bag.length) return null;
@@ -20307,7 +21173,7 @@ function svNext() {
   if (WV.stop) WV.stop();
   const rz = SV.mode === 'rz' ? SV.rz : null;
   if (rz) {                                          // Rätsel: feste Reihenfolge; Fehlendes zählt als zu
-    while (rz.pos < RZ_N && !rzByKey(rz.items[rz.pos])) { rz.st[rz.pos] = 'miss'; rz.pos++; }
+    while (rz.pos < RZ_N && (rz.st[rz.pos] === 'ok' || !rzByKey(rz.items[rz.pos]))) { if (rz.st[rz.pos] !== 'ok') rz.st[rz.pos] = 'miss'; rz.pos++; }
     if (rz.pos >= RZ_N) { rzGuess(); return; }
   }
   const it = rz ? rzByKey(rz.items[rz.pos]) : svPick();
@@ -20390,6 +21256,7 @@ function svBeatDraw(el) {
   const h = svBeat.clientHeight, knob = svBeatThumb.offsetHeight, pad = 3, y = pos * Math.max(0, h - knob - 2 * pad);
   const glow = REDUCED ? 0 : Math.pow(c * c, 10);
   svBeatThumb.style.transform = `translate3d(0, ${(-y).toFixed(2)}px, 0) scale(${(1 + 0.28 * glow).toFixed(3)})`;
+  trailDraw(svBeat, svBeatThumb, y, performance.now());
   svBeatFill.style.transform = `scaleY(${h ? ((pad + knob / 2 + y) / h).toFixed(4) : 0})`;
 }
 /** Takt-Ton: anstehende Klicks einplanen (wie im Spiel, mit derselben Klangauswahl und Lautstärke). */
@@ -20454,6 +21321,7 @@ function svDone() {
     SV.log.push(SV.lvLost);
     SV.clean = SV.lvLost ? 0 : SV.clean + 1;
     SV.cleanBest = Math.max(SV.cleanBest, SV.clean);
+    SV.fell = SV.lvLost ? 0 : (SV.fell || 0) + 1;
     SV.lvLost = 0;
     SV.level++;
     SV.step = 0;
@@ -20461,6 +21329,7 @@ function svDone() {
     SV.pzLeft = svPauseMax(SV.level);                                    // neue Stufe: neue Pausenzeit
     lines.push(`Stufe ${SV.level} · ${svSec(svDur(SV.level))} s je Medium${f > 1.01 ? ` · Zahlen ×${svSec(Math.round(f * 10) / 10)}` : ''} · Pause ${svClock(SV.pzLeft)}`);
     if ((SV.level - 1) % SV_SAVE === 0) lines.push(SV.lives < SV.max ? (SV.lives++, 'Rettungspunkt: ein Leben zurück ❤') : 'Rettungspunkt (Leben schon voll)');
+    if (meta.up.fell && SV.fell >= FELL_N[meta.up.fell] && SV.lives < SV.max) { SV.lives++; SV.fell = 0; lines.push('🛡️ Dickes Fell: ein Leben zurück ❤'); }
     svEl.style.setProperty('--sv-h', String(svHue(SV.level)));
     svEl.classList.remove('lvup'); void svEl.offsetWidth; svEl.classList.add('lvup');
     mgXp(PL_XP.svl);
@@ -20632,9 +21501,10 @@ function svOver(why) {
   if (SV.hc) x.sv.hc = Math.max(x.sv.hc || 0, SV.level);
   ShuffleSync.xSet(x);
   const done = Math.max(0, SV.level - SV.start);
-  const want = (SV_LVL_COINS * done + (rec && SV.level > 1 ? SV_REC_COINS : 0)) * (SV.hc ? 2 : 1);
+  const want = Math.round((SV_LVL_COINS * done + (rec && SV.level > 1 ? SV_REC_COINS : 0)) * (SV.hc ? 2 : 1) * (1 + 0.2 * meta.up.beute));
+  atAdd('sr'); atAdd('sl', SV.level); atAdd({ skip: 'es', pause: 'ep', out: 'eo', quit: 'eq' }[why] || 'ez');
   const coins = runs <= SV_FREE && want > 0 ? addCoins(want, { quiet: true }) : 0;
-  checkBadges({ hold: true });                         // Abzeichen kommen, sobald das Überleben zu ist
+  checkBadges({ hold: true, svLv: SV.level });         // Abzeichen kommen, sobald das Überleben zu ist
   if (rec && SV.level > 1) hiLog('🛡️', `Überleben: Rekord Stufe ${SV.level}`);
   // Verlauf je Stufe: 🟩 ohne Fehler, 🟨 ein Leben, 🟧 zwei, 🟥 mehr; die letzte Stufe 💀 (verloren) oder 🏁 (beendet)
   const sq = n => (n <= 0 ? '🟩' : n === 1 ? '🟨' : n === 2 ? '🟧' : '🟥');
@@ -23533,7 +24403,7 @@ function choose(side) {
   DU.busy = true;
   const c = CARDS[side];
   c.el.classList.add('win');
-  { const g = GAME(), w = itemOf(f, c.id), l = itemOf(f, CARDS[1 - side].id); if (g && g.cardBump) { if (w) g.cardBump(w.k, 'd', 3); if (l) g.cardBump(l.k); } if (g && g.mgXp) { g.mgXp(g.deckPerks ? g.deckPerks().duelMul : 1); g.planTick('du'); } }   // Sammelkarte: Duell gewonnen; Tagesplan (Kampfgeist doppelt)
+  { const g = GAME(), w = itemOf(f, c.id), l = itemOf(f, CARDS[1 - side].id); if (g && g.cardBump) { if (w) g.cardBump(w.k, 'd', 3 + (g.up ? g.up('lager') : 0)); if (l) g.cardBump(l.k); } if (g && g.mgXp) { g.mgXp(g.deckPerks ? g.deckPerks().duelMul : 1); g.planTick('du'); } }   // Sammelkarte: Duell gewonnen; Tagesplan (Kampfgeist doppelt)
   logOp(f, winA ? 'a' : 'b');
   D.ui.hint++;
   setTimeout(() => { c.el.classList.remove('win'); DU.busy = false; if (topView() === 'duel') renderDuel(); }, 120);
@@ -24388,7 +25258,7 @@ function renderAlbum(dir) {
   for (const k of keys) { const c = x.al[k], d = Math.max(0, c[2] - 1 - c[3]); dup += d; fkv += d * (CARD().FK_VAL[c[0]] || 2); }
   if (dup > 0) {
     const b = btn('pill al-fuse', `${plural(dup, 'Doppelte', 'Doppelte')} einschmelzen`, 'i-star');
-    b.append(mk('small', '', `+${fmt(dup * 40)} Kartenpunkte · +${fmt(fkv)} ⚡ Funken`));
+    b.append(mk('small', '', `+${fmt(dup * 40)} Kartenpunkte · +${fmt(fkPlus(fkv))} ⚡ Funken`));
     b.dataset.act = 'fuse'; acts.push(b);
   }
   // Blätter
@@ -24630,10 +25500,10 @@ function alBack(k) {
   const kids = [head, bar, dl, mk('p', 'al-bk-fine', 'Die einzelnen Spielarten zählen seit Version 78; „Ganz gesehen“ seit dem Anfang.')];
   const d = Math.max(0, c[2] - 1 - c[3]);
   if (d && g && g.cardFuse) {
-    const fb = btn('pill primary', `${plural(d, 'Doppelte', 'Doppelte')} einschmelzen: +${fmt(d * 40)} Kartenpunkte, +${fmt(d * (CARD().FK_VAL[c[0]] || 2))} ⚡`, 'i-star');
+    const fb = btn('pill primary', `${plural(d, 'Doppelte', 'Doppelte')} einschmelzen: +${fmt(d * 40)} Kartenpunkte, +${fmt(fkPlus(d * (CARD().FK_VAL[c[0]] || 2)))} ⚡`, 'i-star');
     fb.addEventListener('click', () => {
       const r = g.cardFuse(k, d);
-      if (r) toast(`+${fmt(r.n * 40)} Kartenpunkte, +${fmt(r.n * (CARD().FK_VAL[c[0]] || 2))} ⚡ Funken${r.lv1 > r.lv0 ? ` · jetzt Stufe ${r.lv1} ⭐` : ''}`, 2800);
+      if (r) toast(`+${fmt(r.n * 40)} Kartenpunkte, +${fmt(fkPlus(r.n * (CARD().FK_VAL[c[0]] || 2)))} ⚡ Funken${r.lv1 > r.lv0 ? ` · jetzt Stufe ${r.lv1} ⭐` : ''}`, 2800);
       alBack(k);
       if (topView() === 'album') renderAlbum();
       const lvN = CARD().lv(CARD().xp(albumX(), k));
@@ -24769,6 +25639,7 @@ if (SYNC && SYNC.xOn) SYNC.xOn(() => {
    „Top X %“). Münzen ab der 5. richtigen in Folge, nur in den ersten 3 Läufen am Tag. Rekorde gesamt und je Ordner. */
 const HL_FREE = 3, HL_MIN = 4, HL_FROM = 5, HL_CHANCE = 5, HL_MIX = 'mix';
 /** Münzen ab der … richtigen in Folge (Deck-Kombo Champion: schon ab der 3.). */
+const hlMax = () => { const g = GAME(); return HL_FREE + (g && g.up ? g.up('karte') : 0); };
 const hlFrom = () => { try { const g = GAME(); return (g && g.deckPerks && g.deckPerks().hlFrom) || HL_FROM; } catch (_) { return HL_FROM; } };
 const GS = { src: null, a: null, b: null, streak: 0, res: null, done: false, busy: false, chance: true, used: new Set(), pool: [], end: null, wrong: null, tok: 0 };
 const GC = [0, 1].map(i => {
@@ -24923,6 +25794,7 @@ function guessChoose(dir) {
   const ok = vb === va || (dir === 'up' ? vb < va : vb > va);
   GS.res = { dir, ok };
   if (ok) { GS.streak++; vibe(14); } else vibe([30, 40, 30]);
+  { const g = GAME(); if (g && g.at) { g.at('hn', 1); if (ok) g.at('hi', 1); } }
   { const g = GAME(), b = itemOf(GS.b.f, GS.b.id), a = itemOf(GS.a.f, GS.a.id); if (g && g.cardBump) { if (b) g.cardBump(b.k, ok ? 'h' : null, ok ? 3 : 0); if (a) g.cardBump(a.k); } if (ok && g && g.mgXp) g.mgXp(1); }
   revealGuess();
   const tok = GS.tok;
@@ -24975,7 +25847,7 @@ function finishGuess() {
   }
   const from = hlFrom(), want = Math.max(0, GS.streak - (from - 1));
   if (g && g.planMax) g.planMax('hs', GS.streak);                       // Tagesplan: beste Serie heute
-  const coins = idx <= HL_FREE && want > 0 && g ? g.addCoins(want) : 0;
+  const coins = idx <= hlMax() && want > 0 && g ? g.addCoins(want) : 0;
   if (rec && GS.streak >= 3 && g && g.hiLog) g.hiLog('↕️', `Höher oder tiefer: Rekord ${GS.streak}`);
   GS.end = { idx, rec, recF, best, bestF, coins };
   showGuessEnd();
@@ -24998,7 +25870,7 @@ function showGuessEnd() {
     mk('p', 'gs-line', n === 1 ? 'richtig in Folge' : 'richtig in Folge'),
     mk('p', 'gs-line', n >= 25 ? 'Unglaublich! Du kennst dein Ranking auswendig.' : n >= 10 ? 'Stark!' : n >= 5 ? 'Nicht schlecht.' : 'Da geht noch mehr.'),
     mk('p', `gs-line${e.rec || e.recF ? ' gold' : ''}`, e.rec ? '🏆 Neuer Rekord!' : e.recF && !GS.src.mix ? `🏆 Neuer Rekord für ${GS.src.f.n}` : e.recF ? '🏆 Neuer Rekord für Gemischt' : `Rekord: ${fmt(e.bestF)}${e.best > e.bestF ? ` hier, ${fmt(e.best)} insgesamt` : ''}`),
-    mk('p', 'gs-line', e.coins ? `+${fmt(e.coins)} Münzen` : e.idx > HL_FREE ? `Heute keine Münzen mehr (${HL_FREE} Läufe gespielt).` : `Münzen gibt es ab der ${hlFrom()}. richtigen in Folge.`),
+    mk('p', 'gs-line', e.coins ? `+${fmt(e.coins)} Münzen` : e.idx > hlMax() ? `Heute keine Münzen mehr (${hlMax()} Läufe gespielt).` : `Münzen gibt es ab der ${hlFrom()}. richtigen in Folge.`),
     ...(n ? [mk('p', 'gs-line', `+${fmt(n)} Erfahrung für deine Spieler-Stufe`)] : []),
   ];
   if (GS.wrong) {
@@ -25073,11 +25945,14 @@ function themeSources() {
 }
 /** Für die Deck-Kombos: meiste Karten aus einem Ordner, längste Folge von Nummern (Straße), meiste mit einem Tag,
     wie viele auf Platz 1 ihres Rankings stehen (Champion). */
+const fkPlus = n => { const g = GAME(); return g && g.fkPlus ? g.fkPlus(n) : n; };
 function deckInfo(keys) {
+  const home = new Map();                          // Karte → erster Ordner (für „Weltreise“)
   let chap = false, chapN = '', chapMax = 0, street = 0, streetN = '', tag = false, tagN = '', tagMax = 0, champ = 0;
   for (const f of D.fs) {
     if (f.vf) continue;
     const pos = keys.map(k => f.it.findIndex(it => it.k === k)).filter(i => i >= 0).sort((a, b) => a - b);
+    for (const i of pos) if (!home.has(f.it[i].k)) home.set(f.it[i].k, f);
     if (pos.length > chapMax) chapMax = pos.length;
     if (pos.length >= 3 && !chap) { chap = true; chapN = f.n; }
     let run = pos.length ? 1 : 0, best = run;
@@ -25092,7 +25967,7 @@ function deckInfo(keys) {
   }
   const rr = rarities();
   for (const k of keys) { const ro = rr.get(k); if (ro && ro.pl === 1) champ++; }
-  return { chap, chapN, chapMax, street, streetN, tag, tagN, tagMax, champ };
+  return { fold: new Set(home.values()).size, chap, chapN, chapMax, street, streetN, tag, tagN, tagMax, champ };
 }
 const fh = s => { let x = 0x811c9dc5; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193); } return x >>> 0; };
 window.ShuffleRank = {
@@ -25103,6 +25978,8 @@ window.ShuffleRank = {
   /** Für die Kapitel-Ziele: je Kapitel (Ranking-Ordner) gesammelt / gesamt. */
   chapterStats: () => albumPages(albumX()).pages.map(p => ({ id: p.id, n: p.f.n, got: p.got, total: p.total })),
   note: msg => { if (isOpen) toast(msg, 3200); },
+  /** Für Alltime und Abzeichen: Duelle in den Rankings, fertige Rankings. */
+  stats() { let duels = 0, done = 0; for (const f of D.fs) { if (f.vf || !f.r) continue; duels += f.r.log.filter(o => typeof o === 'string').length; const s = eng(f); if (s && s.order && s.order.length >= 4) done++; } return { duels, done }; },
   /** Für den Start: Ordner, mit denen „Höher oder tiefer“ geht. */
   hlSources: () => hlSources().map(f => f.i),
   /** Für den Feed: Tags (uid, Name, Farbe), Tags je Datei als uids, Seltenheit je Datei. */
