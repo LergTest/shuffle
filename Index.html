@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="105">
+<meta name="shuffle-version" content="106">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -3481,6 +3481,8 @@ body.slot-open { overflow: hidden; }
 .sl-er { display: flex; justify-content: flex-end; gap: 8px; }
 .sl-er .pill { height: 42px; }
 #slEdHint { margin: 0 0 8px; }
+.sl-cloud { margin: 0 0 6px; font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .5); }
+.sl-cloud.warn { color: #ffd98a; }
 .sl-list + .sl-hint { margin-top: 12px; }
 .sl-info .sl-again { height: 40px; padding: 0 18px; font-size: 14.5px; }
 .sl-again.sure { background: rgba(255, 207, 107, .24); color: #ffe2a3; }
@@ -3658,6 +3660,7 @@ body.slot-open { overflow: hidden; }
   .sl-list .sl-tap { font-size: 18px; } .rl-lt .sl-tap { font-size: 19px; } .rl-list li.off .rl-pc { font-size: 16px; } .sl-ed textarea, .sl-ed input { font-size: 18px; }
   .sl-info .sl-again { height: 42px; font-size: 16px; } .rl-pc { font-size: 21px; }
   #rlNote { font-size: 16px; }
+  .sl-cloud { font-size: 15px; }
 }
 @media (min-width: 1180px) and (min-height: 520px) { .sl-mach { padding-left: 104px; } .sl-in { column-gap: clamp(20px, 4vw, 110px); } }
 @media (min-width: 900px) and (min-height: 520px) and (max-height: 1060px) { .sl-rw + .sl-hint { display: none; } }
@@ -4709,6 +4712,7 @@ body.slot-open { overflow: hidden; }
       <h3>Zufällige gefundene Medien</h3>
       <div class="sl-seg" id="slSrc" role="group" aria-label="Zufällige Medien"><button type="button" data-v="all">Alle</button><button type="button" data-v="fav">Nur Favoriten</button><button type="button" data-v="off">Keine</button></div>
       <h3 id="slListN">Einträge</h3>
+      <p class="sl-cloud" id="slCloud"></p>
       <p class="sl-hint" id="slEdHint" hidden>Tipp auf einen Eintrag, um ihn zu ändern. Pausierte kommen nicht dran.</p>
       <ul class="sl-list" id="slList"></ul>
       <p class="sl-hint">Texte, Links und Medien kommen gleich oft dran, egal wie viele es jeweils sind.</p>
@@ -4722,6 +4726,7 @@ body.slot-open { overflow: hidden; }
         <h3>Text hinzufügen</h3>
         <div class="rl-addr"><input type="text" id="rlV" maxlength="120" placeholder="z. B. 10 Minuten" aria-label="Text für das Roulette" autocomplete="off" enterkeyhint="done"><button type="button" class="pill primary" id="rlAdd">Hinzufügen</button></div>
         <div class="rl-lh"><h3 id="rlListN">Texte</h3><button type="button" id="rlEven">Alle gleich</button></div>
+        <p class="sl-cloud" id="rlCloud"></p>
         <p class="sl-hint" id="rlNote"></p>
         <ul class="rl-list" id="rlList"></ul>
       </div>
@@ -5726,6 +5731,7 @@ function mergeDays(w, o, b) {
 function mergeMeta(w, o, b, wt, ot, hb, wLk) {
   if (!w) return ot;
   if (!o) return wt;
+  if (w.rsc && o.rsc && !(b && b.rsc)) { b = o; hb = true; }
   const bm = b || {};
   const MAXK = new Set(['chainBest', 'betMax']);
   const wt2 = w.tot || {}, ot2 = o.tot || {}, bt2 = bm.tot || {};
@@ -5949,8 +5955,10 @@ function reconcile(r) {
     return { ok: true };
   }
   const local = readLocal(), lrk = readRank(), lx = readX(), B = ancestor(r);
-  const mine = B ? fp(local) !== fp(B.s) : hasPlay(local);
-  const next = mine ? merge(local, r.p.s, B && B.s) : r.p.s;
+  const sick = isWiped(r.p.s) && !isWiped(local) && metaMed(local) > metaMed(r.p.s);
+  const RS = sick ? { ...r.p.s, [META]: B && B.s && !isWiped(B.s) ? B.s[META] : local[META] } : r.p.s;
+  const mine = (B ? fp(local) !== fp(B.s) : hasPlay(local)) || sick;
+  const next = mine ? merge(local, RS, sick && !(B && B.s && !isWiped(B.s)) ? { ...(B ? B.s : {}), [META]: local[META] } : B && B.s) : r.p.s;
   const R = rkNext(lrk, r, B), X = xNext(lx, r, B);
   const lpl = readPl(), PL = plMerge(lpl, r.pl);
   const push = mine || R.mine || R.push || X.push || PL !== r.pl;
@@ -6002,10 +6010,32 @@ async function pullInner() {
   if (running && base && unsynced()) schedule();
   return { ok: true };
 }
+/** Ein neuer Spielstand vom anderen Gerät wartet auf das Neuladen (blocked), hier wurde aber am abgeglichenen Speicher weitergeschrieben
+    (Slotmaschine, Roulette, Album): schon jetzt hochladen, zusammen mit dem wartenden Stand. Sonst käme es erst nach dem Neuladen an. */
+const blockedX = () => { const pd = blocked ? P(get(K.pend)) : null; return pd && pd.base && pd.s && readX() !== pd.base.x ? pd : null; };
+async function pushBlocked() {
+  const pd = blockedX(), lx = readX();
+  if (!pd) return { ok: false, reload: true };
+  try {
+    const r = await getRemote(false);
+    if (!blocked || idOf(r.p) !== pd.base.id) return { ok: false, reload: true };           // schon wieder etwas Neues: nach dem Neuladen
+    const rev = Math.max(n0(pd.base.rev), n0(r.p.rev)) + 1, a = { ...(pd.base.a || { '?': 1 }), [cfg.dev]: rev };
+    const p = { app: 'shuffle', v: 1, rev, at: Date.now(), dev: cfg.dev, dn: DEV_NAME, a, s: pd.s, rk: pd.rk, x: lx };
+    const w = await api('PATCH', `/gists/${cfg.gist}`, { files: { [FILE]: { content: await pack(p) } } });
+    const now = P(get(K.pend));
+    if (blocked && now && now.base && now.base.id === pd.base.id) put(K.pend, JSON.stringify({ ...now, push: false, base: { id: idOf(p), rev, a, at: p.at, dn: p.dn, etag: w.etag || '', s: pd.s, rk: pd.rk, x: lx, pl: r.pl } }));
+    contact = lastPush = Date.now();
+    status();
+    if (blockedX()) schedule();
+    return { ok: true, reload: true };
+  } catch (e) { schedule(RETRY); return { ok: false, err: e, reload: true }; }
+}
 async function pushInner(again) {
-  if (!cfg || blocked) return { ok: false };
+  if (cfg && blocked) return pushBlocked();
+  if (!cfg) return { ok: false };
   const force = get(K.force) === '1';
   const local = readLocal(), lrk = readRank(), lx = readX();
+  if (!force && base && metaMed(base.s) >= 20 && metaMed(local) < metaMed(base.s) * 0.5 && isWiped(local)) { status(); return { ok: false }; }   // Spielstand ist leer geworden: nicht in die Cloud, beim nächsten Öffnen wird gerettet
   if (!force && base && same(local, base.s) && lrk === base.rk && lx === base.x && readPl() === base.pl) return { ok: true, idle: true };
   let r = null;
   const t0 = Date.now();
@@ -6046,18 +6076,20 @@ async function pushInner(again) {
 }
 const pushNow = () => serial(() => pushInner());
 function schedule(ms) {
-  if (!cfg || blocked || !running || pushTimer) return;
+  if (!cfg || !running || pushTimer || (blocked && !blockedX())) return;
   const wait = ms != null ? ms : Math.max(WAIT, GAP - (Date.now() - lastPush));
   pushTimer = setTimeout(() => { pushTimer = 0; pushNow(); }, wait);
 }
-function changed() { if (cfg && running && !blocked) schedule(); }
+function changed() { if (cfg && running) schedule(); }
 
 document.addEventListener('visibilitychange', () => {
-  if (!cfg || !running || blocked) return;
+  if (!cfg || !running || (blocked && !blockedX())) return;
   if (document.visibilityState === 'hidden') {
     setTimeout(() => { clearTimeout(pushTimer); pushTimer = 0; pushNow(); }, 30);   // erst nach dem Speichern der App
-  } else if (Date.now() - contact > (FAST ? 0 : 15000)) serial(pullInner);
+  } else if (!blocked && Date.now() - contact > (FAST ? 0 : 15000)) serial(pullInner);
 });
+/* Am PC bleibt das Fenster oft sichtbar, während am Handy etwas passiert: beim Anklicken nachsehen */
+window.addEventListener('focus', () => { if (cfg && running && !blocked && !document.hidden && Date.now() - contact > (FAST ? 0 : 15000)) serial(pullInner); });
 window.addEventListener('online', () => { if (cfg && running && !blocked) serial(pullInner); });
 
 /* ── Verbinden ── */
@@ -6180,6 +6212,63 @@ function applyPending() {
   if (push) pushAfterBoot = true;
   if (pd.note) put(K.note, JSON.stringify(pd.note));
 }
+/* ── Rettung ──
+   GitHub hebt jeden früheren Stand des Gists auf. Ist der Spielstand (Münzen, Abzeichen, Upgrades …) offensichtlich leer, obwohl die Tage
+   da sind, wird der letzte heile Stand gesucht und um das ergänzt, was seitdem in den Tagen dazukam. */
+const RS_KEY = 'shuffle-sync/rs', RS_FROM = '2026-12-22T17:30:00Z';
+const daySum = s => { const r = { sum: 0, media: 0, hits: 0 }; for (const d of Object.values(daysOf(s) || {})) if (d && typeof d === 'object') { r.sum += n0(d.sum); r.media += n0(d.media); r.hits += d.hit ? 1 : 0; } return r; };
+const metaMed = s => n0(((P(s && s[META]) || {}).tot || {}).media);
+const isWiped = s => { const D = daySum(s).media; return D >= 20 && metaMed(s) < D * 0.8; };
+/** Ist n gegenüber dem heilen Stand g beschädigt? Zähler gehen nie zurück, Münzen nur durch Ausgeben. */
+function broken(g, n) {
+  const a = P(g[META]) || {}, b = P(n[META]);
+  if (!b || !b.tot) return true;
+  const at = a.tot || {};
+  return n0(b.tot.media) < n0(at.media) * 0.9 || n0(a.coins) - n0(b.coins) > Math.max(0, n0(b.tot.spent) - n0(at.spent)) + 300 + n0(a.coins) * 0.3;
+}
+async function gistAt(ver) {
+  const r = await api('GET', `/gists/${cfg.gist}/${ver}`), f = r.json && r.json.files && r.json.files[FILE];
+  if (!f) return null;
+  let txt = f.content;
+  if (f.truncated || typeof txt !== 'string') txt = await (await fetch(f.raw_url, { cache: 'no-store' })).text();
+  try { return (await unpack(txt)).s; } catch (_) { return null; }
+}
+async function rescue(say) {
+  const cur = readLocal(), T = metaMed(cur), seen = P(get(RS_KEY));
+  if (!isWiped(cur) || (seen && T >= n0(seen.t))) return false;
+  let good = null, ver = '';
+  const list = [];
+  for (let pg = 1; pg <= 10; pg++) {
+    const r = await api('GET', `/gists/${cfg.gist}/commits?per_page=100&page=${pg}`), l = Array.isArray(r.json) ? r.json : [];
+    let old = false;
+    for (const c of l) { list.push(c.version); if (String(c.committed_at) < RS_FROM) { old = true; break; } }
+    if (old || l.length < 100) break;
+  }
+  list.reverse();                                                      // vom ältesten zum neuesten
+  const got = new Array(list.length).fill(null);
+  let i = 0, n = 0;
+  await Promise.all([0, 1, 2, 3].map(async () => {
+    while (i < list.length) {
+      const k = i++;
+      for (let t = 0; t < 3; t++) { try { got[k] = await gistAt(list[k]); break; } catch (e) { if (t === 2) throw e; await new Promise(r => setTimeout(r, 1200 * (t + 1))); } }
+      say(`☁ Dein Spielstand wird aus dem Verlauf geholt … ${++n} von ${list.length}`);
+    }
+  }));
+  got.forEach((s, k) => { if (!s || !s[META] || isWiped(s)) return; if (!good || !broken(good, s)) { good = s; ver = list[k]; } });
+  for (const s of [base && base.s, ...(kept('old') || []).map(o => o && o.s)]) if (s && s[META] && !isWiped(s) && (!good || metaMed(s) > metaMed(good) && !broken(good, s))) { good = s; ver = ver || 'lokal'; }
+  if (!good || metaMed(good) <= T) { put(RS_KEY, JSON.stringify({ t: T })); return false; }
+  const g = P(good[META]), c = P(cur[META]) || {}, a = daySum(good), z = daySum(cur), ds = Math.max(0, z.sum - a.sum), dc = Math.round(ds / 50);   // seitdem gespielt: Summe aus den Tagen, Münzen großzügig geschätzt
+  const gt = g.today || {}, ct = c.today || {}, day = daysOf(cur)[ct.day];
+  const bet = gt.day !== ct.day && gt.bet && !gt.bet.st ? n0(gt.bet.s) : 0;                         // offene Wette von damals: Einsatz zurück
+  const m = { ...g, rsc: ver, coins: n0(g.coins) + dc + bet, badges: { ...(c.badges || {}), ...(g.badges || {}) },
+              tot: { ...g.tot, sum: n0(g.tot.sum) + ds, media: n0(g.tot.media) + Math.max(0, z.media - a.media), hits: n0(g.tot.hits) + Math.max(0, z.hits - a.hits), coins: n0(g.tot.coins) + dc },
+              today: gt.day === ct.day ? gt : { ...ct, evs: day && day.gl && Array.isArray(day.evs) ? day.evs : ct.evs } };
+  for (const k of ['themes', 'sounds', 'hints', 'looks']) m[k] = uni(g[k], c[k]);
+  writeLocal({ ...cur, [META]: JSON.stringify(m) });
+  del(RS_KEY);
+  put(K.note, JSON.stringify({ kind: 'rescue', c: m.coins, b: Object.keys(m.badges).length, m: m.tot.media }));
+  return true;
+}
 function splash(on) {
   let el = document.getElementById('syncSplash');
   if (on && !el) {
@@ -6210,10 +6299,17 @@ function boot(main) {
   applyPending();
   if (get(K.force) === '1') { run(main); return; }
   splash(true);
-  let done = false;
+  let done = false, hold = isWiped(readLocal());
   const go = () => { if (done) return; done = true; splash(false); run(main); };
-  setTimeout(go, BOOT_WAIT);
-  serial(pullInner).then(go, go);
+  const say = t => { const e = document.querySelector('#syncSplash span'); if (e) e.textContent = t; };
+  setTimeout(() => { if (!hold) go(); }, BOOT_WAIT);
+  setTimeout(go, 180000);
+  serial(async () => {
+    await pullInner();
+    if (done || !(hold = isWiped(readLocal()))) return;
+    say('☁ Dein Spielstand wird aus dem Verlauf geholt …');
+    try { await rescue(say); } catch (e) { fail(e); put(K.note, JSON.stringify({ kind: 'rescueFail' })); }
+  }).then(go, go);
 }
 
 function qrSvg(text) {
@@ -6237,9 +6333,11 @@ return {
   info() {
     if (!cfg) return { on: false };
     return { on: true, login: cfg.login, last: contact, err: lastErr, busy: false, blocked,
-             pending: !blocked && !!base && unsynced() };
+             pending: blocked ? !!blockedX() : !!base && unsynced() };
   },
   check: () => serial(pullInner),
+  /** Gleich hochladen, ohne die übliche Wartezeit. */
+  flush() { if (!cfg || !running) return; clearTimeout(pushTimer); pushTimer = 0; pushNow(); },
   async syncNow() { const r = await serial(pullInner); if (!r.ok || r.reload) return r; return pushNow(); },
   connect, choose,
   cancelConnect() { pendingLink = null; },
@@ -9342,6 +9440,7 @@ function newDay() {
            pn: 0, gn: 0 };
 }
 function loadDays() {
+  DAYS_OK = true;
   let d = null;
   try { d = JSON.parse(localStorage.getItem(DAYS_KEY) || 'null'); } catch (_) { return; }
   if (!d || d.v !== 1 || !d.days || typeof d.days !== 'object') return;
@@ -10266,7 +10365,10 @@ let bootBadges = [];        // beim ersten Start aus dem bisherigen Verlauf frei
 /** Ereignisliste aus gespeicherten Daten (früher ein einzelnes Ereignis „ev“). */
 const evList = (evs, ev) => (Array.isArray(evs) ? evs.filter(e => EVENTS[e]).slice(0, 2) : EVENTS[ev] ? [ev] : []);
 
+/* Erst laden, dann speichern: Bis der gespeicherte Stand gelesen ist, darf nichts darüberschreiben. */
+var META_OK = false, DAYS_OK = false;
 function loadMeta() {
+  META_OK = true;
   let m = null;
   try { m = JSON.parse(localStorage.getItem(META_KEY) || 'null'); } catch (_) { m = null; }
   if (!m || typeof m !== 'object') { metaFresh = true; return; }
@@ -10274,6 +10376,7 @@ function loadMeta() {
   const int = x => Math.floor(num(x));
   const str = x => (typeof x === 'string' ? x : '');
   meta.start = /^\d{4}-\d{2}-\d{2}$/.test(str(m.start)) ? m.start : '';
+  if (str(m.rsc)) meta.rsc = m.rsc.slice(0, 60);          // aus dem Verlauf zurückgeholt (siehe rescue)
   meta.up = parseUp(m.up);
   JOKER_MAX = JOKER_BASE + meta.up.joker;
   meta.jokers = clamp(int(m.jokers), 0, JOKER_MAX);
@@ -10376,7 +10479,7 @@ function loadMeta() {
   if (migrate || meta.news < 3 || back > 0) saveMeta();
 }
 function saveMeta() {
-  if (wiping) return;
+  if (wiping || !META_OK) return;
   try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch (_) { /* ohne Speicher gilt alles nur für diese Sitzung */ }
 }
 /** Erster Start mit diesen Regeln: Summen aus dem bisherigen Verlauf übernehmen; Schulden gibt es erst ab heute. */
@@ -10478,6 +10581,7 @@ function rollKind() {
 
 /** Neuer Tag (je Gerät einmal): großer Tag, Serienschutz für verpasste Tage, Schulden und Tagesereignisse. */
 function ensureDay() {
+  if (!META_OK || !DAYS_OK) return false;
   const k = dayKey();
   if (meta.today.day === k) return false;
   if (!(state.started && state.playing)) chainBreak();
@@ -20248,9 +20352,9 @@ async function slView(k) {
 }
 function slViewClose() { const b = $('slView'), v = b.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } b.hidden = true; b.replaceChildren(); }
 /* ── Inhalt der Walze ── */
-function slEdit() { if (SLT.spin || RL.spin) return; $('slPanel').hidden = false; slEditRender(); }
-function slEditClose() { $('slPanel').hidden = true; if (!slGet().d) { SLT.strip = slStrip(40, -1); SLT.p = 20; } slPaint(); slRender(); slTile(); }
-function slStore(id, e) { const x = ShuffleSync.xGet(), was = x.sle[id]; if (e && !e.z) e.z = was ? (was[0] && was[0].z) || was[1] : Date.now(); x.sle[id] = [e, Math.max(Date.now(), x.sle[id] ? x.sle[id][1] + 1 : 0)]; ShuffleSync.xSet(x); }
+function slEdit() { if (SLT.spin || RL.spin) return; $('slPanel').hidden = false; slEditRender(); slSync(); }
+function slEditClose() { $('slPanel').hidden = true; if (ShuffleSync.on() && ShuffleSync.info().pending) ShuffleSync.flush(); if (!slGet().d) { SLT.strip = slStrip(40, -1); SLT.p = 20; } slPaint(); slRender(); slTile(); }
+function slStore(id, e) { const x = ShuffleSync.xGet(), was = x.sle[id]; if (e && !e.z) e.z = was ? (was[0] && was[0].z) || was[1] : Date.now(); x.sle[id] = [e, Math.max(Date.now(), x.sle[id] ? x.sle[id][1] + 1 : 0)]; ShuffleSync.xSet(x); setTimeout(slSync, 0); }
 const slId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), b => (b % 36).toString(36)).join('');
 function slAdd() {
   const v = $('slV').value.trim(), n = $('slN').value.replace(/\s+/g, ' ').trim().slice(0, 80);
@@ -20690,9 +20794,9 @@ function rlStop() {
   slEl.classList.remove('rl-go');
 }
 /* ── Texte und Chancen ── */
-function rlStore(ch) { const x = ShuffleSync.xGet(); for (const [id, e] of ch) x.rle[id] = [e, Math.max(Date.now(), x.rle[id] ? x.rle[id][1] + 1 : 0)]; ShuffleSync.xSet(x); }
-function rlEdit() { if (RL.spin || SLT.spin) return; $('rlPanel').hidden = false; $('rlPanel').scrollTop = 0; rlEditRender(); }
-function rlEditClose() { $('rlPanel').hidden = true; RL.at = undefined; rlPaint(true); rlRender(); slTile(); }
+function rlStore(ch) { const x = ShuffleSync.xGet(); for (const [id, e] of ch) x.rle[id] = [e, Math.max(Date.now(), x.rle[id] ? x.rle[id][1] + 1 : 0)]; ShuffleSync.xSet(x); setTimeout(slSync, 0); }
+function rlEdit() { if (RL.spin || SLT.spin) return; $('rlPanel').hidden = false; $('rlPanel').scrollTop = 0; rlEditRender(); slSync(); }
+function rlEditClose() { $('rlPanel').hidden = true; if (ShuffleSync.on() && ShuffleSync.info().pending) ShuffleSync.flush(); RL.at = undefined; rlPaint(true); rlRender(); slTile(); }
 function rlAdd() {
   const i = $('rlV'), v = i.value.replace(/\s+/g, ' ').trim().slice(0, 120), l = rlAll();
   if (!v) { i.focus(); return; }
@@ -20783,6 +20887,9 @@ function slShow() {
   slPaint(); slRender(); slPull(0); rlPaint();
   try { history.pushState({ slot: 1 }, ''); SLT.hist = true; } catch (_) { SLT.hist = false; }
   if (ShuffleSync.on()) ShuffleSync.check();
+  clearInterval(SLT.poll);
+  SLT.poll = setInterval(() => { if (!document.hidden && ShuffleSync.on() && !ShuffleSync.isBlocked()) ShuffleSync.check(); }, TEST.slPoll || 20000);   // solange offen: was am anderen Gerät dazukommt
+  slSync();
 }
 function slHide(fromPop) {
   if (!SLT.open) return;
@@ -20797,6 +20904,14 @@ function slHide(fromPop) {
   if (SLT.hist && !fromPop) { SLT.hist = false; try { history.back(); } catch (_) { /* egal */ } }
   SLT.hist = false;
   renderCoins(); slTile(); mgRender(); flushBadges();
+  clearInterval(SLT.poll);
+  if (ShuffleSync.on()) { if (ShuffleSync.info().pending) ShuffleSync.flush(); if (ShuffleSync.isBlocked()) setTimeout(() => { if (!SLT.open) ShuffleSync.reopen(); }, 900); }   // kam inzwischen ein neuer Stand? Erst hochladen, dann laden
+}
+/** Stand des Abgleichs in den beiden Listen. */
+function slSync() {
+  if (!SLT.open) return;
+  const i = ShuffleSync.info(), t = !i.on ? 'Nur auf diesem Gerät. Der Abgleich ist aus, du schaltest ihn in den Einstellungen ein.' : i.pending ? (i.err ? '☁ Gerade keine Verbindung. Wird nachgeholt, sobald es geht.' : '☁ Wird gleich hochgeladen …') : i.err ? '☁ Gerade keine Verbindung zum Abgleich.' : '☁ Hochgeladen. Andere Geräte bekommen es beim nächsten Öffnen.';
+  for (const id of ['slCloud', 'rlCloud']) { $(id).textContent = t; $(id).classList.toggle('warn', !i.on || !!i.err); }
 }
 /** Einen Schritt zurück: erst das Offene darüber, dann die Maschine. true = noch offen. */
 function slBack() {
@@ -20819,7 +20934,7 @@ window.addEventListener('keydown', e => {
 /** Kachel auf dem Start. */
 function slTile() {
   const b = $('btnSlot');
-  if (!b) return;
+  if (!b || !META_OK) return;
   const s = slGet(), open = slOpenNow();
   b.classList.toggle('locked', !open);
   $('slSub').textContent = !open ? '🔒 nach dem Tagesziel' : !s.d ? 'Einmal drehen' : !s.ok ? 'Wartet auf dich' : rlWhy() ? 'Heute gemacht ✓' : 'Roulette ist noch offen';
@@ -20872,9 +20987,13 @@ $('slV').addEventListener('input', () => { if (SLT.add === 'm') { clearTimeout(s
 $('slKind').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { SLT.add = b.dataset.v; $('slV').value = ''; slEditRender(); } });
 $('slSrc').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const x = ShuffleSync.xGet(); x.slo = [b.dataset.v, Date.now()]; ShuffleSync.xSet(x); slEditRender(); });
 window.addEventListener('resize', () => { if (SLT.open) { slPaint(); slPull(0); if (RL.spin) { RL.size = rlEl.clientWidth; } else rlPaint(); if (!$('rlPanel').hidden) rlEditShow(rlOwn()); } });
-ShuffleSync.xOn(() => { slTile(); if (SLT.open && !SLT.spin && $('slPanel').hidden) { slRender(); if ($('rlPanel').hidden) rlPaint(); } });
+ShuffleSync.xOn(() => { slTile(); if (!SLT.open) return;
+  if (!SLT.spin && $('slPanel').hidden) { slRender(); if ($('rlPanel').hidden) rlPaint(); }
+  // Listen offen: Neues vom anderen Gerät gleich zeigen (nicht mitten im Ändern oder Ziehen)
+  if (!$('slPanel').hidden && !$('slList').querySelector('.sl-ed')) slEditList();
+  if (!$('rlPanel').hidden && !$('rlList').querySelector('.sl-ed, input:active')) rlEditRender();
+});
 if (TEST.expose) window.__slot = SLT;
-slTile();
 MG_READY = true;
 ShuffleSync.xOn(() => { sharedPresets(); });
 setTimeout(mgRender, 0);
@@ -23560,9 +23679,11 @@ confirmButton(syncOffBtn, 'Wirklich trennen?', () => {
   toast('Abgleich getrennt. Dein Spielstand bleibt auf diesem Gerät und in der Cloud.', 4800);
 });
 ShuffleSync.bind({
-  status: renderSync,
+  status: d => { renderSync(d); try { slSync(); } catch (_) { /* noch nicht bereit */ } },
   note: n => {
-    if (n.kind === 'merged') toast('☁ Beide Geräte hatten ohne Abgleich gespielt. Die Stände sind jetzt zusammengeführt.', 6500);
+    if (n.kind === 'rescue') toast(`☁ Dein Spielstand ist wieder da: ${fmtInt(n.c)} Münzen, ${fmtInt(n.b)} Abzeichen, ${fmtInt(n.m)} geschaffte Medien.`, 12000);
+    else if (n.kind === 'rescueFail') toast('☁ Dein Spielstand ließ sich gerade nicht zurückholen. Beim nächsten Öffnen wird es noch einmal versucht.', 9000);
+    else if (n.kind === 'merged') toast('☁ Beide Geräte hatten ohne Abgleich gespielt. Die Stände sind jetzt zusammengeführt.', 6500);
     else if (n.kind === 'rkmerged') toast('☁ Auf beiden Geräten wurde gerankt. Die Rankings sind jetzt zusammengeführt.', 6000);
     else if (n.kind === 'adopt') toast(`☁ Stand ${fromName(n.from)} übernommen${n.at ? ` (${syncWhen(n.at)})` : ''}.`, 5000);
   },
