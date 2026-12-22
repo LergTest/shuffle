@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="89">
+<meta name="shuffle-version" content="92">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -34,8 +34,9 @@
     laufen etwa jedes dritte Mal länger: bis zu einem Drittel ihrer Länge,
     höchstens 4 Minuten.
   • Fortschritt (Geschafftes, Summe der Zahlen …) wird im Browser gespeichert. In Chrome
-    und Edge (PC und Android) merkt sich der Player außerdem die gewählten Dateien
-    und Ordner und lädt sie beim nächsten Öffnen mit „Weitermachen“.
+    und Edge (PC und Android ab Chrome 132) merkt sich der Player außerdem die gewählten Ordner und
+    welche Dateien darin liegen (Merkliste, nur auf diesem Gerät). Beim nächsten Öffnen ist alles sofort
+    da; geöffnet wird eine Datei erst, wenn sie drankommt – so geht es auch mit einem großen USB-Stick.
   • Takt-Ton: weicher Klick (Web Audio) genau an den Umkehrpunkten des Takt-Sliders,
     hoch oben, tief unten; eigener An/Aus-Knopf und eigene Lautstärke. Auf dem Handy
     kann der Takt zusätzlich vibrieren.
@@ -892,8 +893,10 @@ html.less-glass .frame.far .fr-in { filter: brightness(.7) saturate(.85); }
 .coll-tile.wide .chev { width: 18px; height: 18px; color: var(--fg-3); }
 @media (hover: hover) { .coll-tile:hover { background-color: rgba(255, 255, 255, .09); } }
 /* Shop: Bereiche als Segmente */
-#shopNav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .06); -webkit-mask-image: none !important; mask-image: none !important; }
-#shopNav button { padding: 0 4px; border-color: transparent; background: none; }
+#shopNav { display: grid; grid-template-columns: repeat(5, auto); justify-content: stretch; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .06); -webkit-mask-image: none !important; mask-image: none !important; }
+#shopNav button { min-width: 0; padding: 0 4px; border-color: transparent; background: none; white-space: nowrap; }
+@media (max-width: 480px) { #shopNav button { padding: 0 2px; font-size: clamp(11px, 3.2vw, 13px); letter-spacing: -.01em; } }
+@media (max-width: 345px) { #shopNav button { font-size: 10.5px; letter-spacing: -.03em; } }
 #shopNav button[aria-pressed="true"] { color: var(--fg); background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16); }
 .shop-sub { margin: 14px 2px 8px; font-size: 13px; color: var(--fg-3); }
 .shop-sec[data-sec="wheel"] .wheel-box { margin-top: 14px; }
@@ -1073,7 +1076,8 @@ html.less-glass .buy-sheet { -webkit-backdrop-filter: none !important; backdrop-
 .media-blk .resume { margin: 0 0 10px; background: rgba(255, 255, 255, .05); }
 .media-blk .lib { margin: 0 0 8px; padding: 2px 2px 0; background: none; border: 0; border-radius: 0; color: var(--fg-2); font-size: 14px; }
 .media-blk .hint { margin-top: 8px; text-align: center; }
-#intro .go { margin-top: 14px; }
+#intro .go { margin-top: 10px; }
+#intro .go:not(:has(> :not([hidden]))) { display: none; }
 #intro .start { height: 58px; margin-top: 0; font-size: 17px; }
 #app.is-intro .panel, #app.is-intro #settings { --glass-dense-tint: rgba(16, 16, 22, .4); }
 #intro .fav-start { height: 46px; }
@@ -2015,6 +2019,7 @@ svg.i.coin { width: 16px; height: 16px; display: inline-block; vertical-align: -
   font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
 }
 .tk-swap .coin { width: 12px; height: 12px; }
+@media (pointer: coarse) { .tk-swap { min-height: 36px; padding: 3px 13px; } .pf-tabs button { min-height: 38px; } }
 .tk-swap.armed { background: rgba(255, 207, 107, .22); border-color: rgba(255, 207, 107, .65); color: var(--fg); }
 /* Upgrades */
 .shop-ups { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
@@ -2372,7 +2377,7 @@ body.fd-open { overflow: hidden; }
 .pf-plan li .pl-t { min-width: 0; }
 .pl-rw { margin-left: 4px; color: var(--fg-3); font-size: 11.5px; white-space: nowrap; }
 .pl-rw .coin, .pl-rw svg { width: 11px; height: 11px; vertical-align: -1px; }
-.pf-plan .tk-swap { display: block; margin-top: 4px; }
+.pf-plan .tk-swap { display: flex; width: max-content; margin-top: 4px; }
 .pf-chestbox { margin: 2px 0 10px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 207, 107, .07); box-shadow: inset 0 0 0 1px rgba(255, 207, 107, .22); }
 .pf-chestbox.ready { background: rgba(255, 207, 107, .13); box-shadow: inset 0 0 0 1px rgba(255, 207, 107, .5), 0 0 18px rgba(255, 207, 107, .18); }
 .pcx-h { display: flex; align-items: center; gap: 10px; }
@@ -2699,8 +2704,8 @@ body.rk-open #app { visibility: hidden; }
 .al-big-acts .pill.on { background: rgba(var(--tint), .28); box-shadow: inset 0 0 0 1px rgba(var(--tint), .7); }
 /* Deck, Saisonrahmen, Wochenthema, Jagd im Album */
 .al-dk, .al-hu { position: absolute; z-index: 4; font-size: 12px; line-height: 1; filter: drop-shadow(0 1px 2px #000); }
-.al-dk { left: 8px; bottom: 30px; }
-.al-hu { right: 8px; bottom: 30px; }
+.al-dk { left: 9px; top: 23px; }                    /* unter der Nummer: verdeckt den Namen nicht */
+.al-hu { right: 8px; top: 25px; }
 .al-card.indeck { box-shadow: inset 0 0 0 2px var(--c), 0 0 0 2px rgba(var(--tint), .85), 0 0 16px rgba(var(--tint), .45); }
 .al-card.sfr0 { box-shadow: inset 0 0 0 2px var(--c), 0 0 0 2px #9fe6ff, 0 0 16px rgba(159, 230, 255, .55); }
 .al-card.sfr1 { box-shadow: inset 0 0 0 2px var(--c), 0 0 0 2px #ff8a4c, 0 0 16px rgba(255, 138, 76, .55); }
@@ -3799,6 +3804,12 @@ body.rk-open #app { visibility: hidden; }
           <span class="day-txt"><small><span id="hubDayLabel">Tagesziel heute</span><span class="day-streak" id="hubDayStreak" hidden><svg class="i"><use href="#i-flame"/></svg><b id="hubStreakN">0</b></span></small><b id="hubDayVal">0</b><span id="hubDayMore" hidden></span></span>
           <svg class="i day-go"><use href="#i-chev-r"/></svg>
         </button>
+        <div class="go">
+          <button type="button" class="pill primary start" id="btnStart" hidden><svg class="i"><use href="#i-play"/></svg><span id="startLabel">Wiedergabe starten</span></button>
+          <button type="button" class="pill fav-start" id="btnFavStart" hidden><svg class="i"><use href="#i-heart-fill"/></svg><span id="favStartLabel">Nur Favoriten abspielen</span></button>
+          <p class="lib-prog" id="introProg" hidden></p>
+          <p class="lib-prog today" id="introToday" hidden></p>
+        </div>
         <button type="button" class="plan-row" id="hubPlan" hidden aria-controls="prof" aria-label="Tagesplan und Profil öffnen"><span class="plan-dots" id="hubPlanDots"></span><span class="plan-txt" id="hubPlanTxt"></span><span class="plan-x" id="hubPlanX"></span></button>
         <div class="day-new" id="dayNew" hidden>
           <button type="button" class="dn-main" id="dnOpen" aria-label="Tageskarte mit allen Einzelheiten öffnen">
@@ -3844,12 +3855,6 @@ body.rk-open #app { visibility: hidden; }
           <button type="button" class="mode rz-entry" id="btnRiddle" hidden title="Jeden Tag ein Rätsel aus 10 gefundenen Medien"><svg class="i"><use href="#i-puzzle"/></svg><b>Tagesrätsel</b><small id="rzSub">10 Medien, ein Bild</small></button>
           <button type="button" class="mode hl-entry" id="btnHL" hidden title="Steht das Neue in deinem Ranking höher oder tiefer?"><svg class="i"><use href="#i-updown"/></svg><b>Höher oder tiefer</b><small id="hlSub">Kennst du dein Ranking?</small></button>
           <button type="button" class="mode sv-entry" id="btnSurvive" hidden title="Eigenes Spiel nebenher: 3 Leben, jede Stufe dauert länger"><svg class="i"><use href="#i-pulse"/></svg><b>Überleben</b><small>3 Leben, eigener Rekord</small></button>
-        </div>
-        <div class="go">
-          <button type="button" class="pill primary start" id="btnStart" hidden><svg class="i"><use href="#i-play"/></svg><span id="startLabel">Wiedergabe starten</span></button>
-          <button type="button" class="pill fav-start" id="btnFavStart" hidden><svg class="i"><use href="#i-heart-fill"/></svg><span id="favStartLabel">Nur Favoriten abspielen</span></button>
-          <p class="lib-prog" id="introProg" hidden></p>
-          <p class="lib-prog today" id="introToday" hidden></p>
         </div>
       </div>
       <div class="pg" id="pgColl" hidden>
@@ -4559,10 +4564,9 @@ body.rk-open #app { visibility: hidden; }
      gebündelt hochgeladen (höchstens alle 30 Sekunden), beim Verlassen sofort.
    • Jeder hochgeladene Stand hat eine laufende Nummer. Hat inzwischen ein anderes Gerät eine
      neuere hochgeladen und hier wurde nichts Wesentliches gespielt, gilt dessen Stand. Haben beide
-     gespielt, werden die Stände zusammengeführt (Tage von beiden, doppelter Tag: mehr Fortschritt
-     gewinnt; Zähler, Münzen und Vorräte bekommen den Zuwachs des anderen Geräts dazu).
+     gespielt, werden die Stände zusammengeführt (Tage von beiden, doppelter Tag: Punkte von beiden; Zähler, Münzen und Vorräte bekommen den Zuwachs des anderen Geräts dazu).
    • Album, Rekorde aus Überleben und Rang-Raten liegen extra (x): Das wächst nur und wird immer
-     zusammengeführt (Karten von beiden, jeweils das Höhere), auch ohne Neuladen.
+     zusammengeführt (Karten von beiden, Zähler mit dem Zuwachs von beiden), auch ohne Neuladen.
    • Preset-Listen (pl): Jeder PC schreibt, welche Dateien in seinen Presets stecken, damit ein Handy dieselben
      Presets hat. Sie liegen als zweite Datei im Gist und werden nur hochgeladen, wenn sie sich ändern.
    • Läuft die App schon, wird ein neuer Stand erst nach dem Neuladen übernommen.
@@ -4573,7 +4577,7 @@ const API = 'https://api.github.com';
 const FILE = 'shuffle-spielstand.txt';
 const DESC = 'Shuffle: Spielstand (wird von der App verwaltet, bitte nicht von Hand ändern)';
 const K = { cfg: 'shuffle-sync/cfg', base: 'shuffle-sync/base', pend: 'shuffle-sync/pending', note: 'shuffle-sync/note',
-            force: 'shuffle-sync/force', dn: 'shuffle-sync/dn', fast: 'shuffle-sync/fast' };
+            force: 'shuffle-sync/force', tried: 'shuffle-sync/tried', old: 'shuffle-sync/old', dn: 'shuffle-sync/dn', fast: 'shuffle-sync/fast' };
 const SET_KEY = 'shuffle-player/v1', DAYS = 'shuffle-player/days-v1', META = 'shuffle-player/meta-v1',
       LISTS = 'shuffle-player/lists-v1', BIG = 'shuffle-player/big-v1';
 const STORES = [DAYS, META, LISTS, BIG];                 // Runde (PROG) und Presets bleiben je Gerät
@@ -4844,18 +4848,18 @@ function mergeRank(lt, rt, bt) {
 /** Beim Verbinden: Rankings von beiden Seiten. */
 const rkJoin = (lrk, rrk) => (typeof rrk !== 'string' ? lrk : lrk === RK0 ? rrk : rrk === RK0 ? lrk : mergeRank(lrk, rrk, null));
 /** Neuer Stand von einem anderen Gerät: was wird aus den Rankings? */
-function rkNext(lrk, r) {
+function rkNext(lrk, r, B) {
   const rrk = r.p.rk;
   if (typeof rrk !== 'string') return { rk: lrk, mine: false, merged: false, push: lrk !== RK0 };   // ältere App ohne Rankings: hiesige bleiben
-  const brk = base && typeof base.rk === 'string' ? base.rk : null;
+  const brk = B && typeof B.rk === 'string' ? B.rk : null;
   const mine = brk != null ? lrk !== brk : lrk !== RK0;
   if (!mine) return { rk: rrk, mine: false, merged: false, push: false };
   const rk = mergeRank(lrk, rrk, brk);
   return { rk, mine: true, merged: rk !== rrk && rk !== lrk, push: rk !== rrk };
 }
 /* ── Album, Überleben, Rang-Raten (Speicher x) ──
-   Alles darin wächst nur (Karten, Rekorde, Zähler für heute); beim Feed-Profil gilt je Eintrag der neuere. Deshalb wird es immer zusammengeführt, ganz ohne
-   gemeinsamen Stand: Karten von beiden Seiten, jeweils das Höhere. Ältere App-Versionen kennen x nicht; fehlt es
+   Alles darin wächst nur (Karten, Rekorde, Zähler für heute); beim Feed-Profil gilt je Eintrag der neuere. Deshalb wird es immer
+   zusammengeführt: Karten von beiden Seiten, bei Rekorden das Höhere, bei Zählern der Zuwachs von beiden (seit dem gemeinsamen Stand). Ältere App-Versionen kennen x nicht; fehlt es
    in der Cloud, bleibt das hiesige. Karte = [Seltenheit 0–4, erster Tag, wie oft ganz gesehen, davon eingetauscht]. */
 let xMemo = null;
 const xHooks = [];
@@ -4957,7 +4961,16 @@ function readX() {
 }
 const rzW = e => e[1] * 1000 + e[0] * 20 + e[3].replace(/m/g, '').length;
 /** Karten-Lebenslauf: Zähler wachsen nur, also je Feld das Höhere; „zuletzt gesehen“ das Spätere. */
-function ckM(p, q) { const out = { ...p }; for (const [k, e] of Object.entries(q)) { const m = out[k]; out[k] = m ? e.map((v, i) => (i === 7 ? (m[7] > v ? m[7] : v) : Math.max(m[i], v))) : e; } return out; }
+function ckM(p, q, c) {
+  const out = { ...p };
+  for (const [k, e] of Object.entries(q)) {
+    const m = out[k], z = c ? c.ck[k] || [CARD.xp(c, k), 0, 0, 0, 0, 0, 0, '', 0] : null;
+    out[k] = m ? e.map((v, i) => (i === 7 ? (m[7] > v ? m[7] : v) : xAdd(m[i], v, z && z[i]))) : e;
+  }
+  return out;
+}
+/** Zähler von zwei Geräten: gemeinsamer Stand z plus der Zuwachs von beiden (ohne gemeinsamen Stand: das Höhere). */
+function xAdd(p, q, z) { return z == null ? Math.max(p, q) : Math.max(p, q, p + q - z); }
 function almM(p, q) { const out = { ...p }; for (const [k, d] of Object.entries(q)) if (!out[k] || d < out[k]) out[k] = d; return out; }
 /* ── Sammelkarten (für Spiel und Ranking): Stufe aus Punkten, Staub aus „zuletzt gesehen“ ── */
 const CK_LV = [0, 60, 160, 320, 600];          // Punkte ab Stufe 1 … 5
@@ -4991,19 +5004,21 @@ const CARD = {
   dust(x, k, today) { const d = CARD.days(x, k, today); return d >= 30 ? 2 : d >= 14 ? 1 : 0; },
 };
 function rzM(p, q) { const out = { ...p }; for (const [k, e] of Object.entries(q)) if (!out[k] || rzW(e) > rzW(out[k])) out[k] = e; return out; }
+function faM(p, q, z) { const out = { ...p }; for (const [k, n] of Object.entries(q)) out[k] = xAdd(out[k] || 0, n, z && (z[k] || 0)); return out; }
 function hlM(p, q) { const out = { ...p }; for (const [k, n] of Object.entries(q)) out[k] = Math.max(out[k] || 0, n); return out; }
-function xMerge(at, bt) {
-  const a = xObj(P(at)), b = xObj(P(bt));
+function xMerge(at, bt, ct) {
+  const a = xObj(P(at)), b = xObj(P(bt)), c0 = typeof ct === 'string' ? xObj(P(ct)) : null;   // c0 = gemeinsamer letzter Stand
+  const cv = (g, id, f) => (c0 ? (c0[g][id] === a[g][id] ? c0[g][f] : 0) : null);              // sein Wert (nur derselbe Tag, dieselbe Woche …)
   const al = { ...a.al };
   for (const [k, c] of Object.entries(b.al)) {
     const m = al[k];
     if (!m) { al[k] = c; continue; }
     const ta = m[4] || 0, tb = c[4] || 0, w = ta === tb ? null : ta > tb ? m : c;   // Seltenheit: die neuere Einstufung gewinnt
-    al[k] = [w ? w[0] : Math.max(m[0], c[0]), m[1] && c[1] ? (m[1] < c[1] ? m[1] : c[1]) : m[1] || c[1], Math.max(m[2], c[2]), Math.max(m[3], c[3])];
+    al[k] = [w ? w[0] : Math.max(m[0], c[0]), m[1] && c[1] ? (m[1] < c[1] ? m[1] : c[1]) : m[1] || c[1], xAdd(m[2], c[2], c0 && (c0.al[k] ? c0.al[k][2] : 0)), xAdd(m[3], c[3], c0 && (c0.al[k] ? c0.al[k][3] : 0))];
     const pf = w ? w[5] || 0 : m[5] || c[5] ? 1 : 0;
     if (ta || tb || pf) al[k].push(Math.max(ta, tb), pf);
   }
-  const today = (p, q, f) => (p.day === q.day ? Math.max(p[f], q[f]) : p.day > q.day ? p[f] : q[f]);
+  const today = (p, q, f, z) => (p.day === q.day ? xAdd(p[f], q[f], z) : p.day > q.day ? p[f] : q[f]);
   const later = (p, q) => (p.day > q.day ? p.day : q.day);
   const newer = (p, q) => { const out = { ...p }; for (const [k, e] of Object.entries(q)) if (!out[k] || e[1] > out[k][1]) out[k] = e; return out; };
   // Überleben: Rekord ist ein Lauf: höhere Stufe, bei gleicher Stufe die größere Summe
@@ -5011,25 +5026,25 @@ function xMerge(at, bt) {
   const R = aw ? a.sv : b.sv;
   return rkJ(xObj({
     al, alr: [...a.alr, ...b.alr],
-    sv: { best: R.best, bestN: R.bestN, bestS: R.bestS, day: later(a.sv, b.sv), runs: today(a.sv, b.sv, 'runs'), clean: Math.max(a.sv.clean, b.sv.clean), hc: Math.max(a.sv.hc, b.sv.hc) },
-    rg: { best: Math.max(a.rg.best, b.rg.best), day: later(a.rg, b.rg), plays: today(a.rg, b.rg, 'plays') },
+    sv: { best: R.best, bestN: R.bestN, bestS: R.bestS, day: later(a.sv, b.sv), runs: today(a.sv, b.sv, 'runs', cv('sv', 'day', 'runs')), clean: Math.max(a.sv.clean, b.sv.clean), hc: Math.max(a.sv.hc, b.sv.hc) },
+    rg: { best: Math.max(a.rg.best, b.rg.best), day: later(a.rg, b.rg), plays: today(a.rg, b.rg, 'plays', cv('rg', 'day', 'plays')) },
     fd: { w: newer(a.fd.w, b.fd.w), it: newer(a.fd.it, b.fd.it) },      // Feed: je Eintrag der neuere
     rz: { h: rzM(a.rz.h, b.rz.h) },                                    // Tagesrätsel: je Tag der weitere Stand
     alz: newer(a.alz, b.alz),                                          // eigene Zahlen im Album: je Karte die neuere
-    ck: ckM(a.ck, b.ck), cks: a.cks && b.cks ? (a.cks < b.cks ? a.cks : b.cks) : a.cks || b.cks, alm: almM(a.alm, b.alm),
-    fa: hlM(a.fa, b.fa), gz: almM(a.gz, b.gz), fkc: hlM(a.fkc, b.fkc), alq: hlM(a.alq, b.alq), cl: Math.max(a.cl, b.cl), clv: Math.max(a.clv, b.clv),                        // Spuren: die meisten; Glanz: der frühere Tag
-    pl: { xp: Math.max(a.pl.xp, b.pl.xp), rw: Math.max(a.pl.rw, b.pl.rw) },
+    ck: ckM(a.ck, b.ck, c0), cks: a.cks && b.cks ? (a.cks < b.cks ? a.cks : b.cks) : a.cks || b.cks, alm: almM(a.alm, b.alm),
+    fa: faM(a.fa, b.fa, c0 && c0.fa), gz: almM(a.gz, b.gz), fkc: hlM(a.fkc, b.fkc), alq: hlM(a.alq, b.alq), cl: Math.max(a.cl, b.cl), clv: Math.max(a.clv, b.clv),                        // Spuren: die meisten; Glanz: der frühere Tag
+    pl: { xp: xAdd(a.pl.xp, b.pl.xp, c0 && c0.pl.xp), rw: Math.max(a.pl.rw, b.pl.rw) },
     dk: a.dk.t >= b.dk.t ? a.dk : b.dk,                                // Deck: die neuere Auswahl
     dp: a.dp.d === b.dp.d ? Object.assign({ d: a.dp.d, it: a.dp.it.length && (!b.dp.it.length || a.dp.it.join() <= b.dp.it.join()) ? a.dp.it : b.dp.it, kc: a.dp.kc || b.dp.kc },
-      Object.fromEntries(DP_N.map(f => [f, Math.max(a.dp[f], b.dp[f])])), Object.fromEntries(DP_F.map(f => [f, a.dp[f] || b.dp[f]]))) : a.dp.d > b.dp.d ? a.dp : b.dp,
+      Object.fromEntries(DP_N.map(f => [f, ['hs', 'sl', 'st'].includes(f) ? Math.max(a.dp[f], b.dp[f]) : xAdd(a.dp[f], b.dp[f], cv('dp', 'd', f))])), Object.fromEntries(DP_F.map(f => [f, a.dp[f] || b.dp[f]]))) : a.dp.d > b.dp.d ? a.dp : b.dp,
     dkx: [...a.dkx, ...b.dkx],                                         // entdeckte geheime Kombos: alle
-    wk: a.wk.id === b.wk.id ? { id: a.wk.id, p: Math.max(a.wk.p, b.wk.p), ok: a.wk.ok || b.wk.ok } : a.wk.id > b.wk.id ? a.wk : b.wk,
-    ss: a.ss.id === b.ss.id ? { id: a.ss.id, p: Math.max(a.ss.p, b.ss.p), got: Math.max(a.ss.got, b.ss.got), fr: [...a.ss.fr, ...b.ss.fr] }
+    wk: a.wk.id === b.wk.id ? { id: a.wk.id, p: xAdd(a.wk.p, b.wk.p, cv('wk', 'id', 'p')), ok: a.wk.ok || b.wk.ok } : a.wk.id > b.wk.id ? a.wk : b.wk,
+    ss: a.ss.id === b.ss.id ? { id: a.ss.id, p: xAdd(a.ss.p, b.ss.p, cv('ss', 'id', 'p')), got: Math.max(a.ss.got, b.ss.got), fr: [...a.ss.fr, ...b.ss.fr] }
       : { ...(a.ss.id > b.ss.id ? a.ss : b.ss), fr: [...a.ss.fr, ...b.ss.fr] },
     hu: a.hu.d === b.hu.d ? { d: a.hu.d, k: a.hu.k || b.hu.k, ok: a.hu.ok || b.hu.ok, no: a.hu.no && b.hu.no ? 1 : 0 } : a.hu.d > b.hu.d ? a.hu : b.hu,
     hi: a.hi.d === b.hi.d ? { d: a.hi.d, l: [...a.hi.l, ...b.hi.l.filter(e => !a.hi.l.some(f => f[1] === e[1]))] } : a.hi.d > b.hi.d ? a.hi : b.hi,
     rc: { w: a.rc.w > b.rc.w ? a.rc.w : b.rc.w, m: a.rc.m > b.rc.m ? a.rc.m : b.rc.m },
-    hl: { best: Math.max(a.hl.best, b.hl.best), bf: hlM(a.hl.bf, b.hl.bf), day: later(a.hl, b.hl), plays: today(a.hl, b.hl, 'plays') },
+    hl: { best: Math.max(a.hl.best, b.hl.best), bf: hlM(a.hl.bf, b.hl.bf), day: later(a.hl, b.hl), plays: today(a.hl, b.hl, 'plays', cv('hl', 'day', 'plays')) },
   }));
 }
 function writeX(ct) {
@@ -5039,10 +5054,10 @@ function writeX(ct) {
   for (const f of xHooks) { try { f(); } catch (e) { console.error(e); } }
 }
 /** Neuer Stand von einem anderen Gerät: x immer zusammenführen (geht sofort, ohne Neuladen). */
-function xNext(lx, r) {
+function xNext(lx, r, B) {
   const rx = r.p.x;
   if (typeof rx !== 'string') return { x: lx, push: lx !== X0 };
-  const x = xMerge(lx, rx);
+  const x = xMerge(lx, rx, B && B.x);
   return { x, push: x !== rx };
 }
 const xJoin = (lx, rx) => (typeof rx !== 'string' ? lx : xMerge(lx, rx));
@@ -5124,11 +5139,14 @@ function merge(L, R, B) {
   const a = lastPlay(L), c = lastPlay(R);
   let wl = true;
   if (a !== c) wl = a > c;
-  else if (a) wl = n0(daysOf(R)[a].sum) <= n0(daysOf(L)[a].sum);
+  else if (a) {                                  // derselbe Tag: das Gerät mit geschafftem Ziel, sonst das mit mehr Punkten
+    const l = daysOf(L)[a], r = daysOf(R)[a];
+    wl = !!l.hit !== !!r.hit ? !!l.hit : n0(r.sum) <= n0(l.sum);
+  }
   const w = wl ? L : R, o = wl ? R : L, b = B || null;
   const out = {};
   const put2 = (k, v) => { if (typeof v === 'string') out[k] = v; };
-  put2(DAYS, mergeDays(w, o));
+  put2(DAYS, mergeDays(w, o, b));
   const wTd = ((P(w[META]) || {}).today || {}).day || '', wDay = wTd ? daysOf(w)[wTd] : null;   // heute schon gestartet (Ziel fest)?
   put2(META, mergeMeta(P(w[META]), P(o[META]), b && P(b[META]), w[META], o[META], !!b, !!(wDay && wDay.gl)));
   put2(LISTS, mergeLists(P(w[LISTS]), P(o[LISTS]), b && P(b[LISTS]), w[LISTS], o[LISTS]));
@@ -5139,7 +5157,21 @@ function merge(L, R, B) {
 const uni = (x, y) => [...new Set([...(Array.isArray(x) ? x : []), ...(Array.isArray(y) ? y : [])])];
 const cnt = (hb, wv, ov, bv) => (hb ? n0(wv) + Math.max(0, n0(ov) - n0(bv)) : Math.max(n0(wv), n0(ov)));
 const bal = (hb, wv, ov, bv) => (hb ? Math.max(0, n0(wv) + n0(ov) - n0(bv)) : Math.max(n0(wv), n0(ov)));
-function mergeDays(w, o) {
+/* Derselbe Tag auf beiden Geräten: x gilt (Ziel, Ereignisse, Belohnung), v bringt den Zuwachs seit dem gemeinsamen Stand z mit. */
+const DAY_ADD = ['sum', 'media', 'secs', 'sk', 'cn', 'ce', 'cs', 'gd', 'ld', 'jk', 'ps', 'ab', 'pc', 'co', 'ex', 'rb'];
+function dayAdd(x, v, z) {
+  const d = { ...x }, add = f => { d[f] = Math.max(0, n0(x[f]) + Math.max(0, n0(v[f]) - n0(z[f]))); };
+  DAY_ADD.forEach(add);
+  if (!x.hit) { add('pen'); add('pn'); }           // Strafen zählen nur bis zum Ziel
+  if (!x.pot && !v.pot) { add('bp'); add('bj'); }  // Blindflug-Topf
+  if (n0(v.top) > n0(x.top)) { d.top = v.top; d.tk = v.tk; }
+  d.bs = Math.max(n0(x.bs), n0(v.bs));
+  if (v.ch && (!x.ch || n0(v.ch.s) > n0(x.ch.s)) && x.hit) d.ch = v.ch;   // Truhe dort schon geöffnet
+  if (v.sh) d.sh = true;
+  return d;
+}
+function mergeDays(w, o, b) {
+  const C = b ? daysOf(b) : null;
   const A = P(w[DAYS]), B = P(o[DAYS]);
   if (!A || !A.days) return o[DAYS];
   if (!B || !B.days) return w[DAYS];
@@ -5149,6 +5181,11 @@ function mergeDays(w, o) {
     if (!v || typeof v !== 'object') continue;
     const x = days[k];
     if (!x) { days[k] = v; continue; }
+    if (C) {
+      const vw = k !== today && (!!v.hit !== !!x.hit ? !!v.hit : n0(v.sum) > n0(x.sum));
+      days[k] = vw ? dayAdd(v, x, C[k] || {}) : dayAdd(x, v, C[k] || {});
+      continue;
+    }
     if (k === today) continue;                       // passt zu den Tagesdaten des neueren Geräts
     if (n0(v.sum) > n0(x.sum) || (n0(v.sum) === n0(x.sum) && n0(v.secs) > n0(x.secs))) days[k] = v;
   }
@@ -5171,19 +5208,39 @@ function mergeMeta(w, o, b, wt, ot, hb, wLk) {
   for (const [k, v] of Object.entries(o.up || {})) up[k] = Math.max(n0(up[k]), n0(v));
   const fix = { coins: 0, jokers: 0, shields: 0 };
   const wt0 = w.today || {}, ot0 = o.today || {}, bt0 = bm.today || {};
-  if (hb && wt0.day && wt0.day === ot0.day && ot0.day !== bt0.day) {   // es gilt der Tag des einen Geräts: die Wirkungen des anderen zurück
+  if (hb && wt0.day && ot0.day >= wt0.day && ot0.day !== bt0.day) {   // es gilt der Tag des einen Geräts: die Wirkungen des anderen zurück
     const oe = Array.isArray(ot0.evs) ? ot0.evs : [];
     fix.coins += n0(ot0.tax);                                        // Steuerprüfung
     if (oe.includes('geschenk')) fix.jokers -= 1;
     if (oe.includes('dieb')) fix.jokers += 1;
     if (oe.includes('engel')) fix.shields -= 1;
-    fix.shields += n0(ot0.saved);                                    // Serienschutz für verpasste Tage
+    if (wt0.day === ot0.day) fix.shields += n0(ot0.saved);           // Serienschutz für verpasste Tage
     if (ot0.pot && typeof ot0.pot === 'object') { fix.coins -= n0(ot0.pot.c); fix.jokers -= n0(ot0.pot.j); }   // Blindflug-Topf
     if (ot0.betPrev && ot0.betPrev.st === 'won') fix.coins -= n0(ot0.betPrev.w);                              // Wette vom Vortag
   }
   // Tagesziel gesenkt: Es gilt der heutige Tag dieses Geräts. Was das andere seit dem letzten Abgleich gekauft hat, wird
   // übernommen, solange hier noch nicht gestartet wurde (doppelt Gekauftes zurück), sonst gibt es die Münzen zurück.
   let today = w.today;
+  // Tageswette: Es gilt die von hier. Hat nur das andere Gerät gewettet, gilt dessen Wette (noch nicht gestartet) oder der Einsatz kommt zurück.
+  const sameDay = !!wt0.day && wt0.day === ot0.day, ob = ot0.bet, wb = wt0.bet, bb = bt0.day === ot0.day ? bt0.bet : null;
+  const betEq = (p, q) => !!p && !!q && p.id === q.id && n0(p.s) === n0(q.s);
+  if (hb && ob && !betEq(ob, bb)) {
+    if (sameDay && !wb && !wLk && !ob.st) today = { ...wt0, bet: ob };
+    else if (!ob.st) fix.coins += n0(ob.s);
+  } else if (sameDay && betEq(ob, wb) && ob.st === 'won' && wb.st !== 'won') today = { ...wt0, bet: ob };   // dort schon ausgezahlt
+  // Tagesaufgaben: auf einem Gerät geschafft ist geschafft (die Münzen dafür sind schon da)
+  if (sameDay && Array.isArray(wt0.tasks) && Array.isArray(ot0.tasks)) {
+    today = { ...today, tasks: wt0.tasks.map(t => { const u = ot0.tasks.find(q => q && t && q.id === t.id && q.n === t.n); return u && u.done && !t.done ? { ...t, done: true, fail: false } : t; }) };
+    if (ot0.favDone) today.favDone = true;
+  }
+  // Auf beiden Geräten dasselbe gekauft: merken, das Spiel zahlt einmal zurück (es kennt die Preise)
+  const rf = [...(Array.isArray(w.rf) ? w.rf : []), ...(Array.isArray(o.rf) ? o.rf : []).filter(e => !(b && JSON.stringify(b.rf || []).includes(JSON.stringify(e))))];
+  if (hb) {
+    for (const k of Object.keys(o.up || {})) for (let l = n0((bm.up || {})[k]); l < Math.min(n0((w.up || {})[k]), n0(o.up[k])); l++) rf.push(['up', k, l]);
+    for (const g of ['themes', 'sounds', 'hints']) for (const k of Array.isArray(o[g]) ? o[g] : []) {
+      if (k !== 'std' && (w[g] || []).includes(k) && !(bm[g] || []).includes(k)) rf.push([g, k, 0]);
+    }
+  }
   const og = n0(ot0.gc), bg = ot0.day && bt0.day === ot0.day ? n0(bt0.gc) : 0;
   const inf = [...(Array.isArray(wt0.evs) ? wt0.evs : []), ...(Array.isArray(ot0.evs) ? ot0.evs : [])].includes('inflation');
   const cost = (a, z) => { let s = 0; for (let i = a; i < z; i++) { const p = [100, 200][Math.min(i, 1)]; s += inf ? Math.round((p * 1.5) / 10) * 10 : p; } return s; };
@@ -5193,12 +5250,13 @@ function mergeMeta(w, o, b, wt, ot, hb, wLk) {
     if (og > bg) {
       const g = wLk ? wg : Math.min(2, Math.max(wg, og));
       if (hb) fix.coins += wLk ? cost(bg, og) : cost(bg, Math.min(wg, og));
-      if (g !== wg) today = { ...wt0, gc: g };
+      if (g !== wg) today = { ...today, gc: g };
     }
   }
   const bal2 = (k, f) => Math.max(0, (hb ? n0(w[k]) + n0(o[k]) - n0(bm[k]) : Math.max(n0(w[k]), n0(o[k]))) + f);
   return JSON.stringify({
-    ...w, today, tot, badges, up,
+    ...w, today, tot, badges, up, ...(rf.length ? { rf } : {}),
+    goldLeft: bal(hb, w.goldLeft, o.goldLeft, bm.goldLeft),
     coins: bal2('coins', fix.coins), jokers: bal2('jokers', fix.jokers), shields: bal2('shields', fix.shields),
     items: perKey(w.items, o.items, bm.items, bal),
     themes: uni(w.themes, o.themes), sounds: uni(w.sounds, o.sounds), hints: uni(w.hints, o.hints),
@@ -5286,7 +5344,29 @@ async function api(method, path, body, opt = {}) {
   return { status: res.status, res, json, etag: res.headers.get('ETag') || '' };
 }
 const idOf = p => `${p.dev}:${p.rev}`;
-const baseOf = r => ({ id: idOf(r.p), rev: r.p.rev, at: r.p.at, dn: r.p.dn, etag: r.etag || '', s: r.p.s, rk: r.p.rk, x: r.p.x, pl: r.pl });
+/* Verlorene Antworten: Das Hochladen klappt, aber die Bestätigung kommt nicht an (Handy weggesteckt). Gleichzeitig hochgeladen:
+   Der spätere Stand kennt den früheren nicht. Beides verrät a = { Gerät: seine letzte enthaltene Nummer }. Dazu passend liegt der
+   zuletzt versuchte Stand (tried) und die Stände vor den letzten drei Malen Hochladen (old) bereit; sehr große nur, solange die App offen ist. */
+const MEM = { tried: null, old: null };
+function keep(k, v) {
+  MEM[k] = v;
+  let j = v ? JSON.stringify(v) : '';
+  if (j.length >= 500000 && Array.isArray(v)) j = JSON.stringify(v.slice(0, 1));
+  if (j && j.length < 500000) put(K[k], j); else del(K[k]);
+}
+const kept = k => MEM[k] || P(get(K[k]));
+const ownRev = a => (a && cfg && Number.isFinite(a[cfg.dev]) ? a[cfg.dev] : 0);
+/** Gemeinsamer letzter Stand mit dem, was jetzt in der Cloud liegt. */
+function ancestor(r) {
+  const A = r.p.a, me = ownRev(A);
+  if (!base || !A || (!me && A['?'])) return base;              // ältere App war dabei ('?'): wie bisher
+  const t = kept('tried'), o = kept('old');
+  if (t && me && t.rev === me && me > ownRev(base.a)) return { s: t.s, x: t.x, rk: base.rk };
+  const z = me < ownRev(base.a) && Array.isArray(o) ? o.find(e => e && e.s && ownRev(e.a) <= me) : null;   // der jüngste, den die Cloud kennt
+  if (z) return { s: z.s, x: z.x, rk: null };
+  return base;
+}
+const baseOf = r => ({ id: idOf(r.p), rev: r.p.rev, a: r.p.a, at: r.p.at, dn: r.p.dn, etag: r.etag || '', s: r.p.s, rk: r.p.rk, x: r.p.x, pl: r.pl });
 /** Stand aus der Cloud; null = unverändert seit dem letzten Mal. */
 async function getRemote(useEtag, c = cfg) {
   const r = await api('GET', `/gists/${c.gist}`, null, { token: c.token, etag: useEtag && base && base.etag ? base.etag : '' });
@@ -5312,10 +5392,12 @@ async function getRemote(useEtag, c = cfg) {
 function remoteState(r) {
   if (!r) return 'same';
   if (!base) return 'new';
-  if (idOf(r.p) === base.id) return 'same';
-  if (r.p.rev < base.rev) return 'stale';           // GitHub liefert kurz noch einen älteren Stand
+  if (idOf(r.p) === base.id) { staleN = 0; return 'same'; }
+  if (r.p.rev < base.rev && ++staleN <= 6) return 'stale';   // GitHub liefert kurz noch einen älteren Stand (bleibt er, hat ihn ein Gerät verspätet hochgeladen)
+  staleN = 0;
   return 'new';
 }
+let staleN = 0;
 const saveBase = () => { if (base) put(K.base, JSON.stringify(base)); };
 function ok() { contact = Date.now(); lastErr = null; clearTimeout(retryTimer); retryTimer = 0; }
 function fail(e) {
@@ -5330,19 +5412,20 @@ function fail(e) {
 function reconcile(r) {
   if (r.p.dev === cfg.dev) {                     // eigener Stand, nur die Antwort kam nicht mehr an
     writePl(plMerge(readPl(), r.pl));
-    base = baseOf(r); saveBase(); ok(); status();
+    base = baseOf(r); saveBase(); keep('tried', null); ok(); status();
     if (unsynced()) schedule(0);
     return { ok: true };
   }
-  const local = readLocal(), lrk = readRank(), lx = readX();
-  const mine = base ? fp(local) !== fp(base.s) : hasPlay(local);
-  const next = mine ? merge(local, r.p.s, base && base.s) : r.p.s;
-  const R = rkNext(lrk, r), X = xNext(lx, r);
+  const local = readLocal(), lrk = readRank(), lx = readX(), B = ancestor(r);
+  const mine = B ? fp(local) !== fp(B.s) : hasPlay(local);
+  const next = mine ? merge(local, r.p.s, B && B.s) : r.p.s;
+  const R = rkNext(lrk, r, B), X = xNext(lx, r, B);
   const lpl = readPl(), PL = plMerge(lpl, r.pl);
   const push = mine || R.mine || R.push || X.push || PL !== r.pl;
   if (X.x !== lx) writeX(X.x);                   // Album & Co.: gleich übernehmen
   if (PL !== lpl) writePl(PL);                   // Preset-Listen ebenso
   const nb = baseOf(r);
+  keep('tried', null);
   ok();
   const gameSame = same(next, local);
   if (gameSame && (R.rk === lrk || (running && rkIdle()))) {   // fürs Spiel nichts Neues; neue Rankings gleich übernehmen, wenn das Ranking zu ist
@@ -5387,12 +5470,13 @@ async function pullInner() {
   if (running && base && unsynced()) schedule();
   return { ok: true };
 }
-async function pushInner() {
+async function pushInner(again) {
   if (!cfg || blocked) return { ok: false };
   const force = get(K.force) === '1';
   const local = readLocal(), lrk = readRank(), lx = readX();
   if (!force && base && same(local, base.s) && lrk === base.rk && lx === base.x && readPl() === base.pl) return { ok: true, idle: true };
   let r = null;
+  const t0 = Date.now();
   try { r = await getRemote(!force && !!base && typeof base.pl === 'string'); } catch (e) { fail(e); return { ok: false, err: lastErr }; }
   if (!force) {
     const st = remoteState(r);
@@ -5408,13 +5492,18 @@ async function pushInner() {
     return { ok: true, idle: true };
   }
   const rev = Math.max(base ? n0(base.rev) : 0, r ? n0(r.p.rev) : 0) + 1;
-  const p = { app: 'shuffle', v: 1, rev, at: Date.now(), dev: cfg.dev, dn: DEV_NAME, s: local, rk: lrk, x: lx };
+  const a = { ...(base ? base.a || { '?': 1 } : {}), ...((force && r && r.p.a) || {}), [cfg.dev]: rev };
+  const p = { app: 'shuffle', v: 1, rev, at: Date.now(), dev: cfg.dev, dn: DEV_NAME, a, s: local, rk: lrk, x: lx };
+  const before = base ? { a: base.a, s: base.s, x: base.x } : null;
   try {
     const files = { [FILE]: { content: await pack(p) } };
+    if (Date.now() - t0 > 15000 && !again) return pushInner(true);   // App war dazwischen eingefroren: erst noch einmal nachsehen
+    keep('tried', { rev, s: local, x: lx });
     if (npl !== rpl) files[FILE2] = { content: await packPl(npl) };
     const w = await api('PATCH', `/gists/${cfg.gist}`, { files });
-    base = { id: idOf(p), rev, at: p.at, dn: p.dn, etag: w.etag || '', s: local, rk: lrk, x: lx, pl: npl };
+    base = { id: idOf(p), rev, a, at: p.at, dn: p.dn, etag: w.etag || '', s: local, rk: lrk, x: lx, pl: npl };
     saveBase();
+    keep('tried', null); keep('old', before ? [before, ...(Array.isArray(kept('old')) ? kept('old') : [])].slice(0, 3) : null);
     if (force) del(K.force);
     ok();
     lastPush = Date.now();
@@ -5423,7 +5512,7 @@ async function pushInner() {
   if (unsynced()) schedule();
   return { ok: true };
 }
-const pushNow = () => serial(pushInner);
+const pushNow = () => serial(() => pushInner());
 function schedule(ms) {
   if (!cfg || blocked || !running || pushTimer) return;
   const wait = ms != null ? ms : Math.max(WAIT, GAP - (Date.now() - lastPush));
@@ -5479,7 +5568,7 @@ async function connect(text) {
   const gid = inp.gist || await findGist(c.token);
   if (!gid) {
     const local = readLocal(), lrk = readRank(), lx = readX(), lpl = readPl();
-    const p = { app: 'shuffle', v: 1, rev: 1, at: Date.now(), dev: c.dev, dn: DEV_NAME, s: local, rk: lrk, x: lx };
+    const p = { app: 'shuffle', v: 1, rev: 1, at: Date.now(), dev: c.dev, dn: DEV_NAME, a: { [c.dev]: 1 }, s: local, rk: lrk, x: lx };
     const files = { [FILE]: { content: await pack(p) } };
     if (lpl !== PL0) files[FILE2] = { content: await packPl(lpl) };
     let res;
@@ -5487,7 +5576,7 @@ async function connect(text) {
     catch (e) { throw e.code === 'gone' ? E('scope') : e; }
     c.gist = res.json && res.json.id;
     if (!c.gist) throw E('http');
-    linkUp(c, { id: idOf(p), rev: 1, at: p.at, dn: p.dn, etag: '', s: local, rk: lrk, x: lx, pl: lpl });
+    linkUp(c, { id: idOf(p), rev: 1, a: p.a, at: p.at, dn: p.dn, etag: '', s: local, rk: lrk, x: lx, pl: lpl });
     return { state: 'created' };
   }
   c.gist = gid;
@@ -5533,7 +5622,8 @@ async function choose(mode, keepLists) {
 function disconnect() {
   clearTimeout(pushTimer); pushTimer = 0;
   clearTimeout(retryTimer); retryTimer = 0;
-  for (const k of [K.cfg, K.base, K.pend, K.note, K.force]) del(k);
+  for (const k of [K.cfg, K.base, K.pend, K.note, K.force, K.tried, K.old]) del(k);
+  MEM.tried = MEM.old = null;
   cfg = null; base = null; blocked = false; reloadInfo = null; pendingLink = null; lastErr = null; contact = 0;
   status();
 }
@@ -5651,6 +5741,269 @@ return {
   rankUid: rkUid,
   _t: { readRank, mergeRank, rkLocal, rkCanon, RK0, readX, xMerge, X0, readPl, plMerge, PL0, packPl, unpackPl, merge },
 };
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Merkliste (ShuffleFiles): gemerkte Ordner sofort zeigen, Dateien erst öffnen, wenn sie drankommen
+   ═══════════════════════════════════════════════════════════════════════
+   • Je gemerktem Ordner (oder einzelner Datei) steht hier eine Liste [Pfad, Größe, Änderungszeit, Typ]. Beim Öffnen der App
+     entstehen daraus sofort „Lazy“-Einträge mit name, size, type – ohne eine einzige Datei anzufassen und noch bevor Chrome
+     nach der Erlaubnis fragt. Geöffnet wird eine Datei erst mit open() (gerade dran, Vorschaubild …).
+   • Danach sieht scan() im Hintergrund nur die Namen durch: Neue Dateien werden geöffnet (wegen der Größe), verschwundene
+     gestrichen. Das erste Lesen schreibt die Liste laufend mit; bricht es ab, geht es beim nächsten Mal dort weiter.
+   • Wird derselbe Ordner neu ausgewählt (USB-Stick neu eingesteckt), gelten die bekannten Größen weiter. Beim Öffnen wird die
+     Größe geprüft.
+   • Alles liegt nur in diesem Browser (IndexedDB „shuffle-files“) und wird nicht abgeglichen. */
+window.ShuffleFiles = (() => {
+  const E = (code, x) => Object.assign(new Error(code), { lazy: code }, x || {});
+  let dbP = null;
+  function db() {
+    if (!dbP) {
+      dbP = new Promise((res, rej) => {
+        if (typeof indexedDB === 'undefined') { rej(new Error('kein IndexedDB')); return; }
+        const q = indexedDB.open('shuffle-files', 1);
+        q.onupgradeneeded = () => { const d = q.result; d.createObjectStore('idx', { keyPath: 'k' }); d.createObjectStore('h'); d.createObjectStore('pv'); };
+        q.onsuccess = () => res(q.result);
+        q.onerror = () => rej(q.error);
+        q.onblocked = () => rej(new Error('blockiert'));
+      });
+      dbP.catch(() => {});
+    }
+    return dbP;
+  }
+  const run = (store, mode, fn) => db().then(d => new Promise((res, rej) => {
+    const tx = d.transaction(store, mode), q = fn(tx.objectStore(store));
+    tx.oncomplete = () => res(q && 'result' in q ? q.result : undefined);
+    tx.onerror = tx.onabort = () => rej(tx.error);
+  }));
+  const IMG = /\.(jpe?g|png|gif|webp|avif|bmp|heic|heif)$/i, VID = /\.(mp4|m4v|webm|mov|mkv|ogv|3gp)$/i;
+  let isMedia = n => IMG.test(n) || VID.test(n);
+
+  class Lazy {
+    constructor(src, path, e) { this.src = src; this.path = path; this.name = path.slice(path.lastIndexOf('/') + 1); this.size = e[0]; this.lastModified = e[1] || 0; this.type = e[2] || ''; this.h = null; this.f = null; this.p = null; }
+  }
+  const isLazy = f => f instanceof Lazy;
+  const S = new Map(), IDX = new Map(), PV = new Map(), subs = [];   // Quellen, gespeicherte Listen, kleine Vorschaubilder
+  let readyP = null;
+  function ready() {
+    if (!readyP) {
+      readyP = Promise.all([
+        run('idx', 'readonly', s => s.getAll()).then(l => { for (const r of l || []) if (r && r.k && Array.isArray(r.e)) IDX.set(r.k, r); }),
+        run('pv', 'readonly', s => s.getAllKeys()).then(l => { for (const k of l || []) PV.set(k, null); }),
+      ]).catch(() => {});
+    }
+    return readyP;
+  }
+  /** Quelle anmelden: key „m12“ (Spiel) oder „r3“ (Ranking), rec = gemerkter Eintrag. */
+  function src(key, rec) {
+    let s = S.get(key);
+    if (!s) { s = { key, type: rec.type, name: rec.name, handle: rec.handle, perm: '', bad: false, files: null, saved: 0 }; S.set(key, s); }
+    else if (rec.handle) s.handle = rec.handle;
+    if (!s.files) {
+      s.files = new Map();
+      const r = IDX.get(key);
+      if (r) for (const e of r.e) s.files.set(e[0], new Lazy(s, e[0], e.slice(1)));
+      s.done = !!(r && r.done);
+    }
+    return s;
+  }
+  const list = s => [...s.files.values()];
+  function save(s, done) {
+    s.done = !!done || s.done;
+    const r = { k: s.key, name: s.name, done: s.done, e: list(s).map(f => [f.path, f.size, f.lastModified, f.type]) };
+    IDX.set(s.key, r);
+    return run('idx', 'readwrite', st => st.put(r)).catch(() => {});
+  }
+  async function saveHandles(s, arr) {
+    for (let i = 0; i < arr.length; i += 200) {
+      const part = arr.slice(i, i + 200).filter(f => f.h);
+      try { await run('h', 'readwrite', st => { for (const f of part) st.put(f.h, [s.key, f.path]); return null; }); } catch (_) { return; }
+      await new Promise(r => setTimeout(r, 4));
+    }
+  }
+  const hRange = key => IDBKeyRange.bound([key], [key, []]);
+  const OLD = [];                                                    // eben ersetzte Listen: ihre Größen gelten beim neu gewählten Ordner weiter
+  function drop(key) {
+    if (IDX.has(key)) { OLD.push(IDX.get(key)); if (OLD.length > 4) OLD.shift(); }
+    S.delete(key); IDX.delete(key);
+    run('idx', 'readwrite', st => st.delete(key)).catch(() => {});
+    run('h', 'readwrite', st => st.delete(hRange(key))).catch(() => {});
+  }
+
+  /* ── Erlaubnis ── */
+  async function query(s) {
+    let p = 'prompt';
+    try { p = await s.handle.queryPermission({ mode: 'read' }); } catch (_) { /* unbekannt */ }
+    if (p === 'granted' && s.perm !== 'granted') { s.perm = p; tell(s); } else s.perm = p;
+    return p;
+  }
+  let toldT = 0;
+  function tell() { clearTimeout(toldT); toldT = setTimeout(() => { for (const f of subs) { try { f(); } catch (e) { console.error(e); } } }, 0); }
+  let asking = null;
+  /** Für alle Quellen um Erlaubnis bitten (braucht einen Tipp). true = mindestens eine ist lesbar. */
+  function ask(srcs) {
+    if (asking) return asking;
+    return (asking = (async () => {
+      let refused = false;
+      for (const s of srcs) {
+        let p = await query(s);
+        if (p !== 'granted' && !refused) {
+          try { p = await s.handle.requestPermission({ mode: 'read' }); s.perm = p; if (p === 'granted') tell(); else refused = true; }
+          catch (err) { if (err && err.name === 'NotFoundError') s.bad = true; else refused = true; }
+        }
+        if (p === 'granted' && s.bad) await probe(s);
+      }
+      return srcs.some(s => s.perm === 'granted' && !s.bad);
+    })().finally(() => { asking = null; }));
+  }
+  /** Ist der Ordner (Stick) noch da? */
+  async function probe(s) {
+    try {
+      if (s.type === 'dir') { for await (const h of s.handle.values()) { if (h) break; } } else await s.handle.getFile();
+      s.bad = false;
+    } catch (err) { s.bad = !(err && err.name === 'NotAllowedError'); if (!s.bad) s.perm = 'prompt'; }
+    return !s.bad;
+  }
+  const trouble = srcs => srcs.some(s => s.perm !== 'granted' || s.bad);
+  const can = f => !isLazy(f) || !!f.f || (f.src.perm === 'granted' && !f.src.bad);
+
+  let alt = null;
+  /* ── Öffnen ── */
+  async function byPath(f) {
+    let d = f.src.handle;
+    if (f.src.type !== 'dir') return d;
+    const ps = f.path.split('/');
+    for (const x of ps.slice(0, -1)) d = await d.getDirectoryHandle(x);
+    return d.getFileHandle(ps[ps.length - 1]);
+  }
+  /** Echte Datei holen. may: darf (bei einem Tipp) nach der Erlaubnis fragen. Fehler: err.lazy = 'perm' | 'root' | 'gone' | 'changed'. */
+  async function open(f, may) {
+    if (!isLazy(f)) return f;
+    if (f.f) return f.f;
+    const s = f.src;
+    if (s.bad || !S.has(s.key)) {                                      // Ordner inzwischen neu gewählt: dieselbe Datei von dort
+      const g = alt && alt(`${f.name}|${f.size}`);
+      if (g && g !== f && !(isLazy(g) && g.src === s)) return (f.f = await open(g, may));
+    }
+    if (s.perm !== 'granted') {
+      if (asking) await asking;
+      if (s.perm !== 'granted') await query(s);
+      if (s.perm !== 'granted' && may && !(navigator.userActivation && !navigator.userActivation.isActive)) await ask([s]);
+      if (s.perm !== 'granted') throw E('perm', { src: s });
+    }
+    if (s.bad) throw E('root', { src: s });
+    if (!f.p) f.p = openNow(f).finally(() => { f.p = null; });
+    return f.p;
+  }
+  async function openNow(f) {
+    const s = f.src;
+    const ways = [async () => f.h, () => run('h', 'readonly', st => st.get([s.key, f.path])), () => byPath(f)];
+    for (const w of ways) {
+      let h = null, file = null;
+      try { h = await w(); if (!h) continue; file = await h.getFile(); } catch (_) { continue; }
+      f.h = h;
+      if (file.size !== f.size) throw E('changed', { src: s, file });
+      f.f = file;
+      return file;
+    }
+    f.h = null;
+    if (!(await probe(s))) throw E(s.perm === 'granted' ? 'root' : 'perm', { src: s });
+    throw E('gone', { src: s });
+  }
+  /** Geöffnete Datei wieder loslassen (z. B. nach einem Lesefehler: beim nächsten Mal neu öffnen). */
+  const close = f => { if (isLazy(f)) { f.f = null; f.h = null; } };
+  function forget(f) { if (isLazy(f) && f.src.files && f.src.files.delete(f.path)) save(f.src); }
+
+  /* ── Durchsehen ── */
+  async function walk(dir, pre, out, depth) {
+    for await (const h of dir.values()) {
+      if (!h.name || h.name.startsWith('.')) continue;
+      if (h.kind === 'file') { if (isMedia(h.name)) out.push({ p: pre + h.name, h }); }
+      else if (h.kind === 'directory' && depth < 12) await walk(h, `${pre}${h.name}/`, out, depth + 1);
+    }
+    return out;
+  }
+  const tail = (root, p) => { const a = `${root}/${p}`.split('/'); return a.slice(-2).join('/'); };   // „Ordner/Datei.mp4“
+  function knownSizes(skip) {
+    const m = new Map();
+    for (const r of [...IDX.values(), ...OLD]) {
+      if (skip.has(r.k)) continue;
+      for (const e of r.e) { const t = tail(r.name, e[0]), o = m.get(t); if (o === undefined) m.set(t, e); else if (o && o[1] !== e[1]) m.set(t, null); }
+    }
+    return m;
+  }
+  /** Quellen durchsehen. o: { onBatch(files), onProg(done, total), stale(), pri:Set, lanes, slow }. Gibt { added, gone, err:Map } zurück. */
+  async function scan(srcs, o = {}) {
+    await ready();
+    const res = { added: [], gone: [], err: new Map() }, todo = [], fresh = new Map(), known = knownSizes(new Set(srcs.map(s => s.key)));
+    let batch = [], last = performance.now(), sent = 0;
+    const hand = () => { if (batch.length && o.onBatch && !(o.stale && o.stale())) o.onBatch(batch); sent += batch.length; batch = []; last = performance.now(); };
+    const put = (s, f) => { s.files.set(f.path, f); fresh.get(s).push(f); res.added.push(f); batch.push(f); };
+    for (const s of srcs) {
+      let ents = [];
+      try {
+        if (s.type === 'dir') await walk(s.handle, '', ents, 0); else { await s.handle.getFile(); ents.push({ p: s.name, h: s.handle }); }
+        if (!ents.length && s.files.size) throw Object.assign(new Error('leer'), { name: 'NotFoundError' });      // Stick spinnt: Liste behalten
+      } catch (err) { res.err.set(s, err); s.bad = !(err && err.name === 'NotAllowedError'); continue; }
+      if (o.stale && o.stale()) return res;
+      s.bad = false; s.perm = 'granted';
+      fresh.set(s, []);
+      const live = new Set();
+      for (const { p, h } of ents) {
+        live.add(p);
+        const f = s.files.get(p);
+        if (f) { f.h = h; continue; }
+        const g = known.get(tail(s.name, p));
+        if (g) { const z = new Lazy(s, p, g.slice(1)); z.h = h; put(s, z); } else todo.push({ s, p, h });
+      }
+      for (const [p, f] of [...s.files]) if (!live.has(p)) { s.files.delete(p); res.gone.push(f); }
+    }
+    hand();
+    for (let i = todo.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [todo[i], todo[j]] = [todo[j], todo[i]]; }
+    if (o.pri) { const nm = e => e.p.slice(e.p.lastIndexOf('/') + 1); todo.sort((a, b) => (o.pri.has(nm(b)) ? 1 : 0) - (o.pri.has(nm(a)) ? 1 : 0)); }
+    let done = 0, i = 0, lastSave = 0, broke = false;
+    if (o.onProg) o.onProg(0, todo.length);
+    const lane = async () => {
+      while (i < todo.length && !broke) {
+        if (o.stale && o.stale()) return;
+        const e = todo[i++];
+        try {
+          const file = await e.h.getFile(), f = new Lazy(e.s, e.p, [file.size, file.lastModified, file.type]);
+          f.h = e.h; f.f = file;
+          put(e.s, f);
+        } catch (err) { if (done % 25 === 0 && !(await probe(e.s))) { res.err.set(e.s, err); broke = true; } }
+        done++;
+        if (o.onProg) o.onProg(done, todo.length);
+        if (batch.length >= (sent < 150 ? 40 : 250) || (batch.length && performance.now() - last > 600)) hand();
+        if (done - lastSave >= 400) { lastSave = done; for (const s of fresh.keys()) save(s); }     // Zwischenstand: beim Abbruch geht es hier weiter
+        if (o.slow && done % 20 === 0) await new Promise(r => setTimeout(r, 12));
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(o.lanes || 6, todo.length) }, lane));
+    hand();
+    const full = i >= todo.length && !broke;
+    for (const [s, arr] of fresh) {
+      if (!S.has(s.key)) continue;
+      if (arr.length || res.gone.some(f => f.src === s) || (full && !s.done)) await save(s, full);
+      if (arr.length) saveHandles(s, arr);
+    }
+    if (res.gone.length) run('h', 'readwrite', st => { for (const f of res.gone) st.delete([f.src.key, f.path]); return null; }).catch(() => {});
+    return res;
+  }
+
+  /* ── Kleine Vorschaubilder für den Start (auch ohne Erlaubnis) ── */
+  const PV_MAX = 160;
+  function pvPut(k, blob) {
+    if (!blob || PV.has(k)) return;
+    PV.set(k, null);
+    const old = [];                                                    // Vorrat voll: zufällig eins ersetzen, so wechseln sie
+    while (PV.size - old.length > PV_MAX) { const ks = [...PV.keys()].filter(x => x !== k && !old.includes(x)); old.push(ks[Math.floor(Math.random() * ks.length)]); }
+    for (const x of old) PV.delete(x);
+    run('pv', 'readwrite', st => { st.put(blob, k); for (const x of old) st.delete(x); return null; }).catch(() => {});
+  }
+  const pvGet = k => (PV.has(k) ? run('pv', 'readonly', st => st.get(k)).catch(() => null) : Promise.resolve(null));
+  return { ready, src, list, get: k => S.get(k), drop, ask, query, trouble, can, open, close, forget, probe, scan, isLazy, pvPut, pvGet, pvHas: k => PV.has(k),
+    onPerm: f => subs.push(f), setMedia: f => { isMedia = f; }, setAlt: f => { alt = f; }, has: k => { const r = IDX.get(k); return !!r && r.e.length > 0; }, _idx: IDX };
 })();
 
 </script>
@@ -6239,15 +6592,24 @@ function shuffled(arr) {
 function addFiles(list, opts = {}) {
   const files = Array.from(list || []);
   const res = { added: 0, ignored: 0, dupes: 0 };
+  let byKey = null;
   if (!files.length) return res;
   for (const f of files) {
     const name = String((f && f.name) || '');
     const kind = !name || name.startsWith('.') ? null : kindOf(f);
     if (!kind) { res.ignored++; continue; }
     const key = `${name}|${f.size}`;
-    if (seen.has(key)) { res.dupes++; continue; }
+    if (seen.has(key)) {
+      res.dupes++;
+      if (SF.isLazy(f)) {                                   // derselbe Ordner neu gewählt (Stick neu eingesteckt): ab jetzt von dort öffnen
+        if (!byKey) byKey = new Map(library.map(it => [it.key, it]));
+        const ex = byKey.get(key);
+        if (ex && SF.isLazy(ex.file) && ex.file.src !== f.src && !(state.current && state.current.item === ex)) { if (ex.url) URL.revokeObjectURL(ex.url); ex.url = ''; ex.file = f; ex.broken = false; ex.fails = 0; fileIdx = null; }
+      }
+      continue;
+    }
     seen.add(key);
-    const item = { id: nextId++, kind, name, key, file: f, url: URL.createObjectURL(f), broken: false, fails: 0 };
+    const item = { id: nextId++, kind, name, key, file: f, url: SF.isLazy(f) ? '' : URL.createObjectURL(f), broken: false, fails: 0 };
     library.push(item);
     fileIdx = null;
     byId.set(item.id, item);
@@ -6339,6 +6701,101 @@ function resetProgress() {
   progress.ever.clear();
 }
 
+/* ── Vorladen: die nächsten Medien vorbereiten, während das aktuelle läuft ──
+   Es stehen immer bis zu drei Medien bereit: Datei geöffnet, Bild dekodiert, beim Video Länge gelesen, Ausschnitt ausgelost
+   und dorthin gesprungen (in einem unsichtbaren <video>; danach liegt das Stück im Speicher des Geräts). Eins nach dem
+   anderen und erst, wenn das laufende Video genug Vorrat hat, damit nichts ruckelt. Der Zufall bleibt gleich: Die Medien sind
+   nur früher gezogen. Favorit des Tages, Jagd und Herzenstag gehen weiter vor, das Vorbereitete kommt dann danach. */
+const AH_N = 3;
+const AH = { list: [], gen: 0, t: 0, hits: 0, miss: 0 };
+const WV = { el: null, p: Promise.resolve(), stop: null };
+/** Video unsichtbar anlesen: startOf(Länge) → Stelle. Immer nur eins zur Zeit; alive() = noch gebraucht. */
+function warmVideo(url, startOf, alive) {
+  const job = async () => {
+    if (!alive()) return 0;
+    if (!WV.el) { WV.el = document.createElement('video'); WV.el.muted = true; WV.el.playsInline = true; WV.el.preload = 'auto'; }
+    const v = WV.el;
+    const wait = (ev, ms) => Promise.race([waitFor(v, ev, ms), new Promise((_, no) => { WV.stop = () => no(ABORT); })]);
+    try {
+      v.src = url;
+      await wait(['loadedmetadata'], 30000);
+      const V = v.duration, at = startOf(V);
+      if (at > 0.01) { v.currentTime = at; await wait(['seeked'], 15000); }
+      if (v.readyState < 4) await wait(['canplaythrough'], 6000).catch(err => { if (err === ABORT) throw err; });
+      return V;
+    } finally { WV.stop = null; v.removeAttribute('src'); try { v.load(); } catch (_) {} }
+  };
+  const p = WV.p.then(job);
+  WV.p = p.catch(() => {});
+  return p;
+}
+/** Laufendes Vorladen abbrechen (das Gerät soll sich um das kümmern, was jetzt drankommt). */
+function aheadStop() { AH.gen++; clearTimeout(AH.t); if (WV.stop) WV.stop(); }
+const aheadOk = e => byId.get(e.it.id) === e.it && usable(e.it) && !(SF.isLazy(e.it.file) && e.it.file.src.bad);
+/** Vorbereitetes Medium nehmen: fertige zuerst. */
+function aheadTake(ok) {
+  if (runMode === 'fav') return null;
+  const cd = memCd(library.length);
+  AH.list = AH.list.filter(e => aheadOk(e) && !e.fav && e.it.id !== lastId && !(mem.at.has(e.it.key) && mem.n - mem.at.get(e.it.key) <= Math.min(cd, 3)));
+  const e = AH.list.find(x => x.ready && ok(x.it)) || AH.list.find(x => ok(x.it));
+  if (!e) return null;
+  if (!e.ready) AH.list.splice(AH.list.indexOf(e), 1);       // sonst nimmt aheadPlan es heraus
+  return e.it;
+}
+/** Plan zu einem vorbereiteten Medium abholen (und aus der Liste nehmen). */
+function aheadPlan(item) {
+  const i = AH.list.findIndex(e => e.it === item);
+  if (i < 0) { AH.miss++; return null; }
+  const e = AH.list.splice(i, 1)[0];
+  if (e.ready) AH.hits++; else AH.miss++;
+  return e.plan && e.plan.mn === durMin() && e.plan.mx === durMax() ? e.plan : null;
+}
+function aheadSoon(ms = 1200) { clearTimeout(AH.t); AH.t = setTimeout(() => aheadRun().catch(() => {}), ms); }
+async function aheadRun() {
+  const g = ++AH.gen, live = () => g === AH.gen && state.started && !document.hidden;
+  if (!live() || TEST.noAhead) return;
+  AH.list = AH.list.filter(aheadOk);
+  const max = Math.min(AH_N, Math.floor(library.length / 4));
+  if (runMode === 'fav') {
+    const next = favRun.bag.slice(-AH_N).reverse().map(id => byId.get(id)).filter(Boolean);
+    AH.list = next.map(it => AH.list.find(e => e.it === it) || { it, fav: true });
+  } else {
+    AH.list = AH.list.filter(e => !e.fav);
+    while (AH.list.length < max) {
+      const has = new Set(AH.list.map(e => e.it.id)), it = memPick(i => usable(i) && !has.has(i.id) && i.id !== lastId);
+      if (!it || has.has(it.id)) break;
+      AH.list.push({ it });
+    }
+  }
+  for (const e of AH.list.slice()) {
+    if (e.ready) continue;
+    for (let k = 0; k < 40 && live() && state.current && state.current.kind === 'video' && !vid.paused && vid.readyState < 4; k++) await new Promise(r => setTimeout(r, 400));
+    if (!live() || !SF.can(e.it.file)) return;
+    try {
+      const u = await mediaUrl(e.it);
+      if (!live()) return;
+      if (e.it.kind === 'image') {
+        const im = new Image();
+        im.decoding = 'async'; im.src = u;
+        await im.decode();
+        e.im = im;                                              // festhalten: dann ist es beim Zeigen schon dekodiert
+      } else {
+        await warmVideo(u, V => {
+          e.plan = { ...planClip(V), V, mn: durMin(), mx: durMax() };
+          return e.plan.start;
+        }, live);
+      }
+      if (live()) e.ready = true;
+    } catch (err) {
+      if (!live()) return;
+      if (err && (err.lazy === 'root' || err.lazy === 'perm')) return;   // meldet sich, wenn es wirklich drankommt
+      e.ready = false; e.plan = null; e.bad = true;
+    }
+  }
+  AH.list = AH.list.filter(e => !e.bad);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && state.started) aheadSoon(); });
+
 function pickNext() {
   if (runMode === 'fav') return pickFav();
   const take = it => { lastId = it.id; memMark(it); return it; };
@@ -6350,7 +6807,7 @@ function pickNext() {
   }
   { const hk = huntNow();                                  // Jagd: die gesuchte Karte kommt öfter dran
     if (hk && Math.random() < (Number.isFinite(TEST.huntP) ? TEST.huntP : 0.08)) { const it = library.find(i => i.key === hk && usable(i) && i.id !== lastId); if (it) return take(it); } }
-  const it = memPick(usable);                              // Zufall mit Gedächtnis
+  const it = aheadTake(usable) || memPick(usable);         // Zufall mit Gedächtnis (meist schon vorgeladen)
   return it ? take(it) : null;
 }
 
@@ -6379,8 +6836,9 @@ function unloadLibrary() {
   try { vid.load(); } catch (_) {}
   videoUrl = null;
   img.removeAttribute('src');
-  for (const it of library) URL.revokeObjectURL(it.url);
+  for (const it of library) if (it.url) URL.revokeObjectURL(it.url);
   library.length = 0;
+  AH.list = [];
   libGen++;
   fileIdx = null;
   byId.clear();
@@ -6605,7 +7063,7 @@ async function diagnose(item) {
   const e = item.lastError || {};
   let info = null, reason;
   if (item.kind === 'video') {
-    info = (await sniffVideo(item.file)) || {};
+    info = (await sniffVideo(await SF.open(item.file))) || {};
     if (!info.width && e.width) { info.width = e.width; info.height = e.height; }
     const type = info.family ? probeType(info) : null;
     const can = type ? vid.canPlayType(type) : null;
@@ -6775,6 +7233,17 @@ const canRemember = () => FSA_OK && !fsaBroken;
 const DIR_CLASSIC = 'webkitdirectory' in dirInput && !COARSE;
 const dirAvailable = () => canRemember() || DIR_CLASSIC;
 
+const SF = window.ShuffleFiles;
+const srcOfRec = r => SF.src(`m${r.id}`, r);
+SF.setMedia(n => IMG_EXT.test(n) || VID_EXT.test(n));
+SF.setAlt(k => mediaIndex().get(k));
+/** Adresse eines Mediums; eine gemerkte Datei wird dabei erst geöffnet. may: darf (bei einem Tipp) um Erlaubnis bitten. */
+async function mediaUrl(it, may) {
+  if (it.url) return it.url;
+  const f = await SF.open(it.file, may);
+  if (!it.url) it.url = URL.createObjectURL(f);
+  return it.url;
+}
 const IDB_NAME = 'shuffle-player', IDB_STORE = 'sources';
 let idbOpen = null;
 function idb() {
@@ -6803,7 +7272,7 @@ function idbRun(mode, fn) {
 }
 const idbAll = () => idbRun('readonly', s => s.getAll()).then(r => r || []);
 const idbAdd = rec => idbRun('readwrite', s => s.add(rec));
-const idbDelete = id => idbRun('readwrite', s => s.delete(id));
+const idbDelete = id => { SF.drop(`m${id}`); return idbRun('readwrite', s => s.delete(id)); };
 const idbClear = () => idbRun('readwrite', s => s.clear());
 
 const sources = [];     // { id, type: 'dir' | 'file', name, handle, state: 'stored' | 'loaded' | 'missing' | 'denied', count }
@@ -7052,13 +7521,15 @@ async function preloadAll(byClick) {
     for (const r of allSrc.slice()) {
       if (srcFiles.has(r.id) || !allSrc.includes(r)) continue;
       if (r.p === P.active && sources.some(s => s.id === r.id)) continue;   // das aktive Preset liest „Weitermachen“
+      { const z = srcOfRec(r); if (z.done) { const list = SF.list(z); cacheSrc(r.id, list); noteSrcFiles(r.id, list); got++; continue; } }   // steht in der Merkliste
       let p = 'prompt';
       try { p = await r.handle.queryPermission({ mode: 'read' }); } catch (_) {}
       if (p !== 'granted' && byClick) { try { p = await r.handle.requestPermission({ mode: 'read' }); } catch (_) { p = 'denied'; } }
       if (p !== 'granted') continue;
       try {
-        const list = r.type === 'dir' ? await collectFromDir(r.handle, 0, [], true) : [await r.handle.getFile()];
-        if (!allSrc.includes(r)) continue;
+        const z = srcOfRec(r), rs = await SF.scan([z], { slow: true, lanes: 2 });
+        if (rs.err.size || !allSrc.includes(r)) continue;
+        const list = SF.list(z);
         cacheSrc(r.id, list);
         noteSrcFiles(r.id, list);
         got++;
@@ -7247,30 +7718,6 @@ function srcCount(list) {
 }
 
 const isMediaName = n => IMG_EXT.test(n) || VID_EXT.test(n);
-/** Alle Bilder und Videos in einem Ordner (mit Unterordnern) als File-Objekte. */
-async function collectFromDir(dir, depth = 0, out = [], slow = false) {
-  for await (const h of dir.values()) {
-    if (!h.name || h.name.startsWith('.')) continue;
-    if (h.kind === 'file') {
-      if (!isMediaName(h.name)) continue;
-      try { out.push(await h.getFile()); } catch (_) { /* einzelne unlesbare Datei überspringen */ }
-      if (slow && out.length % 40 === 0) await new Promise(r => setTimeout(r, 8));   // Hintergrund: Luft lassen
-    } else if (h.kind === 'directory' && depth < 12) {
-      await collectFromDir(h, depth + 1, out, slow);
-    }
-  }
-  return out;
-}
-
-/** Nur die Namen aller Medien in einem Ordner (mit Unterordnern) – geht viel schneller als jede Datei zu öffnen. */
-async function listDir(dir, out, s, depth = 0) {
-  for await (const h of dir.values()) {
-    if (!h.name || h.name.startsWith('.')) continue;
-    if (h.kind === 'file') { if (isMediaName(h.name)) out.push({ s, h }); }
-    else if (h.kind === 'directory' && depth < 12) await listDir(h, out, s, depth + 1);
-  }
-  return out;
-}
 /** Namen der Medien, die zuerst laden: getaggt, Favorit oder ❤ im Feed. */
 function priorityNames() {
   const out = new Set(), add = k => { const i = String(k).lastIndexOf('|'); if (i > 0) out.add(String(k).slice(0, i)); };
@@ -7279,13 +7726,6 @@ function priorityNames() {
   try { const it = ShuffleSync.xGet().fd.it || {}; for (const [k, e] of Object.entries(it)) if (e && e[0] === 1 && !k.includes('#')) add(k); } catch (_) { /* ohne */ }
   return out;
 }
-/** fn für alle Einträge, höchstens n gleichzeitig. */
-async function pmap(arr, n, fn) {
-  let i = 0;
-  const lane = async () => { while (i < arr.length) { const x = arr[i++]; await fn(x); } };
-  await Promise.all(Array.from({ length: Math.min(n, arr.length) }, lane));
-}
-
 /** Handle dauerhaft merken (ohne Doppelte). Ein verschwundener Eintrag mit
     gleichem Namen wird ersetzt – meist ist es derselbe, nur verschoben. */
 async function rememberHandle(handle, pid) {
@@ -7308,7 +7748,7 @@ async function rememberHandle(handle, pid) {
   try { rec.id = await idbAdd(rec); } catch (_) { return null; }
   allSrc.push(rec);
   if (!active) return rec;
-  const moved = sources.filter(s => s.state === 'missing' && s.type === type && s.name === handle.name);   // meist nur verschoben
+  const moved = sources.filter(s => (s.state === 'missing' || (SF.get(`m${s.id}`) || {}).bad) && s.type === type && s.name === handle.name);   // meist nur verschoben
   for (const s of moved) {
     try { await idbDelete(s.id); } catch (_) {}
     sources.splice(sources.indexOf(s), 1);
@@ -7321,22 +7761,28 @@ async function rememberHandle(handle, pid) {
 }
 const idbPut = rec => idbRun('readwrite', st => st.put(rec));
 
+const hideToastIf = t => { if (toastMsg.textContent === t) toastEl.classList.remove('show'); };
 /** Dateien und Ordner aus Handles hinzufügen und merken. */
 async function addHandles(handles) {
   const files = [];
   let remembered = 0;
-  const slow = setTimeout(() => toast('Dateien werden gelesen …', 30000), 700);
+  const slow = setTimeout(() => toast('Dateien werden gelesen …', 30000), 700), gen = libGen;
+  const srcs = [], res = { added: 0, ignored: 0, dupes: 0 };
+  const take = list => { if (gen !== libGen) return; const r = addFiles(list, { quiet: true }); for (const k of Object.keys(res)) res[k] += r[k]; };
   try {
+    await SF.ready();
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (_) { /* egal */ }
     for (const h of handles) {
-      let list;
-      try { list = h.kind === 'directory' ? await collectFromDir(h) : [await h.getFile()]; }
-      catch (_) { continue; }
-      const src = await rememberHandle(h);
-      if (src) { remembered++; src.count = list.length; noteSrcFiles(src.id, list); cacheSrc(src.id, list); }
-      files.push(...list);
+      const s = await rememberHandle(h);
+      if (s && s.id != null) { remembered++; srcs.push([s, srcOfRec({ ...s, handle: h })]); } else if (h.kind !== 'directory') { try { files.push(await h.getFile()); } catch (_) { /* nicht lesbar */ } }
     }
-  } finally { clearTimeout(slow); }
-  const res = addFiles(files, { quiet: true });
+    for (const [, z] of srcs) if (z.files.size) { z.bad = false; take(SF.list(z)); }          // schon bekannt
+    await SF.scan(srcs.map(e => e[1]), { pri: priorityNames(), onBatch: take, stale: () => gen !== libGen,
+      onProg: (d, t) => { if (t > 60 && (d % 25 === 0 || d === t)) { bgLoad = { total: t, done: d }; clearTimeout(slow); if (d === t || library.length > 40) hideToastIf('Dateien werden gelesen …'); updateMemoryUI(); } } });
+    for (const [s, z] of srcs) { const list = SF.list(z); s.count = list.length; s.state = z.bad ? 'missing' : 'loaded'; noteSrcFiles(s.id, list); cacheSrc(s.id, list); files.push(...list); }
+    for (const it of library.filter(x => SF.isLazy(x.file) && SF.get(x.file.src.key) !== x.file.src && !(state.current && state.current.item === x))) dropItem(it);   // gab es nur im ersetzten Ordner
+  } finally { clearTimeout(slow); bgLoad = null; }
+  take(files.filter(f => !SF.isLazy(f)));
   if (!files.length && handles.some(h => h.kind === 'directory')) toast('In diesem Ordner sind keine Bilder oder Videos.');
   else reportAdded(res, { remembered: remembered > 0 });
   updateMemoryUI();
@@ -7353,7 +7799,8 @@ const PICK_TYPES = [{
 
 /** „Dateien wählen“ bzw. „Ordner“: mit Merken, wo möglich, sonst klassisch. */
 async function pickFiles(dir) {
-  if (lockBlock(() => pickFiles(dir))) return;           // heute bleibt die Auswahl, bis das Ziel geschafft ist (oder 50 Münzen)
+  const lost = sources.filter(s => s.state === 'missing' || (SF.get(`m${s.id}`) || {}).bad);      // Stick unter neuer Adresse: denselben Ordner darf man immer neu wählen
+  if (!lost.length && lockBlock(() => pickFiles(dir))) return;           // heute bleibt die Auswahl, bis das Ziel geschafft ist (oder 50 Münzen)
   if (!canRemember()) { (dir ? dirInput : fileInput).click(); return; }
   let handles;
   try {
@@ -7367,6 +7814,7 @@ async function pickFiles(dir) {
     (dir ? dirInput : fileInput).click();
     return;
   }
+  if (lost.length && presetLock() && !handles.every(x => lost.some(s => s.name === x.name))) { lockBlock(); return; }
   await addHandles(handles);
 }
 
@@ -7390,13 +7838,57 @@ async function initMemory() {
   setTimeout(() => { preloadAll(false); }, 2500);
   const lk = presetLock();
   if (lk && presetById(lk.pr) && P.active !== lk.pr) { P.active = lk.pr; savePresets(); }   // heute gilt das Preset des Tages
+  await SF.ready();
   for (const r of recs) if (r.p === P.active) sources.push({ ...r, state: 'stored', count: 0 });
+  fromIndex();
   renderPresets();
   if (!sources.length) { updateMemoryUI(); return; }
-  const perms = await Promise.all(sources.map(s => s.handle.queryPermission({ mode: 'read' }).catch(() => 'prompt')));
+  const perms = await Promise.all(sources.map(s => SF.query(srcOfRec(s))));
   if (perms.every(p => p === 'granted')) await restoreSources(false);
   else updateMemoryUI();
 }
+/** Alles, was in der Merkliste steht, sofort in die Liste (ohne eine Datei zu öffnen, ohne Erlaubnis). */
+function fromIndex() {
+  const all = [];
+  for (const s of sources) {
+    if (s.state === 'loaded') continue;
+    const z = srcOfRec(s), list = SF.list(z);
+    if (!list.length) continue;
+    all.push(...list);
+    s.count = list.length;
+    cacheSrc(s.id, list);
+    if (z.done) { s.state = 'loaded'; noteSrcFiles(s.id, list); }        // sonst liest „Weitermachen“ den Rest
+  }
+  if (all.length) addFiles(all, { quiet: true });
+  updateMemoryUI();
+}
+/** Einmal je Sitzung im Hintergrund nachsehen, ob Dateien dazugekommen oder verschwunden sind. */
+const rescanned = new Set();
+let rescanT = 0;
+function rescanSoon(ms = 4000) { clearTimeout(rescanT); rescanT = setTimeout(rescan, Number.isFinite(TEST.rescan) ? TEST.rescan : ms); }
+async function rescan() {
+  if (!canRemember() || !memReady) return;
+  if (restoring || preloading || bgLoad) { rescanSoon(3000); return; }
+  for (const r of allSrc.slice()) {
+    const z = SF.get(`m${r.id}`);
+    if (!z || !z.done || z.perm !== 'granted' || z.bad || rescanned.has(r.id) || !allSrc.includes(r)) continue;
+    rescanned.add(r.id);
+    const rs = await SF.scan([z], { slow: true, lanes: 2 });
+    if (rs.err.size || !(rs.added.length || rs.gone.length) || !allSrc.includes(r)) continue;
+    const list = SF.list(z);
+    cacheSrc(r.id, list);
+    noteSrcFiles(r.id, list);
+    const s = sources.find(x => x.id === r.id);
+    if (!s) continue;                                                  // anderes Preset: nur der Vorrat
+    s.count = list.length;
+    const gone = new Set(rs.gone);
+    for (const it of library.filter(x => gone.has(x.file) && !(state.current && state.current.item === x) && state.loadingItem !== x)) dropItem(it);
+    const a = addFiles(rs.added, { quiet: true });
+    updateLibraryUI(); updateMemoryUI();
+    if (a.added && !state.started) toast(`${a.added.toLocaleString('de-DE')} neue ${a.added === 1 ? 'Datei' : 'Dateien'} in „${r.name}“ gefunden.`, 3200);
+  }
+}
+SF.onPerm(() => rescanSoon());
 
 /** Gemerkte Dateien laden. byClick = vom Nutzer ausgelöst: darf nach Erlaubnis
     fragen und startet danach die Wiedergabe. */
@@ -7411,67 +7903,27 @@ async function restoreRun(byClick) {
   if (!todo.length) { if (byClick && library.some(usable)) start(); return; }
   restoring = true;
   updateMemoryUI();
-  let refused = false;
   try {
-    for (const s of todo) {
-      let p = 'prompt';
-      try { p = await s.handle.queryPermission({ mode: 'read' }); } catch (_) {}
-      if (p !== 'granted' && byClick && !refused) {
-        try {
-          p = await s.handle.requestPermission({ mode: 'read' });   // Chrome fragt einmal für alle
-          if (p !== 'granted') refused = true;                      // nicht für jede Datei erneut fragen
-        } catch (err) {
-          if (err && err.name === 'NotFoundError') { s.state = 'missing'; continue; }
-          refused = true;
-        }
-      }
-      s.perm = p;
-    }
-    // 1) nur die Namen (schnell)
-    const ents = [], open = [];
-    for (const s of todo) {
-      if (s.state === 'missing') continue;
-      if (s.perm !== 'granted') { s.state = 'denied'; continue; }
-      try {
-        if (s.type === 'dir') await listDir(s.handle, ents, s);
-        else ents.push({ s, h: s.handle });
-        s.got = [];
-        open.push(s);
-      } catch (err) {
-        s.state = err && err.name === 'NotAllowedError' ? 'denied' : 'missing';
-      }
-    }
-    // 2) Reihenfolge: Getaggtes, Favoriten und ❤ zuerst, der Rest gemischt aus allen Ordnern
-    const pri = priorityNames(), mixed = shuffled(ents);
-    const order = [...mixed.filter(e => pri.has(e.h.name)), ...mixed.filter(e => !pri.has(e.h.name))];
-    // 3) öffnen (mehrere gleichzeitig) und in Portionen übergeben: nach den ersten kann es schon losgehen
+    await SF.ready();
+    const gen = libGen, stale = () => gen !== libGen, open = [];
+    const srcs = todo.map(s => srcOfRec(s));
+    if (byClick) await SF.ask(srcs); else for (const z of srcs) await SF.query(z);
+    todo.forEach((s, i) => { const z = srcs[i]; if (z.perm === 'granted') open.push([s, z]); else s.state = z.bad ? 'missing' : 'denied'; });
     const res = { added: 0, ignored: 0, dupes: 0 };
-    let batch = [], last = performance.now();
-    const stale = () => restoreGen !== libGen;
-    const hand = () => {
-      if (stale()) { batch = []; return; }
-      if (batch.length) { const r = addFiles(batch, { quiet: true }); res.added += r.added; res.ignored += r.ignored; res.dupes += r.dupes; batch = []; }
-      last = performance.now();
-      updateMemoryUI();
-    };
-    bgLoad = { total: order.length, done: 0 };
+    const take = list => { if (stale()) return; const r = addFiles(list, { quiet: true }); for (const k of Object.keys(res)) res[k] += r[k]; updateMemoryUI(); };
+    bgLoad = { total: 0, done: 0 };
     updateMemoryUI();
-    await pmap(order, 6, async e => {
-      if (stale()) return;
-      try { const f = await e.h.getFile(); e.s.got.push(f); batch.push(f); }
-      catch (err) { if (e.s.type === 'file') e.s.state = err && err.name === 'NotAllowedError' ? 'denied' : 'missing'; }
-      bgLoad.done++;
-      if (batch.length >= (library.length < 150 ? 40 : 250) || performance.now() - last > 600) hand();
-    });
-    hand();
+    let lastUi = 0;
+    // Bekanntes sofort, dann nur die unbekannten Dateien öffnen (Getaggtes, Favoriten und ❤ zuerst); nach den ersten kann es schon losgehen
+    const rs = await SF.scan(open.map(e => e[1]), { pri: priorityNames(), onBatch: take, stale,
+      onProg: (d, t) => { bgLoad = { total: t, done: d }; if (performance.now() - lastUi > 500) { lastUi = performance.now(); updateMemoryUI(); } } });
     if (stale()) return;
-    for (const s of open) {
-      if (s.state === 'missing' || s.state === 'denied') { delete s.got; continue; }
-      s.state = 'loaded';
-      s.count = s.got.length;
-      noteSrcFiles(s.id, s.got);
-      cacheSrc(s.id, s.got);
-      delete s.got;
+    for (const [s, z] of open) {
+      const err = rs.err.get(z), list = SF.list(z);
+      s.count = list.length;
+      s.state = err ? (err.name === 'NotAllowedError' ? 'denied' : 'missing') : 'loaded';
+      if (list.length) { noteSrcFiles(s.id, list); cacheSrc(s.id, list); }
+      rescanned.add(s.id);
     }
     bgLoad = null;
     const missing = todo.filter(s => s.state === 'missing');
@@ -7489,6 +7941,7 @@ async function restoreRun(byClick) {
     updateMemoryUI();
     updateLibraryUI();
     setTimeout(() => { preloadAll(false); }, 300);   // danach die anderen Presets im Hintergrund
+    rescanSoon();
   }
 }
 
@@ -7523,14 +7976,14 @@ function updateMemoryUI() {
   const missing = sources.filter(s => s.state === 'missing');
   if (!canRemember()) {
     memoNote.textContent = filterOn()
-      ? 'Dieser Browser kann sich deine Dateien nicht merken. Wähle beim Öffnen einfach alle aus, Shuffle nimmt dann nur die Medien deines Presets vom PC. Dein Fortschritt läuft weiter.'
-      : 'Dieser Browser kann sich deine Dateien nicht merken. Wähle sie beim nächsten Öffnen einfach wieder aus, dein Fortschritt läuft dann weiter.';
+      ? 'Dieser Browser kann sich deine Dateien nicht merken (am Handy geht es mit Chrome ab Version 132). Wähle beim Öffnen einfach alle aus, Shuffle nimmt dann nur die Medien deines Presets vom PC. Dein Fortschritt läuft weiter.'
+      : 'Dieser Browser kann sich deine Dateien nicht merken (am Handy geht es mit Chrome ab Version 132). Wähle sie beim nächsten Öffnen einfach wieder aus, dein Fortschritt läuft dann weiter.';
   } else if (!sources.length) {
     memoNote.textContent = 'Was du über „Hinzufügen“ oder „Ordner“ auswählst, merkt sich der Player. Beim nächsten Öffnen tippst du auf „Weitermachen“.';
   } else {
     const pn = presetById(P.active);
     const withSrc = P.list.filter(p => allSrc.some(r => r.p === p.id)), ready = withSrc.filter(presetReady).length;
-    memoNote.textContent = `${pn ? `Preset „${pn.n}“, gemerkt` : 'Gemerkt'}: ${srcCount(sources)}. Ordner werden beim Öffnen neu durchsucht, neue Dateien darin kommen automatisch dazu. Weitere Presets legst du auf dem Startbildschirm an.`
+    memoNote.textContent = `${pn ? `Preset „${pn.n}“, gemerkt` : 'Gemerkt'}: ${srcCount(sources)}. Beim Öffnen ist alles sofort da, neue Dateien in deinen Ordnern kommen kurz danach von selbst dazu. Weitere Presets legst du auf dem Startbildschirm an.`
       + (withSrc.length > 1 ? ` ${ready === withSrc.length ? `Alle ${withSrc.length} Presets sind geladen` : `${ready} von ${withSrc.length} Presets sind geladen`}, zwischen geladenen wechselst du sofort.` : '');
   }
   memoMissing.hidden = !missing.length;
@@ -7540,7 +7993,7 @@ function updateMemoryUI() {
     b.textContent = s.name;
     const span = document.createElement('span');
     span.textContent = s.type === 'dir'
-      ? 'Ordner nicht gefunden: gelöscht, verschoben oder umbenannt'
+      ? 'Ordner nicht gefunden: USB-Stick nicht eingesteckt, gelöscht, verschoben oder umbenannt'
       : 'Datei nicht gefunden: gelöscht, verschoben oder umbenannt';
     li.append(b, span);
     return li;
@@ -7936,6 +8389,8 @@ function loadDays() {
       pn: Math.floor(num(v.pn)), gn: Math.floor(num(v.gn)),
       pot: v.pot && typeof v.pot === 'object' ? { c: Math.floor(num(v.pot.c)), j: Math.floor(num(v.pot.j)) } : null,
     };
+    const e = days[k];                                 // auf zwei Geräten zusammen geschafft (früherer Tag)
+    if (k < dayKey() && e.gl && !e.hit && !e.dlf && e.gv > 0 && e.sum >= goalAll(e)) e.hit = true;
   }
 }
 function saveDays() {
@@ -8351,7 +8806,7 @@ async function nextSlide(gen) {
     if (gen !== slideGen) return;
     const it = slideList[slideIdx++ % slideList.length];
     let url = '';
-    try { url = it.kind === 'image' ? it.url : await slideStill(it); } catch (_) { url = ''; }
+    try { url = it.kind === 'image' ? await mediaUrl(it) : await slideStill(it); } catch (_) { url = ''; }
     if (gen !== slideGen) return;
     if (!url) continue;
     const [a, b] = slideImgs, next = a.classList.contains('on') ? b : a, prev = next === a ? b : a;
@@ -8376,7 +8831,7 @@ function stopBreakShow() {
 /** Standbild eines Videos für die Diashow. */
 async function slideStill(it) {
   if (slideStills.has(it.id)) return slideStills.get(it.id);
-  const c = await videoThumb(it.url, 1280, 0.3);
+  const c = await videoThumb(await mediaUrl(it), 1280, 0.3);
   const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.85));
   if (!blob) return '';
   const url = URL.createObjectURL(blob);
@@ -8752,6 +9207,7 @@ const meta = {
   today: { day: '', evs: [], fresh: [], debt: 0, debt0: 0, dr: 0, dp: 0, dk: '', ph: false, saved: 0, shown: '', fav: '', favAt: 0, favShown: false, wu: -1,
            tasks: [], boss: null, lotAt: 0.5, lotShown: false, favDone: false, rr: 0, pot: null, bet: null, betPrev: null, sw: 0 },
 };
+let syncBack = 0;           // Münzen zurück nach dem Zusammenführen zweier Geräte
 let metaFresh = false;      // noch nichts gespeichert: erster Start mit diesen Regeln
 let awayNote = '';          // Hinweis: beim letzten Mal mitten im Medium aufgehört
 let bootBadges = [];        // beim ersten Start aus dem bisherigen Verlauf freigeschaltet
@@ -8771,6 +9227,15 @@ function loadMeta() {
   JOKER_MAX = JOKER_BASE + meta.up.joker;
   meta.jokers = clamp(int(m.jokers), 0, JOKER_MAX);
   meta.shields = clamp(int(m.shields), 0, SHIELD_MAX);
+  // Nach dem Zusammenführen zweier Geräte: doppelt Gekauftes und was nicht mehr in den Vorrat passt, gibt es in Münzen zurück
+  let back = Math.max(0, int(m.jokers) - JOKER_MAX) * JOKER_COIN + Math.max(0, int(m.shields) - SHIELD_MAX) * 500;
+  { const q = m.items && typeof m.items === 'object' ? m.items : {};
+    for (const [k, max, c] of [['pcard', PCARD_MAX, 100], ['umb', UMB_MAX, 150], ['pack', PACK_MAX, 250], ['sn', SN_MAX, 15], ['gp', GP_MAX, 300], ['dk', DK_BUY.length, DK_BUY[0]]]) back += Math.max(0, int(q[k]) - max) * c; }
+  for (const e of Array.isArray(m.rf) ? m.rf : []) {
+    if (!Array.isArray(e)) continue;
+    const u = e[0] === 'up' && UP_BY_ID.get(e[1]), t = e[0] === 'themes' ? THEME_BY_ID.get(e[1]) : e[0] === 'sounds' ? SOUND_BY_ID.get(e[1]) : null;
+    back += u ? u.prices[int(e[2])] || 0 : t ? t.price || 0 : e[0] === 'hints' ? HINT_PRICE : 0;
+  }
   meta.badges = {};
   if (m.badges && typeof m.badges === 'object') {
     for (const [k, v] of Object.entries(m.badges)) if (BADGE_BY_ID.has(k)) meta.badges[k] = str(v);
@@ -8855,7 +9320,8 @@ function loadMeta() {
     bet: parseBet(td.bet), betPrev: parseBet(td.betPrev), sw: int(td.sw), chk: td.chk === true,
     inv: Array.isArray(td.inv) ? td.inv.filter(x => BOSS_BY_ID.has(x)).slice(0, 2) : [], tax: int(td.tax), gc: Math.min(2, int(td.gc)),
   };
-  if (migrate || meta.news < 3) saveMeta();
+  if (back > 0) { meta.coins += back; syncBack = back; }
+  if (migrate || meta.news < 3 || back > 0) saveMeta();
 }
 function saveMeta() {
   if (wiping) return;
@@ -9230,7 +9696,7 @@ function favDue() {
 /** Vorschaubild einer Datei (aus dem Zwischenspeicher der Favoriten-Ansicht oder neu erzeugt). */
 async function favThumbUrl(it) {
   if (galleryThumbs.has(it.id)) return galleryThumbs.get(it.id);
-  const c = it.kind === 'image' ? await makeThumb(it.url, 240) : await videoThumb(it.url, 240, 0.3);
+  const c = it.kind === 'image' ? await makeThumb(await mediaUrl(it), 240) : await videoThumb(await mediaUrl(it), 240, 0.3);
   const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.82));
   if (!blob) throw new Error('blob');
   if (!galleryThumbs.has(it.id)) galleryThumbs.set(it.id, URL.createObjectURL(blob));
@@ -9262,7 +9728,8 @@ function pickWarm() {
   let pool = library.filter(i => ok(i) && i.id !== lastId && !(i.key === t.fav && !t.favShown));
   if (!pool.length) pool = library.filter(ok);
   if (!pool.length) return null;
-  const it = pool[Math.floor(Math.random() * pool.length)];
+  const inPool = new Set(pool.map(i => i.id));
+  const it = aheadTake(i => inPool.has(i.id)) || pool[Math.floor(Math.random() * pool.length)];
   lastId = it.id;
   return it;
 }
@@ -10644,6 +11111,7 @@ function prepareImage(item, my) {
     if (my !== token) throw ABORT;
     if (img.decode) { try { await img.decode(); } catch (_) {} }
     if (my !== token) throw ABORT;
+    aheadPlan(item);
     return { item, kind: 'image', D: rand(durMin(), durMax()), start: 0 };
   });
 }
@@ -10658,7 +11126,8 @@ async function prepareVideo(item, my) {
   }
   let V = vid.duration;
   if (!(V > 0 && Number.isFinite(V))) { V = await resolveDuration(); check(); }
-  const { D, start, short, long } = planClip(V);
+  const pre = aheadPlan(item);                       // schon vorgeladen: dieselbe Stelle
+  const { D, start, short, long } = pre && Math.abs(pre.V - V) < 0.3 ? pre : planClip(V);
   await seekTo(start);
   check();
   return { item, kind: 'video', D, start, V, short, long };
@@ -10766,6 +11235,7 @@ function revealFrame() {
 async function showNext(attempt = 0, noFreeze = false) {
   if (!state.started) return;
   const my = ++token;
+  aheadStop();
   const wasSwitching = state.switching;
   if (wasSwitching && attempt === 0) dropUnshown();
   state.switching = true;
@@ -10790,6 +11260,7 @@ async function showNext(attempt = 0, noFreeze = false) {
   if (!wasSwitching && !noFreeze && freezeFrame()) stage.classList.add('swap');
   vid.pause();
   try {
+    if (!item.url) { await mediaUrl(item, true); if (my !== token) return; }      // gemerkte Datei erst jetzt öffnen
     const plan = item.kind === 'image' ? await prepareImage(item, my) : await prepareVideo(item, my);
     if (my !== token) return;
     plan.run = run;
@@ -10797,6 +11268,11 @@ async function showNext(attempt = 0, noFreeze = false) {
     await present(plan, my);
   } catch (err) {
     if (err === ABORT || my !== token) return;
+    if (err && err.lazy) {
+      if (lazyFail(item, err) && attempt < library.length + 5) { showNext(attempt + 1); return; }
+      if (state.started) backToIntro();
+      return;
+    }
     recordFailure(item, err);
     if (attempt < library.length) { showNext(attempt + 1); return; }
     noPlayable();
@@ -10915,6 +11391,7 @@ async function present(plan, my) {
   renderProgress();
   revealFrame();
   ambientUntil = performance.now() + 1800;
+  aheadSoon();
 }
 
 function elapsed(now) {
@@ -10988,6 +11465,23 @@ function primeVideo() {
 
 /** Wiedergabe starten. opts.mode = 'fav' spielt nur Favoriten, opts.first = mit diesem beginnen. */
 function start(opts = {}) {
+  if (!opts.perm && library.some(usable)) {               // gemerkte Ordner: ein Tipp reicht, Chrome fragt höchstens einmal
+    const ss = sources.map(s => SF.get(`m${s.id}`)).filter(Boolean);
+    if (ss.length && SF.trouble(ss)) {
+      SF.ask(ss).then(ok => {
+        for (const s of sources) { const z = SF.get(`m${s.id}`); if (z) s.state = z.bad ? 'missing' : z.perm === 'granted' && z.done ? 'loaded' : s.state; }
+        updateMemoryUI();
+        if (ok || library.some(it => usable(it) && !SF.isLazy(it.file))) {
+          start({ ...opts, perm: true });
+          if (sources.some((s, i) => s.state !== 'loaded' && s.state !== 'missing' && ss[i] && ss[i].perm === 'granted')) restoreSources(false);   // erstes Lesen war unterbrochen: Rest im Hintergrund
+          return;
+        }
+        const bad = ss.find(s => s.bad);
+        toast(bad ? stickMsg(bad) : 'Ohne deine Erlaubnis kann der Player die gemerkten Medien nicht öffnen.', bad ? 12000 : 4200, bad ? repick() : null, true);
+      });
+      return;
+    }
+  }
   if (!library.some(usable)) { toast('Wähle zuerst Bilder oder Videos aus.'); return; }
   if (needCoach()) { openCoach(() => start(opts)); return; }
   if (!opts.synced && ShuffleSync.on()) {                 // Geräte abgleichen: erst den neuesten Stand holen
@@ -11015,6 +11509,7 @@ function start(opts = {}) {
 }
 
 function backToIntro() {
+  aheadStop();
   stopPauseRun();
   token++;
   cancelGo();
@@ -11053,6 +11548,36 @@ function backToIntro() {
   layoutDeck();
 }
 
+/* Gemerkte Datei ließ sich nicht öffnen: Erlaubnis fehlt, Stick weg, Datei gelöscht oder geändert. true = mit dem nächsten weiter. */
+const stickMsg = s => `„${s.name}“ ist gerade nicht erreichbar. Steckt der USB-Stick? Dann starte noch einmal. Klappt es nicht, wähle den Ordner neu, das geht schnell.`;
+const repick = () => ({ label: 'Ordner wählen', fn: () => pickFiles(true) });
+function dropItem(it) {
+  const i = library.indexOf(it);
+  if (i < 0) return;
+  library.splice(i, 1);
+  byId.delete(it.id); seen.delete(it.key); fileIdx = null;
+  if (it.url) { URL.revokeObjectURL(it.url); it.url = ''; }
+}
+function lazyFail(item, err) {
+  if (err.lazy === 'perm') {
+    toast('Chrome braucht noch einmal deine Erlaubnis für die Medien.', 9000, { label: 'Zulassen', fn: () => start() }, true);
+    return false;
+  }
+  if (err.lazy === 'root') {
+    const s = sources.find(x => `m${x.id}` === err.src.key);
+    if (s) s.state = 'missing';
+    const rest = library.some(it => usable(it) && !(SF.isLazy(it.file) && it.file.src.bad));
+    updateMemoryUI();
+    toast(stickMsg(err.src), 12000, repick(), true);
+    return rest;
+  }
+  dropItem(item);                                    // gelöscht oder geändert
+  SF.forget(item.file);
+  if (err.lazy === 'changed' && err.file) addFiles([err.file], { quiet: true });
+  updateLibraryUI();
+  return true;
+}
+
 /* Fehlversuch festhalten. Nicht unterstützte Formate und Bilder werden sofort
    übersprungen; Lade- und Dekodierfehler (auf Handys oft vorübergehend) bekommen
    später noch eine Chance und werden erst beim zweiten Mal
@@ -11070,6 +11595,7 @@ function recordFailure(item, err) {
     height: item.kind === 'video' ? vid.videoHeight : 0,
   };
   console.warn('[Shuffle] Fehler bei', item.name, item.lastError);
+  if (SF.isLazy(item.file)) { if (item.url) URL.revokeObjectURL(item.url); item.url = ''; SF.close(item.file); }   // nächstes Mal frisch öffnen
   if (kind !== 'unsupported' && item.fails < 2) {
     toast(`„${item.name}“ lädt gerade nicht und wird später noch einmal versucht.`);
     return;
@@ -12279,7 +12805,7 @@ async function pumpThumbs() {
       if (galleryThumbs.has(it.id)) continue;
       let url = null;
       try {
-        const src = thumbCache.get(it.id) || (it.kind === 'image' ? await makeThumb(it.url, 280) : await videoThumb(it.url, 280, 0.3));
+        const src = thumbCache.get(it.id) || (it.kind === 'image' ? await makeThumb(await mediaUrl(it), 280) : await videoThumb(await mediaUrl(it), 280, 0.3));
         const blob = await new Promise(res => src.toBlob(res, 'image/jpeg', 0.82));
         if (!blob) continue;
         url = URL.createObjectURL(blob);
@@ -12807,7 +13333,7 @@ function renderStats() {
     const show = url => { if (gen !== statsThumbGen) return; stTopThumb.replaceChildren(thumbImg(url, item.name)); stTopThumb.hidden = false; };
     if (galleryThumbs.has(item.id)) show(galleryThumbs.get(item.id));
     else {
-      (item.kind === 'image' ? makeThumb(item.url, 240) : videoThumb(item.url, 240, 0.3))
+      mediaUrl(item).then(u => (item.kind === 'image' ? makeThumb(u, 240) : videoThumb(u, 240, 0.3)))
         .then(c => new Promise(res => c.toBlob(res, 'image/jpeg', 0.82)))
         .then(blob => {
           if (!blob) return;
@@ -14288,6 +14814,7 @@ async function resetAll() {
     if (idbOpen) { const db = await idbOpen.catch(() => null); if (db) db.close(); }
     if (typeof indexedDB !== 'undefined') {
       await new Promise(done => {
+        try { indexedDB.deleteDatabase('shuffle-files'); } catch (_) { /* egal */ }
         const q = indexedDB.deleteDatabase(IDB_NAME);
         q.onsuccess = q.onerror = q.onblocked = () => done();
         setTimeout(done, 1500);
@@ -15245,7 +15772,16 @@ async function videoThumb(url, max, at) {
 async function thumbFor(item) {
   const hit = thumbCache.get(item.id);
   if (hit) { thumbCache.delete(item.id); thumbCache.set(item.id, hit); return hit; }
-  const c = item.kind === 'image' ? await makeThumb(item.url, 360) : await videoThumb(item.url, 360);
+  let c = null;
+  if (!item.url && SF.isLazy(item.file) && SF.pvHas(item.key)) {      // kleines Bild vom letzten Mal: geht sofort, auch ohne Stick
+    const b = await SF.pvGet(item.key);
+    if (b) { const bm = await createImageBitmap(b); c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; c.getContext('2d').drawImage(bm, 0, 0); }
+  }
+  if (!c) {
+    const u = await mediaUrl(item);
+    c = item.kind === 'image' ? await makeThumb(u, 360) : await videoThumb(u, 360);
+    if (SF.isLazy(item.file)) c.toBlob(b => SF.pvPut(item.key, b), 'image/jpeg', 0.8);
+  }
   thumbCache.set(item.id, c);
   const shown = new Set(frames.map(f => f._item && f._item.id));
   for (const id of thumbCache.keys()) {
@@ -15259,7 +15795,9 @@ async function thumbFor(item) {
     möglichst andere als die gerade gezeigten. */
 function pickPreviewItems(n) {
   const shown = new Set(frames.map(f => f._item && f._item.id));
-  const ok = library.filter(usable);
+  let ok = library.filter(i => usable(i) && (SF.can(i.file) || SF.pvHas(i.key)));   // ohne Erlaubnis: nur, wovon es schon ein kleines Bild gibt
+  const quick = ok.filter(i => !SF.isLazy(i.file) || SF.pvHas(i.key) || thumbCache.has(i.id));
+  if (quick.length >= n * 2) ok = quick;             // genug kleine Bilder im Vorrat: nichts vom Stick lesen (neue kommen nach und nach dazu)
   const imgs = ok.filter(i => i.kind === 'image');
   const pool = imgs.length >= n ? imgs : imgs.concat(ok.filter(i => i.kind === 'video'));
   let x = null;
@@ -15321,6 +15859,7 @@ async function fillThumbs() {
     else pending.push([f, it]);
   });
   for (const [f, it] of pending) {
+    if (state.started) return;                       // jetzt zählt die Wiedergabe
     let c;
     try { c = await thumbFor(it); } catch (_) { continue; }
     if (gen !== thumbGen) return;
@@ -15334,11 +15873,13 @@ async function fillThumbs() {
 /* Weitere Vorschaubilder im Leerlauf vorbereiten, damit das Mischen sofort neue zeigt. */
 const idle = () => new Promise(r => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 800 }) : setTimeout(r, 60)));
 async function prefetchThumbs(gen) {
-  const ok = library.filter(usable);
+  const ok = library.filter(i => usable(i) && SF.can(i.file));
   const imgs = ok.filter(i => i.kind === 'image');
-  const pool = imgs.length >= frames.length ? imgs : imgs.concat(ok.filter(i => i.kind === 'video'));
-  for (const it of shuffled(pool.filter(i => !thumbCache.has(i.id))).slice(0, 12)) {
-    if (gen !== thumbGen || state.started || thumbCache.size >= THUMB_CACHE_MAX) return;
+  let pool = imgs.length >= frames.length ? imgs : imgs.concat(ok.filter(i => i.kind === 'video'));
+  const lazy = pool.some(i => SF.isLazy(i.file));
+  if (lazy) { pool = ok.filter(i => !SF.pvHas(i.key)); await new Promise(r => setTimeout(r, 1500)); }   // gemerkter Ordner: in Ruhe ein paar neue kleine Bilder für den Vorrat
+  for (const it of shuffled(pool.filter(i => !thumbCache.has(i.id))).slice(0, lazy ? 8 : 12)) {
+    if (gen !== thumbGen || state.started || SV.open || (!lazy && thumbCache.size >= THUMB_CACHE_MAX)) return;
     await idle();
     if (gen !== thumbGen || state.started) return;
     try { await thumbFor(it); } catch (_) { /* überspringen */ }
@@ -15509,7 +16050,9 @@ async function psAdd(dir) {
       const rec = await rememberHandle(h, PD.id);
       if (!rec) continue;
       try {
-        const list = h.kind === 'directory' ? await collectFromDir(h) : [await h.getFile()];
+        const z = srcOfRec({ ...rec, handle: h });
+        await SF.ready(); await SF.scan([z]);
+        const list = SF.list(z);
         noteSrcFiles(rec.id, list);
         cacheSrc(rec.id, list);
       } catch (_) { /* später */ }
@@ -18280,6 +18823,8 @@ window.ShuffleGame = {
   volume: () => settings.volume,
   setVolume: (v, commit) => setVolume(v, commit),
   dayKey: () => dayKey(),
+  /** Video im Hintergrund anlesen (Ranking: nächstes Duell). */
+  warmVideo: (url, alive) => warmVideo(url, () => 0, alive || (() => true)).catch(() => {}),
   fileOf(k) { const f = mediaIndex().get(k); return f ? { file: f, video: kindOf(f) === 'video', name: f.name } : null; },
   /** Presets für den Filter im Tag-Bereich: [{ id, n, has(Schlüssel) }] (nur mit bekannter Dateiliste). */
   tagPresets() {
@@ -18863,8 +19408,20 @@ function fdFill(k) {
 function fdLoad(s) {
   if (s.loaded) return;
   s.loaded = true;
-  if (s.v) { const u = URL.createObjectURL(s.e.items[0].f); s.urls.push(u); s.v.src = u; }
-  else s.imgs.forEach((im, i) => { const u = URL.createObjectURL(s.e.items[i].f); s.urls.push(u); im.src = u; });
+  const put = (el, f) => {
+    const go = file => {
+      if (!s.loaded || el.getAttribute('src')) return;
+      const u = URL.createObjectURL(file); s.urls.push(u); el.src = u;
+      if (el === s.v && FD.open && FD.active === s.n) fdPlay(s);
+    };
+    if (!SF.isLazy(f) || f.f) { go(f.f || f); return; }
+    SF.open(f, true).then(go, err => {
+      if (err && err.lazy === 'root') toastOnce('fd-stick', stickMsg(err.src));
+      else if (err && err.lazy === 'perm') toastOnce('fd-perm', 'Chrome braucht noch einmal deine Erlaubnis. Schließe „Für dich“ und öffne es neu.');
+    });
+  };
+  if (s.v) put(s.v, s.e.items[0].f);
+  else s.imgs.forEach((im, i) => put(im, s.e.items[i].f));
 }
 function fdUnload(s) {
   if (!s.loaded) return;
@@ -19379,7 +19936,7 @@ function rzLoadAnswer(rz) {
   const it = rzByKey(rz.answer);
   if (!it) return;
   const put = u => { rz.url = u; for (const m of document.querySelectorAll('.rz-mos')) m.style.setProperty('--rz-img', `url("${u}")`); };
-  if (it.kind === 'image') put(it.url);
+  if (it.kind === 'image') mediaUrl(it).then(u => { if (SV.rz === rz) put(u); }).catch(() => {});
   else thumbFor(it).then(c => { if (SV.rz === rz && c) put(c.toDataURL('image/jpeg', 0.82)); }).catch(() => {});
 }
 function rzMosaic(el, rz) {
@@ -19500,7 +20057,7 @@ function rzGuess() {
     b.type = 'button'; b.dataset.k = k;
     b.setAttribute('aria-label', it ? `Tipp: ${shortName(it.name)}` : 'Tipp');
     const im = mk('img'); im.alt = ''; im.draggable = false;
-    if (it && it.kind === 'image') im.src = it.url;
+    if (it && it.kind === 'image') mediaUrl(it).then(u => { im.src = u; }).catch(() => {});
     else if (it) thumbFor(it).then(c => { if (c) im.src = c.toDataURL('image/jpeg', 0.8); }).catch(() => {});
     b.append(im);
     b.addEventListener('click', () => rzPick(k, card));
@@ -19556,8 +20113,8 @@ function rzPick(k, card) {
   setTimeout(() => { try { fin.focus({ preventScroll: true }); } catch (_) {} }, 60);
 }
 /** Geschaffte Zahlen aus dem Rätsel aufs Tagesziel (ohne Strafen, Bosse und Pausen). */
-function creditExtra(sum, secs, n) {
-  if (!(sum > 0)) return;
+function creditExtra(sum, secs, n, late) {
+  if (!(sum > 0) && !late) return;
   const d = todayRec(true);
   goalTarget();
   const before = d.hit, evs = dayEvs(d);
@@ -19719,6 +20276,23 @@ function svPick() {
   SV.last = it.id;
   return it;
 }
+/** Nächstes Medium schon öffnen und anlesen (Video: an der Stelle, an der es gleich beginnt). */
+function svAhead(tok) {
+  setTimeout(async () => {
+    const live = () => tok === SV.tok && SV.open && !document.hidden;
+    if (!live()) return;
+    const rz = SV.mode === 'rz' ? SV.rz : null, it = rz ? rzByKey(rz.items[rz.pos + 1]) : byId.get(SV.bag[SV.bag.length - 1]);
+    if (!it || !SF.can(it.file)) return;
+    try {
+      const u = await mediaUrl(it);
+      if (!live()) return;
+      if (it.kind === 'image') { const im = new Image(); im.src = u; SV.preIm = im; await im.decode(); return; }
+      const r = Math.random();
+      await warmVideo(u, V => (Number.isFinite(V) && V > SV.D + 1 ? r * (V - SV.D) : 0), live);
+      SV.pre = { id: it.id, r };
+    } catch (_) { /* dann lädt es, wenn es drankommt */ }
+  }, 900);
+}
 function svStopMedia() {
   cancelClicks();
   try { svVid.pause(); } catch (_) {}
@@ -19730,6 +20304,7 @@ function svStopMedia() {
 }
 function svNext() {
   const tok = ++SV.tok;
+  if (WV.stop) WV.stop();
   const rz = SV.mode === 'rz' ? SV.rz : null;
   if (rz) {                                          // Rätsel: feste Reihenfolge; Fehlendes zählt als zu
     while (rz.pos < RZ_N && !rzByKey(rz.items[rz.pos])) { rz.st[rz.pos] = 'miss'; rz.pos++; }
@@ -19747,8 +20322,22 @@ function svNext() {
   svNum.dataset.len = String(String(SV.n).length);
   svNum.classList.remove('pop'); void svNum.offsetWidth; svNum.classList.add('pop');
   svHud();
-  const ready = () => { if (tok !== SV.tok || SV.ready) return; SV.ready = true; SV.t0 = performance.now(); };
+  const ready = () => { if (tok !== SV.tok || SV.ready) return; SV.ready = true; SV.t0 = performance.now(); svAhead(tok); };
   const fail = () => { if (tok !== SV.tok) return; if (rz) { rz.st[rz.pos] = 'miss'; rz.pos++; } else SV.bad.add(it.id); svNext(); };     // lädt nicht: ohne Strafe weiter
+  if (!it.url) {                                     // gemerkte Datei erst öffnen, die Zeit läuft erst danach
+    svImg.onload = svImg.onerror = svVid.onplaying = svVid.onerror = svVid.onloadedmetadata = null;
+    try { svVid.pause(); } catch (_) {}
+    mediaUrl(it, true).then(() => { if (tok === SV.tok) svShow(it, tok, ready, fail); }, err => {
+      if (tok !== SV.tok) return;
+      if (err && err.lazy === 'root') toast(stickMsg(err.src), 9000);
+      else if (err && err.lazy === 'perm') toast('Chrome braucht noch einmal deine Erlaubnis für die Medien.', 5000);
+      fail();
+    });
+  } else svShow(it, tok, ready, fail);
+  svEl.classList.remove('swap'); void svEl.offsetWidth; svEl.classList.add('swap');
+  if (!SV.raf) SV.raf = requestAnimationFrame(svTick);
+}
+function svShow(it, tok, ready, fail) {
   if (it.kind === 'image') {
     try { svVid.pause(); } catch (_) {}
     svVid.onplaying = svVid.onerror = svVid.onloadedmetadata = null;
@@ -19765,7 +20354,7 @@ function svNext() {
     svVid.onloadedmetadata = () => {                 // lange Videos: ab einer zufälligen Stelle, kurze laufen in Schleife
       if (tok !== SV.tok) return;
       const d = svVid.duration;
-      if (Number.isFinite(d) && d > SV.D + 1) { try { svVid.currentTime = Math.random() * (d - SV.D); } catch (_) {} }
+      if (Number.isFinite(d) && d > SV.D + 1) { try { svVid.currentTime = (SV.pre && SV.pre.id === it.id ? SV.pre.r : Math.random()) * (d - SV.D); } catch (_) {} }
     };
     svVid.loop = true;
     svVid.muted = SV.muted;
@@ -19775,8 +20364,6 @@ function svNext() {
     const pr = svVid.play();
     if (pr && pr.catch) pr.catch(() => { if (tok === SV.tok && !svVid.muted) { svVid.muted = true; svVid.play().catch(() => {}); } });
   }
-  svEl.classList.remove('swap'); void svEl.offsetWidth; svEl.classList.add('swap');
-  if (!SV.raf) SV.raf = requestAnimationFrame(svTick);
 }
 const svElapsed = () => (SV.ready ? SV.acc + (SV.paused ? 0 : (performance.now() - SV.t0) / 1000) : SV.acc);
 function svTick() {
@@ -20372,6 +20959,9 @@ if (awayNote && !bootHint) toast(awayNote, 6000);
     else { if (firstRun) bootBadges = got; else badgeQueue.push(...got); flushBadges(); }
   }
 }
+if (syncBack) setTimeout(() => toast(`Auf zwei Geräten doppelt gekauft oder Vorrat voll: +${fmtInt(syncBack)} Münzen zurück.`, 5200), 1800);
+{ const d = todayRec(false);         // Punkte von zwei Geräten zusammen reichen fürs Tagesziel
+  if (d && d.gl && !d.hit && !d.dlf && d.gv > 0 && d.sum >= goalAll(d)) setTimeout(() => creditExtra(0, 0, 0, true), 1200); }
 updBoot();                          // neue Version auf GitHub?
 
 };
@@ -20731,13 +21321,21 @@ function rt(f) {
   }
   return r;
 }
+const RF = window.ShuffleFiles, NOPE = Symbol('nicht offen');
+/** Gemerkte Datei öffnen (für Duell, Ansicht, Album); danach liefert urlOf die Adresse. */
+function openMedia(f, id, may) {
+  const file = rt(f).files.get(id);
+  return file ? RF.open(file, may) : Promise.reject(new Error('nicht geladen'));
+}
+const needOpen = (f, id) => { const file = rt(f).files.get(id); return RF.isLazy(file) && !file.f; };
+const openErr = err => (err && err.lazy === 'root' ? `„${err.src.name}“ nicht erreichbar. Steckt der USB-Stick?` : err && err.lazy === 'perm' ? 'Zugriff nicht erlaubt' : 'Datei nicht gefunden');
 const itemOf = (f, id) => (f ? rt(f).map.get(id) : undefined);
 const isLoaded = (f, id) => rt(f).files.has(id);
 const loadedCount = f => rt(f).files.size;
 function urlOf(f, id) {
   const r = rt(f);
   let u = r.urls.get(id);
-  if (!u) { const file = r.files.get(id); if (!file) return null; u = URL.createObjectURL(file); r.urls.set(id, u); }
+  if (!u) { let file = r.files.get(id); if (RF.isLazy(file)) file = file.f; if (!file) return null; u = URL.createObjectURL(file); r.urls.set(id, u); }
   return u;
 }
 function eng(f) {
@@ -21125,6 +21723,13 @@ async function makeThumb(file, vid) {
     return await toJpeg(v, W, Math.max(1, Math.round(v.videoHeight * W / v.videoWidth)));
   } catch (_) { return null; } finally { v.removeAttribute('src'); try { v.load(); } catch (_) {} URL.revokeObjectURL(url); }
 }
+/** Vorschaubild; gemerkte Datei vorher still öffnen. NOPE: geht gerade nicht (Erlaubnis, Stick), später noch einmal. */
+async function openThumb(file, vid) {
+  let ff;
+  try { ff = await RF.open(file); } catch (_) { return NOPE; }
+  return makeThumb(ff, vid);
+}
+RF.onPerm(() => { NEG.clear(); if (typeof isOpen !== 'undefined' && isOpen && topView() === 'folder') refresh(); });
 function thumbUrl(f, it, alive) {
   const k = it.k;
   let p = TH.get(k);
@@ -21137,7 +21742,8 @@ function thumbUrl(f, it, alive) {
     if (!blob) {
       const file = rt(f).files.get(it.i);
       if (!file) return null;
-      blob = await job(() => makeThumb(file, it.v), it.v, alive);
+      blob = await job(() => openThumb(file, it.v), it.v, alive);
+      if (blob === NOPE) return null;
       if (blob === SKIP) { skipped = true; return null; }
       if (!blob) { FAIL.add(k); return null; }
       thPut(k, blob);
@@ -21235,15 +21841,12 @@ function memLabel(list) {
 /** Gemerkt und noch nicht geladen? */
 const memWaiting = f => srcOf(f).some(x => x.state !== 'loaded' && x.state !== 'missing');
 const isMediaName = n => IMG_EXT.test(n) || VID_EXT.test(n);
-async function collectFromDir(dir, depth = 0, out = []) {
-  for await (const h of dir.values()) {
-    if (!h.name || h.name.startsWith('.')) continue;
-    if (h.kind === 'file') {
-      if (!isMediaName(h.name)) continue;
-      try { out.push(await h.getFile()); } catch (_) { /* einzelne unlesbare Datei überspringen */ }
-    } else if (h.kind === 'directory' && depth < 12) await collectFromDir(h, depth + 1, out);
-  }
-  return out;
+/** Gemerkte Einträge → Medien: Bekanntes sofort aus der Merkliste, sonst (nur beim ersten Mal) alles lesen. */
+const rkSrc = x => RF.src(`r${x.id}`, x);
+async function readSrcs(xs, msg) {
+  await RF.ready();
+  const zs = xs.filter(x => x.id != null).map(rkSrc), rs = await RF.scan(zs, { onProg: (d, t) => { if (t > 60 && d && d % 50 === 0) { slowDone(); toast(`${msg} ${fmt(d)} von ${fmt(t)}`, 30000); } } });
+  return { files: zs.flatMap(z => RF.list(z)), err: rs.err, zs, added: rs.added };
 }
 async function rememberAll(f, handles) {
   if (!canRemember() || !handles.length) return;
@@ -21283,6 +21886,7 @@ async function forgetSources(f) {
   const list = SRCM.get(f.i) || [];
   SRCM.delete(f.i);
   if (!list.length) return;
+  for (const x of list) if (x.id != null) RF.drop(`r${x.id}`);
   try { await thTx('readwrite', st => { for (const x of list) if (x.id != null) st.delete(x.id); return null; }, 'src'); } catch (_) { /* egal */ }
 }
 let readT = 0;
@@ -21305,10 +21909,10 @@ async function pickRemember(f, dir) {
   const files = [];
   slowToast('Medien werden gelesen …');
   try {
-    for (const h of handles) {
-      try { files.push(...(h.kind === 'directory' ? await collectFromDir(h) : [await h.getFile()])); } catch (_) { /* nicht lesbar */ }
-    }
     await rememberAll(f, handles);
+    const xs = srcOf(f).filter(x => handles.includes(x.handle)), ok = xs.filter(x => x.id != null);
+    if (ok.length) files.push(...(await readSrcs(ok, 'Medien werden gelesen:')).files);
+    if (ok.length < handles.length) for (const h of handles) if (h.kind !== 'directory' && !ok.some(x => x.handle === h)) { try { files.push(await h.getFile()); } catch (_) { /* nicht lesbar */ } }
   } finally { slowDone(); }
   if (!files.length && handles.some(h => h.kind === 'directory')) { toast('In diesem Ordner sind keine Bilder oder Videos.', 3600); refresh(); return; }
   await loadInto(f, files);
@@ -21335,29 +21939,24 @@ async function resume(f, byClick) {
   resuming = true;
   refresh();
   try {
-    let refused = false;
-    for (const x of todo) {
-      let p = 'prompt';
-      try { p = await x.handle.queryPermission({ mode: 'read' }); } catch (_) { /* unbekannt */ }
-      if (p !== 'granted' && byClick && !refused) {
-        try { p = await x.handle.requestPermission({ mode: 'read' }); if (p !== 'granted') refused = true; }
-        catch (err) { if (err && err.name === 'NotFoundError') { x.state = 'missing'; continue; } refused = true; }
-      }
-      x.perm = p;
+    await RF.ready();
+    const files = [], zs = todo.map(rkSrc), known = todo.every((x, i) => zs[i].done);
+    if (known) {                                        // Merkliste: sofort, ohne Erlaubnis und ohne zu lesen
+      const r = rt(f), have = zs.flatMap(z => RF.list(z)).filter(x => r.byKey.has(`${x.name}|${x.size}`));
+      todo.forEach((x, i) => { x.state = 'loaded'; x.count = zs[i].files.size; });
+      if (have.length) { ingest(f, have); bump(); }
+      setTimeout(() => rkRescan(f, zs), 5000);
+      return have.length > 0;
     }
+    if (byClick) await RF.ask(zs); else for (const z of zs) await RF.query(z);
+    todo.forEach((x, i) => { x.perm = zs[i].perm; if (zs[i].bad) x.state = 'missing'; });
     if (!byClick && todo.some(x => x.state !== 'missing' && x.perm !== 'granted')) return false;   // ohne Tipp nicht nachfragen
-    const files = [];
     slowToast('Medien werden geladen …');
     try {
-      for (const x of todo) {
-        if (x.state === 'missing') continue;
-        if (x.perm !== 'granted') { x.state = 'denied'; continue; }
-        try {
-          const list = x.type === 'dir' ? await collectFromDir(x.handle) : [await x.handle.getFile()];
-          x.state = 'loaded'; x.count = list.length;
-          files.push(...list);
-        } catch (err) { x.state = err && err.name === 'NotAllowedError' ? 'denied' : 'missing'; }
-      }
+      const go = todo.filter(x => x.state !== 'missing' && x.perm === 'granted'), rs = await readSrcs(go, 'Medien werden gelesen:');
+      for (const x of todo) if (x.state !== 'missing' && x.perm !== 'granted') x.state = 'denied';
+      for (const x of go) { const z = rkSrc(x), err = rs.err.get(z); x.state = err ? (err.name === 'NotAllowedError' ? 'denied' : 'missing') : 'loaded'; x.count = z.files.size; }
+      files.push(...rs.files);
     } finally { slowDone(); }
     const missing = todo.filter(x => x.state === 'missing'), denied = todo.filter(x => x.state === 'denied');
     if (files.length) await loadInto(f, files, { extra: missing.length ? `${memLabel(missing)} nicht mehr gefunden (gelöscht, verschoben oder umbenannt).` : '' });
@@ -21365,6 +21964,13 @@ async function resume(f, byClick) {
     else if (denied.length && byClick) toast('Ohne deine Erlaubnis kann die App die gemerkten Medien nicht öffnen.', 4200);
     return files.length > 0;
   } finally { resuming = false; refresh(); }
+}
+/** Später im Hintergrund: Sind im Ordner Medien dazugekommen? Dann wie gewohnt fragen, ob sie ins Ranking sollen. */
+async function rkRescan(f, zs) {
+  const ok = zs.filter(z => z.perm === 'granted' && !z.bad);
+  if (!ok.length) return;
+  const rs = await RF.scan(ok, { slow: true, lanes: 2 });
+  if (rs.added.length && isOpen && topView() === 'folder' && FV.f === f) await loadInto(f, rs.added);
 }
 /** Medien, die das Spiel schon geladen hat, gleich übernehmen (kein neues Lesen). */
 function fromGame(f) {
@@ -22611,6 +23217,13 @@ function setMedia(c, f, it, duel) {
     c.miss.replaceChildren(...kids);
     if (it) thumbUrl(f, it).then(u => { if (u && c.id === it.i) th.src = u; else th.remove(); });
   };
+  if (it && !url && needOpen(f, it.i)) {                             // gemerkt: erst öffnen, so lange das kleine Bild zeigen
+    stopVid(c.vid); c.vid.hidden = true; if (c.vtag) c.vtag.hidden = true;
+    c.img.onerror = null; c.img.hidden = false; c.img.removeAttribute('src');
+    thumbUrl(f, it).then(u => { if (u && c.id === it.i && needOpen(f, it.i)) c.img.src = u; });
+    openMedia(f, it.i, true).then(() => { if (c.id === it.i) setMedia(c, f, it, duel); }, err => { if (c.id === it.i) showMiss(openErr(err), duel); });
+    return;
+  }
   if (!it || !url) { showMiss('Nicht geladen', duel); return; }
   c.img.onerror = () => { if (c.id === it.i) showMiss('Lässt sich nicht anzeigen', duel); };
   if (it.v) {
@@ -22884,9 +23497,17 @@ function showCard(c, f, id) {
 const PRE = new Map();
 function preImg(f, id) {
   const it = itemOf(f, id);
-  if (!it || it.v) return;
+  if (it && needOpen(f, id)) { openMedia(f, id).then(() => preImg(f, id)).catch(() => {}); return; }
+  if (!it) return;
   const u = urlOf(f, id);
   if (!u || PRE.has(u)) return;
+  if (it.v) {
+    const g = GAME(), d = DU.d;
+    PRE.set(u, null);
+    if (PRE.size > 10) PRE.delete(PRE.keys().next().value);
+    if (g && g.warmVideo) setTimeout(() => g.warmVideo(u, () => topView() === 'duel' && DU.d === d), 1200);
+    return;
+  }
   const im = new Image();
   im.decoding = 'async'; im.src = u;
   if (im.decode) im.decode().catch(() => {});
@@ -23586,7 +24207,8 @@ function thumbKey(k) {
     if (!blob) {
       const src = fileForKey(k);
       if (!src) return null;
-      blob = await job(() => makeThumb(src.file, src.video));
+      blob = await job(() => openThumb(src.file, src.video));
+      if (blob === NOPE) return null;
       if (!blob) { FAIL.add(k); return null; }
       thPut(k, blob);
     }
@@ -23918,9 +24540,10 @@ function openAlBig(k, from) {
   miss.hidden = !!src;
   $('rkAlBigFs').hidden = !FS_OK || !src;
   abImg.hidden = abVid.hidden = true;
-  if (src) {
-    AB.url = URL.createObjectURL(src.file);
+  const showIt = file => {
+    AB.url = URL.createObjectURL(file);
     if (src.video) {
+      abImg.hidden = true;
       abVid.hidden = false;
       volOn(abVid);
       abVid.muted = false;
@@ -23928,10 +24551,13 @@ function openAlBig(k, from) {
       const p = abVid.play();
       if (p && p.catch) p.catch(() => {});
     } else { abImg.hidden = false; abImg.src = AB.url; }
-  } else {
+  };
+  if (src && !(RF.isLazy(src.file) && !src.file.f)) showIt(src.file.f || src.file);
+  else {
+    if (src) RF.open(src.file, true).then(file => { if (AB.k === k && !abBox.hidden && !AB.url) showIt(file); }, err => { if (AB.k === k) { miss.hidden = false; toast(openErr(err), 5000); } });
     abImg.hidden = false;
     abImg.removeAttribute('src');
-    thumbKey(k).then(u => { if (AB.k === k && u) abImg.src = u; });
+    thumbKey(k).then(u => { if (AB.k === k && u && !AB.url) abImg.src = u; });
   }
   abBox.hidden = false;
   const card = $('rkAlBigCard');
@@ -24257,7 +24883,18 @@ function drawGuess(rise) {
     c.el.classList.remove('win', 'bad', 'in', 'rise'); void c.el.offsetWidth; c.el.classList.add(i === 0 && rise ? 'rise' : 'in');
     c.lab.textContent = i === 0 ? hlLabel(e) : '';
     c.lab.hidden = i !== 0;
+    if (it && !url && needOpen(e.f, e.id)) {
+      stopVid(c.vid); c.vid.hidden = true; c.img.hidden = false; c.img.removeAttribute('src');
+      openMedia(e.f, e.id, true).then(() => { if ((i ? GS.b : GS.a) === e) hlShow(c, it, urlOf(e.f, e.id)); }, err => toast(openErr(err), 5000));
+      return;
+    }
     if (!it || !url) return;
+    hlShow(c, it, url);
+  });
+  $('hlBtns').hidden = !!GS.res;
+  if (GS.res) revealGuess();
+}
+function hlShow(c, it, url) {
     if (it.v) {
       c.img.hidden = true; c.img.removeAttribute('src');
       c.vid.hidden = false;
@@ -24268,9 +24905,6 @@ function drawGuess(rise) {
       stopVid(c.vid); c.vid.hidden = true;
       c.img.hidden = false; c.img.src = url;
     }
-  });
-  $('hlBtns').hidden = !!GS.res;
-  if (GS.res) revealGuess();
 }
 function revealGuess() {
   const c = GC[1], { ok } = GS.res;
