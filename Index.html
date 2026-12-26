@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="107">
+<meta name="shuffle-version" content="108">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -3193,6 +3193,9 @@ body.rk-open #app { visibility: hidden; }
 .rk-vfill { position: absolute; left: 0; top: 50%; width: 0; height: 4px; margin-top: -2px; border-radius: 2px; background: #fff; pointer-events: none; }
 .rk-vknob { position: absolute; left: 0; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); pointer-events: none; }
 .rk-vtime { flex: none; min-width: 76px; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .85); }
+.rk-skip { position: absolute; z-index: 3; left: 50%; top: 50%; padding: 10px 20px; border-radius: 999px; background: rgba(0, 0, 0, .62); color: #fff; font-size: 22px; font-weight: 750; font-variant-numeric: tabular-nums; transform: translate(-50%, -50%); opacity: 0; pointer-events: none; }
+.rk-skip.on { animation: rk-skip .8s ease-out; }
+@keyframes rk-skip { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.85); } 12%, 60% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); } }
 .rk-vtag { position: absolute; left: 8px; top: 8px; z-index: 2; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(0, 0, 0, .55); pointer-events: none; }
 .rk-miss {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
@@ -4871,7 +4874,7 @@ body.slot-open { overflow: hidden; }
       <button type="button" class="pill" id="rkUndo"><svg class="i"><use href="#i-undo"/></svg>Rückgängig</button>
       <button type="button" class="pill" id="rkTie"><svg class="i"><use href="#i-equal"/></svg>Gleich gut</button>
     </footer>
-    <p class="rk-keys only-mouse" id="rkDKeys">← oder ↑ erstes · → oder ↓ zweites · Leertaste gleich gut · Z rückgängig</p>
+    <p class="rk-keys only-mouse" id="rkDKeys">← erstes · → zweites · Leertaste gleich gut · Z rückgängig · ↑ ↓ Videos 10 s vor und zurück</p>
   </section>
 
   <section class="rk-view rk-viewer" id="rkView" aria-labelledby="rkVTitle">
@@ -26261,12 +26264,14 @@ function buildCard(el, side) {
   vol.title = 'Lautstärke (Mausrad geht auch)';
   pop.append(vol);
   volw.append(pop, snd);
+  bBack.title = '15 Sekunden zurück · Taste ↓: beide 10 Sekunden zurück'; bFwd.title = '15 Sekunden vor · Taste ↑: beide 10 Sekunden vor';
   for (const x of [bBack, bFwd, snd, vol]) x.tabIndex = -1;           // kein Fokus: die Leertaste bleibt „gleich gut“
   bar.append(bBack, track, time, bFwd, volw);
-  media.append(img, vid, miss, vtag, zoom, badge, bar);
+  const skip = mk('span', 'rk-skip'); skip.setAttribute('aria-hidden', 'true');
+  media.append(img, vid, miss, vtag, zoom, badge, skip, bar);
   const strip = mk('div', 'rk-strip');
   el.replaceChildren(media, strip);
-  const c = { el, media, img, vid, miss, vtag, zoom, strip, id: null, side, bar, fill, knob, time, snd, sndOn: null, vol };
+  const c = { el, media, img, vid, miss, vtag, zoom, skip, strip, id: null, side, bar, fill, knob, time, snd, sndOn: null, vol };
   bar.addEventListener('click', e => e.stopPropagation());       // in der Leiste wählt ein Klick nie den Sieger
   bar.addEventListener('mousedown', e => { if (!e.target.closest('.rk-vol')) e.preventDefault(); });   // Regler braucht die Maus
   bBack.addEventListener('click', () => cardSeek(c, vid.currentTime - 15));
@@ -26365,6 +26370,25 @@ function cardSeek(c, t) {
   const o = CARDS[1 - c.side];
   if (D.ui.lk && o && o.id != null && !o.vid.hidden) seekWrap(o.vid, x);
   barSync(c);
+}
+/** ↑ / ↓ im Duell: beide Videos gleichzeitig um dt Sekunden, jedes von seiner Stelle aus (mit „Beide mitspulen“ an dieselbe Stelle).
+    Am Ende geht es von vorn weiter, am Anfang bleibt es bei 0. */
+const DU_SKIP = 10;
+let skipT = 0;
+function skipBoth(dt) {
+  const len = c => { const d = c.vid.duration; return c.id != null && !c.vid.hidden && d > 0 && Number.isFinite(d) ? d : 0; };
+  const L = CARDS.filter(len).sort((a, b) => len(b) - len(a));
+  if (!L.length) return;
+  const move = c => { const d = len(c), x = c.vid.currentTime + dt; return x >= d - 0.05 ? x % d : Math.max(0, x); };
+  const lead = D.ui.lk ? move(L[0]) : -1;
+  for (const c of L) {
+    try { c.vid.currentTime = lead >= 0 ? lead % len(c) : move(c); } catch (_) { /* egal */ }
+    barSync(c);
+    c.skip.textContent = `${dt > 0 ? '+' : '−'}${Math.abs(dt)} s`;
+    c.skip.classList.remove('on');
+    void c.skip.offsetWidth;
+    c.skip.classList.add('on');
+  }
 }
 /** Ton an/aus; es hat immer nur ein Video Ton. */
 function cardSound(c) {
@@ -27004,6 +27028,12 @@ window.addEventListener('keydown', e => {
   const t = e.target, typing = !!(t && t.matches && t.matches('input:not([type="range"]), textarea'));
   if (e.key === 'Escape') { e.preventDefault(); back(); return; }
   const layer = topLayer(), v = topView();
+  if (v === 'duel' && DU.d && !typing && !layer && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+    e.preventDefault();                                          // gehalten: weiterspulen, aber nicht schneller, als ein Video mitkommt
+    const now = performance.now();
+    if (!e.repeat || now - skipT > 220) { skipT = now; skipBoth(e.key === 'ArrowUp' ? DU_SKIP : -DU_SKIP); }
+    return;
+  }
   if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'z' || e.key === 'Z') && !typing && v === 'duel' && !layer) { e.preventDefault(); undoDuel(); return; }
   if (typing || e.ctrlKey || e.metaKey || e.altKey || layer) return;
   if (e.repeat && (v === 'duel' || v === 'guess' || v === 'pro')) { e.preventDefault(); return; }   // gehaltene Taste: nur eine Entscheidung
@@ -27019,8 +27049,8 @@ window.addEventListener('keydown', e => {
     }
   } else if (v === 'duel' && DU.d) {
     switch (e.key) {
-      case 'ArrowLeft': case 'ArrowUp': case '1': choose(0); break;
-      case 'ArrowRight': case 'ArrowDown': case '2': choose(1); break;
+      case 'ArrowLeft': case '1': choose(0); break;
+      case 'ArrowRight': case '2': choose(1); break;
       case ' ': case '=': case '0': tie(); break;
       case 'Backspace': case 'z': case 'Z': undoDuel(); break;
       default: ok = false;
