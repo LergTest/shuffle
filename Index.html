@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="shuffle-version" content="106">
+<meta name="shuffle-version" content="107">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -2160,8 +2160,15 @@ svg.i.coin { width: 16px; height: 16px; display: inline-block; vertical-align: -
 .daycard .tasks, .stats .tasks { text-align: left; }
 .boss-line { margin: 10px 0 0; padding: 8px 12px; border-radius: 16px; font-size: 13px; line-height: 1.4; background: rgba(255, 70, 90, .07); border: 1px solid rgba(255, 110, 125, .28); }
 .boss-line.won { background: rgba(255, 207, 107, .08); border-color: rgba(255, 207, 107, .3); }
-.pill.reroll { width: 100%; margin-top: 12px; }
-.goal-actions .pill.reroll { width: auto; margin-top: 0; }
+.pill.ev-roll { margin-top: 9px; height: auto; min-height: 36px; padding: 7px 14px; font-size: 13px; white-space: normal; text-align: left; }
+.day-ev .pill.ev-roll span { display: inline; }
+.day-one { margin-top: 12px; text-align: center; }
+.day-evs li.neu { animation: cardflip .55s var(--ease) both; }
+.ev-medal.roll { animation: diceroll .5s ease-in both; }
+.dn-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.dn-pick[hidden] { display: none; }
+.dn-pick p { flex: 1 0 100%; margin: 0; font-size: 13.5px; font-weight: 650; }
+.dn-pick .pill { gap: 6px; }
 .daycard.flip .day-badge, .daycard.flip h2, .daycard.flip .sub, .daycard.flip .day-evs { animation: cardflip .55s var(--ease) both; }
 .day-badge.roll { animation: diceroll .5s ease-in both; }
 @keyframes cardflip { from { opacity: 0; transform: rotateX(70deg) translateY(-8px); } }
@@ -2198,7 +2205,7 @@ svg.i.coin { width: 16px; height: 16px; display: inline-block; vertical-align: -
 .bd.boss.got { background: rgba(255, 90, 110, .06); border-color: rgba(255, 110, 125, .24); }
 @media (prefers-reduced-motion: reduce) {
   #bossHud.hit .bh-ico, #bossHud.heal .bh-ico, .bi-ico.drop, #bossIntro.calm .bi-ico, #app.boss-shake #stage, .stats-chest.closed .chest-btn,
-  .stats-chest.pop .chest-ico, .daycard.flip *, .day-badge.roll, .bh-fx { animation: none !important; }
+  .stats-chest.pop .chest-ico, .daycard.flip *, .day-badge.roll, .ev-medal.roll, .day-evs li.neu, .bh-fx { animation: none !important; }
 }
 #rangeTag .tag-lot {
   display: inline-block; margin: 0 6px 0 -5px; padding: 1px 7px; border-radius: 999px;
@@ -4015,7 +4022,6 @@ body.slot-open { overflow: hidden; }
     <div class="goal-actions" id="goalActions">
       <button type="button" class="pill sm" id="statsOpen" hidden><svg class="i"><use href="#i-flame"/></svg>Bilanz ansehen</button>
       <button type="button" class="pill sm" id="zugabeStart" hidden><svg class="i"><use href="#i-mic"/></svg>Zugabe starten</button>
-      <button type="button" class="pill sm reroll" id="todayReroll" hidden><svg class="i"><use href="#i-dice"/></svg>Neu würfeln</button>
       <button type="button" class="pill sm" id="todayBet" hidden><svg class="i"><use href="#i-target"/></svg>Tageswette</button>
     </div>
     <div class="hist-head">
@@ -4221,6 +4227,7 @@ body.slot-open { overflow: hidden; }
             <button type="button" class="pill sm" id="dnCut" hidden></button>
             <button type="button" class="link" id="dnSet">Einstellungen anpassen</button>
           </div>
+          <div class="dn-pick" id="dnPick" role="group" aria-label="Welches Ereignis soll weg?" hidden></div>
         </div>
         <button type="button" class="row-btn lib-row" id="hubLib" hidden aria-controls="libPanel"><span class="ico"><svg class="i"><use href="#i-photo"/></svg></span><span class="row-txt"><b id="hubLibN"></b><small>Hinzufügen, Presets, Liste leeren</small></span><svg class="i chev"><use href="#i-chev-r"/></svg></button>
         <span id="mediaHome" hidden></span>
@@ -4526,7 +4533,7 @@ body.slot-open { overflow: hidden; }
     <h2 id="dayTitle"></h2>
     <p class="sub" id="dayText"></p>
     <ul class="day-evs" id="dayEvList" hidden></ul>
-    <button type="button" class="pill sm reroll" id="dayReroll" hidden><svg class="i"><use href="#i-dice"/></svg>Neu würfeln</button>
+    <div class="day-one" id="dayOne" hidden></div>
     <button type="button" class="pill sm bet-btn" id="dayBet" hidden><svg class="i"><use href="#i-target"/></svg>Tageswette abschließen</button>
     <ul class="day-lines" id="dayLines" hidden></ul>
     <div id="dayTasks" hidden></div>
@@ -7132,9 +7139,9 @@ const introShop = $('introShop');
 const bossHud = $('bossHud'), bhIco = $('bhIco'), bhName = $('bhName'), bhPips = $('bhPips'), bhFill = $('bhFill'), bhGhost = $('bhGhost');
 const bhSegs = $('bhSegs'), bhHp = $('bhHp'), bhTime = $('bhTime');
 const bossIntroEl = $('bossIntro'), biKicker = $('biKicker'), biIco = $('biIco'), biName = $('biName'), biText = $('biText'), biMeta = $('biMeta');
-const todayTasks = $('todayTasks'), bossLine = $('bossLine'), todayReroll = $('todayReroll');
+const todayTasks = $('todayTasks'), bossLine = $('bossLine');
 const invCoins = $('invCoins'), invPcard = $('invPcard'), invUmb = $('invUmb'), invSpin = $('invSpin');
-const dayTasks = $('dayTasks'), dayReroll = $('dayReroll');
+const dayTasks = $('dayTasks'), dayOne = $('dayOne');
 const stTaskBox = $('stTaskBox'), stTaskHead = $('stTaskHead'), stTasks = $('stTasks'), stChestBox = $('stChestBox'), chestBtn = $('chestBtn');
 const chestIco = $('chestIco'), chestTitle = $('chestTitle'), chestSub = $('chestSub'), chestActs = $('chestActs');
 const chestTakeBtn = $('chestTakeBtn'), chestDoubleBtn = $('chestDoubleBtn');
@@ -10076,6 +10083,7 @@ const CLASH = [['gold', 'pech'], ['gold', 'muenze'], ['kleeblatt', 'bleiregen'],
   ['eiszeit', 'doppelschicht'], ['deadline', 'doppelschicht'], ['keinzurueck', 'sudden'], ['keinzurueck', 'verbot'], ['gesperrt', 'verbot']];
 /* Auslosung: jeden Tag zwei Ereignisse, immer mindestens ein fieses oder eine Katastrophe */
 const KATA_P = 0.13, KATA2_P = 0.015;          // Katastrophe etwa jeden 8. Tag, zwei auf einmal ganz selten
+const KATA_ALONE = 0.03;                       // Katastrophe beim Neuwürfeln, wenn schon ein fieses bleibt: ganz selten
 const KATA_COINS = 150;                        // fürs Überstehen (je Katastrophe)
 const INV_STEAL = 30;                          // Invasion: so viele Münzen klaut jeder fliehende Boss
 const evCat = id => { const g = EVENTS[id] ? EVENTS[id].good : 0; return g <= -2 ? 'kata' : g < 0 ? 'bad' : g > 0 ? 'good' : 'neutral'; };
@@ -10622,10 +10630,10 @@ function ensureDay() {
   return true;
 }
 /** Tagesereignisse ziehen: eins, an jedem zweiten Tag zwei (nie aus derselben Gruppe, nie widersprüchlich). */
-function drawEvents(k, debt) {
-  if (TEST.plain) return [];
+/** Passt ein Ereignis heute zu denen, die schon feststehen? */
+function evFits(k, debt) {
   const locked = !!(days[k] && days[k].gl);
-  const fits = (id, chosen) => {
+  return (id, chosen) => {
     const e = EVENTS[id];
     if (!e || (locked && e.goal)) return false;
     if (e.wkend && !isWeekend(k)) return false;
@@ -10637,9 +10645,22 @@ function drawEvents(k, debt) {
     if (id === 'steuer' && meta.coins < 40) return false;          // nichts zu holen
     return !chosen.includes(id) && chosen.every(c => !clash(c, id));
   };
+}
+const slot2 = () => { const x = Math.random(); return x < 0.45 ? 'good' : x < 0.65 ? 'neutral' : 'bad'; };
+/** Ersatz für ein weggewürfeltes Ereignis. keep = was bleibt: Ist es fies oder eine Katastrophe, kann alles kommen, sonst nur
+    fies oder eine Katastrophe. So ist immer mindestens ein fieses dabei. '' = es passt keins. */
+function drawInstead(k, debt, old, keep) {
+  const fits = evFits(k, debt), ok = x => x !== old && fits(x, keep), hard = keep.some(e => EVENTS[e].good < 0), r = Math.random();
+  const c = r < (hard ? KATA_ALONE : KATA_P) ? 'kata' : hard ? slot2() : 'bad';
+  const id = drawCard(x => ok(x) && evCat(x) === c) || drawCard(x => ok(x) && EVENTS[x].good < 0);
+  if (id) meta.recent = [...meta.recent, id].slice(-RECENT_N);
+  return id;
+}
+function drawEvents(k, debt) {
+  if (TEST.plain) return [];
+  const fits = evFits(k, debt);
   // erst die Arten: fies oder Katastrophe sicher, die zweite gut, neutral oder fies (nie gut + gut, gut + neutral)
   const r = Number.isFinite(TEST.kata) ? TEST.kata : Math.random();
-  const slot2 = () => { const x = Math.random(); return x < 0.45 ? 'good' : x < 0.65 ? 'neutral' : 'bad'; };
   const cats = r < KATA2_P ? ['kata', 'kata'] : r < KATA_P ? ['kata', slot2()] : ['bad', slot2()];
   const chosen = [];
   for (const c of cats) {
@@ -11662,43 +11683,48 @@ function eventGifts(evs, sign) {
   if (evs.includes('dieb')) meta.jokers = clamp(meta.jokers - sign, 0, JOKER_MAX);
   if (evs.includes('engel')) meta.shields = clamp(meta.shields + sign, 0, SHIELD_MAX);
 }
-function canReroll() {
+/** i = welches der Tagesereignisse; ohne: irgendeins. Ein heute geschenkter Joker zählt nicht, ein geklauter kommt zurück, wenn der Dieb geht. */
+function canReroll(i) {
   const t = meta.today, d = todayRec(false);
   if (TEST.plain || t.day !== dayKey() || isBigDay() || (d && d.gl) || !t.evs.length) return false;
-  return meta.jokers - (t.evs.includes('geschenk') ? 1 : 0) + (t.evs.includes('dieb') ? 1 : 0) >= 1;
+  if (i === undefined) return t.evs.some((e, n) => canReroll(n));
+  return !!t.evs[i] && meta.jokers - (t.evs.includes('geschenk') ? 1 : 0) + (t.evs[i] === 'dieb' ? 1 : 0) >= 1;
 }
 /** Warum gerade nicht neu gewürfelt werden kann ('' = geht). */
-function rerollBlock() {
+function rerollBlock(i) {
   const t = meta.today, d = todayRec(false);
   if (t.day !== dayKey() || isBigDay() || !t.evs.length) return 'Heute gibt es kein Tagesereignis.';
   if (d && d.gl) return 'Dein Tagesziel steht schon fest. Neu würfeln geht nur vor dem ersten Start des Tages.';
-  if (!canReroll()) return 'Zum Neuwürfeln brauchst du einen Joker.';
+  if (!canReroll(i)) return 'Zum Neuwürfeln brauchst du einen Joker.';
   return '';
 }
-function rerollEvents() {
-  if (!canReroll()) return null;
-  const t = meta.today, k = t.day, old = [...t.evs];
-  eventGifts(old, -1);
+/** Ereignis i neu würfeln, das andere bleibt mit allem, was es schon bewirkt hat. */
+function rerollEvent(i) {
+  if (!canReroll(i)) return null;
+  const t = meta.today, k = t.day, old = t.evs[i], keep = t.evs.filter((e, n) => n !== i);
+  eventGifts([old], -1);
   meta.jokers -= 1;
+  const id = drawInstead(k, t.debt0, old, keep);
+  if (!id) { meta.jokers += 1; eventGifts([old], 1); return null; }
   meta.tot.rr += 1;
   t.rr = (t.rr || 0) + 1;
-  const evs = drawEvents(k, t.debt0);
+  const evs = t.evs.map((e, n) => (n === i ? id : e));
   t.evs = evs;
-  t.fresh = evs.filter(e => !meta.seen.includes(e));
-  for (const e of evs) if (!meta.seen.includes(e)) meta.seen.push(e);
+  t.fresh = evs.filter(e => (e === id ? !meta.seen.includes(e) : t.fresh.includes(e)));
+  if (!meta.seen.includes(id)) meta.seen.push(id);
   t.debt = evs.includes('erlass') ? 0 : t.debt0;
-  eventGifts(evs, 1);
+  eventGifts([id], 1);
   t.lotAt = rand(0.1, 0.85);
   t.lotShown = false;
-  if (old.includes('invasion') || evs.includes('invasion')) { const pb = planDayBosses(k, false, evs); t.boss = pb.boss; t.inv = pb.inv; }
+  if (old === 'invasion' || id === 'invasion') { const pb = planDayBosses(k, false, evs); t.boss = pb.boss; t.inv = pb.inv; }
   t.tasks = planTasks(k, evs, false, t.boss);
   const d = days[k];
   if (d) { d.evs = [...evs]; saveDays(); }
   goalPreview.sig = '';
   saveMeta();
   renderJokerUI(false);
-  checkBadges({ rerollBad: evs.length > 0 && evs.every(e => EVENTS[e].good < 0) });
-  return { old, evs };
+  checkBadges({ rerollBad: evs.every(e => EVENTS[e].good < 0) });
+  return { old, id, evs };
 }
 
 /* ── Bosse ── */
@@ -12013,7 +12039,7 @@ const BADGES = [
   { id: 'allin', g: 'Glück', icon: '🤑', name: 'Alles oder nichts', desc: 'Bei „Doppelt oder nichts“ dreimal hintereinander gewonnen', test: () => meta.tot.dn3 >= 1 },
   { id: 'pilz', g: 'Glück', icon: '🍄', name: 'Glücks­pilz', desc: 'An einem Glückspilz-Tag einen Joker gefunden', test: () => meta.tot.luck >= 1 },
   { id: 'los', g: 'Glück', icon: '🎟️', name: 'Los­glück', desc: 'Das Los der Lotterie geschafft', test: () => meta.tot.lot >= 1 },
-  { id: 'wuerfel', g: 'Glück', icon: '🔁', name: 'Neues Glück', desc: 'Die Tagesereignisse neu gewürfelt', test: () => meta.tot.rr >= 1 },
+  { id: 'wuerfel', g: 'Glück', icon: '🔁', name: 'Neues Glück', desc: 'Ein Tagesereignis neu gewürfelt', test: () => meta.tot.rr >= 1 },
   { id: 'aufgabe1', g: 'Aufgaben', icon: '✅', name: 'Fleißig', desc: 'Die erste Tagesaufgabe geschafft', test: () => meta.tot.tasks >= 1 },
   { id: 'aufgaben3', g: 'Aufgaben', icon: '📋', name: 'Alles erledigt', desc: 'Alle drei Aufgaben an einem Tag geschafft', test: () => meta.tot.allTasks >= 1 },
   { id: 'aufgaben25', g: 'Aufgaben', icon: '📋', name: 'Pflicht­bewusst', desc: '25 Tagesaufgaben geschafft', test: () => meta.tot.tasks >= 25, prog: () => [meta.tot.tasks, 25] },
@@ -14302,7 +14328,8 @@ function renderToday() {
   zugabeStart.hidden = !(gs.hit && d && !d.zg);
   const evs = todayEvs().map(e => EVENTS[e]);
   dayEvEl.hidden = !evs.length;
-  dayEvEl.replaceChildren(...evs.map(ev => {
+  const rrOn = todayEvs().join() === meta.today.evs.join();
+  dayEvEl.replaceChildren(...evs.map((ev, idx) => {
     const row = document.createElement('div');
     row.className = `day-ev${ev.good <= -2 ? ' kata' : ev.good > 0 ? ' good' : ev.good < 0 ? ' bad' : ''}`;
     const i = document.createElement('span');
@@ -14315,6 +14342,8 @@ function renderToday() {
     const t = document.createElement('span');
     t.textContent = ev.text;
     box.append(b, t);
+    const rb = rrOn ? rerollBtn(idx, false) : null;
+    if (rb) box.append(rb);
     row.append(i, box);
     return row;
   }));
@@ -14331,7 +14360,6 @@ function renderToday() {
   invSpin.hidden = !meta.items.spin;
   invTile(invSpin, 'i-wheel', meta.items.spin, meta.items.spin === 1 ? 'Freidreh' : 'Freidrehs');
   renderTodayTasks();
-  renderRerollBtn(todayReroll);
   const tb = meta.today.day === dayKey() ? meta.today.boss : null, bdef = tb ? BOSS_BY_ID.get(tb.id) : null;
   bossLine.hidden = !bdef;
   if (bdef) {
@@ -14792,9 +14820,11 @@ function renderDayNew(show) {
   $$('dnMedals').replaceChildren(...(isBigDay() ? [mk('span', 'ev-medal good big', '1,5 h')]
     : [...dayBadge.querySelectorAll('.ev-medal')].map(m => m.cloneNode(true))));
   const rr = $$('dnReroll');
-  renderRerollBtn(rr);
-  if (!rr.hidden && canReroll()) rr.replaceChildren(useIcon('i-dice'), 'Neu würfeln · 1 Joker');
-  else rr.hidden = true;                           // geht gerade nicht: steht samt Grund in den Einzelheiten
+  $$('dnPick').hidden = true;
+  rr.setAttribute('aria-expanded', 'false');
+  rr.hidden = !(rerollOpen() && canReroll());
+  if (!rr.hidden) rr.replaceChildren(useIcon('i-dice'), 'Neu würfeln · 1 Joker');
+  if (rr.hidden) rr.disabled = false;                           // geht gerade nicht: steht samt Grund in den Einzelheiten
   $$('dnBet').hidden = !betOpen();
   const cut = $$('dnCut');
   cut.hidden = !!cutBlock();
@@ -14848,6 +14878,8 @@ function renderDayCard() {
     x.className = 't';
     x.textContent = e.text;
     box.append(b, x);
+    const rb = rerollBtn(idx, true);
+    if (rb) box.append(rb);
     li.append(i, box);
     return li;
   }) : []));
@@ -14878,7 +14910,7 @@ function renderDayCard() {
     : `Deine Wette von gestern (${betLbl(t.betPrev)}) ist nicht aufgegangen. Die ${fmtInt(t.betPrev.s)} Münzen sind weg.`]);
   if (t.day === dayKey() && t.bet && !t.bet.st) lines.push(['🤞', `Deine Tageswette: ${betLbl(t.bet)} · Einsatz ${fmtInt(t.bet.s)}, Gewinn ${fmtInt(betPrize(t.bet))} Münzen.`]);
   dayBet.hidden = !betOpen();
-  renderRerollBtn(dayReroll);
+  { const rb = list.length === 1 ? rerollBtn(0, true) : null; dayOne.hidden = !rb; dayOne.replaceChildren(...(rb ? [rb] : [])); }
   const tk = t.day === dayKey() ? t.tasks : [];
   dayTasks.hidden = !tk.length;
   if (tk.length) {
@@ -16205,7 +16237,7 @@ const NEWS = [
   ['📋', 'Tagesaufgaben', 'Jeden Tag drei Aufgaben. Schaffst du alle, gibt es extra.'],
   ['🎁', 'Truhe', 'Nach dem Tagesziel wartet eine Truhe, mit „Doppelt oder nichts“.'],
   ['⛓️', 'Am Stück', `Alle ${CHAIN_STEP / 60} Minuten ohne Überspringen und Pause gibt es Münzen, nach ${CHAIN_JOKER / 60} Minuten einen Joker.`],
-  ['🎲', 'Neu würfeln', 'Gefällt dir ein Tagesereignis nicht, würfelst du es auf der Tageskarte für einen Joker neu.'],
+  ['🎲', 'Neu würfeln', 'Gefällt dir ein Tagesereignis nicht, würfelst du es auf der Tageskarte für einen Joker neu. Das andere bleibt, und mindestens ein fieses ist immer dabei.'],
   ['💢', 'Strenger', 'Überspringen und Abbrechen kosten jetzt das Doppelte der Zahl, Entfernen kostet genauso viel.'],
   ['🏅', 'Mehr zu entdecken', 'Fünf neue Tagesereignisse und viele neue Abzeichen, auch geheime.'],
 ];
@@ -16234,34 +16266,39 @@ function openNews() {
   maybeShowNews();
 }
 
-/* ── Neu würfeln: Tageskarte und „Heute“ ── */
-function renderRerollBtn(btn) {
-  const t = meta.today, d = todayRec(false);
-  const show = !TEST.plain && t.day === dayKey() && !isBigDay() && t.evs.length > 0 && !(d && d.gl);
-  btn.hidden = !show;
-  if (!show) return;
-  const ok = canReroll();
-  btn.disabled = !ok;
-  const gift = t.evs.includes('geschenk') && meta.jokers >= 1;
-  btn.replaceChildren(useIcon('i-dice'), `Neu würfeln · 1 Joker${ok ? '' : gift ? ' (der geschenkte zählt nicht)' : ' (du hast keinen)'}`);
-  btn.title = ok ? 'Die Tagesereignisse ganz normal neu würfeln: eins oder zwei, gut oder fies.' : rerollBlock();
+/* ── Neu würfeln: Tageskarte, „Heute“ und Startseite. Jedes Ereignis hat seinen eigenen Knopf. ── */
+/** Kann heute überhaupt noch gewürfelt werden (auch wenn gerade ein Joker fehlt)? */
+const rerollOpen = () => { const t = meta.today, d = todayRec(false); return !TEST.plain && t.day === dayKey() && !isBigDay() && t.evs.length > 0 && !(d && d.gl); };
+/** Knopf für Ereignis i oder null, wenn es heute nicht mehr geht. */
+function rerollBtn(i, fromCard) {
+  const t = meta.today, e = EVENTS[t.evs[i]];
+  if (!rerollOpen() || !e) return null;
+  const ok = canReroll(i), b = mk('button', 'pill sm ev-roll');
+  b.type = 'button';
+  b.disabled = !ok;
+  b.append(useIcon('i-dice'), `Neu würfeln · ${ok ? '1 Joker' : t.evs.includes('geschenk') && meta.jokers >= 1 ? 'der geschenkte Joker zählt nicht' : 'du hast keinen Joker'}`);
+  b.setAttribute('aria-label', `${e.name} neu würfeln, kostet 1 Joker`);
+  b.addEventListener('click', () => doReroll(i, fromCard));
+  return b;
 }
-function doReroll(fromCard) {
-  const why = rerollBlock();
+function doReroll(i, fromCard) {
+  const why = rerollBlock(i);
   if (why) { toast(why, 3400); return; }
-  if (fromCard && !REDUCED) { dayBadge.classList.remove('roll'); void dayBadge.offsetWidth; dayBadge.classList.add('roll'); }
-  const res = rerollEvents();
+  const m = fromCard && !REDUCED ? dayBadge.children[i] : null;
+  if (m) { m.classList.remove('roll'); void m.offsetWidth; m.classList.add('roll'); }
+  const res = rerollEvent(i);
   if (!res) return;
   vibrate([16, 40, 16, 40, 16]);
-  const names = res.evs.map(e => `${EVENTS[e].icon} ${EVENTS[e].name}`).join(' und ');
+  if (fromCard) for (const b of dayEl.querySelectorAll('.ev-roll')) b.disabled = true;      // bis die neue Karte da ist
   setTimeout(() => {
     if (fromCard && modalOpen === dayEl) {
       renderDayCard();
       clearTimeout(dayCardTimer);
-      if (!REDUCED) { dayEl.classList.remove('flip'); void dayEl.offsetWidth; dayEl.classList.add('flip'); }
-      if (res.evs.some(e => EVENTS[e].good > 0)) confetti(true);
+      const li = dayEvList.children[i];
+      if (!REDUCED && li) { li.classList.remove('neu'); void li.offsetWidth; li.classList.add('neu'); }
+      if (EVENTS[res.id].good > 0) confetti(true);
     }
-    toast(`🎲 Neu gewürfelt: ${names}.`, 3600);
+    toast(`🎲 Statt ${EVENTS[res.old].name} kommt jetzt ${EVENTS[res.id].icon} ${EVENTS[res.id].name}.`, 3800);
     renderGoalUI();
     if (openName === 'today') renderToday();
   }, fromCard && !REDUCED ? 520 : 0);
@@ -17927,8 +17964,6 @@ chestDoubleBtn.addEventListener('click', () => {
   if (win) { confetti(true); vibrate([20, 40, 20]); } else vibrate(120);
   toast(win ? 'Verdoppelt!' : 'Pech gehabt, die Truhe ist leer.', 2600);
 });
-dayReroll.addEventListener('click', () => doReroll(true));
-todayReroll.addEventListener('click', () => doReroll(false));
 newsOk.addEventListener('click', () => closeModal());
 bossIntroEl.addEventListener('pointerdown', () => { if (bossIntroOn) endBossIntro(); });
 btnBadgesClose.addEventListener('click', closePanel);
@@ -21478,8 +21513,23 @@ $('hubBadges').addEventListener('click', () => togglePanel('badges'));
 $('newsOpen').addEventListener('click', openNews);
 $('dnOpen').addEventListener('click', () => { renderDayCard(); openModal(dayEl); });
 $('dnReroll').addEventListener('click', () => {
-  if (!REDUCED) { const m = $('dnMedals'); m.classList.remove('roll'); void m.offsetWidth; m.classList.add('roll'); }
-  doReroll(false);
+  const box = $('dnPick'), evs = meta.today.evs, go = i => {
+    const m = REDUCED ? null : $('dnMedals').children[i];
+    if (m) { m.classList.remove('roll'); void m.offsetWidth; m.classList.add('roll'); }
+    doReroll(i, false);
+  };
+  if (evs.length < 2) { go(0); return; }
+  if (!box.hidden) { box.hidden = true; $('dnReroll').setAttribute('aria-expanded', 'false'); return; }
+  box.replaceChildren(mk('p', '', 'Welches soll weg?'), ...evs.map((e, i) => {
+    const b = mk('button', 'pill sm');
+    b.type = 'button';
+    b.disabled = !canReroll(i);
+    b.append(mk('span', '', EVENTS[e].icon), EVENTS[e].name);
+    b.addEventListener('click', () => go(i));
+    return b;
+  }));
+  box.hidden = false;
+  $('dnReroll').setAttribute('aria-expanded', 'true');
 });
 $('dnBet').addEventListener('click', () => openBet(false));
 $('dnCut').addEventListener('click', () => shopBuy('gcut'));
